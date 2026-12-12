@@ -1,3 +1,15 @@
 {
- "accepted": []
+ "accepted": [
+  {
+   "pr": 29,
+   "unit": "scout-03",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-12",
+   "accepted": "2026-12-12",
+   "note": "Thank you, hunterooc. Four of five quotes were found word for word. The quote of finding 0 is not on the Federal Register page as written, but the page says the same thing: the band 1525-1559 MHz is allocated for MSS downlinks on a primary basis. Please quote the page's own words next time. An honest negative result: 1547.085 MHz sits in the L-band mobile-satellite downlink, no carrier was identified, and the case stays open."
+  }
+ ]
 }
