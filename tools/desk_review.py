@@ -25,10 +25,13 @@ usage: python tools/desk_review.py <pull request number>
 
 import html
 import importlib.util
+import ipaddress
 import json
 import re
+import socket
 import subprocess
 import sys
+import urllib.parse
 import urllib.request
 from datetime import UTC, datetime
 from pathlib import Path
@@ -112,9 +115,34 @@ def from_pr(n):
     return pr, paths
 
 
+def public_https(url):
+    """Raise unless url is https to a host whose every address is public.
+
+    Hand-ins are written by others and this runs on the maintainer's Mac:
+    a source_url must not reach localhost (Ollama, dev servers) or the LAN.
+    """
+    p = urllib.parse.urlsplit(url)
+    if p.scheme != "https" or not p.hostname:
+        raise ValueError("not an https URL")
+    for info in socket.getaddrinfo(p.hostname, p.port or 443, proto=socket.IPPROTO_TCP):
+        ip = ipaddress.ip_address(info[4][0])
+        if not ip.is_global:
+            raise ValueError(f"host resolves to a non-public address ({ip})")
+
+
+class _GuardedRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        public_https(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_OPENER = urllib.request.build_opener(_GuardedRedirect)
+
+
 def page_text(url):
+    public_https(url)
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=20) as r:
+    with _OPENER.open(req, timeout=20) as r:
         ctype = r.headers.get("Content-Type", "")
         body = r.read(MAX_FETCH)
     if "pdf" in ctype or body[:5] == b"%PDF-":
@@ -253,7 +281,9 @@ def check_refute(h):
         return [
             f"look_at.scan {la.get('scan')}: no such scan with data (table rows 1-{len(scans)})"
         ]
-    seed = next(i for i, s in enumerate(scans) if s["pos"] == bundle["seed"]["seed_pos"])
+    seed = next(
+        i for i, s in enumerate(scans) if s["pos"] == bundle["seed"]["seed_pos"]
+    )
     f, d0 = bundle["seed"]["freq_mhz"], bundle["seed"]["drift"]
     d = float(la.get("drift_hz_s", d0))
     off = float(la.get("offset_hz", 0.0))
@@ -405,6 +435,22 @@ def review(path, pr=None, ai=True):
     text = "\n".join(lines)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{label}.md").write_text(text)
+    (OUT / f"{label}.json").write_text(
+        json.dumps(
+            {
+                "unit": unit,
+                "github": h.get("github"),
+                "kind": h.get("kind"),
+                "sha": (pr or {}).get("headRefOid"),
+                "format_ok": not errs,
+                "format_errors": errs,
+                "checks": mech,
+                "opinion": opinion,
+                "tokens": (usage or {}).get("total_tokens"),
+            },
+            indent=1,
+        )
+    )
     return text
 
 

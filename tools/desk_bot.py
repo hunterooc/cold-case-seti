@@ -156,11 +156,17 @@ def do_handin():
     )
 
 
+MAINTAINERS = {"luizpersechini"}
+
+
 def check_comments(pr):
+    """Format-check comments, from the Action bot or from the maintainer's Mac
+    (tools/desk_auto.py posts as the maintainer)."""
     return [
         c
         for c in api(f"repos/{REPO}/issues/{pr}/comments?per_page=100", paginate=True)
-        if c["user"]["type"] == "Bot" and CHECK in c["body"]
+        if CHECK in c["body"]
+        and (c["user"]["type"] == "Bot" or c["user"]["login"].lower() in MAINTAINERS)
     ]
 
 
@@ -227,7 +233,10 @@ def check_pr(pr, author, sha):
         "every hand-in and answers here: ACCEPTED, REJECTED with the reason, or a question."
         f"\n\n{CHECK}\n{SHA_MARK.format(sha=sha)}"
     )
-    mine = check_comments(pr)
+    # Edit our own last check only: the Action cannot edit the Mac's comments
+    # and the Mac cannot edit the Action's.
+    bot = bool(os.environ.get("GITHUB_ACTIONS"))
+    mine = [c for c in check_comments(pr) if (c["user"]["type"] == "Bot") == bot]
     if mine:
         api(f"repos/{REPO}/issues/comments/{mine[-1]['id']}", "PATCH", {"body": body})
     else:

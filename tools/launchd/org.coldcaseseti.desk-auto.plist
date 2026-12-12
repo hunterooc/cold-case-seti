@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Desk v1: tools/desk_auto.py every 15 minutes, at background priority.
+  Install:   cp tools/launchd/org.coldcaseseti.desk-auto.plist ~/Library/LaunchAgents/
+             launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/org.coldcaseseti.desk-auto.plist
+  Remove:    launchctl bootout gui/$(id -u)/org.coldcaseseti.desk-auto
+  Log:       cases/desk_auto.log
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>org.coldcaseseti.desk-auto</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/sbin/taskpolicy</string>
+    <string>-b</string>
+    <string>/Users/LuizPersechini_1/Projects/SETI @ Home/.venv/bin/python</string>
+    <string>-I</string>
+    <string>/Users/LuizPersechini_1/Projects/SETI @ Home/tools/desk_auto.py</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/LuizPersechini_1/Projects/SETI @ Home</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>StartInterval</key>
+  <integer>900</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/Users/LuizPersechini_1/Projects/SETI @ Home/cases/desk_auto.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/LuizPersechini_1/Projects/SETI @ Home/cases/desk_auto.log</string>
+</dict>
+</plist>
