@@ -25,8 +25,8 @@ time, like cold cases. Each is measured again in the raw files, and closed
 only when a written rule explains it. Every case has a public page with the
 plot and the reason.
 
-| 1,457                                     | 1,148                           | 307                                       | 9                                                                            |
-| :---------------------------------------- | :------------------------------ | :---------------------------------------- | :--------------------------------------------------------------------------- |
+| 1,457                                     | 1,148                           | 307                                       | 9                                                                                     |
+| :---------------------------------------- | :------------------------------ | :---------------------------------------- | :------------------------------------------------------------------------------------ |
 | discarded signals examined, in three sets | explained, each by a named rule | still open: not explained by these checks | of these pass our written test for a candidate; we read all nine as most likely local |
 
 <sub>Counts as on [coldcaseseti.org](https://coldcaseseti.org) on 11 December 2026. The site always has the current ones.</sub>
@@ -137,6 +137,16 @@ science. "Open" means only "not explained by these checks". A signal seen in
 one observation cannot be confirmed from that data alone, and finding a
 transmitter this way is extremely unlikely; the point is the audit trail and
 the method. The [limits](docs/notebook.md#limits) are written down.
+
+## Related work
+
+[ELG discoveries](https://github.com/pharaouk/elg-discoveries)
+([thread](https://x.com/far__el/status/2131720348710416573)) by Far El turned
+an autonomous agent swarm loose on optical and infrared archives (Gaia DR4,
+SPHEREx DR1, DESI DR1, TESS, WISE) to look for technosignatures. It reports
+35 uncatalogued objects, five of them Dyson-swarm-style mid-infrared
+anomalies, all listed on [Skydex](https://skydex.org). It covers the optical
+and infrared sky; Cold Case covers radio, with agents working the same way.
 
 ## Credit
 
