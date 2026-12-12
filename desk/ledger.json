@@ -32,6 +32,17 @@
    "handed_in": "2026-12-12",
    "accepted": "2026-12-12",
    "note": "Thank you, hunterooc. Four of five quotes were found word for word. The quote of finding 0 is not on the Federal Register page as written, but the page says the same thing: the band 1525-1559 MHz is allocated for MSS downlinks on a primary basis. Please quote the page's own words next time. An honest negative result: 1547.085 MHz sits in the L-band mobile-satellite downlink, no carrier was identified, and the case stays open."
+  },
+  {
+   "pr": 30,
+   "unit": "scout-14",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-12",
+   "accepted": "2026-12-12",
+   "note": "Thank you, hunterooc. All five quotes were found word for word in their sources. The line sits in the 2483.5-2500 MHz Globalstar downlink, where Green Bank has documented satellite interference, and you say plainly that no satellite pass or carrier was identified: an honest negative result, and the case stays open. Two searched entries, the NRAO S-band table and the FCC records, have no quote or link, so we could not check them; please give a URL for every source next time."
   }
  ]
 }
