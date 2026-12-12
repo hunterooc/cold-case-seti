@@ -204,16 +204,18 @@ def main():
                     continue
             else:
                 bot.comment(n, body)
+                log(f"#{n}: posted content check")
             notify(
                 f"Desk #{n}: {rec}",
                 f"{result.get('unit')} by {result.get('github')}.{inj} "
                 f"Review in cases/desk_reviews/pr{n}.md",
             )
-            log(f"#{n}: posted content check; reader says {rec}{inj}")
+            log(f"#{n}: reader says {rec}{inj}")
         done += 1
         if not dry and not reader_error:
             state[str(n)] = sha
             STATE.write_text(json.dumps(state, indent=1))
+            load("desk_next").refresh()
 
 
 if __name__ == "__main__":
