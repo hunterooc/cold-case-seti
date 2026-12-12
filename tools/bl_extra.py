@@ -484,6 +484,60 @@ def run(max_gb=150.0, max_cadences=None, say=print):
             say(f" [{total:.2f} GB so far]", flush=True)
 
 
+# a coarse channel of the GBT fine-resolution files: 2**20 channels, fch1 half
+# a channel width above the block centre, frequency falling
+COARSE_N, COARSE_FOFF = 1 << 20, -2.7939677238464355e-6
+# near the coarse channel's centre the DC spike's ghosts cover every drift
+# out to MAX_DRIFT over a scan (about 1.1 kHz); a test signal whose track
+# passes within this of the centre was never really searched
+CENTRE_HZ, CADENCE_S = 1500.0, 1800.0
+DRIFT_BANDS = ((0.0, 0.1), (0.1, 0.25), (0.25, 0.5))
+
+
+def test_params(key, f_c):
+    """The test signals of a block, rebuilt from its key alone (the same
+    draws as injections(); the coarse channel's edges from f_c)."""
+    fake = {
+        "fch1": f_c - COARSE_N / 2 * COARSE_FOFF,
+        "foff": COARSE_FOFF,
+        "data": np.empty((0, COARSE_N), dtype=np.uint8),
+    }
+    return {t["kind"]: t["inject"] for t in injections(fake, f"{key}:{f_c}")}
+
+
+def near_centre(sp, f_c):
+    a = (sp["f0_mhz"] - f_c) * 1e6
+    b = a + sp["drift"] * CADENCE_S
+    return (0.0 if a * b <= 0 else min(abs(a), abs(b))) <= CENTRE_HZ
+
+
+def tests_by_drift(rows):
+    """Found / searched test signals per kind and |drift| band, leaving out
+    those on the centre spike and those in crowded scans only."""
+    out, spike = {}, 0
+    params = {}
+    for key, f_c, kind, found, status in rows:
+        if (key, f_c) not in params:
+            params[(key, f_c)] = test_params(key, f_c)
+        sp = params[(key, f_c)][kind]
+        if near_centre(sp, f_c):
+            spike += 1
+            continue
+        if status.startswith("not searched"):
+            continue
+        d = abs(sp["drift"])
+        band = next(f"{lo}-{hi}" for lo, hi in DRIFT_BANDS if lo <= d < hi)
+        n, f = out.setdefault(kind, {}).get(band, (0, 0))
+        out[kind][band] = (n + 1, f + found)
+    return {
+        "on_centre_spike": spike,
+        "found_of_searched": {
+            k: {b: f"{f}/{n}" for b, (n, f) in sorted(v.items())}
+            for k, v in sorted(out.items())
+        },
+    }
+
+
 def report(say=print):
     led = ledger.connect()
     tables(led)
@@ -509,6 +563,9 @@ def report(say=print):
                 "select kind, count(*), sum(found), sum(status like 'not searched%'), sum(status = 'open') from bl_extra_controls group by 1 order by 1"
             )
         ],
+        "tests_by_drift": tests_by_drift(
+            q("select cadence, block_mhz, kind, found, status from bl_extra_controls")
+        ),
         "open": [
             dict(
                 zip(
