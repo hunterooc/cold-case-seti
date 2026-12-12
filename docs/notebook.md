@@ -544,8 +544,7 @@ five of the signals named by another search (below) on 7 to 8 December,
 making 16. Three more open events of the queue (q00688, q00540, q00677)
 were probed on 8 December, after the factor was fixed, because the hit
 tables list a line near their frequency toward other stars within seven
-days: their chances are 0.051, 0.10 and 1, and none is closed. That makes
-19. The chance in the table is per event; D9 needs it below 0.05
+days: their chances are 0.051, 0.10 and 1, and none is closed. That makes 19. The chance in the table is per event; D9 needs it below 0.05
 after multiplying by a family factor of 32, fixed on 8 December for up to 32
 events (`probe_perm.D9_K`); a 33rd event is refused. With the factors of 3
 and 32 the smallest chance must be below 0.05/96, which needs 1,920
@@ -640,8 +639,8 @@ seed search is allowed 1 kHz, since the published frequencies lie 0.4 to
 0.9 kHz from the nearest catalogued hit. Results in `cases/external.json`
 and `cases/evidence/xp0*/`.
 
-| Case | Target    | MHz      | ON, OFF above | Outcome                                          |
-| ---- | --------- | -------- | ------------- | ------------------------------------------------ |
+| Case | Target    | MHz      | ON, OFF above | Outcome                                           |
+| ---- | --------- | -------- | ------------- | ------------------------------------------------- |
 | xp01 | GJ412B    | 1151.941 | 3, 1          | Local: two other stars within 30 min (D7, 0.0003) |
 | xp04 | HIP21556  | 1359.944 | 3, 0          | Local: other stars within 30 min (D7, 0.001)      |
 | xp06 | HIP116215 | 1814.546 | 3, 2          | Local: two OFF scans (D1)                         |
@@ -696,6 +695,46 @@ adopted and was never run on an open event or on the six signals above;
 the known local signals do not recur more than their neighbours; that
 mixed the queue hits, where the answer is fixed by selection, with the
 flagged events, and was wrong.
+
+A second form was tried on 12 December and dropped as well
+(`coldcase/cooccur.py`, `tools/d11_null.py`; it would have been D11). It
+was prompted by the scout-08 hand-in: the 2178.8 MHz block is in every one
+of the 2,232 scans that hold the 2180.9 MHz block. A local emitter's lines
+should come and go with the band of interference that brings them, toward
+whatever star the dish points at. The rule takes the scans of other stars
+with a catalogued line within a width of the event's frequency, and the
+100 kHz bins that hold a hit in 1% to 90% of the band's scans, are more
+than 200 kHz from the event and were also on in the event's own on-star
+scans. A bin can explain the line when it is on in at least 90% of the
+line's scans (and at least five); the one with the smallest one-sided
+Fisher chance is kept, and the same reading at 5,000 frequencies drawn
+within 1 MHz gives the chance, times the same factor of 200, with two
+separate days required. Only the width was to be chosen; the rest was fixed
+first. Left out: 1412.484 MHz, the 2200.92 MHz feature and the scout-08
+line, each with 10 kHz either side.
+
+| Width   | Closes, of 144 closed as local | Closes, of 1,410 controls | Injected, closed | Pretend frequencies, closed |
+| ------- | ------------------------------ | ------------------------- | ---------------- | --------------------------- |
+| 0.3 kHz | 0                              | 1                         |                  |                             |
+| 1 kHz   | 0                              | 1                         | 241 of 720 (33%) | 3 of 2,880                  |
+| 3 kHz   | 0                              | 2                         | 210 of 720 (29%) | 10 of 2,880                 |
+
+It closed no event already closed as local, and closed controls at every
+width. The control that closes at all three (c1777_306_b, 1822.851 MHz)
+was planted on a real local line, listed toward other stars in about 1,500
+scans on 62 to 70 days; the rule judges the frequency, not the event's own
+line, so it cannot tell a signal from the sky that happens to sit on such a
+line. It also lacks power: with a line added to the tables in half the
+scans of one block that was on during the event (`inject`), it closed a
+third, because frequencies drawn near busy places follow some block about
+as closely. The null test, closed events moved 20 to 500 kHz, closed 3 of
+2,880 at 1 kHz: about a 19% chance of at least one false closure over 200
+events. The first run compared the Fisher chances themselves, which round
+to zero for lines seen in hundreds of scans and tie with draws; the figures
+above are from the corrected run, with logarithms, made after the first was
+seen. That run changed little (1 to 2 controls closed, injection 28% to
+33%). Not adopted: `cooccur.run` refuses, `close` closes nothing, and it was
+not read on an open event, the scout-08 line included.
 
 ### A second set: hits catalogued in all three scans
 
@@ -1104,8 +1143,8 @@ runs used about 1.2 million tokens.
 
 Each plot shows frequency across and time down, one panel per scan.
 
-| Voyager 1: one scan, the carrier drifting as the Earth turns                                   | A published signal of interest: clear on the star, and measurable off it                                      |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Voyager 1: one scan, the carrier drifting as the Earth turns                              | A published signal of interest: clear on the star, and measurable off it                                 |
+| ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | <img src="img/voyager1.png" width="380" alt="Voyager 1 carrier drifting across one scan"> | <img src="img/mlc3.png" width="380" alt="Six scans of a candidate, visible in the three on-star panels"> |
 
 ## Try it
