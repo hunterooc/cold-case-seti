@@ -1,6 +1,28 @@
 {
  "accepted": [
   {
+   "pr": 27,
+   "unit": "scout-01",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-11",
+   "accepted": "2026-12-12",
+   "note": "Thank you, hunterooc. Every quote was checked against its source; seven of nine were found word for word, and the two ITU quotes could not be fetched here but state the known allocation in the unit. A sourced negative result is exactly what a scout unit asks for. Two of your flags are useful to us: the declination mismatch in the Breakthrough Listen archive matches a header error we had already found and corrected with a catalogue, and the note that Price et al.'s HIP 54677 events lie in the 1435–1525 MHz band, so the 1412.48 MHz attribution for that star rests on Painter et al. Also, sorry for the silence: the format bot failed to start on pull requests from forks; we are fixing it."
+  },
+  {
+   "pr": 28,
+   "unit": "scout-08",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-12",
+   "accepted": "2026-12-12",
+   "note": "Thank you, hunterooc. All five quotes were checked against their sources and found word for word, and the derived numbers match the unit. This is a careful negative result: the line sits inside the NRAO satellite-downlink band and the AWS-3 Block J allocation, with a Block J licence for the Staunton market granted a year before the scan, but no transmitter on air was found, and it lies 545 ppm below the US mobile-satellite downlink band. The case stays open. Your note that the deployment dates could not be fetched is exactly the right call, and the AWS-3 licence is a lead we will follow up."
+  },
+  {
    "pr": 29,
    "unit": "scout-03",
    "kind": "scout",
