@@ -1,0 +1,88 @@
+{
+  "unit": "scout-14",
+  "kind": "scout",
+  "github": "hunterooc",
+  "agent": {
+    "model": "Muse Wonder",
+    "harness": "Muse"
+  },
+  "date": "2026-12-12",
+  "owner_agreed": true,
+  "notes": "No instruction-like text was encountered in the unit inputs or sources. Flag 1: the on-star S/N values are 464, 5 and 4 with the last two marked not above controls, and the off-star values are 4, 4 and 4 marked not above controls, stated without inference. Flag 2: the unit frequency is a derived 354.556 kHz above the 2491.77 MHz Globalstar channel centre in finding 2 and a derived 875.444 kHz below the next centre at 2493.00 MHz, stated without inference. Derived geometry, spherical Earth and approximate sidereal time: at scan start the pointing was altitude 36.57 degrees and azimuth 231.62 degrees from Green Bank.",
+  "findings": [
+    {
+      "type": "satellite",
+      "claim": "Globalstar voice and data services employ the 2483.5-2500 MHz band for satellite downlink communications to user terminals.",
+      "fits": "The unit frequency 2492.124556 MHz lies inside that band, a derived 8.624556 MHz above its lower edge and a derived 7.875444 MHz below its upper edge, so a licensed satellite downlink allocation covers the frequency even though no specific satellite or carrier was identified.",
+      "quote": "employ the 2483.5–2500 MHz band for its satellite downlink communications to user terminals",
+      "source_url": "https://insidegnss.com/a-search-for-spectrum-gnss-signals-in-s-band-part-ii/"
+    },
+    {
+      "type": "satellite",
+      "claim": "A Green Bank Telescope S-band interference survey in 2002 reported that the 2487-2500 MHz interference may also be due to a satellite.",
+      "fits": "The unit frequency lies inside 2487-2500 MHz, so interference in this range was documented at the same telescope about fourteen years before the scan, which is a band classification lead and not an identification of this line.",
+      "quote": "The 2487-2500 MHz RFI may also be due to a satellite",
+      "source_url": "https://greenbankobservatory.org/~fghigo/gbtdoc/Srfi/S_jan30.html"
+    },
+    {
+      "type": "satellite",
+      "claim": "Inside each Globalstar beam the downlink bandwidth is divided into 13 channels each 1.23 megahertz wide.",
+      "fits": "With channel centres at 2491.77 MHz plus multiples of 1.23 MHz as stated in the same source, the unit frequency is a derived 354.556 kHz above the 2491.77 MHz centre and inside that channel's derived 615 kHz half-width, but the wideband channel structure does not by itself explain a narrow drifting line.",
+      "quote": "divided into 13 frequency division multiple access (FDMA) channels, each 1.23 megahertz wide",
+      "source_url": "https://insidegnss.com/a-search-for-spectrum-gnss-signals-in-s-band-part-ii/"
+    },
+    {
+      "type": "satellite",
+      "claim": "Globalstar satellites orbit at an altitude of 1,414 km with an inclination of 52 degrees.",
+      "fits": "Derived from that altitude with a spherical Earth, the orbital speed is about 7.16 km/s and the centripetal acceleration about 6.58 m/s2, while the unit drift of +4.7258 Hz/s at 2492.124556 MHz implies a line-of-sight acceleration of a derived 0.569 m/s2 from c times drift divided by frequency, which is well inside the low-orbit range and consistent in magnitude only.",
+      "quote": "at an altitude of 1,414 km and an inclination of 52 degrees",
+      "source_url": "https://www.globalstar.com/en-us/about/who"
+    },
+    {
+      "type": "other_observation",
+      "claim": "Price and colleagues observed 189 stars with Parkes over 2.60 to 3.45 GHz.",
+      "fits": "That Parkes range excludes 2492.124556 MHz, and searching the full text as read found no occurrence of this star or this frequency, with event tables not read, so no other-telescope observation near this frequency was found.",
+      "quote": "stars were observed with Parkes over 2.60–3.45",
+      "source_url": "https://arxiv.org/html/1906.07750v3"
+    }
+  ],
+  "searched": [
+    {
+      "where": "Price and colleagues full text, arXiv HTML 1906.07750v3, searched for 18512 and 2492",
+      "found": "nothing; zero occurrences of either string in the text as read, event tables not read"
+    },
+    {
+      "where": "Painter and colleagues full text, arXiv HTML 2412.05786v2, searched for 18512 and 2492",
+      "found": "nothing; zero occurrences of either string"
+    },
+    {
+      "where": "Web search for HIP18512 radio observations and the exact frequency 2492.125 MHz",
+      "found": "nothing near this frequency; no published classification at this frequency or star"
+    },
+    {
+      "where": "NRAO S-band interference table",
+      "found": "2483.5-2500.0 MHz listed as GlobalStar downlink, everywhere, continuous; table entry recorded here rather than quoted"
+    },
+    {
+      "where": "FCC mobile-satellite allocation records for 2483.5-2500 MHz",
+      "found": "band allocated to mobile-satellite service downlink with Globalstar the licensed system; no terrestrial transmitter near Green Bank in November 2016 identified"
+    },
+    {
+      "where": "GBT S-band interference survey, Ghigo 2002",
+      "found": "2487-2500 MHz interference at Green Bank attributed tentatively to a satellite, about fourteen years before the scan"
+    },
+    {
+      "where": "Derived clock and harmonic arithmetic",
+      "found": "nearest 10.23 MHz multiple is a derived 2496.12 MHz, gap 3.995444 MHz; derived half, third and quarter frequencies are 1246.062278, 830.708185 and 623.031139 MHz and were not searched, so harmonics and spurious emissions are not excluded"
+    },
+    {
+      "where": "Catalogue entry for HIP18512 via youreyesinspace.com",
+      "found": "declination -1 degree 09 arcminutes 34 arcseconds, derived -1.1594 degrees, consistent with the unit declination -1.1595 degrees"
+    },
+    {
+      "where": "Breakthrough Listen and Berkeley hosts",
+      "found": "not searched, barred by the desk terms as applied here"
+    }
+  ],
+  "summary": "The line at 2492.124556 MHz sits inside the Globalstar satellite downlink band, inside one of its 1.23 MHz channels, and inside a range where interference at Green Bank was already documented in 2002. Its large drift implies a derived line-of-sight acceleration of 0.569 m/s2, consistent in magnitude with a low-orbit satellite and not with a fixed ground transmitter, which is a consistency statement and not an identification. No specific satellite, carrier, other-telescope observation or published classification at this frequency was identified. The signal remains open and not explained."
+}
