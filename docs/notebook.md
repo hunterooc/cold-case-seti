@@ -736,6 +736,39 @@ seen. That run changed little (1 to 2 controls closed, injection 28% to
 33%). Not adopted: `cooccur.run` refuses, `close` closes nothing, and it was
 not read on an open event, the scout-08 line included.
 
+A drift check was added on 13 December as a flag, not a rule
+(`coldcase/driftcheck.py`, `tools/d12_null.py`; D12). Three accepted
+hand-ins asked whether the line drifts like a source fixed on the ground or
+one fixed on the sky. A transmitter on the ground shows no drift; one at
+rest on the sky drifts by what the Earth's rotation and orbit give at the
+star (-0.05 to -0.25 Hz/s for these events, since most are observed near
+transit). A transmitter on another world adds its own drift, so a line that
+drifts like neither proves nothing. The check flags only a line within
+K_STEPS search steps of zero (one step is the channel over the scan, about
+0.0096 Hz/s) when the sky's drift is more than 2 K_STEPS + 1 steps away.
+The pointing uses the corrected declination. K_STEPS was to be the widest of
+0, 1 and 2 that flags at most 1% of the injected controls, fixed before any
+open event was read.
+
+| K_STEPS | Flagged, of 144 closed as local | Flagged, of 1,386 controls |
+| ------- | ------------------------------- | -------------------------- |
+| 0       | 5                               | 3                          |
+| 1       | 22                              | 7                          |
+| 2       | 32 (22%)                        | 13 (0.94%, 95% bound 1.5%) |
+
+K_STEPS is 2. Ten of the 13 flagged controls were injected with a drift
+under 0.05 Hz/s (10 of 53 there; 1 of 149 at 0.05 to 0.1, none above), so
+the cost falls on a signal from the sky whose own drift nearly cancels the
+Earth's. Of the 32 flagged events closed as local, 17 were closed by D1 and
+one by D4. No new signals were injected: the controls never had zero drift,
+and the chunks they were planted in are no longer cached. On the 167 open
+events it flags 21 (13%), between the controls' rate and the local events';
+seven are the 2047.17 to 2047.20 MHz group, three the 2038.44 MHz group.
+Among the Desk units it flags scout-03 (s3r078, 1547.085 MHz, -0.0096 Hz/s
+against -0.113 for the sky), which fits that hand-in's case for a fixed
+geostationary downlink. Scout-04, -11 and -14 drift like neither. A flag
+closes nothing; `triage.py` does not read it.
+
 ### A second set: hits catalogued in all three scans
 
 The 771 are hits the catalogue lists in one or two of the three on-star
