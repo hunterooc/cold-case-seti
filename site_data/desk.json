@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10",
+ "generated": "2026-12-13",
  "lease_hours": 72,
  "units": [
   {
@@ -166,6 +166,88 @@
     "q00606"
    ],
    "issue": 18
+  },
+  {
+   "id": "scout-19",
+   "kind": "scout",
+   "title": "1342.889 MHz toward HIP49127 (drifts like a ground source)",
+   "ref": [
+    "q00436"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-20",
+   "kind": "scout",
+   "title": "1530.513 MHz toward Hip109388 (drifts like a ground source)",
+   "ref": [
+    "q00634"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-21",
+   "kind": "scout",
+   "title": "1558.570 MHz toward HIP114622 (drifts like a ground source)",
+   "ref": [
+    "q00567"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-22",
+   "kind": "scout",
+   "title": "1628.459 MHz toward HIP49699 (drifts like a ground source)",
+   "ref": [
+    "q00074"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-23",
+   "kind": "scout",
+   "title": "1654.181 MHz toward HIP49127 (drifts like a ground source)",
+   "ref": [
+    "q00532"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-24",
+   "kind": "scout",
+   "title": "2191.557 MHz toward HIP21421 (drifts like a ground source)",
+   "ref": [
+    "q00104"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-25",
+   "kind": "scout",
+   "title": "2262.460 MHz toward Gj876 and 1 more (drifts like a ground source)",
+   "ref": [
+    "q00249",
+    "q00251"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-26",
+   "kind": "scout",
+   "title": "2495.519 MHz toward HIP27207 (drifts like a ground source)",
+   "ref": [
+    "q00664"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-27",
+   "kind": "scout",
+   "title": "2706.533 MHz toward HIP77660 (drifts like a ground source)",
+   "ref": [
+    "q00477"
+   ],
+   "issue": null
   },
   {
    "id": "read-01",

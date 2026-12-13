@@ -6,6 +6,9 @@ Three kinds:
   read    ten blinded briefs, three of them test signals placed on the star only
   refute  one closed case whose closure rests on one reason near its limit
 
+Scout units also cover open events the drift check (D12) flags as drifting
+like a ground source.
+
 Writes:
   desk/units/<id>.md            one file per unit (committed)
   site_data/desk.json           the list the site's Desk page shows (committed)
@@ -265,9 +268,7 @@ def read_units(d, rng):
         )
         if r[0] in have
     ]
-    events = d["open_order"][
-        N_SCOUT_OPEN : N_SCOUT_OPEN + N_READ * (PER_READ - N_SKY)
-    ]
+    events = d["open_order"][N_SCOUT_OPEN : N_SCOUT_OPEN + N_READ * (PER_READ - N_SKY)]
     rng.shuffle(sky)
     units, private = [], {}
     n_ev = PER_READ - N_SKY
@@ -316,6 +317,87 @@ def read_units(d, rng):
             }
         )
     return units, private
+
+
+GROUND_NOTE = (
+    """
+Drift check (D12): the line hardly drifts, while a transmitter at rest on the
+sky would drift by what the Earth's rotation and orbit give at this star and
+time. That is how a transmitter fixed on the ground looks, or one that holds
+still relative to the ground, such as a geostationary satellite. The code
+flags this and closes nothing: 13 of 1,386 test signals placed on the sky are
+flagged too, mostly ones given a drift under 0.05 Hz/s. Notebook, D12:
+"""
+    + f"{BLOB}/docs/notebook.md\n"
+)
+GROUND_ASK = (
+    "For this unit, take questions 2 and 3 before 1: the drift points to a "
+    "transmitter on the ground near Green Bank, or a geostationary satellite "
+    "downlink, at this frequency.\n"
+)
+
+
+def _drift(i):
+    p = ROOT / "cases" / "evidence" / i / "drift.json"
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def drift_line(r):
+    return (
+        f"  drift check (D12): {r['drift_hz_s']:+.4f} Hz/s measured; a source at rest "
+        f"on the sky would drift {r['sky_hz_s']:+.3f} Hz/s here; one search step is "
+        f"{r['step_hz_s']:.4f} Hz/s\n"
+    )
+
+
+def ground_units(d, pos, units):
+    """Scout units for open events the drift check flags 'like ground', one per
+    group of events within 100 kHz. A group already in a scout unit gets the
+    note added to that unit instead."""
+    by = {c["id"]: c for c in d["cases"]}
+    recs = [
+        r
+        for c in d["cases"]
+        if (c["status"].startswith("open") or c["status"] == "member") and (r := _drift(c["id"])) and r.get("flag")
+    ]
+    recs.sort(key=lambda r: r["freq_mhz"])
+    groups = []
+    for r in recs:
+        if groups and r["freq_mhz"] - groups[-1][-1]["freq_mhz"] < 0.1:
+            groups[-1].append(r)
+        else:
+            groups.append([r])
+    inunit = {i: u for u in units if u["kind"] == "scout" for i in u["ref"]}
+    new = []
+    for g in groups:
+        ids = sorted(r["case"] for r in g)
+        have = next((inunit[i] for i in ids if i in inunit), None)
+        if have:
+            have["body"] += GROUND_NOTE + "".join(
+                f"- {r['case']}\n{drift_line(r)}"
+                for r in sorted(g, key=lambda r: r["case"])
+            )
+            continue
+        c0 = by[ids[0]]
+        more = f" and {len(ids) - 1} more" if len(ids) > 1 else ""
+        new.append(
+            {
+                "kind": "scout",
+                "ref": ids,
+                "title": f"{c0['freq']:.3f} MHz toward {c0['star']}{more} "
+                "(drifts like a ground source)",
+                "body": "## Inputs\n\n"
+                + "".join(
+                    signal_block(by[i], pos, f"{WEB}/e/{i}/") + drift_line(_drift(i))
+                    for i in ids
+                )
+                + GROUND_NOTE
+                + "\n## What to do\n\n"
+                + SCOUT_ASK
+                + GROUND_ASK,
+            }
+        )
+    return units + new
 
 
 def refute_units(d):
@@ -423,7 +505,7 @@ def main():
     else:
         private, seed = {}, secrets.randbits(64)
     rng = random.Random(seed)
-    units = number(scout_units(d, d2, ext, pos))
+    units = number(ground_units(d, pos, scout_units(d, d2, ext, pos)))
     if not private.get("labels"):
         reads, labels = read_units(d, rng)
         private = {"seed": seed, "labels": labels}

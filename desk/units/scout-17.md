@@ -26,6 +26,28 @@ Questions, in this order; stop when one is answered with a source:
    Breakthrough Listen backend at this frequency (for example a clock
    harmonic or a known spur)? Published instrument papers and RFI reports.
 
+Drift check (D12): the line hardly drifts, while a transmitter at rest on the
+sky would drift by what the Earth's rotation and orbit give at this star and
+time. That is how a transmitter fixed on the ground looks, or one that holds
+still relative to the ground, such as a geostationary satellite. The code
+flags this and closes nothing: 13 of 1,386 test signals placed on the sky are
+flagged too, mostly ones given a drift under 0.05 Hz/s. Notebook, D12:
+https://github.com/luizpersechini/cold-case-seti/blob/main/docs/notebook.md
+- q00034
+  drift check (D12): -0.0096 Hz/s measured; a source at rest on the sky would drift -0.186 Hz/s here; one search step is 0.0096 Hz/s
+- q00035
+  drift check (D12): -0.0096 Hz/s measured; a source at rest on the sky would drift -0.186 Hz/s here; one search step is 0.0096 Hz/s
+- q00036
+  drift check (D12): -0.0096 Hz/s measured; a source at rest on the sky would drift -0.186 Hz/s here; one search step is 0.0096 Hz/s
+- q00037
+  drift check (D12): -0.0191 Hz/s measured; a source at rest on the sky would drift -0.186 Hz/s here; one search step is 0.0096 Hz/s
+- q00038
+  drift check (D12): -0.0191 Hz/s measured; a source at rest on the sky would drift -0.186 Hz/s here; one search step is 0.0096 Hz/s
+- q00039
+  drift check (D12): -0.0096 Hz/s measured; a source at rest on the sky would drift -0.186 Hz/s here; one search step is 0.0096 Hz/s
+- q00040
+  drift check (D12): -0.0191 Hz/s measured; a source at rest on the sky would drift -0.186 Hz/s here; one search step is 0.0096 Hz/s
+
 How close is close: a transmitter on the ground shows at its own frequency,
 give or take its stability. A satellite's is shifted by its motion, by up to
 about 25 parts per million for a low orbit (about 35 kHz at 1.4 GHz, 55 kHz
