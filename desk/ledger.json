@@ -54,6 +54,17 @@
    "handed_in": "2026-12-12",
    "accepted": "2026-12-12",
    "note": "Thank you, hunterooc. All five quotes were found word for word and the frequency arithmetic is right: 2051.617 MHz sits in broadcast auxiliary channel A3r (2049.5-2061.5 MHz), and you say plainly that no station, mission or other observation was identified. An honest negative result, and the case stays open. Receiver and backend artefacts are not excluded, since harmonics were not searched; that is a fair place for the next scout to start."
+  },
+  {
+   "pr": 32,
+   "unit": "scout-04",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-12",
+   "accepted": "2026-12-13",
+   "note": "Thank you, hunterooc. All five quotes were found word for word. The line at 1380.501 MHz sits inside the 1375-1385 MHz GPS L3 downlink band, and you show it lies 549 kHz from the L3 carrier at 1381.05 MHz, far more than any Doppler shift, so it is not that carrier. You frame it as band coverage, not a satellite match, which is right, and the case stays open. Checking other pointings near 2017-05-30 for the same line is a good next step."
   }
  ]
 }
