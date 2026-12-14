@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "lease_hours": 72,
  "units": [
   {
@@ -248,6 +248,24 @@
     "q00477"
    ],
    "issue": 41
+  },
+  {
+   "id": "scout-28",
+   "kind": "scout",
+   "title": "1989.830 MHz toward HIP32851 (comb of lines toward other stars)",
+   "ref": [
+    "q00684"
+   ],
+   "issue": 44
+  },
+  {
+   "id": "scout-29",
+   "kind": "scout",
+   "title": "2751.366 MHz toward HIP41307 (comb of lines toward other stars)",
+   "ref": [
+    "q00192"
+   ],
+   "issue": 45
   },
   {
    "id": "read-01",

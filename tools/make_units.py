@@ -7,7 +7,7 @@ Three kinds:
   refute  one closed case whose closure rests on one reason near its limit
 
 Scout units also cover open events the drift check (D12) flags as drifting
-like a ground source.
+like a ground source, and those the comb check (D13) flags.
 
 Writes:
   desk/units/<id>.md            one file per unit (committed)
@@ -358,7 +358,9 @@ def ground_units(d, pos, units):
     recs = [
         r
         for c in d["cases"]
-        if (c["status"].startswith("open") or c["status"] == "member") and (r := _drift(c["id"])) and r.get("flag")
+        if (c["status"].startswith("open") or c["status"] == "member")
+        and (r := _drift(c["id"]))
+        and r.get("flag")
     ]
     recs.sort(key=lambda r: r["freq_mhz"])
     groups = []
@@ -395,6 +397,92 @@ def ground_units(d, pos, units):
                 + "\n## What to do\n\n"
                 + SCOUT_ASK
                 + GROUND_ASK,
+            }
+        )
+    return units + new
+
+
+COMB_NOTE = (
+    """
+Comb check (D13): toward other stars observed within 30 minutes, in the same
+band, lines lie within 30 kHz of this one and share its drift (within
+0.02 Hz/s). A satellite downlink with several carriers looks like this. The
+code flags this and closes nothing: 4 of 1,386 test signals are flagged, and
+1 of 720 events moved to other days. Notebook, D13:
+"""
+    + f"{BLOB}/docs/notebook.md\n"
+)
+COMB_ASK = (
+    "For this unit, take question 3 before 1 and 2: lines that share the drift "
+    "toward other stars at the same time point to a satellite downlink with "
+    "several carriers near this frequency.\n"
+)
+
+
+def _comb(i):
+    p = ROOT / "cases" / "evidence" / i / "comb.json"
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def comb_line(r):
+    return (
+        f"  comb check (D13): {r['lines_matched']} lines toward {r['stars_matched']} "
+        f"of {r['other_stars']} other stars observed within 30 min share its drift "
+        "within 30 kHz\n"
+    )
+
+
+def comb_units(d, d2, pos, units):
+    """Scout units for open events the comb check flags, one per group of events
+    within 100 kHz. A group already in a scout unit gets the note added to that
+    unit instead. Second-set cases only get the note: their units are made by
+    hand in scout_units."""
+    by = {c["id"]: c for c in d["cases"]}
+    recs = [
+        r
+        for c in d["cases"] + d2["cases"]
+        if (c["status"].startswith("open") or c["status"] == "member")
+        and (r := _comb(c["id"]))
+        and r.get("flag")
+    ]
+    recs.sort(key=lambda r: r["freq_mhz"])
+    groups = []
+    for r in recs:
+        if groups and r["freq_mhz"] - groups[-1][-1]["freq_mhz"] < 0.1:
+            groups[-1].append(r)
+        else:
+            groups.append([r])
+    inunit = {i: u for u in units if u["kind"] == "scout" for i in u["ref"]}
+    new = []
+    for g in groups:
+        ids = sorted(r["case"] for r in g)
+        have = next((inunit[i] for i in ids if i in inunit), None)
+        if have:
+            have["body"] += COMB_NOTE + "".join(
+                f"- {r['case']}\n{comb_line(r)}"
+                for r in sorted(g, key=lambda r: r["case"])
+            )
+            continue
+        ids = [i for i in ids if i in by]
+        if not ids:
+            continue
+        c0 = by[ids[0]]
+        more = f" and {len(ids) - 1} more" if len(ids) > 1 else ""
+        new.append(
+            {
+                "kind": "scout",
+                "ref": ids,
+                "title": f"{c0['freq']:.3f} MHz toward {c0['star']}{more} "
+                "(comb of lines toward other stars)",
+                "body": "## Inputs\n\n"
+                + "".join(
+                    signal_block(by[i], pos, f"{WEB}/e/{i}/") + comb_line(_comb(i))
+                    for i in ids
+                )
+                + COMB_NOTE
+                + "\n## What to do\n\n"
+                + SCOUT_ASK
+                + COMB_ASK,
             }
         )
     return units + new
@@ -505,7 +593,9 @@ def main():
     else:
         private, seed = {}, secrets.randbits(64)
     rng = random.Random(seed)
-    units = number(ground_units(d, pos, scout_units(d, d2, ext, pos)))
+    units = number(
+        comb_units(d, d2, pos, ground_units(d, pos, scout_units(d, d2, ext, pos)))
+    )
     if not private.get("labels"):
         reads, labels = read_units(d, rng)
         private = {"seed": seed, "labels": labels}

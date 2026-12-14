@@ -26,6 +26,15 @@ Questions, in this order; stop when one is answered with a source:
    Breakthrough Listen backend at this frequency (for example a clock
    harmonic or a known spur)? Published instrument papers and RFI reports.
 
+Comb check (D13): toward other stars observed within 30 minutes, in the same
+band, lines lie within 30 kHz of this one and share its drift (within
+0.02 Hz/s). A satellite downlink with several carriers looks like this. The
+code flags this and closes nothing: 4 of 1,386 test signals are flagged, and
+1 of 720 events moved to other days. Notebook, D13:
+https://github.com/luizpersechini/cold-case-seti/blob/main/docs/notebook.md
+- q00766
+  comb check (D13): 11 lines toward 1 of 1 other stars observed within 30 min share its drift within 30 kHz
+
 How close is close: a transmitter on the ground shows at its own frequency,
 give or take its stability. A satellite's is shifted by its motion, by up to
 about 25 parts per million for a low orbit (about 35 kHz at 1.4 GHz, 55 kHz
