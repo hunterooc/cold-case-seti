@@ -87,6 +87,17 @@
    "handed_in": "2026-12-14",
    "accepted": "2026-12-14",
    "note": "Band match (MSS 1525-1559 MHz); pointing 0.1 deg from the geostationary arc near 108 W, MSAT-1 at 106.5 W about 2 deg away; no specific carrier. D12 flags ground-like drift; the line appears toward all 7 other stars in the window. Open, likely RFI."
+  },
+  {
+   "pr": 46,
+   "unit": "scout-07",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-14",
+   "accepted": "2026-12-14",
+   "note": "Band match (RNSS 1164-1215 MHz, the GPS L5 peak seen at the GBT), no specific carrier. The line does not drift (D12: like ground), while a navigation satellite in medium orbit would, and L5/E5a are spread-spectrum signals, not narrow lines; the same zero-drift line appears toward 3 of 5 other stars in the window. Open; points to a source fixed on the ground or geostationary."
   }
  ]
 }
