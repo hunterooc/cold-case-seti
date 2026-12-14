@@ -1,6 +1,6 @@
 # scout-21: 1558.570 MHz toward HIP114622 (drifts like a ground source)
 
-Kind: scout. Status: open. Issue: not opened yet.
+Kind: scout. Status: open. Issue: #35.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/scout-21/<your-github-name>.json
 

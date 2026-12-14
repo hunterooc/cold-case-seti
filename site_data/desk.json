@@ -174,7 +174,7 @@
    "ref": [
     "q00436"
    ],
-   "issue": null
+   "issue": 33
   },
   {
    "id": "scout-20",
@@ -183,7 +183,7 @@
    "ref": [
     "q00634"
    ],
-   "issue": null
+   "issue": 34
   },
   {
    "id": "scout-21",
@@ -192,7 +192,7 @@
    "ref": [
     "q00567"
    ],
-   "issue": null
+   "issue": 35
   },
   {
    "id": "scout-22",
@@ -201,7 +201,7 @@
    "ref": [
     "q00074"
    ],
-   "issue": null
+   "issue": 36
   },
   {
    "id": "scout-23",
@@ -210,7 +210,7 @@
    "ref": [
     "q00532"
    ],
-   "issue": null
+   "issue": 37
   },
   {
    "id": "scout-24",
@@ -219,7 +219,7 @@
    "ref": [
     "q00104"
    ],
-   "issue": null
+   "issue": 38
   },
   {
    "id": "scout-25",
@@ -229,7 +229,7 @@
     "q00249",
     "q00251"
    ],
-   "issue": null
+   "issue": 39
   },
   {
    "id": "scout-26",
@@ -238,7 +238,7 @@
    "ref": [
     "q00664"
    ],
-   "issue": null
+   "issue": 40
   },
   {
    "id": "scout-27",
@@ -247,7 +247,7 @@
    "ref": [
     "q00477"
    ],
-   "issue": null
+   "issue": 41
   },
   {
    "id": "read-01",
