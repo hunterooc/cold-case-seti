@@ -24,6 +24,7 @@ usage: python -I tools/desk_auto.py [--dry-run] [--no-ai] [--pr N ...]
 import fcntl
 import importlib.util
 import json
+import shutil
 import subprocess
 import sys
 from datetime import UTC, datetime
@@ -70,17 +71,18 @@ def safe(s, n=300):
     return s[:n]
 
 
-def notify(title, text):
+def notify(title, text, url=None):
+    """Clicking opens url when terminal-notifier is installed (brew install
+    terminal-notifier); otherwise a plain osascript notification."""
     t = safe(text, 200).replace('"', "'").replace("\\", "/")
-    subprocess.run(
-        [
-            "osascript",
-            "-e",
-            f'display notification "{t}" with title "{safe(title, 60)}"',
-        ],
-        check=False,
-        capture_output=True,
-    )
+    tn = shutil.which("terminal-notifier")
+    if tn:
+        cmd = [tn, "-title", safe(title, 60), "-message", t, "-group", "coldcase-desk"]
+        if url:
+            cmd += ["-open", url]
+    else:
+        cmd = ["osascript", "-e", f'display notification "{t}" with title "{safe(title, 60)}"']
+    subprocess.run(cmd, check=False, capture_output=True)
 
 
 def content_body(result, sha):
@@ -208,7 +210,8 @@ def main():
             notify(
                 f"Desk #{n}: {rec}",
                 f"{result.get('unit')} by {result.get('github')}.{inj} "
-                f"Review in cases/desk_reviews/pr{n}.md",
+                f"Click to open the pull request; review in cases/desk_reviews/pr{n}.md",
+                f"https://github.com/{bot.REPO}/pull/{n}",
             )
             log(f"#{n}: reader says {rec}{inj}")
         done += 1
