@@ -1024,7 +1024,7 @@ The L-band scans run from 2009 to 2015 and from April 2019 on, so most of the
 1,327-star survey (2016 to 2019) falls in the gap. Run on 2026-12-14 over 350
 open cases: 142 had a scan within 60 days, 5 matched, and all 5 had no line
 as strong elsewhere in their 1 MHz window, so all 5 are flagged: DW1 at
-1133.79 MHz, three NGC720 lines at 1599.96 MHz (GLONASS L1) and MAFFEI1's
+1133.01 MHz, three NGC720 lines at 1599.96 MHz (GLONASS L1) and MAFFEI1's
 Inmarsat line at 1544.18 MHz (22.8 dB). The same test at 20 other
 frequencies of each window matched 51 of 2,756 times (1.9%), so about 2.6 of
 the 142 would match by chance; 5 is not far above that, which is why the
@@ -1051,6 +1051,48 @@ events of the 771, 4 of the 34 open in the second set, none of the 104 in
 the third, and 10 of the 83 open in the blind search (Inmarsat at 1544 MHz,
 GLONASS at 1600 MHz, and the 1557 MHz lines of NGC720, which drift like the
 ground inside a satellite band).
+
+The blind search's report also groups its open cases (`open_groups` in
+`tools/bl_extra.py report`): cases of one cadence and coarse channel whose
+frequencies chain within 100 kHz count as one group, most likely one
+emitter with many lines. On 2026-12-14 the 83 open cases made 39 groups. The
+largest: 14 lines at 1712.48 to 1712.52 MHz toward AND_I (drifts from -1.3
+to +3.9 Hz/s, S/N up to 170) and 10 at 1774.97 to 1775.04 MHz toward
+MESSIER59, both outside the satellite bands and with no other sign of
+interference; and 1121.98 MHz, seen toward both NGC0185 and UGC04879.
+
+Do the satellite bands hide test signals? In the queue they already hold
+most of them, since its controls sit at the frequencies of real events: of
+the sky-only controls not masked by a real line, 562 are in a satellite band
+and 379 outside. Recovered: 551 (98%) and 367 (97%); closed by mistake: 15
+(2.7%) and 13 (3.4%); leaks closed: 204 of 282 and 134 of 187 (72% both). The
+bands change nothing there. The blind search of galaxies is different: of
+its sky test signals, it found 32 of the 88 planted in satellite bands (36%)
+and 227 of the 317 planted elsewhere (72%). The search is blind, so the
+cause is in the search, not in the rules.
+
+The cause, found the same day: the search stops after `top` lines (21), and
+the lines with no drift were removed only after that. In a coarse channel
+full of steady satellite lines the 21 were all steady, nothing was left, and
+the scan was not even called crowded. Measured again on one such block
+(MAFFEI1, 1541.016 MHz, 2022): its first scan held 21 steady lines and no
+other, while the planted sky signal (S/N 57.6) measured S/N 40.9 in the
+search, far above the cut of 15. `dedoppler.search` now takes `min_drift`:
+steady lines still mask their ghosts but are not returned or counted. On
+that block the scan then holds 164 drifting lines above the cut and is
+called crowded, so its test signals count as not searched instead of
+missed; with a budget of 400 both planted signals there are found (S/N 49.4
+and 33.2). `tests/test_core.py` has the case. Blocks already searched keep
+their old results until searched again.
+
+A second fault turned up on the restart: 168 blocks of 18 cadences of the
+2021 projects AGBT21A_996_46, _47 and _55 had failed every time, so the
+blind search had searched 203 blocks, not the 371 its log counted. Those
+files store each coarse channel in 16 HDF5 pieces of 65,536 channels, and
+`remote.read_chunk` read one piece (0.18 MHz), too narrow to plant test
+signals in. It now reads the whole coarse channel when the pieces are
+smaller than one (`remote.COARSE_CHANS`): about 75 MB a scan for those
+files, against about 32 MB for the others.
 
 ### How much the line bends
 

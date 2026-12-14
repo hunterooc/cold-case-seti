@@ -61,6 +61,7 @@ def search(
     drift_center=None,
     drift_half=None,
     examine=2000,
+    min_drift=None,
 ):
     """Blind search. Returns hits as dicts with chan, snr, drift (Hz/s).
     With drift_center/drift_half only drifts in that window are tried.
@@ -68,7 +69,11 @@ def search(
     dropped: it is the strong signal seen through a slightly wrong drift.
     Only the `examine` strongest channels (at least 50 per wanted hit) are
     looked at; None looks at every channel. Next to a very strong line the
-    ghosts can use up that budget before weaker real lines are reached."""
+    ghosts can use up that budget before weaker real lines are reached.
+    With min_drift, hits drifting no more than that (Hz/s) still mask their
+    ghosts but are neither returned nor counted against `top`: where many
+    steady lines sit (satellite bands), they would otherwise use up `top`
+    before any drifting line is reached."""
     nt, nf = data.shape
     flat = flatten(data)
     t = np.arange(nt) * tsamp
@@ -89,7 +94,7 @@ def search(
         m = snr > best
         best[m] = snr[m]
         bdr[m] = dr
-    hits = []
+    hits, steady = [], []
     taken = np.zeros(nf, dtype=bool)
     order = np.argsort(best)[::-1]
     for k in order[: nf if examine is None else max(examine, 50 * top)]:
@@ -99,7 +104,7 @@ def search(
             continue
         d = float(bdr[k])
         ghost = False
-        for h in hits:
+        for h in hits + steady:
             # separation (Hz) between this path and a stronger hit's path at
             # the start and end of the scan; touching paths are one signal
             s0 = (k - h["chan"]) * foff_hz
@@ -110,7 +115,8 @@ def search(
                 break
         taken[max(0, k - 3) : k + 4] = True
         if not ghost:
-            hits.append({"chan": int(k), "snr": float(best[k]), "drift": d})
+            h = {"chan": int(k), "snr": float(best[k]), "drift": d}
+            (steady if min_drift is not None and abs(d) <= min_drift else hits).append(h)
     return hits
 
 

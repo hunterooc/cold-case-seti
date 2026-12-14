@@ -889,6 +889,9 @@
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 64.9, 13%, scan 2: S/N 20.6, 54%, scan 4: S/N 4.7, 71%)",
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -1138,6 +1141,9 @@
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 65.7, 6%, scan 2: S/N 6.6, 51%, scan 4: S/N 3.0, 70%)",
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -1386,6 +1392,9 @@
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 9.1 at +240.5 Hz, where 8 of 13 control windows hold one as strong); chance of an unrelated line that close 0.677",
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -1633,6 +1642,9 @@
    "flags": [
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 12.1 at -32.9 Hz, where 9 of 41 control windows hold one as strong); chance of an unrelated line that close 0.081",
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -2035,6 +2047,9 @@
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 18.6 at +79.1 Hz, where 9 of 24 control windows hold one as strong); chance of an unrelated line that close 0.205",
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -2280,6 +2295,9 @@
    "flags": [
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 45.8 at -33.3 Hz, where 9 of 46 control windows hold one as strong); chance of an unrelated line that close 0.463",
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -3000,6 +3018,9 @@
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 10.5 at -97.6 Hz, where 6 of 37 control windows hold one as strong); chance of an unrelated line that close 0.166",
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -3564,6 +3585,9 @@
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 41.4 at -72.4 Hz, where 6 of 36 control windows hold one as strong); chance of an unrelated line that close 0.124",
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -3973,6 +3997,9 @@
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 34.8 at +48.2 Hz, where 9 of 46 control windows hold one as strong); chance of an unrelated line that close 0.217",
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -4302,6 +4329,9 @@
     "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 11 more such lines farther away put the chance of an unrelated line at 0.55",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 16.5 at +38.6 Hz, where 8 of 36 control windows hold one as strong); chance of an unrelated line that close 0.089",
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -4948,6 +4978,9 @@
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 71.7, 9%, scan 2: S/N 6.2, 54%, scan 4: S/N 1.8, 75%)",
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -5276,6 +5309,9 @@
     "the payload TEMPSAT 2 (catalogue number 4168) passed 0.02 deg from the line of sight +1 s from the signal's peak; a payload came that close in 0.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 47.8, 13%, scan 2: S/N 5.2, 62%, scan 4: S/N 1.7, 94%)",
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -6229,7 +6265,12 @@
    "flags": [
     "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 15 more such lines farther away put the chance of an unrelated line at 0.24",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 19.5 at -3.2 Hz, where 19 of 46 control windows hold one as strong); chance of an unrelated line that close 0.062",
+    "the line drifts -0.0096 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.113 Hz/s here (11 steps away): like a transmitter on the ground; not enough to close a case",
     "in a satellite downlink band (Mobile satellite downlink, 1525 to 1559 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "ground-like drift (D12)",
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -6396,7 +6437,11 @@
    "status": "open",
    "flags": [
     "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 17 more such lines farther away put the chance of an unrelated line at 0.74",
-    "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 97.1 at -33.2 Hz, where 6 of 46 control windows hold one as strong); chance of an unrelated line that close 0.108"
+    "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 97.1 at -33.2 Hz, where 6 of 46 control windows hold one as strong); chance of an unrelated line that close 0.108",
+    "in a satellite downlink band (Mobile satellite downlink, 2180 to 2200 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -7353,7 +7398,11 @@
    "status": "open",
    "flags": [
     "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 13 more such lines farther away put the chance of an unrelated line at 0.19",
-    "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 63.1 at -123.9 Hz, where 7 of 25 control windows hold one as strong); chance of an unrelated line that close 0.259"
+    "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 63.1 at -123.9 Hz, where 7 of 25 control windows hold one as strong); chance of an unrelated line that close 0.259",
+    "41 lines toward 5 other stars within 30 kHz and 30 min share the line's drift (-0.5644 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.5% of drifts match as many; not enough to close a case"
+   ],
+   "rfi_signs": [
+    "comb toward other stars (D13)"
    ],
    "members": [],
    "readers": [
@@ -7835,7 +7884,12 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+    "the line drifts -0.0099 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.057 Hz/s here (5 steps away): like a transmitter on the ground; not enough to close a case",
     "in a satellite downlink band (Mobile satellite downlink, 1525 to 1559 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "ground-like drift (D12)",
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -8158,7 +8212,12 @@
    "flags": [
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 165.7 at -40.1 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.074",
     "the payload TELSTAR 12 (ORION 2) (catalogue number 25949) passed 0.003 deg from the line of sight -1 s from the signal's peak; a payload came that close in 0.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working",
+    "the line drifts -0.0096 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.107 Hz/s here (10 steps away): like a transmitter on the ground; not enough to close a case",
     "in a satellite downlink band (Mobile satellite downlink, 1525 to 1559 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "ground-like drift (D12)",
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -8729,7 +8788,12 @@
    "flags": [
     "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 10 more such lines farther away put the chance of an unrelated line at 0.51",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 18.6 at -45.1 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.108",
+    "the line drifts +0.0000 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.084 Hz/s here (8 steps away): like a transmitter on the ground; not enough to close a case",
     "in a satellite downlink band (Radionavigation satellite, 1164 to 1215 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "ground-like drift (D12)",
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -8977,6 +9041,7 @@
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 59.7 at -6.7 Hz, where 10 of 46 control windows hold one as strong); chance of an unrelated line that close 0.056",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 72.6, 19%, scan 2: S/N 81.5, 11%, scan 4: S/N 58.3, 9%)"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -9304,7 +9369,11 @@
    "set": "second",
    "status": "open",
    "flags": [
-    "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 79.1 at -17.5 Hz, where 8 of 46 control windows hold one as strong); chance of an unrelated line that close 0.059"
+    "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 79.1 at -17.5 Hz, where 8 of 46 control windows hold one as strong); chance of an unrelated line that close 0.059",
+    "in a satellite downlink band (Mobile satellite downlink, 2180 to 2200 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -10264,6 +10333,7 @@
     "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 3 more such lines farther away put the chance of an unrelated line at 0.18",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 806.2 at -95.6 Hz, where 1 of 35 control windows hold one as strong); chance of an unrelated line that close 0.141"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -10675,6 +10745,7 @@
    "flags": [
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 3: S/N 106.6 at -52.0 Hz, where 12 of 46 control windows hold one as strong); chance of an unrelated line that close 0.531"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -11476,6 +11547,7 @@
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 3: S/N 8.2 at +2.1 Hz, where 18 of 46 control windows hold one as strong); chance of an unrelated line that close 0.135",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 11.6, 17%, scan 2: S/N 11.4, 47%, scan 4: S/N 21.8, 21%)"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -12836,6 +12908,9 @@
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 111.4 at -17.1 Hz, where 8 of 46 control windows hold one as strong); chance of an unrelated line that close 0.058",
     "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -13328,6 +13403,7 @@
     "50% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 2351.06 against 898.07)",
     "the track keeps 55% of its S/N without its strongest time sample (S/N 4249.17 on the whole scan, 2351.06 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -13731,6 +13807,9 @@
     "the payload COSMOS 2012 (catalogue number 19906) passed 0.66 deg from the line of sight +3 s from the signal's peak; a payload came that close in 4.5% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working",
     "in a satellite downlink band (Radionavigation satellite, 1164 to 1215 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -13821,6 +13900,9 @@
     "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 16 more such lines farther away put the chance of an unrelated line at 0.27",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 24.0 at +40.6 Hz, where 5 of 46 control windows hold one as strong); chance of an unrelated line that close 0.104",
     "in a satellite downlink band (Meteorological satellite downlink, 1675 to 1695 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -17398,6 +17480,9 @@
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 26.4 at +10.5 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.055",
     "in a satellite downlink band (Meteorological satellite downlink, 1675 to 1695 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -17487,6 +17572,7 @@
    "flags": [
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 146.3 at -10.9 Hz, where 11 of 46 control windows hold one as strong); chance of an unrelated line that close 0.070"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -17576,6 +17662,9 @@
    "flags": [
     "off-star scan(s) 1, 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
     "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -18620,6 +18709,9 @@
     "off-star scan(s) 1, 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
     "in a satellite downlink band (Meteorological satellite downlink, 1675 to 1695 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -18864,6 +18956,7 @@
     "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 17 more such lines farther away put the chance of an unrelated line at 0.74",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 96.9 at +2.5 Hz, where 26 of 46 control windows hold one as strong); chance of an unrelated line that close 0.070"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -20061,6 +20154,9 @@
    "flags": [
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 26.9 at -14.8 Hz, where 10 of 46 control windows hold one as strong); chance of an unrelated line that close 0.065",
     "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -22921,6 +23017,9 @@
     "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 16 more such lines farther away put the chance of an unrelated line at 0.27",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 720.3 at -16.9 Hz, where 9 of 46 control windows hold one as strong); chance of an unrelated line that close 0.063",
     "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [

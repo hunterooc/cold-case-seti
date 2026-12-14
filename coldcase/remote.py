@@ -76,6 +76,9 @@ def _counted(url):
     return raw, net
 
 
+COARSE_CHANS = 1 << 20  # channels of one coarse channel, fine-resolution product
+
+
 def _read_h5(url, f_center, half_khz, whole_chunk=False):
     import h5py
     import hdf5plugin  # noqa: F401
@@ -88,6 +91,11 @@ def _read_h5(url, f_center, half_khz, whole_chunk=False):
         k0, k1 = _chan_range(fch1, foff, nchans, f_center, half_khz)
         if whole_chunk and d.chunks:
             size = d.chunks[2]
+            # some files (AGBT21A_996, 2021) store a coarse channel of the
+            # fine-resolution product in 16 pieces of 65,536 channels: read
+            # the whole coarse channel, so a chunk is the same span for all
+            if size < COARSE_CHANS and nchans % COARSE_CHANS == 0:
+                size = COARSE_CHANS
             k0 = (int((f_center - fch1) / foff) // size) * size
             k1 = min(nchans, k0 + size)
         data = d[:, 0, k0:k1].astype(np.float32)

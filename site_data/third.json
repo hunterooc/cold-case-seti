@@ -336,6 +336,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -506,6 +507,7 @@
    "flags": [
     "53% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 12.1 against 10.46)"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -750,6 +752,9 @@
    "flags": [
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 7.1, 17%, scan 2: S/N 3.1, 86%, scan 4: S/N 3.8, 92%)",
     "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -1232,6 +1237,7 @@
     "51% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 24.53 against 9.11)",
     "the track keeps 55% of its S/N without its strongest time sample (S/N 44.23 on the whole scan, 24.53 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -1403,6 +1409,9 @@
    "flags": [
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 4.3, 21%, scan 2: S/N 8.9, 11%, scan 4: S/N 3.4, 82%)",
     "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -1959,6 +1968,7 @@
    "flags": [
     "52% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 5.67 against 5.43)"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -2659,6 +2669,7 @@
     "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
     "the line followed from scan to scan reaches off-star scan 1 only on a line of another drift (+0.564 Hz/s)"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -2973,6 +2984,9 @@
     "66% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 7.22 against 6.66)",
     "in a satellite downlink band (Mobile satellite downlink, 1525 to 1559 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -3060,6 +3074,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -3149,6 +3164,9 @@
    "flags": [
     "61% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 8.2 against 7.45)",
     "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -3867,6 +3885,9 @@
     "the track keeps 47% of its S/N without its strongest time sample (S/N 34.67 on the whole scan, 16.17 without it); steady test signals kept 74% or more",
     "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -3954,6 +3975,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -4041,7 +4063,11 @@
    "set": "third",
    "status": "open",
    "flags": [
-    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 21.2, 9%, scan 2: S/N 22.0, 6%, scan 4: S/N 22.0, 9%)"
+    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 21.2, 9%, scan 2: S/N 22.0, 6%, scan 4: S/N 22.0, 9%)",
+    "in a satellite downlink band (Mobile satellite downlink, 2180 to 2200 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -5681,6 +5707,9 @@
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 4.5, 23%, scan 2: S/N 9.4, 9%, scan 4: S/N 4.3, 54%)",
     "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -5849,6 +5878,7 @@
     "98% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 4.12 against 4.08)",
     "the track keeps 3% of its S/N without its strongest time sample (S/N 156.76 on the whole scan, 4.12 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -6333,6 +6363,7 @@
     "53% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 20.44 against 9.56)",
     "the track keeps 68% of its S/N without its strongest time sample (S/N 30.14 on the whole scan, 20.44 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -6498,6 +6529,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -6661,6 +6693,9 @@
    "flags": [
     "60% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 79.74 against 77.14)",
     "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -7217,6 +7252,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -7455,6 +7491,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -7545,6 +7582,9 @@
     "100% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 4.15 against 3.79)",
     "the track keeps 18% of its S/N without its strongest time sample (S/N 23.49 on the whole scan, 4.15 without it); steady test signals kept 74% or more",
     "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -8093,6 +8133,9 @@
     "50% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 16.63 against 14.5)",
     "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -8180,6 +8223,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -8269,6 +8313,7 @@
    "flags": [
     "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -8356,6 +8401,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -8523,6 +8569,9 @@
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 3.5, 18%, scan 2: S/N 7.8, 9%, scan 4: S/N 3.2, 100%)",
     "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -8689,6 +8738,9 @@
    "status": "open",
    "flags": [
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -9161,6 +9213,9 @@
    "status": "open",
    "flags": [
     "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -9711,6 +9766,9 @@
     "the track keeps 42% of its S/N without its strongest time sample (S/N 7.81 on the whole scan, 3.24 without it); steady test signals kept 74% or more",
     "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -9798,6 +9856,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -9959,6 +10018,7 @@
    "flags": [
     "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -10203,6 +10263,9 @@
    "status": "open",
    "flags": [
     "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -10998,6 +11061,7 @@
    "flags": [
     "the track keeps 68% of its S/N without its strongest time sample (S/N 7.72 on the whole scan, 5.26 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -12333,6 +12397,7 @@
     "55% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 13.39 against 7.88)",
     "the track keeps 59% of its S/N without its strongest time sample (S/N 22.6 on the whole scan, 13.39 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -12424,6 +12489,9 @@
     "the track keeps 30% of its S/N without its strongest time sample (S/N 42.95 on the whole scan, 12.69 without it); steady test signals kept 74% or more",
     "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -12513,6 +12581,7 @@
     "a line near the event's frequency toward another star in 1 of 5 scans within half an hour; one scan is not enough to close a case",
     "the payload COSMOS 1199 (catalogue number 11882) passed 0.274 deg from the line of sight +1 s from the signal's peak; a payload came that close in 3.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -12832,6 +12901,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -13448,6 +13518,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -13695,6 +13766,7 @@
    "flags": [
     "the track keeps 59% of its S/N without its strongest time sample (S/N 38.31 on the whole scan, 22.54 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -15731,6 +15803,7 @@
     "60% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 39.56 against 8.31)",
     "the track keeps 41% of its S/N without its strongest time sample (S/N 96.21 on the whole scan, 39.56 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -16362,6 +16435,7 @@
    "flags": [
     "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 11 more such lines farther away put the chance of an unrelated line at 0.55"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -16984,6 +17058,9 @@
    "flags": [
     "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -17072,6 +17149,9 @@
    "status": "open",
    "flags": [
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -17239,6 +17319,7 @@
    "flags": [
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 15.2, 7%, scan 2: S/N 3.7, 32%, scan 4: S/N 10.1, 6%)"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -17401,6 +17482,9 @@
    "status": "open",
    "flags": [
     "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -17646,6 +17730,9 @@
    "status": "open",
    "flags": [
     "in a satellite downlink band (Mobile satellite downlink, 1525 to 1559 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -18130,6 +18217,7 @@
     "55% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 22.12 against 20.2)",
     "the track keeps 53% of its S/N without its strongest time sample (S/N 41.8 on the whole scan, 22.12 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -18609,6 +18697,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -18776,6 +18865,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -19174,6 +19264,7 @@
     "the payload OPS 9331 (IDSCS 16) (catalogue number 2862) passed 0.031 deg from the line of sight -39 s from the signal's peak; a payload came that close in 0.5% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 3.4, 62%, scan 2: S/N 14.9, 6%, scan 4: S/N 3.9, 15%)"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -19421,6 +19512,7 @@
     "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 4 more such lines farther away put the chance of an unrelated line at 0.23",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 1: S/N 16.2 at -31.6 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.123"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -19891,6 +19983,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -20211,6 +20304,7 @@
     "97% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 4.26 against 4.23)",
     "the track keeps 5% of its S/N without its strongest time sample (S/N 83.76 on the whole scan, 4.26 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -20301,6 +20395,7 @@
     "off-star scan(s) 1, 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
     "a line near the event's frequency toward another star in 1 of 4 scans within half an hour; one scan is not enough to close a case"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -20467,6 +20562,7 @@
    "flags": [
     "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -20635,6 +20731,9 @@
    "status": "open",
    "flags": [
     "in a satellite downlink band (Mobile satellite downlink, 1525 to 1559 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -21029,6 +21128,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -21118,6 +21218,9 @@
    "flags": [
     "56% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 8.97 against 8.75)",
     "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -21286,6 +21389,7 @@
    "flags": [
     "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -21771,6 +21875,7 @@
     "67% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 27.34 against 4.07)",
     "the track keeps 32% of its S/N without its strongest time sample (S/N 86.1 on the whole scan, 27.34 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -21861,6 +21966,7 @@
     "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 11 more such lines farther away put the chance of an unrelated line at 0.55",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 54.8 at +2.8 Hz, where 14 of 46 control windows hold one as strong); chance of an unrelated line that close 0.078"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -21951,6 +22057,7 @@
     "60% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 21.5 against 20.26)",
     "the track keeps 45% of its S/N without its strongest time sample (S/N 47.75 on the whole scan, 21.5 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -22196,6 +22303,9 @@
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 6.3, 19%, scan 2: S/N 3.8, 89%, scan 4: S/N 4.1, 83%)",
     "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -22367,6 +22477,9 @@
     "the track keeps 68% of its S/N without its strongest time sample (S/N 86.19 on the whole scan, 58.42 without it); steady test signals kept 74% or more",
     "in a satellite downlink band (Meteorological satellite downlink, 1675 to 1695 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -22535,6 +22648,7 @@
     "59% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 14.63 against 9.69)",
     "the payload OPS 9331 (IDSCS 16) (catalogue number 2862) passed 0.031 deg from the line of sight -39 s from the signal's peak; a payload came that close in 0.5% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -22624,6 +22738,9 @@
    "flags": [
     "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -22712,6 +22829,9 @@
    "status": "open",
    "flags": [
     "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -22884,6 +23004,7 @@
    "flags": [
     "the track keeps 60% of its S/N without its strongest time sample (S/N 54.48 on the whole scan, 32.69 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -22973,6 +23094,7 @@
    "flags": [
     "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -23141,6 +23263,7 @@
     "93% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 28.32 against 5.86)",
     "the track keeps 30% of its S/N without its strongest time sample (S/N 93.86 on the whole scan, 28.32 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -23386,6 +23509,7 @@
    "flags": [
     "off-star scan(s) 1, 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -23699,6 +23823,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -24015,6 +24140,9 @@
    "flags": [
     "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -24102,6 +24230,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -24270,6 +24399,7 @@
     "67% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 48.1 against 4.29)",
     "the track keeps 49% of its S/N without its strongest time sample (S/N 98.48 on the whole scan, 48.1 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -24676,6 +24806,7 @@
     "51% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 13.81 against 9.53)",
     "the track keeps 65% of its S/N without its strongest time sample (S/N 21.14 on the whole scan, 13.81 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -24917,6 +25048,7 @@
     "72% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 43.4 against 3.88)",
     "the track keeps 28% of its S/N without its strongest time sample (S/N 154.52 on the whole scan, 43.4 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -25312,6 +25444,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -25401,6 +25534,7 @@
    "flags": [
     "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -25566,6 +25700,9 @@
     "82% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 14.02 against 5.1)",
     "the track keeps 17% of its S/N without its strongest time sample (S/N 81.79 on the whole scan, 14.02 without it); steady test signals kept 74% or more",
     "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -26208,7 +26345,10 @@
    "flags": [
     "59% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 23.14 against 3.87)",
     "the track keeps 42% of its S/N without its strongest time sample (S/N 55.52 on the whole scan, 23.14 without it); steady test signals kept 74% or more",
-    "in a satellite downlink band (Mobile satellite, 1610 to 1626.5 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+    "in a satellite downlink band (Mobile satellite, 1613.8 to 1626.5 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -26454,7 +26594,10 @@
    "flags": [
     "71% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 18.67 against 4.34)",
     "the track keeps 31% of its S/N without its strongest time sample (S/N 61.16 on the whole scan, 18.67 without it); steady test signals kept 74% or more",
-    "in a satellite downlink band (Mobile satellite, 1610 to 1626.5 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+    "in a satellite downlink band (Mobile satellite, 1613.8 to 1626.5 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -26783,6 +26926,7 @@
     "the line followed from scan to scan reaches off-star scan 1 only on a line of another drift (-3.578 Hz/s)",
     "a line near the event's frequency toward another star in 1 of 3 scans within half an hour; one scan is not enough to close a case"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -27029,6 +27173,7 @@
    "flags": [
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 6.1, 9%, scan 2: S/N 3.2, 92%, scan 4: S/N 6.1, 5%)"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -27119,6 +27264,7 @@
     "69% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 26.93 against 4.01)",
     "the track keeps 30% of its S/N without its strongest time sample (S/N 91.14 on the whole scan, 26.93 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -27208,6 +27354,7 @@
    "flags": [
     "the track keeps 58% of its S/N without its strongest time sample (S/N 11.04 on the whole scan, 6.39 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -27298,6 +27445,7 @@
     "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 20.0 at +11.5 Hz, where 17 of 46 control windows hold one as strong); chance of an unrelated line that close 0.434"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -27466,6 +27614,7 @@
     "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 17 more such lines farther away put the chance of an unrelated line at 0.74",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 8.0 at -4.8 Hz, where 26 of 46 control windows hold one as strong); chance of an unrelated line that close 0.061"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -27714,6 +27863,7 @@
     "58% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 23.83 against 21.11)",
     "the track keeps 51% of its S/N without its strongest time sample (S/N 46.98 on the whole scan, 23.83 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -28804,6 +28954,7 @@
     "61% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 39.15 against 29.43)",
     "the track keeps 51% of its S/N without its strongest time sample (S/N 77.41 on the whole scan, 39.15 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -29122,6 +29273,9 @@
     "52% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 12.03 against 9.21)",
     "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -29211,6 +29365,7 @@
    "flags": [
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 31.2 at -7.1 Hz, where 21 of 46 control windows hold one as strong); chance of an unrelated line that close 0.088"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -29382,6 +29537,9 @@
     "the track keeps 67% of its S/N without its strongest time sample (S/N 35.25 on the whole scan, 23.71 without it); steady test signals kept 74% or more",
     "the payload NAVSTAR 60 (USA 196) (catalogue number 32260) passed 0.386 deg from the line of sight +7 s from the signal's peak; a payload came that close in 3.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working",
     "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
    ],
    "members": [],
    "readers": [
@@ -29701,6 +29859,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -29869,6 +30028,7 @@
     "90% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 6.44 against 4.21)",
     "the track keeps 9% of its S/N without its strongest time sample (S/N 72.41 on the whole scan, 6.44 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -30117,6 +30277,7 @@
     "74% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 27.55 against 9.34)",
     "the track keeps 26% of its S/N without its strongest time sample (S/N 105.28 on the whole scan, 27.55 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -30605,6 +30766,7 @@
     "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
     "the track keeps 49% of its S/N without its strongest time sample (S/N 69.6 on the whole scan, 34.31 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -30692,6 +30854,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -30863,6 +31026,7 @@
     "57% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 23.3 against 20.21)",
     "the track keeps 54% of its S/N without its strongest time sample (S/N 43.49 on the whole scan, 23.3 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -30954,6 +31118,9 @@
     "the payload COSMOS 1322 (catalogue number 12977) passed 0.656 deg from the line of sight -13 s from the signal's peak; a payload came that close in 4.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working",
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": [
     {
@@ -31044,6 +31211,7 @@
     "82% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 16.87 against 4.09)",
     "the track keeps 17% of its S/N without its strongest time sample (S/N 97.24 on the whole scan, 16.87 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -31519,6 +31687,7 @@
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 3: S/N 8.6 at +27.5 Hz, where 5 of 46 control windows hold one as strong); chance of an unrelated line that close 0.300",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 2.5, 96%, scan 2: S/N 2.4, 96%, scan 4: S/N 11.8, 11%)"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -31766,6 +31935,7 @@
     "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 8 more such lines farther away put the chance of an unrelated line at 0.08",
     "the track keeps 67% of its S/N without its strongest time sample (S/N 46.8 on the whole scan, 31.35 without it); steady test signals kept 74% or more"
    ],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {
@@ -32164,6 +32334,7 @@
    "set": "third",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": [
     {

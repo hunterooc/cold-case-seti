@@ -569,3 +569,28 @@ def test_header_declination_corrected_from_the_catalogue():
         "case": {"target": "HIP100064", "mjd": 57529.4},
     }
     assert abs(positions.pointing(b)[1] - cat) < 1e-9
+
+
+def test_steady_lines_do_not_use_up_the_search_budget():
+    """Many strong lines with no drift (a satellite band) used to fill `top`
+    before a weaker drifting tone was reached; with min_drift they mask their
+    ghosts but are not counted."""
+    scans, cuts = cadence(7)
+    c = cuts[0]
+    for k in range(300, 3900, 150):  # 24 steady lines, stronger than the tone
+        c["data"][:, k] += 30.0
+    f0 = chan_mhz(2010)  # its path (32 channels) stays clear of the lines
+    inject(scans, cuts, f0, +0.3, 40)
+    fo, step = c["foff"] * 1e6, dd.drift_step(c["foff"] * 1e6, c["tsamp"], NT)
+
+    def found(hits):
+        return any(abs(investigate._freq(c, h["chan"]) - f0) * 1e6 < 200 for h in hits)
+
+    old = dd.search(c["data"], fo, c["tsamp"], max_drift=1.0, snr_min=15, top=21, examine=None)
+    new = dd.search(
+        c["data"], fo, c["tsamp"], max_drift=1.0, snr_min=15, top=21, examine=None,
+        min_drift=0.5 * step,
+    )
+    assert not found([h for h in old if abs(h["drift"]) > 0.5 * step])
+    assert found(new)
+    assert all(abs(h["drift"]) > 0.5 * step for h in new)

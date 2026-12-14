@@ -246,6 +246,10 @@ def search_block(cad, f_c, say):
     for q in (0, 2, 4):
         cu = cuts[q]
         fo = cu["foff"] * 1e6
+        step = dd.drift_step(fo, cu["tsamp"], cu["data"].shape[0])
+        # steady lines (no drift) mask their ghosts but are not counted: in
+        # satellite bands they used to fill `top` before any drifting line
+        # was reached, and the scan was not even called crowded (2026-12-14)
         hs = dd.search(
             cu["data"],
             fo,
@@ -254,9 +258,8 @@ def search_block(cad, f_c, say):
             snr_min=SNR_MIN,
             top=CROWDED + 1,
             examine=None,
+            min_drift=0.5 * step,
         )
-        step = dd.drift_step(fo, cu["tsamp"], cu["data"].shape[0])
-        hs = [h for h in hs if abs(h["drift"]) > 0.5 * step]
         n_hits.append(len(hs))
         crowded.append(len(hs) > CROWDED)
         if len(hs) > CROWDED:
@@ -555,6 +558,41 @@ def tests_in_satellite_bands(rows):
     }
 
 
+GROUP_KHZ = 100.0
+
+
+def groups(rows, signs):
+    """Open cases of one cadence and block whose frequencies chain within
+    GROUP_KHZ of each other: one emitter, most likely, with many lines."""
+    by = {}
+    for cid, cad, target, f_c, f, d, snr in rows:
+        by.setdefault((cad, f_c, target), []).append((f, cid, d, snr))
+    out = []
+    for (cad, f_c, target), xs in by.items():
+        xs.sort()
+        run = [xs[0]]
+        for x in xs[1:] + [None]:
+            if x is not None and (x[0] - run[-1][0]) * 1e3 <= GROUP_KHZ:
+                run.append(x)
+                continue
+            out.append(
+                {
+                    "target": target,
+                    "cadence": cad,
+                    "block_mhz": f_c,
+                    "lines": len(run),
+                    "freq_mhz": [round(run[0][0], 6), round(run[-1][0], 6)],
+                    "drift": [min(r[2] for r in run), max(r[2] for r in run)],
+                    "snr_max": max(r[3] for r in run),
+                    "rfi_signs": sorted({s for r in run for s in signs.get(r[1], [])}),
+                    "cases": [r[1] for r in run],
+                }
+            )
+            run = [x]
+    out.sort(key=lambda g: (-g["lines"], -g["snr_max"]))
+    return out
+
+
 def report(say=print):
     led = ledger.connect()
     tables(led)
@@ -619,8 +657,15 @@ def report(say=print):
             c["rfi_signs"] = triage.decide_case(c["case_id"]).get("rfi_signs", [])
         except FileNotFoundError:
             c["rfi_signs"] = []
+    out["open_groups"] = groups(
+        q(
+            "select case_id, cadence, target, block_mhz, freq_mhz, drift, snr from bl_extra where status = 'open'"
+        ),
+        {c["case_id"]: c["rfi_signs"] for c in out["open"]},
+    )
     sat = [c for c in out["open"] if c["satellite_band"]]
     out["open_split"] = {
+        "groups": len(out["open_groups"]),
         "outside_satellite_bands": len(out["open"]) - len(sat),
         "in_satellite_bands": len(sat),
         "two_or_more_rfi_signs": sum(len(c["rfi_signs"]) >= 2 for c in out["open"]),

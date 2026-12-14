@@ -1,7 +1,10 @@
 #!/bin/sh
 # Publish the built site/ to the gh-pages branch, which GitHub Pages serves.
-# The branch holds one commit and is replaced on every run. Nothing else in
-# the repository is touched. Build first:  uv run python -m coldcase.site all
+# Each run adds one commit on top of the branch and sends only what changed.
+# (Replacing the branch with a single commit sent all 216 MB every time, and
+# from 2026-12-14 that push failed with HTTP 408.) SITE_SQUASH=1 does the
+# old thing: one commit, the branch replaced. Nothing else in the repository
+# is touched. Build first:  uv run python -m coldcase.site all
 #
 #   SITE_DOMAIN= tools/publish_site.sh             # to <user>.github.io/<repo>, no domain
 #   tools/publish_site.sh                          # with the custom domain coldcaseseti.org
@@ -22,9 +25,20 @@ cp -R "$dir"/. "$tmp"/
 if [ -n "${SITE_DOMAIN:-}" ]; then printf '%s\n' "$SITE_DOMAIN" > "$tmp/CNAME"; fi
 cd "$tmp"
 git init -q -b gh-pages
+force=-f
+# on top of the branch as it is: its last commit becomes the parent, and
+# the files are not checked out (the index is just the new site)
+if [ -z "${SITE_SQUASH:-}" ] && git fetch -q --depth 1 "$remote" gh-pages 2>/dev/null; then
+  git update-ref refs/heads/gh-pages FETCH_HEAD
+  force=
+fi
 git add -A
+if [ -z "$force" ] && git diff --cached --quiet HEAD; then
+  echo "nothing changed: gh-pages is already this site"
+  exit 0
+fi
 git -c user.name="$name" -c user.email="$email" commit -q -m "Site built $(date -u +%Y-%m-%d)" ${SITE_TRAILER:+-m "$SITE_TRAILER"}
-git push -f "$remote" gh-pages
+git push $force "$remote" gh-pages
 # a push can report "Everything up-to-date" without sending anything: check
 # that the remote branch is now this commit
 there=$(git ls-remote "$remote" refs/heads/gh-pages | cut -f1)
