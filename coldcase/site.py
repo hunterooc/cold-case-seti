@@ -799,7 +799,7 @@ FILTER_JS = """
     b.addEventListener('click', function () {
       var g = b.getAttribute('data-f'), k = 0;
       rows.forEach(function (r) {
-        var on = g === 'all' || r.getAttribute('data-g') === g;
+        var on = g === 'all' || (' ' + r.getAttribute('data-g') + ' ').indexOf(' ' + g + ' ') >= 0;
         r.hidden = !on; if (on) { k += 1; }
       });
       document.querySelectorAll('[data-f]').forEach(function (x) {
@@ -1225,7 +1225,12 @@ def _filters(label, options, total):
 
 
 def build_open(d, by):
+    from . import triage
+
     evs = [by[i] for i in d["open_order"]]
+    # events in a satellite downlink band stay open but come after the rest
+    sat = {c["id"] for c in evs if triage.satellite_band(c["freq"])}
+    evs.sort(key=lambda c: c["id"] in sat)
     unseen = sum(1 for c in evs if not on_above(c))
     t = d["totals"]
     rows = []
@@ -1237,7 +1242,8 @@ def build_open(d, by):
             else ""
         )
         rows.append(
-            f'<div class="tr" data-g="{c["band"]}"><div class="mono"><a href="{href(c)}">'
+            f'<div class="tr" data-g="{c["band"]} {"sat" if c["id"] in sat else "clear"}">'
+            f'<div class="mono"><a href="{href(c)}">'
             f"{c['id']}</a></div><div>{esc(star(c['star']))}</div>"
             f'<div class="mono r">{c["freq"]:.3f}</div>'
             f'<div class="mono r">{fsign(c["drift"], 3) if c.get("drift") is not None else ""}</div>'
@@ -1250,10 +1256,10 @@ def build_open(d, by):
     body = f"""
 <section class="hero">
 <h1>Open events</h1>
-<p>{t["open_events"]} events, {t["open_signals"]} signals. Each was measured again, and none of the nine rules found direct evidence that it is local. That is all “open” means. {unseen} of the events do not stand above their control windows in any on-star scan. One observation cannot show more.</p>
+<p>{t["open_events"]} events, {t["open_signals"]} signals. Each was measured again, and none of the nine rules found direct evidence that it is local. That is all “open” means. {unseen} of the events do not stand above their control windows in any on-star scan. One observation cannot show more. {len(sat)} lie in a satellite downlink band; they stay open and are listed last, since a band says satellites transmit there, not that a given line is one.</p>
 </section>
 <section class="pad">{strip(d["cases"])}{strip_legend(t)}</section>
-{_filters("Band", (("all", "All"), ("L", "L, 1.10 to 1.90 GHz"), ("S", "S, 1.80 to 2.80 GHz")), len(evs))}
+{_filters("Band", (("all", "All"), ("L", "L, 1.10 to 1.90 GHz"), ("S", "S, 1.80 to 2.80 GHz"), ("clear", f"Outside satellite bands, {len(evs) - len(sat)}"), ("sat", f"In a satellite band, {len(sat)}")), len(evs))}
 <section class="tablewrap"><div class="table open">
 <div class="tr th"><div>Case</div><div>Star</div><div class="r">MHz</div><div class="r">Drift, Hz/s</div><div>Scans</div><div class="r">Strongest</div><div>Another day</div><div>Other stars, same half hour</div><div>Flagged, not closed</div></div>
 {"".join(rows)}

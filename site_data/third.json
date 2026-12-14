@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12",
+ "generated": "2026-12-14",
  "totals": {
   "drawn": 400,
   "pool": 895,
@@ -748,7 +748,8 @@
    "set": "third",
    "status": "open",
    "flags": [
-    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 7.1, 17%, scan 2: S/N 3.1, 86%, scan 4: S/N 3.8, 92%)"
+    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 7.1, 17%, scan 2: S/N 3.1, 86%, scan 4: S/N 3.8, 92%)",
+    "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [
@@ -1400,7 +1401,8 @@
    "set": "third",
    "status": "open",
    "flags": [
-    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 4.3, 21%, scan 2: S/N 8.9, 11%, scan 4: S/N 3.4, 82%)"
+    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 4.3, 21%, scan 2: S/N 8.9, 11%, scan 4: S/N 3.4, 82%)",
+    "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [
@@ -2968,7 +2970,8 @@
    "set": "third",
    "status": "open",
    "flags": [
-    "66% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 7.22 against 6.66)"
+    "66% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 7.22 against 6.66)",
+    "in a satellite downlink band (Mobile satellite downlink, 1525 to 1559 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [
@@ -3144,7 +3147,8 @@
    "set": "third",
    "status": "open",
    "flags": [
-    "61% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 8.2 against 7.45)"
+    "61% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 8.2 against 7.45)",
+    "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [
@@ -3860,7 +3864,8 @@
    "status": "open",
    "flags": [
     "56% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 16.17 against 15.56)",
-    "the track keeps 47% of its S/N without its strongest time sample (S/N 34.67 on the whole scan, 16.17 without it); steady test signals kept 74% or more"
+    "the track keeps 47% of its S/N without its strongest time sample (S/N 34.67 on the whole scan, 16.17 without it); steady test signals kept 74% or more",
+    "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [
@@ -5673,7 +5678,8 @@
    "set": "third",
    "status": "open",
    "flags": [
-    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 4.5, 23%, scan 2: S/N 9.4, 9%, scan 4: S/N 4.3, 54%)"
+    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 4.5, 23%, scan 2: S/N 9.4, 9%, scan 4: S/N 4.3, 54%)",
+    "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [
@@ -6653,7 +6659,8 @@
    "set": "third",
    "status": "open",
    "flags": [
-    "60% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 79.74 against 77.14)"
+    "60% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 79.74 against 77.14)",
+    "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [
@@ -7536,7 +7543,8 @@
    "status": "open",
    "flags": [
     "100% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 4.15 against 3.79)",
-    "the track keeps 18% of its S/N without its strongest time sample (S/N 23.49 on the whole scan, 4.15 without it); steady test signals kept 74% or more"
+    "the track keeps 18% of its S/N without its strongest time sample (S/N 23.49 on the whole scan, 4.15 without it); steady test signals kept 74% or more",
+    "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [
@@ -8082,7 +8090,8 @@
    "set": "third",
    "status": "open",
    "flags": [
-    "50% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 16.63 against 14.5)"
+    "50% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 16.63 against 14.5)",
+    "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [
@@ -8511,7 +8520,8 @@
    "set": "third",
    "status": "open",
    "flags": [
-    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 3.5, 18%, scan 2: S/N 7.8, 9%, scan 4: S/N 3.2, 100%)"
+    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 3.5, 18%, scan 2: S/N 7.8, 9%, scan 4: S/N 3.2, 100%)",
+    "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [
@@ -8677,7 +8687,9 @@
    "others_10khz": 11,
    "set": "third",
    "status": "open",
-   "flags": [],
+   "flags": [
+    "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
    "members": [],
    "readers": [
     {
@@ -9147,7 +9159,9 @@
    "others_10khz": 2,
    "set": "third",
    "status": "open",
-   "flags": [],
+   "flags": [
+    "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
    "members": [],
    "readers": [
     {
@@ -9694,7 +9708,8 @@
    "status": "open",
    "flags": [
     "99% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 3.24 against 2.91)",
-    "the track keeps 42% of its S/N without its strongest time sample (S/N 7.81 on the whole scan, 3.24 without it); steady test signals kept 74% or more"
+    "the track keeps 42% of its S/N without its strongest time sample (S/N 7.81 on the whole scan, 3.24 without it); steady test signals kept 74% or more",
+    "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [
@@ -10186,7 +10201,9 @@
    "others_10khz": 8,
    "set": "third",
    "status": "open",
-   "flags": [],
+   "flags": [
+    "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
    "members": [],
    "readers": [
     {
@@ -12404,7 +12421,8 @@
    "status": "open",
    "flags": [
     "76% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 12.69 against 10.08)",
-    "the track keeps 30% of its S/N without its strongest time sample (S/N 42.95 on the whole scan, 12.69 without it); steady test signals kept 74% or more"
+    "the track keeps 30% of its S/N without its strongest time sample (S/N 42.95 on the whole scan, 12.69 without it); steady test signals kept 74% or more",
+    "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [
@@ -16963,7 +16981,9 @@
    "others_10khz": 0,
    "set": "third",
    "status": "open",
-   "flags": [],
+   "flags": [
+    "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
    "members": [],
    "readers": [
     {
@@ -17050,7 +17070,9 @@
    "others_10khz": 4,
    "set": "third",
    "status": "open",
-   "flags": [],
+   "flags": [
+    "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
    "members": [],
    "readers": [
     {
@@ -17377,7 +17399,9 @@
    "others_10khz": 25,
    "set": "third",
    "status": "open",
-   "flags": [],
+   "flags": [
+    "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
    "members": [],
    "readers": [
     {
@@ -17620,7 +17644,9 @@
    "others_10khz": 4,
    "set": "third",
    "status": "open",
-   "flags": [],
+   "flags": [
+    "in a satellite downlink band (Mobile satellite downlink, 1525 to 1559 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
    "members": [],
    "readers": [
     {
@@ -20607,7 +20633,9 @@
    "others_10khz": 4,
    "set": "third",
    "status": "open",
-   "flags": [],
+   "flags": [
+    "in a satellite downlink band (Mobile satellite downlink, 1525 to 1559 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
    "members": [],
    "readers": [
     {
@@ -21088,7 +21116,8 @@
    "set": "third",
    "status": "open",
    "flags": [
-    "56% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 8.97 against 8.75)"
+    "56% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 8.97 against 8.75)",
+    "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [
@@ -22164,7 +22193,8 @@
    "set": "third",
    "status": "open",
    "flags": [
-    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 6.3, 19%, scan 2: S/N 3.8, 89%, scan 4: S/N 4.1, 83%)"
+    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 6.3, 19%, scan 2: S/N 3.8, 89%, scan 4: S/N 4.1, 83%)",
+    "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [
@@ -22334,7 +22364,8 @@
    "set": "third",
    "status": "open",
    "flags": [
-    "the track keeps 68% of its S/N without its strongest time sample (S/N 86.19 on the whole scan, 58.42 without it); steady test signals kept 74% or more"
+    "the track keeps 68% of its S/N without its strongest time sample (S/N 86.19 on the whole scan, 58.42 without it); steady test signals kept 74% or more",
+    "in a satellite downlink band (Meteorological satellite downlink, 1675 to 1695 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [
@@ -22590,7 +22621,9 @@
    "others_10khz": 7,
    "set": "third",
    "status": "open",
-   "flags": [],
+   "flags": [
+    "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
    "members": [],
    "readers": [
     {
@@ -22677,7 +22710,9 @@
    "others_10khz": 9,
    "set": "third",
    "status": "open",
-   "flags": [],
+   "flags": [
+    "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
    "members": [],
    "readers": [
     {
@@ -23977,7 +24012,9 @@
    "others_10khz": 2,
    "set": "third",
    "status": "open",
-   "flags": [],
+   "flags": [
+    "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
    "members": [],
    "readers": [
     {
@@ -25527,7 +25564,8 @@
    "status": "open",
    "flags": [
     "82% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 14.02 against 5.1)",
-    "the track keeps 17% of its S/N without its strongest time sample (S/N 81.79 on the whole scan, 14.02 without it); steady test signals kept 74% or more"
+    "the track keeps 17% of its S/N without its strongest time sample (S/N 81.79 on the whole scan, 14.02 without it); steady test signals kept 74% or more",
+    "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [
@@ -26169,7 +26207,8 @@
    "status": "open",
    "flags": [
     "59% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 23.14 against 3.87)",
-    "the track keeps 42% of its S/N without its strongest time sample (S/N 55.52 on the whole scan, 23.14 without it); steady test signals kept 74% or more"
+    "the track keeps 42% of its S/N without its strongest time sample (S/N 55.52 on the whole scan, 23.14 without it); steady test signals kept 74% or more",
+    "in a satellite downlink band (Mobile satellite, 1610 to 1626.5 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [
@@ -26414,7 +26453,8 @@
    "status": "open",
    "flags": [
     "71% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 18.67 against 4.34)",
-    "the track keeps 31% of its S/N without its strongest time sample (S/N 61.16 on the whole scan, 18.67 without it); steady test signals kept 74% or more"
+    "the track keeps 31% of its S/N without its strongest time sample (S/N 61.16 on the whole scan, 18.67 without it); steady test signals kept 74% or more",
+    "in a satellite downlink band (Mobile satellite, 1610 to 1626.5 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [
@@ -29079,7 +29119,8 @@
    "set": "third",
    "status": "open",
    "flags": [
-    "52% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 12.03 against 9.21)"
+    "52% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 12.03 against 9.21)",
+    "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [
@@ -29339,7 +29380,8 @@
    "status": "open",
    "flags": [
     "the track keeps 67% of its S/N without its strongest time sample (S/N 35.25 on the whole scan, 23.71 without it); steady test signals kept 74% or more",
-    "the payload NAVSTAR 60 (USA 196) (catalogue number 32260) passed 0.386 deg from the line of sight +7 s from the signal's peak; a payload came that close in 3.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working"
+    "the payload NAVSTAR 60 (USA 196) (catalogue number 32260) passed 0.386 deg from the line of sight +7 s from the signal's peak; a payload came that close in 3.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working",
+    "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [
@@ -30909,7 +30951,8 @@
    "status": "open",
    "flags": [
     "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 9 more such lines farther away put the chance of an unrelated line at 0.10",
-    "the payload COSMOS 1322 (catalogue number 12977) passed 0.656 deg from the line of sight -13 s from the signal's peak; a payload came that close in 4.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working"
+    "the payload COSMOS 1322 (catalogue number 12977) passed 0.656 deg from the line of sight -13 s from the signal's peak; a payload came that close in 4.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working",
+    "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "members": [],
    "readers": [

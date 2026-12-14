@@ -538,6 +538,23 @@ def tests_by_drift(rows):
     }
 
 
+def tests_in_satellite_bands(rows):
+    """Test signals whose planted frequency lies in a satellite downlink
+    band: how many, found, and found and open. Those found open are listed
+    apart from the main open list, as real events there are."""
+    out, params = {}, {}
+    for key, f_c, kind, found, status in rows:
+        if (key, f_c) not in params:
+            params[(key, f_c)] = test_params(key, f_c)
+        if not triage.satellite_band(params[(key, f_c)][kind]["f0_mhz"]):
+            continue
+        n, f, o = out.get(kind, (0, 0, 0))
+        out[kind] = (n + 1, f + found, o + (status == "open"))
+    return {
+        k: {"planted": n, "found": f, "found_open": o} for k, (n, f, o) in sorted(out.items())
+    }
+
+
 def report(say=print):
     led = ledger.connect()
     tables(led)
@@ -566,6 +583,9 @@ def report(say=print):
         "tests_by_drift": tests_by_drift(
             q("select cadence, block_mhz, kind, found, status from bl_extra_controls")
         ),
+        "tests_in_satellite_bands": tests_in_satellite_bands(
+            q("select cadence, block_mhz, kind, found, status from bl_extra_controls")
+        ),
         "open": [
             dict(
                 zip(
@@ -586,6 +606,15 @@ def report(say=print):
             )
         ],
     }
+    for c in out["open"]:
+        c["satellite_band"] = triage.satellite_band(c["freq_mhz"])
+    sat = [c for c in out["open"] if c["satellite_band"]]
+    out["open_split"] = {
+        "outside_satellite_bands": len(out["open"]) - len(sat),
+        "in_satellite_bands": len(sat),
+    }
+    # the main list first, the satellite-band cases after it
+    out["open"].sort(key=lambda c: bool(c["satellite_band"]))
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "report.json").write_text(json.dumps(out, indent=1))
     say(json.dumps(out, indent=1))

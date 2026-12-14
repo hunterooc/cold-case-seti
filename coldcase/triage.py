@@ -45,6 +45,12 @@ where chance alone gives two or three, and both payloads were long dead. On
 the tracks measured again, 2026-11-19: seven of 70, where chance gives three
 or four; three of those payloads are listed as working.
 
+An open event whose frequency lies in a satellite downlink band of
+coldcase/allocations.csv (kind sat_down) is flagged and listed apart
+(satellite_band, 2026-12-14). It stays open: a band says where satellites
+transmit, not that this line is one, and closing on it would close every
+test signal planted there.
+
 usage: python -m coldcase.triage CASE_ID ...     (prints the decision)
 """
 
@@ -426,6 +432,28 @@ def session_rule(b, sess):
     ), stats
 
 
+SAT_KINDS = ("sat_down",)
+
+
+def satellite_band(freq_mhz):
+    """The satellite downlink band of coldcase/allocations.csv holding this
+    frequency, as text, or None. A flag only: the case stays open."""
+    from .checks import allocation
+
+    r = next((r for r in allocation(freq_mhz) if r["kind"] in SAT_KINDS), None)
+    if r is None:
+        return None
+    return f"{r['service']}, {float(r['lo_mhz']):g} to {float(r['hi_mhz']):g} MHz"
+
+
+def satellite_band_flag(freq_mhz):
+    band = satellite_band(freq_mhz)
+    return band and (
+        f"in a satellite downlink band ({band}); listed apart, not closed: the "
+        "band says satellites transmit here, not that this line is one"
+    )
+
+
 def satellite_rule(sat):
     """From a satellite check (coldcase/satellites.py): a flag, not evidence.
     The check gives the smallest angle between the line of sight and any
@@ -692,6 +720,9 @@ def decide(b, repeat=None, session=None, satellites=None, companions=None, bend=
         nd = not_distinct(b)
         if nd:
             flags.append(nd[4:])
+        sb = satellite_band_flag(seed["freq_mhz"])
+        if sb:
+            flags.append(sb)
         # An open case whose line stands above its controls in no on-star
         # scan was not found again in any useful sense. It keeps the status
         # open here; `on_scans_above_controls` lets a caller list it apart

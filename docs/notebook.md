@@ -977,6 +977,30 @@ without data and 163 hits open in 125 events. Of those events, 94 stood
 above their control windows in one on-star scan, 2 in two and 29 in none,
 and 77 drifted faster than 1 Hz/s.
 
+### Satellite bands listed apart
+
+On 2026-12-14 the blind search of galaxies (`tools/bl_extra.py`) had 79 open
+cases, most of them clusters of strong lines in one coarse channel: Inmarsat
+at 1544 MHz (S/N up to 2,900), GPS L1 at 1575.42 MHz, Iridium at 1619 to
+1626 MHz, GLONASS at 1600 MHz. No rule closes them, and none should on the
+band alone: a band says satellites transmit there, not that a given line is
+one, and closing on it would close every test signal planted there. So an
+open case whose frequency lies in a `sat_down` band of
+`coldcase/allocations.csv` gets a flag (`triage.satellite_band`) and stays
+open. The open-events page lists those cases last with a filter of their
+own, and the bl_extra report counts them apart (`open_split`,
+`tests_in_satellite_bands`).
+
+What it moved: in the blind search, 40 of the 79 open cases; in the queue,
+66 of the 129 open on the site; in the second set 24 of 34; in the third set
+32 of 104. The test signals of the blind search show what listing apart costs:
+of 70 sky signals planted in those bands, 27 were found, and all 27 are open
+and would sit in the list apart, as a real signal there would. Left in the
+main list of the blind search: 1712.5 MHz (AND_I), 1775 MHz (MESSIER59),
+1661.95 MHz (in the radio astronomy band), 1890 MHz, 1121.98 and 1116.67 MHz
+(seen in two sessions) and a few single lines. The table is still the one
+written from memory; a frequency near a band edge can fall either way.
+
 ### How much the line bends
 
 A source on the sky drifts because the Earth turns, and its drift changes
