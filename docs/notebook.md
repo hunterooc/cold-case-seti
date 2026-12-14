@@ -1561,3 +1561,11 @@ affiliated with Breakthrough Listen, the SETI Institute or UC Berkeley.
 ## License
 
 MIT. See [LICENSE](../LICENSE).
+
+The blind search has a page (14 December). `coldcase.site export` reads the
+search's report (`python tools/bl_extra.py report` first) and writes
+`site_data/blind.json`; the site gets `/blind/`, the open lines by group, and
+a page per open line at `/b/<id>/`. The page says the search is still
+running, gives the date of its numbers, the test signals found and missed,
+and the fault above: 203 of the 204 channels searched so far were searched
+before the fix and not again. Nothing of it enters the home page's totals.

@@ -559,6 +559,9 @@ def tests_in_satellite_bands(rows):
 
 
 GROUP_KHZ = 100.0
+# blocks searched before this (UTC) used the search that stopped after 21
+# steady lines (docs/notebook.md, 2026-12-14)
+SEARCH_FIXED = "2026-12-14T22:35:00"
 
 
 def groups(rows, signs):
@@ -600,7 +603,21 @@ def report(say=print):
     blocks = q(
         "select count(*), count(distinct cadence), count(distinct target), sum(net_mb), sum(seconds), sum(error is not null) from bl_extra_blocks"
     )[0]
+    planned = plan()
     out = {
+        "generated": now(),
+        "planned": {
+            "cadences": len(planned),
+            "blocks": sum(len(c["blocks"]) for c in planned),
+            "galaxies": len({c["target"] for c in planned}),
+        },
+        "blocks_searched": q(
+            "select count(*) from bl_extra_blocks where error is null"
+        )[0][0],
+        "blocks_searched_before_fix": led.execute(
+            "select count(*) from bl_extra_blocks where error is null and updated < ?",
+            (SEARCH_FIXED,),
+        ).fetchone()[0],
         "blocks": blocks[0],
         "cadences": blocks[1],
         "galaxies": blocks[2],

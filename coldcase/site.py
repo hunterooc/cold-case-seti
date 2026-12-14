@@ -38,6 +38,7 @@ NAV = (
     ("closed", "/closed/", "Closed cases"),
     ("second", "/second/", "Second set"),
     ("third", "/third/", "Third set"),
+    ("blind", "/blind/", "Blind search"),
     ("sky", "/sky/", "Sky"),
     ("rules", "/rules/", "Rules"),
     ("atlas", "/atlas/", "Atlas"),
@@ -70,6 +71,10 @@ SETS = {
         "pages": "t",
     },
 }
+# The blind search of galaxies (tools/bl_extra.py): not drawn from the survey's
+# catalogue, still running, counted apart from everything else. Its report
+# is written by `python tools/bl_extra.py report`; case pages at /b/<id>/.
+BLIND = ROOT / "cases" / "bl_extra" / "report.json"
 PRESENT_MARGIN = 1.5  # S/N over the strongest control for a line to count as present
 # set in build() from each set's test signals
 MISSED = dict.fromkeys(SETS, "some of the")
@@ -349,8 +354,93 @@ def export():
     (DATA / "ledger.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
     (DATA / "stars.json").write_text(json.dumps(stars, ensure_ascii=False))
     extra = [i for name in SETS for i in export_set(led, band_of, name)]
+    extra += export_blind(band_of)
     n = _plots(ids + extra)
     print(out["totals"], f"; {len(stars)} stars; {n} plots written")
+
+
+def export_blind(band_of):
+    """The open cases of the blind search of galaxies, by group, written to
+    site_data/blind.json from the search's own report. Returns their ids."""
+    from . import triage
+
+    if not BLIND.exists():
+        return []
+    r = json.loads(BLIND.read_text())
+    listed = {c["case_id"]: c for c in r["open"]}
+    cases, groups = [], []
+    for g in r["open_groups"]:
+        ids = sorted(g["cases"], key=lambda i: -listed[i]["snr"])
+        groups.append(
+            {
+                "star": g["target"],
+                "lines": g["lines"],
+                "freq": g["freq_mhz"],
+                "drift": [round(x, 4) for x in g["drift"]],
+                "strongest": g["snr_max"],
+                "rfi_signs": g["rfi_signs"],
+                "satellite_band": triage.satellite_band(g["freq_mhz"][0]),
+                "cases": ids,
+            }
+        )
+        for cid in ids:
+            b = json.loads((EV / cid / "evidence.json").read_text())
+            c = _base(cid, g["target"], b, band_of)
+            # the catalogue was not consulted for these, so it has no count
+            del c["others_1khz"], c["others_10khz"]
+            dec = triage.decide_case(cid)
+            assert dec["status"] == "open", (cid, dec["status"])
+            c.update(
+                set="blind",
+                status="open",
+                flags=list(dec.get("flags", [])),
+                rfi_signs=list(dec.get("rfi_signs", [])),
+                members=[i for i in ids if i != cid],
+                readers=[],
+            )
+            cases.append(c)
+    tests = {t["kind"]: t for t in r["tests"]}
+    sat = r["tests_in_satellite_bands"]
+    sky = ("sky_persistent", "sky_intermittent")
+    out = {
+        "generated": r["generated"][:10],
+        "totals": {
+            "planned": r["planned"],
+            "blocks": r["blocks_searched"],
+            "blocks_before_fix": r["blocks_searched_before_fix"],
+            "cadences": r["cadences"],
+            "galaxies": r["galaxies"],
+            "lines": sum(r["cases"].values()),
+            "closed": sum(n for k, n in r["cases"].items() if k.startswith("closed")),
+            "open": len(cases),
+            "groups": len(groups),
+            "many": r["open_split"]["two_or_more_rfi_signs"],
+            "in_satellite_bands": r["open_split"]["in_satellite_bands"],
+        },
+        "tests": {
+            "sky": {
+                "planted": sum(tests[k]["n"] for k in sky),
+                "not_searched": sum(tests[k]["not_searched"] for k in sky),
+                "found": sum(tests[k]["found"] for k in sky),
+                "open": sum(tests[k]["open"] for k in sky),
+            },
+            "leak": {
+                "planted": tests["leak"]["n"],
+                "not_searched": tests["leak"]["not_searched"],
+                "found": tests["leak"]["found"],
+                "open": tests["leak"]["open"],
+            },
+            "sky_in_satellite_bands": {
+                "planted": sum(sat[k]["planted"] for k in sky),
+                "found": sum(sat[k]["found"] for k in sky),
+            },
+        },
+        "groups": groups,
+        "cases": cases,
+    }
+    (DATA / "blind.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    print("blind search:", out["totals"])
+    return [c["id"] for c in cases]
 
 
 def export_set(led, band_of, name):
@@ -519,6 +609,8 @@ def on_present(c):
 
 
 def href(c):
+    if c.get("set") == "blind":
+        return f"/b/{c['id']}/"
     if c.get("set") in SETS:
         return f"/{SETS[c['set']]['pages']}/{c['id']}/"
     return f"/{'c' if c['status'] == 'closed' else 'e'}/{c['id']}/"
@@ -1047,6 +1139,10 @@ def case_page(c, by, cases, has_plot):
     title = f"{name} at {c['freq']:.3f} MHz"
     is_open = c["status"] in ("open", "member")
     second = c.get("set") in SETS
+    blind = c.get("set") == "blind"
+    if blind:
+        name = name.replace("_", " ")
+        title = f"{name} at {c['freq']:.3f} MHz"
     on = [s for s in c["scans"] if s["role"] == "ON" and not s.get("error")]
     off = [s for s in c["scans"] if s["role"] == "OFF" and not s.get("error")]
     k_on, k_off = sum(s["above"] for s in on), sum(s["above"] for s in off)
@@ -1085,6 +1181,21 @@ def case_page(c, by, cases, has_plot):
                 f"observation, and beside the cases of this set the rules left open "
                 f"{MISSED[c['set']]} test signals placed in every scan, as local "
                 f'interference would be. <a href="/{c["set"]}/">About this set</a></p>'
+            )
+        if blind:
+            n = len(c.get("members") or []) + 1
+            extra += (
+                '<p class="note">Found by this project\'s own search of the '
+                "telescope files, not taken from the survey's catalogue. "
+                + (
+                    f"It is one of {n} lines within 100 kHz of each other in this "
+                    "observation, which most likely have one source. "
+                    if n > 1
+                    else ""
+                )
+                + "The two tests that need the catalogue (the same line toward other "
+                "stars, and the comb of lines) were not run on it. "
+                '<a href="/blind/">About this search</a></p>'
             )
         if c["status"] == "member":
             p = by.get(c["parent"])
@@ -1129,6 +1240,8 @@ def case_page(c, by, cases, has_plot):
                 f'<span class="sub">How it was tested: {esc(r["tested"])}.</span> '
                 '<a href="/rules/">All rules</a></p>'
             )
+    if blind:
+        crumb = '<a href="/blind/">Blind search</a>'
     if second:
         crumb = f'<a href="/{c["set"]}/">{c["set"].capitalize()} set</a>'
     h = [
@@ -1182,7 +1295,8 @@ def case_page(c, by, cases, has_plot):
         )
     if c.get("members"):
         h.append(
-            '<section class="two"><h2>Other lines of this event</h2><div class="rows kv">'
+            f'<section class="two"><h2>Other lines of this {"group" if blind else "event"}'
+            '</h2><div class="rows kv">'
             + "".join(
                 f'<div><span><a class="mono" href="{href(by[m])}">{m}</a></span>'
                 f'<span class="mono">{by[m]["freq"]:.6f} MHz</span></div>'
@@ -1204,11 +1318,21 @@ def case_page(c, by, cases, has_plot):
             + "</div></section>"
         )
     h.append('<div class="endpad"></div>')
+    body = "\n".join(x for x in h if x)
+    if blind:
+        # the target is a galaxy; the off scans are still on stars
+        for a, b in (
+            ("on the star", "on the galaxy"),
+            ("off the star", "off the galaxy"),
+            ("on-star", "on-galaxy"),
+            ("Off the star", "Off the galaxy"),
+        ):
+            body, lead = body.replace(a, b), lead.replace(a, b)
     return page(
         f"{c['id']}: {title} · Cold Case",
-        c["set"] if second else "open" if is_open else "closed",
-        "\n".join(x for x in h if x),
-        desc=f"{('Open signal' if second else 'Open event') if is_open else 'Closed case'} "
+        c["set"] if second or blind else "open" if is_open else "closed",
+        body,
+        desc=f"{('Open signal' if second or blind else 'Open event') if is_open else 'Closed case'} "
         f"{c['id']}: {title}. {lead}",
     )
 
@@ -1553,6 +1677,94 @@ def build_set(name, d2):
     )
 
 
+def _span(a, b, fmt):
+    return fmt(a) if fmt(a) == fmt(b) else f"{fmt(a)} to {fmt(b)}"
+
+
+def build_blind(d3):
+    """The page of the blind search of galaxies: open lines by group."""
+    t, ts = d3["totals"], d3["tests"]
+    day = datetime.strptime(d3["generated"], "%Y-%m-%d")
+    by = {c["id"]: c for c in d3["cases"]}
+    gs = sorted(
+        d3["groups"],
+        key=lambda g: (
+            len(g["rfi_signs"]) >= 2,
+            bool(g["satellite_band"]),
+            -g["lines"],
+            -g["strongest"],
+        ),
+    )
+    rows = []
+    for g in gs:
+        tokens = ("sat" if g["satellite_band"] else "clear") + (
+            " many" if len(g["rfi_signs"]) >= 2 else ""
+        )
+        links = " ".join(
+            f'<a class="mono" href="{href(by[i])}">{i.rsplit("_", 1)[-1]}</a>'
+            for i in g["cases"]
+        )
+        signs = "; ".join(g["rfi_signs"])
+        rows.append(
+            f'<div class="tr" data-g="{tokens}">'
+            f"<div>{esc(star(g['star']).replace('_', ' '))}</div>"
+            f'<div class="mono">{_span(*g["freq"], lambda x: f"{x:.3f}")}</div>'
+            f'<div class="mono r">{g["lines"]}</div>'
+            f'<div class="mono">{_span(*g["drift"], lambda x: fsign(x, 3))}</div>'
+            f'<div class="mono r">{g["strongest"]:,.1f}</div>'
+            f'<div class="{"amber" if signs else "sub"}">{esc(_cap(signs)) if signs else "None"}</div>'
+            f"<div>{links}</div></div>"
+        )
+    n_sat = sum(1 for g in gs if g["satellite_band"])
+    n_many = sum(1 for g in gs if len(g["rfi_signs"]) >= 2)
+    sky, leak, sat = ts["sky"], ts["leak"], ts["sky_in_satellite_bands"]
+    out_p, out_f = sky["planted"] - sat["planted"], sky["found"] - sat["found"]
+    crowded = sky["not_searched"] + leak["not_searched"]
+    old = t["blocks_before_fix"]
+    fault = (
+        f"A fault found on 14 December 2026: {old} of the {t['blocks']} channels were "
+        "searched by a version that stopped after 21 steady lines, before it reached "
+        "any that drift. Those channels have not been searched again, so lines are "
+        "missing from them, most of all in satellite bands, which are full of steady "
+        f"lines: there the search has found {sat['found']} of {sat['planted']} test "
+        f"signals placed on the galaxy, against {out_f} of {out_p} elsewhere."
+        if old
+        else ""
+    )
+    body = f"""
+<section class="hero">
+<h1>A blind search of nearby galaxies</h1>
+<p>Everything else on this site starts from the survey's catalogue of signals. This search does not. Breakthrough Listen also observed nearby galaxies at Green Bank, each in three scans on the galaxy and three on a star beside it, and those files come with no catalogue. So we search them ourselves for narrow lines that drift: ten channels of 2.9 MHz in each observation, drawn at random by a rule written before any was measured. Every line found goes through the same rules as the other cases, except the two tests that need the catalogue.</p>
+<p>As of {day.day} {day:%B %Y}: {t["blocks"]:,} channels of {t["cadences"]} observations of {t["galaxies"]} galaxies, out of {t["planned"]["blocks"]:,} channels of {t["planned"]["cadences"]} observations of {t["planned"]["galaxies"]} galaxies planned. The search is still running, so every number here will change. It has found {t["lines"]:,} lines; the rules closed {t["closed"]:,} and left {t["open"]} open. Open lines within 100 kHz of each other in one observation most likely have one source and are listed as one group: {t["groups"]} groups. They are counted apart from the 771 and from the other sets.</p>
+<p>{t["in_satellite_bands"]} of the open lines lie in a satellite downlink band and {t["many"]} show two or more independent signs of interference. Neither closes a case; those groups come after the rest.</p>
+<p>Three test signals are planted in every channel before the search, which is not told where. Of {sky["planted"]} placed on the galaxy only, it found {sky["found"]}, and the rules wrongly closed {(sky["found"] - sky["open"]) or "none"} of those. Of {leak["planted"]} placed in every scan, as local interference would be, it found {leak["found"]} and the rules closed {leak["found"] - leak["open"]}; the other {leak["open"]} stayed open, so an open line here may well be local.{f" {crowded} more test signals lay only in scans too crowded to search and are not counted as missed." if crowded else ""}</p>
+{f'<p class="sub">{fault}</p>' if fault else ""}
+</section>
+<section class="pad">{strip(d3["cases"])}</section>
+{_filters("Groups", (("all", "All"), ("clear", f"Outside satellite bands, {len(gs) - n_sat}"), ("sat", f"In a satellite band, {n_sat}"), ("many", f"Two or more signs of interference, {n_many}")), len(gs))}
+<section class="tablewrap"><div class="table groups">
+<div class="tr th"><div>Galaxy</div><div>MHz</div><div class="r">Lines</div><div>Drift, Hz/s</div><div class="r">Strongest</div><div>Signs of interference</div><div>Cases, strongest first</div></div>
+{"".join(rows)}
+</div></section>
+<section class="legendrow">
+<div><div><strong>Strongest.</strong> The strongest line of the group in the search, in multiples of the noise.</div></div>
+<div><div><strong>Signs of interference.</strong> A drift like a ground transmitter's, a satellite downlink band, a line in Green Bank's own interference scans. They are flags; none closes a case.</div></div>
+</section>
+<script>{FILTER_JS}</script>
+"""
+    write(
+        "blind/index.html",
+        page(
+            "A blind search of nearby galaxies · Cold Case",
+            "blind",
+            body,
+            desc="A blind search of Breakthrough Listen's observations of nearby "
+            "galaxies for narrow drifting lines, still running: the open lines by "
+            "group, with hidden test signals to measure the search and the rules.",
+        ),
+    )
+
+
 KIND_TEXT = {
     "scout": "Look outside our data for a source that could explain an open signal. Web only.",
     "read": "Read ten blinded briefs. Some are test signals with known answers.",
@@ -1881,6 +2093,16 @@ def build():
             write(
                 href(c).strip("/") + "/index.html",
                 case_page(c, by2, d2["cases"], c["id"] in have),
+            )
+    if (DATA / "blind.json").exists():
+        d3 = json.loads((DATA / "blind.json").read_text())
+        write("data/blind.json", json.dumps(d3, ensure_ascii=False))
+        by3 = {c["id"]: c for c in d3["cases"]}
+        build_blind(d3)
+        for c in d3["cases"]:
+            write(
+                href(c).strip("/") + "/index.html",
+                case_page(c, by3, d3["cases"], c["id"] in have),
             )
     write(
         "404.html",
