@@ -249,6 +249,7 @@ def export():
             probe=e["probe"],
             companions=e["companions"],
             flags=e["flags"],
+            rfi_signs=e["rfi_signs"],
             members=[m[0] for m in e["members"]],
             readers=[
                 {
@@ -397,7 +398,7 @@ def export_set(led, band_of, name):
         c = _base(cid, target, json.loads(p.read_text()), band_of)
         c["set"] = name
         why = json.loads(why) if why and why.startswith("[") else []
-        flags = []
+        flags, signs = [], []
         if status == "open":
             # the later rules, with whatever follow-up checks exist by now
             dec = triage.decide_case(cid)
@@ -406,6 +407,7 @@ def export_set(led, band_of, name):
                 why = list(dec["direct_evidence"])
             else:
                 flags = list(dec.get("flags", []))
+                signs = list(dec.get("rfi_signs", []))
         checks = {
             k: _summary(cid, f"{k}.json") for k in ("repeat", "session", "satellites")
         }
@@ -413,6 +415,7 @@ def export_set(led, band_of, name):
             c.update(
                 status="open",
                 flags=flags,
+                rfi_signs=signs,
                 members=[],
                 readers=[
                     {
@@ -1228,9 +1231,11 @@ def build_open(d, by):
     from . import triage
 
     evs = [by[i] for i in d["open_order"]]
-    # events in a satellite downlink band stay open but come after the rest
+    # events in a satellite downlink band stay open but come after the rest,
+    # and events with two or more independent signs of interference last
     sat = {c["id"] for c in evs if triage.satellite_band(c["freq"])}
-    evs.sort(key=lambda c: c["id"] in sat)
+    many = {c["id"] for c in evs if len(c.get("rfi_signs") or []) >= 2}
+    evs.sort(key=lambda c: (c["id"] in many, c["id"] in sat))
     unseen = sum(1 for c in evs if not on_above(c))
     t = d["totals"]
     rows = []
@@ -1242,7 +1247,8 @@ def build_open(d, by):
             else ""
         )
         rows.append(
-            f'<div class="tr" data-g="{c["band"]} {"sat" if c["id"] in sat else "clear"}">'
+            f'<div class="tr" data-g="{c["band"]} {"sat" if c["id"] in sat else "clear"}'
+            f'{" many" if c["id"] in many else ""}">'
             f'<div class="mono"><a href="{href(c)}">'
             f"{c['id']}</a></div><div>{esc(star(c['star']))}</div>"
             f'<div class="mono r">{c["freq"]:.3f}</div>'
@@ -1256,10 +1262,10 @@ def build_open(d, by):
     body = f"""
 <section class="hero">
 <h1>Open events</h1>
-<p>{t["open_events"]} events, {t["open_signals"]} signals. Each was measured again, and none of the nine rules found direct evidence that it is local. That is all “open” means. {unseen} of the events do not stand above their control windows in any on-star scan. One observation cannot show more. {len(sat)} lie in a satellite downlink band; they stay open and are listed last, since a band says satellites transmit there, not that a given line is one.</p>
+<p>{t["open_events"]} events, {t["open_signals"]} signals. Each was measured again, and none of the nine rules found direct evidence that it is local. That is all “open” means. {unseen} of the events do not stand above their control windows in any on-star scan. One observation cannot show more. {len(sat)} lie in a satellite downlink band; they stay open and are listed after the rest, since a band says satellites transmit there, not that a given line is one. {len(many)} show two or more independent signs of interference (a ground-like drift, a comb of lines toward other stars, a satellite band, a line in Green Bank's own RFI scans) and come last; none of these signs closes a case.</p>
 </section>
 <section class="pad">{strip(d["cases"])}{strip_legend(t)}</section>
-{_filters("Band", (("all", "All"), ("L", "L, 1.10 to 1.90 GHz"), ("S", "S, 1.80 to 2.80 GHz"), ("clear", f"Outside satellite bands, {len(evs) - len(sat)}"), ("sat", f"In a satellite band, {len(sat)}")), len(evs))}
+{_filters("Band", (("all", "All"), ("L", "L, 1.10 to 1.90 GHz"), ("S", "S, 1.80 to 2.80 GHz"), ("clear", f"Outside satellite bands, {len(evs) - len(sat)}"), ("sat", f"In a satellite band, {len(sat)}"), ("many", f"Two or more signs of interference, {len(many)}")), len(evs))}
 <section class="tablewrap"><div class="table open">
 <div class="tr th"><div>Case</div><div>Star</div><div class="r">MHz</div><div class="r">Drift, Hz/s</div><div>Scans</div><div class="r">Strongest</div><div>Another day</div><div>Other stars, same half hour</div><div>Flagged, not closed</div></div>
 {"".join(rows)}

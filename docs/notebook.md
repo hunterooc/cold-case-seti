@@ -998,8 +998,59 @@ of 70 sky signals planted in those bands, 27 were found, and all 27 are open
 and would sit in the list apart, as a real signal there would. Left in the
 main list of the blind search: 1712.5 MHz (AND_I), 1775 MHz (MESSIER59),
 1661.95 MHz (in the radio astronomy band), 1890 MHz, 1121.98 and 1116.67 MHz
-(seen in two sessions) and a few single lines. The table is still the one
-written from memory; a frequency near a band edge can fall either way.
+(seen in two sessions) and a few single lines.
+
+The same day the satellite rows from 1164 to 2500 MHz were checked against
+the FCC's Online Table of Frequency Allocations. Three changed. 1610 to
+1613.8 MHz is a satellite uplink only (handsets transmit there), so it is no
+longer flagged; 1613.8 to 1626.5 MHz keeps the flag (Iridium's downlink is a
+secondary allocation there). 2180 to 2200 MHz is a mobile-satellite downlink
+and is now flagged, which adds q00104, s3r080, s3r116 and s4a050. 1240 to
+1300 MHz has a satellite downlink only in the international table, but
+GLONASS L2 and Galileo E6 transmit there over the US too, so it keeps the
+flag. Rows outside the satellite bands are still from memory.
+
+### Green Bank's own RFI scans
+
+Green Bank scans its radio environment with the GBT every few weeks, and
+NRAO serves the spectra through DRIFT (drift.nrao.edu, public, no login), in
+channels of about 1.4 kHz. `coldcase/drift_rfi.py` takes, for each open case
+at the GBT, the scan of the same receiver nearest in time (at most 60 days
+away) and looks for a line within 3 kHz of the case's frequency: a channel
+6 dB above the median of the 100 around it. A match is a flag, never a
+closure; the scan is of another day.
+
+The L-band scans run from 2009 to 2015 and from April 2019 on, so most of the
+1,327-star survey (2016 to 2019) falls in the gap. Run on 2026-12-14 over 350
+open cases: 142 had a scan within 60 days, 5 matched, and all 5 had no line
+as strong elsewhere in their 1 MHz window, so all 5 are flagged: DW1 at
+1133.79 MHz, three NGC720 lines at 1599.96 MHz (GLONASS L1) and MAFFEI1's
+Inmarsat line at 1544.18 MHz (22.8 dB). The same test at 20 other
+frequencies of each window matched 51 of 2,756 times (1.9%), so about 2.6 of
+the 142 would match by chance; 5 is not far above that, which is why the
+flag also asks for no stronger line nearby. Lines that are not steady
+(GPS L1 is a spread signal, satellites move in frequency) are not expected
+to match.
+
+### Signs of interference counted together
+
+Four checks each flag an open case without closing it: a drift like a
+transmitter on the ground (D12), lines sharing its drift toward other stars
+(D13), a satellite downlink band, and a line in Green Bank's own RFI scans.
+Until 2026-12-14 D12 and D13 reached only the Desk's units. Now every open
+case carries the list of these signs it shows (`rfi_signs` in
+`triage.decide`), its page shows each as a flag, and the open-events page
+lists the cases with two or more after all the others, with a filter of
+their own. Nothing closes.
+
+What that costs, on test signals planted on the sky: 2 of the 919 open
+sky-only controls of the queue show two signs (553 are in a satellite band,
+5 drift like the ground), and none of the 259 found and open sky test
+signals of the blind search of galaxies. What it moves: 5 of the 129 open
+events of the 771, 4 of the 34 open in the second set, none of the 104 in
+the third, and 10 of the 83 open in the blind search (Inmarsat at 1544 MHz,
+GLONASS at 1600 MHz, and the 1557 MHz lines of NGC720, which drift like the
+ground inside a satellite band).
 
 ### How much the line bends
 

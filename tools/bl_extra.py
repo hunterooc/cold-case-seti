@@ -54,7 +54,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from coldcase import controls, investigate, ledger, remote, repeat, triage
+from coldcase import controls, drift_rfi, investigate, ledger, remote, repeat, triage
 from coldcase import dedoppler as dd
 
 OUT = ROOT / "cases" / "bl_extra"
@@ -608,13 +608,26 @@ def report(say=print):
     }
     for c in out["open"]:
         c["satellite_band"] = triage.satellite_band(c["freq_mhz"])
+        dp = ROOT / "cases" / "evidence" / c["case_id"] / drift_rfi.NAME
+        d = json.loads(dp.read_text()) if dp.exists() else None
+        c["green_bank_rfi_scan"] = (
+            "not checked" if d is None else d.get("none") or drift_rfi.rule(d) or "no line there"
+        )
+    out["green_bank_rfi_scans"] = drift_rfi.summary([c["case_id"] for c in out["open"]])
+    for c in out["open"]:
+        try:
+            c["rfi_signs"] = triage.decide_case(c["case_id"]).get("rfi_signs", [])
+        except FileNotFoundError:
+            c["rfi_signs"] = []
     sat = [c for c in out["open"] if c["satellite_band"]]
     out["open_split"] = {
         "outside_satellite_bands": len(out["open"]) - len(sat),
         "in_satellite_bands": len(sat),
+        "two_or_more_rfi_signs": sum(len(c["rfi_signs"]) >= 2 for c in out["open"]),
     }
-    # the main list first, the satellite-band cases after it
-    out["open"].sort(key=lambda c: bool(c["satellite_band"]))
+    # the main list first, then the satellite-band cases, then those with two
+    # or more signs of interference
+    out["open"].sort(key=lambda c: (len(c["rfi_signs"]) >= 2, bool(c["satellite_band"])))
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "report.json").write_text(json.dumps(out, indent=1))
     say(json.dumps(out, indent=1))

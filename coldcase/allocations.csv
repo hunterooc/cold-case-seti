@@ -1,6 +1,9 @@
 # Spectrum use relevant to GBT L/S band, Parkes UWL and the X-band deep-space band.
-# Written from memory of the US/ITU allocation tables. NOT yet checked against the
-# FCC/NTIA/ACMA tables: treat as a pointer to what to look up, not as authority.
+# Written from memory of the US/ITU allocation tables. The sat_down and sat_up rows
+# from 1164 to 2500 MHz were checked on 2026-12-14 against the FCC Online Table of
+# Frequency Allocations (transition.fcc.gov/oet/spectrum/table/fcctable.pdf, pages
+# 31 to 39; US table, Federal and Non-Federal columns, and the international table).
+# The other rows are still from memory: treat them as pointers, not as authority.
 # kind: sat_down (space-to-Earth), sat_up, radar, aero, terrestrial, passive, ism
 lo_mhz,hi_mhz,kind,service,notes
 703,803,terrestrial,Mobile broadband 700 MHz (Australia APT band 28),uplink 703-748 downlink 758-803
@@ -8,7 +11,7 @@ lo_mhz,hi_mhz,kind,service,notes
 960,1164,aero,Aeronautical radionavigation,DME/TACAN pulses; SSR 1030 and 1090; ADS-B 1090
 1164,1215,sat_down,Radionavigation satellite,GPS L5 and Galileo E5a 1176.45; Galileo E5b 1207.14; GLONASS L3 1202.025; also DME
 1215,1240,sat_down,Radionavigation satellite + radar,GPS L2 1227.60; long-range air surveillance radar
-1240,1300,sat_down,Radionavigation satellite + radar + amateur,GLONASS L2 1242.9-1248.6; BeiDou B3 1268.52; Galileo E6 1278.75
+1240,1300,sat_down,Radionavigation satellite + radar + amateur,GLONASS L2 1242.9-1248.6; BeiDou B3 1268.52; Galileo E6 1278.75; radionavigation-satellite (space-to-Earth) is in the international table only: the US table has no satellite downlink here; but these satellites transmit over the US anyway
 1300,1350,radar,Aeronautical radionavigation radar,long-range air route surveillance radar
 1350,1390,radar,Fixed/mobile/radiolocation,military radar; GPS L3 1381.05
 1390,1400,terrestrial,Fixed/mobile; medical telemetry 1395-1400,
@@ -17,7 +20,8 @@ lo_mhz,hi_mhz,kind,service,notes
 1435,1525,aero,Aeronautical mobile telemetry,flight-test telemetry from aircraft
 1525,1559,sat_down,Mobile satellite downlink,Inmarsat and similar geostationary L-band downlinks
 1559,1610,sat_down,Radionavigation satellite,BeiDou B1 1561.098; GPS L1 and Galileo E1 1575.42; GLONASS L1 1598.1-1605.4
-1610,1626.5,sat_down,Mobile satellite,Globalstar uplink 1610-1618.7; Iridium up and down 1616-1626.5; radio astronomy OH 1610.6-1613.8
+1610,1613.8,sat_up,Mobile satellite uplink,US table: mobile-satellite (Earth-to-space) only; Globalstar handsets; radio astronomy OH 1610.6-1613.8
+1613.8,1626.5,sat_down,Mobile satellite,US table: mobile-satellite (Earth-to-space) primary and (space-to-Earth) secondary; Iridium up and down 1616-1626.5; Globalstar uplink to 1618.7
 1626.5,1660.5,sat_up,Mobile satellite uplink,Inmarsat user terminals including aircraft and ships transmit here
 1660,1670,passive,Radio astronomy (OH 1665/1667),
 1670,1675,terrestrial,Fixed/mobile,
@@ -29,7 +33,8 @@ lo_mhz,hi_mhz,kind,service,notes
 1930,1995,terrestrial,Mobile broadband downlink (PCS),base stations
 2000,2020,sat_up,Mobile satellite uplink / AWS-4,
 2025,2110,sat_up,Space operation and research uplink; broadcast auxiliary,also space-to-space links
-2110,2200,terrestrial,Mobile broadband downlink (AWS),base stations; 2180-2200 mobile satellite downlink
+2110,2180,terrestrial,Mobile broadband downlink (AWS),base stations
+2180,2200,sat_down,Mobile satellite downlink,US Non-Federal table: mobile-satellite (space-to-Earth) with fixed and mobile
 2200,2290,sat_down,Space operation / space research / Earth exploration downlink,spacecraft telemetry and tracking downlinks
 2290,2300,sat_down,Deep-space research downlink,
 2300,2305,terrestrial,Amateur,

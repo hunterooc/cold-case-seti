@@ -80,9 +80,10 @@ def events(con):
             if s["role"] == "ON" and "error" not in s
         ]
         try:
-            flags = list(triage.decide_case(cid).get("flags", []))
+            dec = triage.decide_case(cid)
+            flags, signs = list(dec.get("flags", [])), list(dec.get("rfi_signs", []))
         except Exception:
-            flags = []
+            flags, signs = [], []
         rp, sp = ev / "repeat.json", ev / "session.json"
         tp = ev / "satellites.json"
         try:
@@ -106,6 +107,7 @@ def events(con):
                     -max(on, default=0),
                 ),
                 "flags": flags + clock.get(cid, []),
+                "rfi_signs": signs,
                 "repeat": json.loads(rp.read_text())["summary"]["text"]
                 if rp.exists()
                 else "not checked",

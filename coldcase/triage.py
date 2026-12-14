@@ -49,7 +49,9 @@ An open event whose frequency lies in a satellite downlink band of
 coldcase/allocations.csv (kind sat_down) is flagged and listed apart
 (satellite_band, 2026-12-14). It stays open: a band says where satellites
 transmit, not that this line is one, and closing on it would close every
-test signal planted there.
+test signal planted there. Likewise a line at the event's frequency in Green
+Bank's own RFI scans (coldcase/drift_rfi.py, 2026-12-14) is flagged only:
+the scan is of another day.
 
 usage: python -m coldcase.triage CASE_ID ...     (prints the decision)
 """
@@ -57,7 +59,7 @@ usage: python -m coldcase.triage CASE_ID ...     (prints the decision)
 import json
 import sys
 
-from . import curvature
+from . import comb, curvature, drift_rfi, driftcheck
 from .remote import ROOT
 
 OFF_MARGIN, BURST_SHARE, SAME_HZ, BURST_UNITS = 1.5, 0.5, 300.0, 100.0
@@ -532,7 +534,17 @@ def companion_rule(b, comp):
     )
 
 
-def decide(b, repeat=None, session=None, satellites=None, companions=None, bend=None):
+def decide(
+    b,
+    repeat=None,
+    session=None,
+    satellites=None,
+    companions=None,
+    bend=None,
+    rfi_scan=None,
+    ground=None,
+    comb_rec=None,
+):
     seed = b["seed"]
     if not seed.get("recovered"):
         # no tone at the catalogue position; say so more precisely when the
@@ -708,6 +720,15 @@ def decide(b, repeat=None, session=None, satellites=None, companions=None, bend=
     text = curvature.rule(bend)
     if text:
         flags.append(text)
+    signs = []
+    for name, text in (
+        ("ground-like drift (D12)", driftcheck.rule(ground)),
+        ("comb toward other stars (D13)", comb.rule(comb_rec)),
+        ("Green Bank RFI scan", drift_rfi.rule(rfi_scan)),
+    ):
+        if text:
+            flags.append(text)
+            signs.append(name)
     if companions:
         text, flag = companion_rule(b, companions)
         if text:
@@ -723,6 +744,7 @@ def decide(b, repeat=None, session=None, satellites=None, companions=None, bend=
         sb = satellite_band_flag(seed["freq_mhz"])
         if sb:
             flags.append(sb)
+            signs.append("satellite band")
         # An open case whose line stands above its controls in no on-star
         # scan was not found again in any useful sense. It keeps the status
         # open here; `on_scans_above_controls` lets a caller list it apart
@@ -732,6 +754,9 @@ def decide(b, repeat=None, session=None, satellites=None, companions=None, bend=
             "verdict": "unresolved",
             "direct_evidence": [],
             "flags": flags,
+            # independent signs of interference, none of them evidence; an
+            # open case with two or more is listed after the rest
+            "rfi_signs": signs,
             "on_scans_above_controls": on_above(b),
         }
     kinds = {x[:2] for x in direct}
@@ -808,6 +833,8 @@ def decide_case(case_id):
     rp, sp = folder / "repeat.json", folder / "session.json"
     tp = folder / "satellites.json"
     kp = folder / "curvature.json"
+    dp = folder / drift_rfi.NAME
+    gp, mp = folder / "drift.json", folder / "comb.json"
     cp = ROOT / "cases" / "companions" / f"{case_id}.json"
     b = json.loads((folder / "evidence.json").read_text())
     return decide(
@@ -817,4 +844,7 @@ def decide_case(case_id):
         satellites=json.loads(tp.read_text()) if tp.exists() else None,
         companions=json.loads(cp.read_text()) if cp.exists() else None,
         bend=json.loads(kp.read_text()) if kp.exists() else None,
+        rfi_scan=json.loads(dp.read_text()) if dp.exists() else None,
+        ground=json.loads(gp.read_text()) if gp.exists() else None,
+        comb_rec=json.loads(mp.read_text()) if mp.exists() else None,
     )
