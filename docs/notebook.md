@@ -769,6 +769,45 @@ against -0.113 for the sky), which fits that hand-in's case for a fixed
 geostationary downlink. Scout-04, -11 and -14 drift like neither. A flag
 closes nothing; `triage.py` does not read it.
 
+A comb check followed on 14 December, also as a flag (`coldcase/comb.py`,
+`tools/d13_null.py`; D13). It was prompted by the scout-04 line (s3r092,
+1380.501 MHz): in the hit tables of 30 May 2017 it is one tooth of a comb of
+lines 1 to 3 kHz apart, all drifting about -0.35 to -0.58 Hz/s, toward 13
+stars over 1.2 hours (6,410 hits within 1 MHz), in its own cadence's
+off-star scans too. A common drift that changes slowly fits a satellite in
+medium orbit. D7 misses it because it measures at the event's telescope
+frequency, D3 because it wants the same frequency, and the teeth move about
+180 Hz between scans. The check counts the other stars, in the same band
+within 30 minutes, with a catalogued line between 300 Hz and a width of the
+event's frequency whose drift is within 0.02 Hz/s of the event's (the seed's,
+turned to the tables' sign); drifts within two search steps of zero are left
+to D12. It was meant as a closing rule, with the chance from pretend drifts
+and the usual factor of 200, but that cannot work: on scout-04 itself 19 of
+1,601 drifts between -4 and 4 Hz/s tie with the event's (the comb's own
+spread, 0.48 to 0.57), a chance near 0.01, or 2.4 after the factor. A signal
+from the star that happened to drift like a nearby comb would be closed about
+that often, so it is a flag. The width and the number of stars were to be the
+pair that flags the most events closed as local with at most 1% of the
+controls, fixed before any open event was read; the scout-04 line was left
+out, 10 kHz either side.
+
+| Width  | Stars at least | Flagged, of 144 closed as local | Flagged, of 1,386 controls |
+| ------ | -------------- | ------------------------------- | -------------------------- |
+| 3 kHz  | 1, 2, 3        | 7, 1, 0                         | 0, 0, 0                    |
+| 10 kHz | 1, 2, 3        | 9, 1, 0                         | 0, 0, 0                    |
+| 30 kHz | 1, 2, 3        | 13, 5, 3                        | 4, 0, 0                    |
+
+Kept: 30 kHz and one star (13 of 144, 9%; 4 controls, 0.3%). It has little
+power: most local lines in this set are not in a moving comb, and 32 of the
+144 drift too little for it. Moved to five scans of the same band on other
+days, at the same frequency and drift, the closed events were flagged 1 time
+in 720. On the 167 open events it flags three: q00192 (2751.366 MHz), q00684
+(1989.830 MHz, 19 lines toward 3 of 6 stars) and q00766 (1974.317 MHz).
+Scout-04 is flagged (41 lines toward 5 of 6 stars; 0.5% of drifts match as
+many). Scout-03 sits on a comb of zero drift (33 lines toward all 3 other
+stars), which is D12's case. A flag closes nothing; `triage.py` does not read
+it.
+
 ### A second set: hits catalogued in all three scans
 
 The 771 are hits the catalogue lists in one or two of the three on-star
