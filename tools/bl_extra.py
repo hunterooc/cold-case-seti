@@ -36,7 +36,9 @@ the queue and its counts are untouched.
 
 usage: python tools/bl_extra.py catalogue      fetch the archive's GBT file list
        python tools/bl_extra.py plan           cadences and blocks, in run order
-       python tools/bl_extra.py run [--max-gb 150] [--cadences N]
+       python tools/bl_extra.py run [--max-gb 150] [--cadences N] [--redo]
+                                       --redo: first search again the blocks
+                                       searched before the fix of 2026-12-14
        python tools/bl_extra.py report
 """
 
@@ -178,7 +180,30 @@ def tables(con):
         cadence text, block_mhz real, target text, hits text, crowded text,
         cases int, net_mb real, seconds real, error text, updated text,
         primary key (cadence, block_mhz))""")
+    # what a block held before it was searched again (run --redo)
+    for t in OLD:
+        con.execute(f"create table if not exists {t}_old as select * from {t} where 0")
     con.commit()
+
+
+OLD = ("bl_extra", "bl_extra_controls", "bl_extra_blocks")
+
+
+def set_aside(led, key, f_c):
+    """Before a block is searched again: its cases, test signals and block
+    row are copied to the _old tables (the first time only, so a redo that
+    stopped half way does not file its own rows as old), and its cases and
+    test signals leave the live tables."""
+    at = "cadence = ? and abs(block_mhz - ?) < 1e-3"
+    first = not led.execute(
+        f"select 1 from bl_extra_blocks_old where {at}", (key, f_c)
+    ).fetchone()
+    for t in OLD:
+        if first:
+            led.execute(f"insert into {t}_old select * from {t} where {at}", (key, f_c))
+        if t != "bl_extra_blocks":
+            led.execute(f"delete from {t} where {at}", (key, f_c))
+    led.commit()
 
 
 def now():
@@ -435,7 +460,10 @@ def do_block(led, cad, f_c, say):
     return mb
 
 
-def run(max_gb=150.0, max_cadences=None, say=print):
+def run(max_gb=150.0, max_cadences=None, redo=False, say=print):
+    """With redo, the blocks searched before SEARCH_FIXED are searched again
+    first, in the plan's order; what they held goes to the _old tables. The
+    cap counts every download, those of the old searches too."""
     led = ledger.connect()
     tables(led)
     done = {
@@ -444,14 +472,35 @@ def run(max_gb=150.0, max_cadences=None, say=print):
             "select cadence, block_mhz from bl_extra_blocks where error is null"
         ).fetchall()
     }
+    old = {
+        (c, round(f, 4))
+        for c, f in led.execute(
+            "select cadence, block_mhz from bl_extra_blocks where error is null "
+            "and updated < ?",
+            (SEARCH_FIXED,),
+        ).fetchall()
+    }
     total = (
-        sum(r[0] or 0 for r in led.execute("select net_mb from bl_extra_blocks")) / 1000
+        sum(
+            r[0] or 0
+            for t in ("bl_extra_blocks", "bl_extra_blocks_old")
+            for r in led.execute(f"select net_mb from {t}")
+        )
+        / 1000
     )
     order = plan()
     n_cad = 0
     with repeat._turn():
-        for cad in order:
-            todo = [f for f in cad["blocks"] if (cad["key"], round(f, 4)) not in done]
+        for again, cad in [(True, c) for c in order if redo] + [(False, c) for c in order]:
+            todo = [
+                f
+                for f in cad["blocks"]
+                if (
+                    (cad["key"], round(f, 4)) in old
+                    if again
+                    else (cad["key"], round(f, 4)) not in done
+                )
+            ]
             if not todo:
                 continue
             if max_cadences is not None and n_cad >= max_cadences:
@@ -462,9 +511,12 @@ def run(max_gb=150.0, max_cadences=None, say=print):
                 if total > max_gb:
                     say(f"stopping: {total:.1f} GB downloaded, the cap is {max_gb:g}")
                     return
-                say(f" block {f_c:.3f} MHz", flush=True)
+                say(f" block {f_c:.3f} MHz{' (again)' if again else ''}", flush=True)
                 try:
+                    if again:
+                        set_aside(led, cad["key"], f_c)
                     total += do_block(led, cad, f_c, say) / 1000
+                    old.discard((cad["key"], round(f_c, 4)))
                 except Exception as e:  # noqa: BLE001
                     say(f"  block failed: {type(e).__name__}: {e}"[:200])
                     led.execute(
@@ -596,6 +648,43 @@ def groups(rows, signs):
     return out
 
 
+def redone(led):
+    """Blocks searched again after the fix, and their test signals found by
+    the old search and by the new one (the same signals: they are drawn from
+    the block's key)."""
+    blocks = led.execute(
+        "select o.cadence, o.block_mhz from bl_extra_blocks_old o join "
+        "bl_extra_blocks b on b.cadence = o.cadence and "
+        "abs(b.block_mhz - o.block_mhz) < 1e-3 "
+        "where b.error is null and b.updated >= ?",
+        (SEARCH_FIXED,),
+    ).fetchall()
+    out = {"blocks": len(blocks), "tests": {}, "cases": {}}
+    for name, t in (("before", "_old"), ("after", "")):
+        tests, cases = defaultdict(lambda: [0, 0, 0]), defaultdict(int)
+        for key, f_c in blocks:
+            at = "cadence = ? and abs(block_mhz - ?) < 1e-3"
+            for kind, found, status in led.execute(
+                f"select kind, found, status from bl_extra_controls{t} where {at}",
+                (key, f_c),
+            ):
+                x = tests[kind]
+                x[0] += 1
+                x[1] += found
+                x[2] += status.startswith("not searched")
+            for status, n in led.execute(
+                f"select status, count(*) from bl_extra{t} where {at} group by 1",
+                (key, f_c),
+            ):
+                cases[status] += n
+        out["tests"][name] = {
+            k: {"planted": a, "found": b, "not_searched": c}
+            for k, (a, b, c) in sorted(tests.items())
+        }
+        out["cases"][name] = dict(cases)
+    return out
+
+
 def report(say=print):
     led = ledger.connect()
     tables(led)
@@ -604,6 +693,7 @@ def report(say=print):
         "select count(*), count(distinct cadence), count(distinct target), sum(net_mb), sum(seconds), sum(error is not null) from bl_extra_blocks"
     )[0]
     planned = plan()
+    was = q("select sum(net_mb), sum(seconds) from bl_extra_blocks_old")[0]
     out = {
         "generated": now(),
         "planned": {
@@ -621,8 +711,9 @@ def report(say=print):
         "blocks": blocks[0],
         "cadences": blocks[1],
         "galaxies": blocks[2],
-        "gb": round((blocks[3] or 0) / 1000, 2),
-        "hours": round((blocks[4] or 0) / 3600, 2),
+        "gb": round(((blocks[3] or 0) + (was[0] or 0)) / 1000, 2),
+        "hours": round(((blocks[4] or 0) + (was[1] or 0)) / 3600, 2),
+        "searched_again": redone(led),
         "blocks_failed": blocks[5],
         "cases": dict(
             q(
@@ -712,6 +803,7 @@ def main():
         run(
             float(a[a.index("--max-gb") + 1]) if "--max-gb" in a else 150.0,
             int(a[a.index("--cadences") + 1]) if "--cadences" in a else None,
+            redo="--redo" in a,
         )
     elif cmd == "report":
         report()

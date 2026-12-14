@@ -408,6 +408,7 @@ def export_blind(band_of):
             "planned": r["planned"],
             "blocks": r["blocks_searched"],
             "blocks_before_fix": r["blocks_searched_before_fix"],
+            "blocks_again": r["searched_again"]["blocks"],
             "cadences": r["cadences"],
             "galaxies": r["galaxies"],
             "lines": sum(r["cases"].values()),
@@ -1720,17 +1721,28 @@ def build_blind(d3):
     sky, leak, sat = ts["sky"], ts["leak"], ts["sky_in_satellite_bands"]
     out_p, out_f = sky["planted"] - sat["planted"], sky["found"] - sat["found"]
     crowded = sky["not_searched"] + leak["not_searched"]
-    old = t["blocks_before_fix"]
-    fault = (
-        f"A fault found on 14 December 2026: {old} of the {t['blocks']} channels were "
-        "searched by a version that stopped after 21 steady lines, before it reached "
-        "any that drift. Those channels have not been searched again, so lines are "
-        "missing from them, most of all in satellite bands, which are full of steady "
-        f"lines: there the search has found {sat['found']} of {sat['planted']} test "
-        f"signals placed on the galaxy, against {out_f} of {out_p} elsewhere."
-        if old
-        else ""
-    )
+    old, again = t["blocks_before_fix"], t.get("blocks_again", 0)
+    fault = ""
+    if old or again:
+        fault = (
+            f"A fault found on 14 December 2026: the first {old + again} channels were "
+            "searched by a version that stopped after 21 steady lines, before it "
+            "reached any that drift. "
+            + (
+                (
+                    f"They are being searched again, {again} so far; in the other "
+                    f"{old} lines are still missing, "
+                    if again
+                    else "They have not been searched again, so lines are missing from them, "
+                )
+                + "most of all in satellite bands, which are full of steady lines. "
+                if old
+                else "All have been searched again. "
+            )
+            + f"In satellite bands the search has found {sat['found']} of "
+            f"{sat['planted']} test signals placed on the galaxy, against {out_f} of "
+            f"{out_p} elsewhere."
+        )
     body = f"""
 <section class="hero">
 <h1>A blind search of nearby galaxies</h1>

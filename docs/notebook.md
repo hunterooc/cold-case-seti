@@ -1569,3 +1569,13 @@ a page per open line at `/b/<id>/`. The page says the search is still
 running, gives the date of its numbers, the test signals found and missed,
 and the fault above: 203 of the 204 channels searched so far were searched
 before the fix and not again. Nothing of it enters the home page's totals.
+
+The 203 channels are being searched again (14 December, `run --redo`): they
+come first, in the plan's order. Before a channel is searched again its
+cases, test signals and block row are copied to the ledger tables
+`bl_extra_old`, `bl_extra_controls_old` and `bl_extra_blocks_old`, so the
+old search and the new can be compared on the same test signals (the
+report's `searched_again`). The download cap counts the old downloads too.
+Case ids are numbered by strength within a channel, so an id of a channel
+searched again may now name another line. A copy of the ledger from before:
+`cases/ledger.before_redo_2026-12-14.sqlite`.
