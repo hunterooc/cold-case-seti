@@ -553,7 +553,7 @@ def page(title, active, body, desc="", head=""):
 <meta property="og:image" content="https://coldcaseseti.org/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cold Case: 1,457 discarded signals examined, 1,148 explained, 307 still open, 9 pass our written candidate test">
+<meta property="og:image:alt" content="{esc(og_alt())}">
 <meta name="twitter:card" content="summary_large_image">
 {head}</head>
 <body>
@@ -1382,7 +1382,12 @@ def home_totals(t, names):
             f'{x["examined"]} examined, {x["closed"]} explained, {x["open"]} open, '
             f'{x["open_all_three"]} pass the candidate test'
         )
+    names_open = {"second": "the second set", "third": "the third"}
+    split = [f"{t['open_signals']} in the 771 ({t['open_events']} events)"] + [
+        f"{x['open']} in {names_open.get(n, f'the {n} set')}" for n, x in sets.items()
+    ]
     return dict(
+        all_open_split=" and ".join([", ".join(split[:-1]), split[-1]]) if len(split) > 1 else split[0],
         all_examined=f"{ex:,}",
         all_closed=f"{closed:,}",
         all_open=f"{open_:,}",
@@ -1391,6 +1396,23 @@ def home_totals(t, names):
         all_cand_where=where,
         all_split=" · ".join(parts),
     )
+
+
+_OG_ALT = []
+
+
+def og_alt():
+    """The link preview's alt text, from the same totals as the home page
+    and the picture (tools/og_card.py)."""
+    if not _OG_ALT:
+        t = json.loads((DATA / "ledger.json").read_text())["totals"]
+        h = home_totals(t, SETS)
+        _OG_ALT.append(
+            f"Cold Case: {h['all_examined']} discarded signals examined, "
+            f"{h['all_closed']} explained, {h['all_open']} still open, "
+            f"{h['all_cand']} pass our written candidate test"
+        )
+    return _OG_ALT[0]
 
 
 def set_note(name, d2):
