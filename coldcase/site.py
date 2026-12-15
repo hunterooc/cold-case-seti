@@ -849,6 +849,15 @@ HOME_DESC = (
 )
 
 
+def css_version():
+    """A short hash of the stylesheet, put in its address on every page: a
+    browser or a cache that kept an older site.css fetches the new one at
+    once, since its address changed with its content."""
+    import hashlib
+
+    return hashlib.sha256((TPL / "site.css").read_bytes()).hexdigest()[:10]
+
+
 def page(title, active, body, desc="", head="", shell="legacy"):
     """Every page's head, header and footer. shell: "full" when the body
     brings its own .wrap bands (the home page), "new" for a redesigned body,
@@ -884,7 +893,7 @@ def page(title, active, body, desc="", head="", shell="legacy"):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc or HOME_DESC)}">
-{preload}<link rel="stylesheet" href="/site.css">
+{preload}<link rel="stylesheet" href="/site.css?v={css_version()}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cold Case">
