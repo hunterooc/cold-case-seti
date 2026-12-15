@@ -907,6 +907,47 @@
      "text": "Applying D1-D4 number by number, the first verdict's own text concedes that D1 and D3 are not met, which should have kept it from closing the case as rfi_probable. D1 test 1: off_scans_stacked.margin_over_control_max is -97.0, which is not above 1.0. D1 test 2: no OFF scan has track_vs_controls.margin_over_control_max of 1.5 or more (-40.7, -69.3, -39.8). D1 test 3: track_exceeds_all_controls is false in every scan. D1 test 4: the OFF-scan strongest_in_cutout entries near the prediction have drifts of -0.38 to -0.46 Hz/s, while the seed drift is -0.9656, so the tolerance is 0.05 + 0.24 = 0.29 Hz/s. The difference of 0.58 exceeds it, so none qualify. In addition, OFF scan 1 lists many other entries at drift -1.08 Hz/s at -1856, +1144 and -858 Hz, which makes the band crowded. D1 does not apply. D2: clock_probes was not done, so there is no evidence. D3: every entry in lookalikes_1khz.strongest_other has drift -0.18 to -0.30 Hz/s, differing from the seed drift by more than 0.29, so none qualify. D3 does not apply. D4 test 1: track_time_profile.largest_single_sample_share is 0.22, below 0.5. D4 test 2: in track_without_strongest_sample, full_snr 64.91 is not above full_control_max_snr 89.5, so the condition fails. D4 does not apply either. The first verdict's reasoning that the comb appears in all panels, the GLONASS allocation and 'dominates every scan' is context only (allocation, same_drift_twins, neighbourhood), and closing on that is exactly the error the rules forbid. The correct verdict is unresolved, but with nothing in the brief supporting follow-up. The seed track exceeds none of its controls in any scan (margin -24.6 in the seed ON scan, with 5 of 46 controls at least as strong), the seed drift of -0.9656 disagrees with the catalogue drift of +0.709, and no direct-evidence test applies, so the weight is on context, not on a qualifying test. The verdict field below therefore has to read unresolved, not not_a_tone; see the correction note in errors_in_first_verdict."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1559.0,
+      "hi": 1610.0,
+      "kind": "sat_down",
+      "service": "Radionavigation satellite"
+     }
+    ],
+    "share_of_full_snr": 0.96,
+    "satellite": {
+     "name": "EUTELSAT 115 WEST A",
+     "separation_deg": 1.306,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.355
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_77/holding/spliced_blc02030405_2bit_guppi_57454_84444_GJ166_0015.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1600.426629,
+     "catalogue_drift": 0.709419,
+     "ra_deg": 63.817998,
+     "dec_deg": -7.65287,
+     "header_dec_deg": -7.6683,
+     "hit_snr": 70.64
+    }
+   },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
    "satellites": "closest payload EUTELSAT 115 WEST A at 1.306 deg, -39 s from the peak; a pass this close in 36% of other times that night"
@@ -1159,6 +1200,47 @@
      "text": "I applied D1-D4 number by number and no item qualifies, so under the rules the verdict should be unresolved. The first verdict's conclusion stands. D1: margins are all negative (scans[0] -7.5, scans[1] -46.0, scans[3] -68.8, scans[5] -24.0; off_scans_stacked -94.4); no OFF strongest_in_cutout entry lies within 300 Hz of the prediction. D2: clock_probes.done is false. D3: strongest_other drifts (-0.21 to -0.49) fall outside the allowed window of about 0.30 Hz/s around -0.9949, so none counts. D4: scans[0].track_time_profile.largest_single_sample_share is 0.15 and track_without_strongest_sample.share_of_full_snr is 0.94, so not a burst. Therefore, strictly, no direct evidence exists. I nonetheless flag that the first verdict's low follow-up priority is justified: scans[0] track SNR 65.7 sits inside control range (control p95 62.7, max 73.2), and the later ON scans give SNR 6.6 and 3.0 against control maxima of 105.2 and 77.0, so the signal is not distinguishable from the crowded-band noise floor. The plot shows dense parallel drifting stripes in every ON and OFF panel at similar drift, and same_drift_twins shows 29 of 60 twins also in OFF, consistent with local broadband interference in the GLONASS L1 band (allocation). That is strong context but not direct evidence. I cannot honestly assert rfi_probable, so my stated verdict above should be read as overridden by the rules: the correct verdict is unresolved."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1559.0,
+      "hi": 1610.0,
+      "kind": "sat_down",
+      "service": "Radionavigation satellite"
+     }
+    ],
+    "share_of_full_snr": 0.94,
+    "satellite": {
+     "name": "OPS 9431 (DSCS 2-1)",
+     "separation_deg": 2.125,
+     "seconds_from_peak": -3.0,
+     "in_window": true,
+     "share_this_close": 0.37
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_250/holding/spliced_blc0001020304050607_guppi_57601_34089_Hip114971_0045.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1599.656607,
+     "catalogue_drift": 0.73662,
+     "ra_deg": 349.291405,
+     "dec_deg": 3.28229,
+     "header_dec_deg": 3.2822,
+     "hit_snr": 68.03
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
    "satellites": "closest payload OPS 9431 (DSCS 2-1) at 2.125 deg, -3 s from the peak; a pass this close in 37% of other times that night"
@@ -1410,6 +1492,47 @@
      "text": "I redid D1-D4 number by number. The track-based D1 clauses all fail. The stacked margin is -13.3 (off_scans_stacked.margin_over_control_max). The OFF track margins are -0.6, -3.8 and -16.9, and no OFF scan has track_exceeds_all_controls true. The entry-based D1 clause is met as written. Scans[1] and scans[3] each list a line within 300 Hz of the prediction with a drift inside 0.332 Hz/s of -1.1288. Drift-compatible lines also appear farther out in the same lists, which makes the band crowded, and the 'two or more OFF scans each hold one' exception is satisfied. Scans[5] has no near entry in its strongest list, so the evidence rests on two scans. D2 cannot be tested, because clock_probes was not done. D3 fails: the strongest_other drifts of -0.28 to -0.51 are far outside the tolerance, and the brief contains no other-target entries near -1.13. D4 fails: largest_single_sample_share is 0.14 and share_of_full_snr is 0.91. The case is not unresolved-eligible only because of D1, and that rests on a thin margin. The candidate beats its controls by only 1.2 in scans[0], and its margins are -5.4 and -12.0 in the other ON scans. The cutout holds many lines of similar strength at drifts of -0.9 to -1.05, so a near-prediction match in an OFF scan could be chance. By the stated rule, though, the test is passed and the case should be closed rather than left open. The allocation (GLONASS L1 band) and the comb-like plot raise context suspicion but are not evidence on their own."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1559.0,
+      "hi": 1610.0,
+      "kind": "sat_down",
+      "service": "Radionavigation satellite"
+     }
+    ],
+    "share_of_full_snr": 0.91,
+    "satellite": {
+     "name": "BEIDOU-3S M1S",
+     "separation_deg": 1.314,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.175
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 2,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_248/holding/spliced_blc0001020304050607_guppi_57598_64894_Hip40875_0003.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1597.909663,
+     "catalogue_drift": 0.880117,
+     "ra_deg": 125.108583,
+     "dec_deg": 57.74328,
+     "header_dec_deg": 57.7434,
+     "hit_snr": 28.58
+    }
+   },
    "repeat": "absent in 2 other observations",
    "session": "no other star observed within 30 minutes",
    "satellites": "closest payload BEIDOU-3S M1S at 1.314 deg, +39 s from the peak; a pass this close in 18% of other times that night"
@@ -1661,6 +1784,46 @@
      "text": "I re-applied D1-D4 number by number. D3 holds, but the first verdict's pair is correct only for HIP38082 and HIP42173; HIP38082 is 2 Hz and 0.001 Hz/s from the seed, and HIP42173 is 22 Hz and 0.093 Hz/s away, both inside the 300 Hz and 0.19 Hz/s limits (lookalikes_1khz.strongest_other). Two distinct targets (HIP38082, HIP42173) therefore qualify, so D3 is met. D1 fails on the candidate's own track: off_scans_stacked.margin_over_control_max is -82.7, which is under 1.0. No OFF scan has track_vs_controls.margin_over_control_max of 1.5 or more (-24.0, -14.9, -77.4). No two OFF scans have track_exceeds_all_controls true. The strongest_in_cutout entries in OFF scans are at drift 0.0, or at drift near -0.58 but hundreds of Hz away and with a crowded band (for example scans[5] at +435 Hz with drift -0.5813, and scans[3] at +465 Hz with drift -0.601). They are not within 300 Hz of the prediction, so D1 fails. D2 cannot be assessed because clock_probes.done is false. D4 fails: scans[4].track_time_profile.largest_single_sample_share is 0.07 and track_without_strongest_sample.share_of_full_snr is 0.99. The context is strongly suspicious: the allocation is the GNSS downlink band, the same_drift_twins list shows 60 lines at this drift that are also in the OFF scan, and the neighbourhood is crowded. The expected drift of -0.149 Hz/s also differs from the measured -0.56 Hz/s. These are context only, but D3 alone is sufficient for rfi_probable, and the mechanism is not established."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1559.0,
+      "hi": 1610.0,
+      "kind": "sat_down",
+      "service": "Radionavigation satellite"
+     }
+    ],
+    "share_of_full_snr": 0.99,
+    "satellite": {
+     "name": "COSMOS 2034",
+     "separation_deg": 1.527,
+     "seconds_from_peak": 39.0,
+     "in_window": true,
+     "share_this_close": 0.125
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 1,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_170/holding/spliced_blc0001020304050607_guppi_57511_25346_HIP71395_0025.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1575.664757,
+     "catalogue_drift": 0.482799,
+     "ra_deg": 219.002334,
+     "dec_deg": 9.746515,
+     "header_dec_deg": 9.747
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 1 scans within 30 minutes",
    "satellites": "closest payload COSMOS 2034 at 1.527 deg, +39 s from the peak; a pass this close in 12% of other times that night"
@@ -2065,6 +2228,47 @@
      "text": "I checked D1-D4 against the numbers. D1 fails on the margin tests: off_scans_stacked.margin_over_control_max is -10.6, no OFF scan has track_vs_controls.margin_over_control_max of 1.5 or more (-5.6, -7.2, -5.7), and track_exceeds_all_controls is false in all three OFF scans. The strongest_in_cutout entries in OFF scans are at +902 to +3900 Hz, not within 300 Hz of the prediction, apart from scans[3] (+70 Hz, drift -0.507, SNR 48.0) and scans[5] (+165.7 Hz, drift -0.3444). Many entries of the same drift sit farther away in the same scans, so the band is crowded and these are context only; scans[3] and scans[5] are two OFF scans each with one near entry, which on the 'two or more OFF scans each hold one' clause could qualify, but the drift condition (within 0.05 + 0.14 = 0.19 of the candidate's own -0.5644 for the strict 'candidate' reading, or against the track drift) is satisfied only loosely, and the control windows are saturated by the same comb. D2 is unavailable (clock_probes not done). D4 fails: largest_single_sample_share is 0.13 and share_of_full_snr is 0.92. D3 fails: of the lookalikes only HIP41741, HIP38225, HIP42086, HIP42220, HIP49868 and others at drifts -0.18 to -0.33 are within 300 Hz in frequency, but none has a drift within 0.191 Hz/s of -0.5644 (the closest, HIP21705 at -0.3348, is 0.23 away). The first reader's D3 claim is therefore a misapplication. By the rules the strict outcome is unresolved. However the waterfall shows an identical comb of bright, drifting lines in every ON and OFF panel at the same slope, and the track is found within 5-70 Hz and similar drift in all three OFF scans (followed_line), with the band in the GLONASS L1 allocation. That is overwhelming context but, because the controls are comb teeth themselves, the margin tests cannot register it. The scans[3] and scans[5] near-prediction OFF entries are the closest thing to D1 and I treat them as borderline. I keep rfi_probable only on that borderline D1 reading and flag that the first verdict's stated justification is wrong."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1559.0,
+      "hi": 1610.0,
+      "kind": "sat_down",
+      "service": "Radionavigation satellite"
+     }
+    ],
+    "share_of_full_snr": 0.92,
+    "satellite": {
+     "name": "EKRAN 14",
+     "separation_deg": 11.934,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.995
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_08/holding/spliced_blc0001020304050607_guppi_57613_56556_Hip32010_0039.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1600.400574,
+     "catalogue_drift": 0.554856,
+     "ra_deg": 100.315463,
+     "dec_deg": 23.957716,
+     "header_dec_deg": 23.9564,
+     "hit_snr": 76.6
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
    "satellites": "closest payload EKRAN 14 at 11.934 deg, +39 s from the peak; a pass this close in 100% of other times that night"
@@ -2314,6 +2518,47 @@
      "text": "The first reader correctly found that no D1-D4 item is met (scans[1].track_vs_controls.margin_over_control_max -28.9, off_scans_stacked.margin_over_control_max -118.8, largest_single_sample_share 0.13, share_of_full_snr 0.94, no D3-matching lookalike). It then closed the case as rfi_probable anyway, citing band saturation, a lookalike count and the allocation. That is exactly the context-only closure the rules forbid: in a seed scan with exceedance margin 0.1 over control max, this is context, not direct evidence. A verdict of rfi_probable requires D1 or D3, and the first reader's own direct_evidence list concedes that neither is met, so the verdict contradicts its own analysis. The correct verdict under the rules is unresolved. The seed does meet the minimum for open status: scans[0].track_exceeds_all_controls is true (67.0 vs control max 66.9), though only by 0.1 (empirical_p_floor 0.021, effectively noise-level given 46 controls). Context suspicion is very high: allocation covers GLONASS L1 (1598.1-1605.4 MHz) and this frequency is inside it, lookalikes_1khz shows 391 hits across 271 other targets, neighbourhood shows 170 other hits per cadence, the same_drift_twins list is full of lines also present in the OFF scan (n_twins_also_in_off 18), and the track disappears in later ON scans (scans[2] snr 3.9, scans[4] snr 2.2). The plot supports this: every panel is filled with a regular ~1 kHz comb of slanted stripes, and the seed is one tooth of it. Priority is low because the signal is only marginally above its controls, appears in one of three ON scans as a distinguishable track, and the context is loud."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1559.0,
+      "hi": 1610.0,
+      "kind": "sat_down",
+      "service": "Radionavigation satellite"
+     }
+    ],
+    "share_of_full_snr": 0.94,
+    "satellite": {
+     "name": "NAVSTAR 46 (USA 145)",
+     "separation_deg": 7.671,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.795
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_97/holding/spliced_blc0001020304050607_guppi_57956_52978_HIP33428_0031.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1604.090026,
+     "catalogue_drift": 0.755753,
+     "ra_deg": 104.269551,
+     "dec_deg": 30.756494,
+     "header_dec_deg": 30.7553,
+     "hit_snr": 38.59
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
    "satellites": "closest payload NAVSTAR 46 (USA 145) at 7.671 deg, +39 s from the peak; a pass this close in 80% of other times that night"
@@ -3036,6 +3281,47 @@
      "text": "The first verdict's label is rfi_probable, but its own direct_evidence list and rationale say no D1-D4 item qualifies, so the label contradicts the rules. D1: off_scans_stacked.margin_over_control_max is -18.8; OFF scan margins are -4.5 (scans[1]), -4.1 (scans[3]) and -22.8 (scans[5]), none reaching 1.5, and none of the three has track_exceeds_all_controls true. The near-prediction entries in the OFF strongest_in_cutout lists are not candidate-drift matches. scans[1] has 1575.845456 MHz (offset -193 Hz) at drift -0.2392, and scans[5] has 1575.845095 MHz (offset -126 Hz) at -0.4688. Drift tolerance is 0.05 + 0.25*0.3253 = 0.131, so -0.2392 is within it (difference 0.086) but -0.4688 is not (difference 0.144). Even so, scans[1] lists same-drift entries at -3194 Hz (snr 231.9) and +3805 Hz (snr 91.0), so the band is crowded. One near-prediction entry in a crowded band is context only, and only one OFF scan qualifies, not two. D2 cannot be evaluated because clock_probes.done is false. D3: no strongest_other entry combines a frequency within 300 Hz with drift within 0.131 of -0.3253. HIP30568 (-0.1339) and HIP31703 (-0.1244) are about 230 Hz away but their drifts differ by about 0.19 to 0.20. Entries with matching drift (-0.287, -0.2583, -0.2679) sit about 900 to 1000 Hz away. D4: seed-scan largest_single_sample_share is 0.14, and track_without_strongest_sample keeps share_of_full_snr 0.91 with snr 46.11 above control_max_snr 40.59. The signal exceeds its controls in ON scans 0 and 2 (margins 5.5 and 4.1), so the case stays open. Context is strongly suspicious: the allocation is the GPS L1/Galileo E1 radionavigation downlink band, 58 of 60 same_drift_twins are also in OFF, and the followed_line chain reaches all 3 OFF scans (chance 0.138). None of this is direct evidence. Follow-up priority is low because the signal is in only two ON scans and the context is loud."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1559.0,
+      "hi": 1610.0,
+      "kind": "sat_down",
+      "service": "Radionavigation satellite"
+     }
+    ],
+    "share_of_full_snr": 0.91,
+    "satellite": {
+     "name": "GONETS-D1M 1",
+     "separation_deg": 3.614,
+     "seconds_from_peak": -1.0,
+     "in_window": true,
+     "share_this_close": 0.405
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17B_999_33/holding/spliced_blc2021222324252627_guppi_58014_66592_HIP75829_0039.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1575.845753,
+     "catalogue_drift": 0.325261,
+     "ra_deg": 232.348299,
+     "dec_deg": 80.450268,
+     "header_dec_deg": 80.4505,
+     "hit_snr": 33.81
+    }
+   },
    "repeat": "absent in 2 other observations (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
    "satellites": "closest payload GONETS-D1M 1 at 3.614 deg, -1 s from the peak; a pass this close in 40% of other times that night"
@@ -3603,6 +3889,47 @@
      "text": "The waterfall shows five parallel drifting lines per panel at about 1 kHz spacing in all six scans, with OFF panels as bright as ON panels. In scans[1] the track sits at -1.1 Hz from the predicted frequency with drift -0.3731, and the OFF scans at scans[3] (-25.9 Hz, drift -0.4018) also carry the line at the predicted place, all within the drift tolerance of 0.134 around -0.3348 apart from the borderline scans[5]. The first reader judged that D1 was 'not met by position alone' because it looked only at the 1 kHz-offset teeth and at negative margins; but the D1 entry clause is about strongest_in_cutout entries within 300 Hz of the prediction, and those exist in OFF 1 (-1.1 Hz) and OFF 3 context, so the criterion is arguably met. The margin criteria do fail (scans[1] margin -10.3, scans[3] -2.8, scans[5] -7.2, off_scans_stacked margin -1.5), which means the line does not stand out above the comb teeth; this is because the controls themselves land on other teeth of the comb at SNR 40-80. The control windows are therefore not a clean noise floor here, which weakens every margin test and explains why scans[0] beats its controls by only 0.6. D3 is not met: only HIP60994 (1599.553085, drift -0.335) approaches within 300 Hz in frequency terms and fails the 300 Hz condition at 534 Hz, HIP85817 and HIP60965 are at 241 and 210 Hz but with drift -0.2966 (0.038 off, within 0.134), and those two are different targets, so D3 may in fact be met by HIP85817 (1599.552792, drift -0.2966) and HIP60965 (1599.552761, drift -0.2966), both within 300 Hz and within drift tolerance, two distinct targets. That independently supports a local emitter. Allocation (GLONASS L1) and 188 other cadence hits agree."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1559.0,
+      "hi": 1610.0,
+      "kind": "sat_down",
+      "service": "Radionavigation satellite"
+     }
+    ],
+    "share_of_full_snr": 0.87,
+    "satellite": {
+     "name": "GOES 1 (SMS-C)",
+     "separation_deg": 2.128,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.715
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 3,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_238/holding/spliced_blc0001020304050607_guppi_57584_04229_Hip61174_0033.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1599.552551,
+     "catalogue_drift": 0.334827,
+     "ra_deg": 188.01761,
+     "dec_deg": -16.196005,
+     "header_dec_deg": -16.1963,
+     "hit_snr": 92.1
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
    "satellites": "closest payload GOES 1 (SMS-C) at 2.128 deg, +39 s from the peak; a pass this close in 72% of other times that night"
@@ -4015,6 +4342,46 @@
      "text": "D3 is met by lookalikes_1khz.strongest_other: HIP52893, HIP53486 and HIP117044 are all within 231 Hz and about 0.06 Hz/s of the candidate drift, and HIP100701 is at 286 Hz with a drift difference of 0.138, still inside the 0.17 limit. Three or four different targets exceed the two-target requirement, so the case closes. D1 is not met: scans[1], scans[3] and scans[5] all have track_exceeds_all_controls false, margins of -100.3, -114.1 and -329.9, and off_scans_stacked.margin_over_control_max is -281.3. The only OFF scan with margin_over_control_max near the 1.5 level would need a positive value, and none has one. The OFF cutouts are full of much stronger drifting lines, with control maxima 120-382, so an OFF track of SNR 20-52 is not distinguishable from the crowded band; scans[1] holds an entry at +170.8 Hz (SNR 44) but entries of similar drift lie farther away (-1825 Hz, drift -0.6207), so it is context only. D2 is unavailable because clock_probes.done is false. D4 does not apply: largest_single_sample_share is 0.19 and share_of_full_snr is 0.85 with snr 101.9 above control_max_snr 35.25. Context: the 1559-1610 MHz radionavigation satellite allocation, 59 twin lines also present in OFF, and the sign-mismatched drift add suspicion but are not what closes the case. The mechanism is not established, so rfi_probable rather than rfi_identified."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1559.0,
+      "hi": 1610.0,
+      "kind": "sat_down",
+      "service": "Radionavigation satellite"
+     }
+    ],
+    "share_of_full_snr": 0.85,
+    "satellite": {
+     "name": "COSMOS 1974",
+     "separation_deg": 3.1,
+     "seconds_from_peak": 39.0,
+     "in_window": true,
+     "share_this_close": 0.58
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 2,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_210/holding/spliced_blc0001020304050607_guppi_57540_51837_HIP114570_0023.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1575.183521,
+     "catalogue_drift": 0.591182,
+     "ra_deg": 348.137515,
+     "dec_deg": 49.406207,
+     "header_dec_deg": 49.4064
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 2 scans within 30 minutes",
    "satellites": "closest payload COSMOS 1974 at 3.1 deg, +39 s from the peak; a pass this close in 58% of other times that night"
@@ -4348,6 +4715,46 @@
      "text": "I applied D1-D4 number by number and none qualifies. D1: off_scans_stacked.margin_over_control_max is -5.4, so it is not above 1.0. The OFF-scan track margins are -1.1 (scans[1]), -5.8 (scans[3]) and -2.2 (scans[5]), so none reaches 1.5. All three OFF scans have track_exceeds_all_controls false. The strongest_in_cutout clause fails because the band is crowded. Only scans[3] holds an entry near the prediction (offset -12.6 Hz, drift -0.5616, within 0.222 of -0.6897), but that same scan lists drift-matched lines farther away (-0.6799 at -2088 Hz and +2911 Hz, -0.6207 at +1998 Hz, -0.6503 at +906 Hz). That entry is therefore context only, and no second OFF scan holds one. The scans[1] entry at -100.8 Hz has drift -0.335, which is 0.355 from the candidate and outside the 0.222 limit. scans[5] has no entry within 300 Hz. D2: clock_probes.done is false, so there is nothing to test. D3: every entry in lookalikes_1khz.strongest_other has drift between -0.13 and -0.45, outside [-0.91, -0.47]. The closest is HIP27971 at -0.4496, and it is 584 Hz away. No other target matches both frequency and drift. D4: largest_single_sample_share is 0.11 in the seed scan. In track_without_strongest_sample, snr 57.02 still exceeds control_max_snr 54.28 and share_of_full_snr is 0.95, so the signal is steady and not a burst. The first verdict's own rationale says no clean criterion is met, so labelling the case rfi_probable contradicts the rules, which call for unresolved. Context is strongly suspicious: GLONASS L1 allocation, a comb of lines about 1 kHz apart with the same slope in ON and OFF panels, 60 same-drift twins, and a seed drift of -0.69 against a catalogue drift of +0.71. That belongs in context_suspicion, not in the verdict. Priority is low because only one ON scan exceeds its controls and the context is loud."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1559.0,
+      "hi": 1610.0,
+      "kind": "sat_down",
+      "service": "Radionavigation satellite"
+     }
+    ],
+    "share_of_full_snr": 0.95,
+    "satellite": {
+     "name": "SIRIUS-2",
+     "separation_deg": 2.0,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.185
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_41/holding/spliced_blc02030405_2bit_guppi_57430_12799_HIP40910_0012.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1601.766442,
+     "catalogue_drift": 0.709419,
+     "ra_deg": 125.230538,
+     "dec_deg": 14.071333,
+     "header_dec_deg": 14.07
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
    "satellites": "closest payload SIRIUS-2 at 2.0 deg, -39 s from the peak; a pass this close in 18% of other times that night"
@@ -4996,6 +5403,47 @@
      "text": "I re-ran D1-D4 and none qualifies, so the first verdict's closing logic holds. D1: OFF track margins are scans[1] -35.3, scans[3] -73.5, scans[5] -23.6, all under 1.5. No OFF scan has track_exceeds_all_controls true, and off_scans_stacked.margin_over_control_max is -128.9. The OFF strongest_in_cutout entries have drifts of -0.35 to -0.58 Hz/s, or -1.08 Hz/s at offsets of 860 Hz or more. The candidate's drift is about -1.06 Hz/s in the ON scan (scans[0].track.drift), so the D1 drift tolerance is 0.05 + 0.25*1.0 = 0.30 Hz/s. The -1.081 Hz/s OFF entries pass that drift test but sit at -2864, -861 and -1864 Hz from the prediction, far outside the 300 Hz limit. D2: clock_probes.done is false. D3: the drift-compatible window is about -0.75 to -1.25 Hz/s. Every lookalikes_1khz.strongest_other drift lies between -0.20 and -0.54 Hz/s, so no entry qualifies. The overall count of 119 targets with similar drift is context only. D4: scans[0].track_time_profile.largest_single_sample_share is 0.14, and track_without_strongest_sample.snr (65.18) is below control_max_snr (77.29). Its full_snr (71.68) is also below full_control_max_snr (81.03), so the D4 trigger condition (full_snr above control max) is not met. The track keeps 0.91 of its SNR, so it is not a burst. The candidate does not beat its controls in any scan: scans[0] margin -9.3, with the other two ON scans at snr 6.2 and 1.8 against control maxima of 97.7 and 86.4. The case therefore rests on the seed's single ON hit and sits in a saturated comb; the first verdict's claim that it 'does not exceed its controls in any scan' is accurate. Context is highly suspicious: GLONASS L1 allocation, 176 other catalogue hits per scan in the 50 kHz neighbourhood, and same_drift_twins with 26 of 60 also in OFF. The seed drift sign also differs from the catalogue. Even so, none of this is direct evidence, so the case stays open at low priority."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1559.0,
+      "hi": 1610.0,
+      "kind": "sat_down",
+      "service": "Radionavigation satellite"
+     }
+    ],
+    "share_of_full_snr": 0.91,
+    "satellite": {
+     "name": "OPS 9431 (DSCS 2-1)",
+     "separation_deg": 2.125,
+     "seconds_from_peak": -3.0,
+     "in_window": true,
+     "share_this_close": 0.37
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_250/holding/spliced_blc0001020304050607_guppi_57601_34089_Hip114971_0045.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1599.730611,
+     "catalogue_drift": 0.755753,
+     "ra_deg": 349.291405,
+     "dec_deg": 3.28229,
+     "header_dec_deg": 3.2822,
+     "hit_snr": 70.47
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
    "satellites": "closest payload OPS 9431 (DSCS 2-1) at 2.125 deg, -3 s from the peak; a pass this close in 37% of other times that night"
@@ -5328,6 +5776,47 @@
      "text": "I applied D1-D4 number by number. D1: off_scans_stacked.margin_over_control_max is -74.3; the OFF scans have margins -20.8, -41.3 and -33.7 (all under 1.5) and none has track_exceeds_all_controls true. The OFF strongest_in_cutout entries near the prediction have drifts (-0.54, -0.95, -0.94) that do not match -1.22 within 0.05 plus a quarter of 1.22 (about 0.35). The one OFF entry at drift -1.2316 (scans[1], offset +3187.8 Hz) is far outside 300 Hz, so D1 fails. D2: clock_probes was not done. D3: the lookalikes_1khz.strongest_other drifts (-0.1 to -0.48) are outside 0.05 + 0.305 = about 0.355 of -1.2218 for all but a few. Entries near -0.335 to -0.36 are borderline, but none reaches the -0.87 needed, so D3 fails. D4: the thresholds are not met, as above. Under the rules, the verdict is therefore not one of the closing verdicts. The first verdict applied the tests correctly. One point of disagreement: the first reading says the case stays open at low priority, but the case does not meet the 'unresolved' prerequisite. 'Unresolved' requires that the track exceeds its controls in at least one ON scan, and scans[0], scans[2] and scans[4] all have track_exceeds_all_controls false (margins -19.4, -58.8, -60.4; 5 of 46, 20 of 33 and 15 of 16 controls at or above the track). The seed is not a detection above its noise floor, and the waterfall shows the same five periodic stripes at about 0.9 kHz spacing in every ON and OFF panel with no distinct feature at the predicted track. Because the controls match or beat the track, the measurement cannot support 'a real narrowband signal exceeding its controls'. The brief has no verdict for this, but the nearest are 'not_recovered' (seed.recovered is true, so that is not a fit) or 'unresolved' by default. I pick not_a_tone knowing D4 does not strictly qualify, so this is a low-confidence deviation from the rules. The strict-rule answer is 'unresolved' at low priority, which agrees with the first reader."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1559.0,
+      "hi": 1610.0,
+      "kind": "sat_down",
+      "service": "Radionavigation satellite"
+     }
+    ],
+    "share_of_full_snr": 0.97,
+    "satellite": {
+     "name": "TEMPSAT 2",
+     "separation_deg": 0.02,
+     "seconds_from_peak": 1.0,
+     "in_window": true,
+     "share_this_close": 0.0
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_215/holding/spliced_blc0001020304050607_guppi_57544_49383_HIP114886_0027.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1599.534767,
+     "catalogue_drift": 0.936039,
+     "ra_deg": 349.075657,
+     "dec_deg": 30.670206,
+     "header_dec_deg": 30.6706,
+     "hit_snr": 34.7
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
    "satellites": "closest payload TEMPSAT 2 at 0.02 deg, +1 s from the peak; a pass this close in 0% of other times that night"
@@ -6287,6 +6776,46 @@
      "text": "The first verdict's checks on the margin-based D1 clauses are right. off_scans_stacked.margin_over_control_max is -63.6, the OFF track margins are -74.9, -55.6 and -7.1, and no OFF scan has track_exceeds_all_controls true. But it misread the third D1 clause. It claimed the closest OFF entries are 'at -302 and -298 Hz' and 'more than 300 Hz in two cases'. In fact scans[5] lists -298.2 Hz (inside the window) and also an entry at +0.8 Hz with drift 0.0. scans[1] lists an entry at +294.6 Hz with drift 0.0. The OFF1 and OFF3 entries are both within 300 Hz with drifts well inside 0.0524 Hz/s. The only OFF2 candidate, -302.1 Hz, is just outside the window and does not count. Because two OFF scans each hold a qualifying entry, the exception to the crowded-band rule applies, so this is direct evidence and not context. The evidence is weak in strength: the OFF3 entry is the track itself at snr 23.1, below its control maximum of 30.2, and the OFF1 entry at +294.6 Hz is a different persistent line that also appears in ON scans[0] and [4]. I therefore report it as probable and not identified interference. D3 is not met: the lookalikes_1khz.strongest_other entries sit near 1547.08545-1547.08552 MHz, about 650-700 Hz from the candidate's 1547.08481 MHz, so they are outside the 300 Hz window. D2 cannot be tested because clock_probes was not done. D4 is not met: largest_single_sample_share is 0.17 and share_of_full_snr is 0.87 with snr 167.8 still above control_max_snr 118.76. Context is strongly suspicious: the band is a mobile satellite downlink (allocation), lookalikes_10khz shows 1431 other targets with similar drift, and neighbourhood.other_hits_in_cadence is 135. same_drift_twins shows 10 of 59 twins also in the OFF scan, and the measured drift has the wrong sign against both the catalogue and the expected barycentric drift of -0.113 Hz/s."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1525.0,
+      "hi": 1559.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 0.87,
+    "satellite": {
+     "name": "RADUGA 11",
+     "separation_deg": 0.447,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.08
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_85/holding/spliced_blc1011121314151617_guppi_57927_75257_HIP43790_0042.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1547.08482,
+     "catalogue_drift": 0.019133,
+     "ra_deg": 133.781757,
+     "dec_deg": 1.546504,
+     "header_dec_deg": 1.5417
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
    "satellites": "closest payload RADUGA 11 at 0.447 deg, -39 s from the peak; a pass this close in 8% of other times that night"
@@ -6458,6 +6987,47 @@
      "text": "I checked D1-D4 number by number and none qualifies. D1: off_scans_stacked.margin_over_control_max is -80.4, below the 1.0 threshold. The OFF scans' track_vs_controls margins are -157.2, -102.6 and -78.1, none reaching 1.5, and track_exceeds_all_controls is false in all three, so the 'two or more OFF scans' route fails. The near-prediction route also fails. scans[1].strongest_in_cutout holds an entry at -0.6 Hz with drift 0.0287. That drift differs from the seed's 0.0191 by 0.0096 Hz/s, within the 0.05 + 0.25*0.0191 = 0.0548 allowance. But the same list has entries at -785.7, 301.2, 2139.6 and -1948.0 Hz with drift 0.0191, and these are strictly closer in drift. The criterion says one near the prediction is context only when same-drift entries sit farther away, unless two or more OFF scans each hold one. scans[3] and scans[5] do not list an entry near the prediction in strongest_in_cutout. Their near-prediction tracks (snr 97.1 and 60.6) sit well below their control maxima (199.7 and 138.7), and followed_line.off_scans_reached is a chance-level result (chance 0.31). D2: clock_probes was not done, so there is no count. D3: every lookalikes_1khz.strongest_other entry is at 2181.17305-2181.17369 MHz, which is 0.4-0.7 kHz from 2181.173254, so none is within 300 Hz, and the drifts are about 0 rather than within 0.0548 of 0.0191. D4: the seed scan's largest_single_sample_share is 0.09 (below 0.5) and track_without_strongest_sample keeps share_of_full_snr 0.99, so the line is steady, not a burst. The seed is recovered and beats all 46 controls in ON scan 0 (margin +19.6). Without D1-D4 the correct verdict is unresolved, however RFI-like the context is. That context (a 2110-2200 MHz terrestrial downlink allocation, 59 of 60 same_drift_twins also in the OFF scan, 190 other hits in the neighbourhood, a very crowded band) belongs in context_suspicion, not in a closure."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2110.0,
+      "hi": 2200.0,
+      "kind": "terrestrial",
+      "service": "Mobile broadband downlink (AWS)"
+     }
+    ],
+    "share_of_full_snr": 0.99,
+    "satellite": {
+     "name": "TURKSAT 1B",
+     "separation_deg": 0.687,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.14
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_16/holding/spliced_blc0001020304050607_guppi_57812_42417_HIP75718_0050.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2181.173254,
+     "catalogue_drift": -0.019133,
+     "ra_deg": 232.040076,
+     "dec_deg": -9.347989,
+     "header_dec_deg": -9.3284,
+     "hit_snr": 274.45
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
    "satellites": "closest payload TURKSAT 1B at 0.687 deg, -39 s from the peak; a pass this close in 14% of other times that night"
@@ -7419,6 +7989,47 @@
      "text": "The candidate is recovered and clears its controls in all three ON scans (margins +276.5, +143.1 and +20.4 in scans[0], [2] and [4]). Every numeric D1 route fails. off_scans_stacked.margin_over_control_max is -182.1, which is below 1.0. The OFF track margins are -90.2, -134.1 and -358.6, all below 1.5. No OFF scan has track_exceeds_all_controls true. The line-near-prediction branch decides it. OFF pointing 2 and OFF pointing 3 each hold a strongest_in_cutout entry near the prediction with a matching drift (scans[3] at +15.3 Hz and -183.0 Hz, scans[5] at -165.8 Hz). Entries of that drift also sit farther away, at about -2180, -1180, +820 and +2820 Hz, so the band is crowded. The exception, two or more OFF scans each holding a near-prediction entry, still applies, so D1 is met. The 1 kHz spacing and common drift of these lines across ON and OFF scans (and across the 'same_drift_twins' list) point to a local comb-like emitter, but clock_probes was not run, so D2 is unavailable and the mechanism is not established. That makes the verdict rfi_probable, not rfi_identified. D3 is not met: no strongest_other entry in lookalikes_1khz lies within 300 Hz of 1380.501299 MHz (the nearest are HIP99031 at -486 Hz, HIP14632 at +501 Hz and HIP4436 at +545 Hz). D4 is not met: largest_single_sample_share is 0.25, and track_without_strongest_sample keeps 0.79 of its SNR with snr 339.2 above control_max_snr 157.1. Context is strongly suspicious: the allocation is military radar, the measured drift of -0.56 Hz/s is far from the expected -0.089 Hz/s, and 26 of 60 same-drift twins also appear in the OFF scan."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1350.0,
+      "hi": 1390.0,
+      "kind": "radar",
+      "service": "Fixed/mobile/radiolocation"
+     }
+    ],
+    "share_of_full_snr": 0.79,
+    "satellite": {
+     "name": "KIKU-5 (ETS-V)",
+     "separation_deg": 0.589,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.255
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_74/holding/spliced_blc0001020304050607_guppi_57903_58427_HIP21402_0033.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1380.501302,
+     "catalogue_drift": 0.573989,
+     "ra_deg": 68.913609,
+     "dec_deg": 10.160753,
+     "header_dec_deg": 10.1606,
+     "hit_snr": 137.93
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
    "satellites": "closest payload KIKU-5 (ETS-V) at 0.589 deg, +39 s from the peak; a pass this close in 26% of other times that night"
@@ -7906,6 +8517,47 @@
      "text": "D3 requires two or more different targets within 300 Hz of 1538.687512 MHz and within 0.05 + 0.25*0.0099 = 0.0525 Hz/s of the candidate's drift of -0.0099. In lookalikes_1khz.strongest_other, HIP92283 (freq offset 47 Hz, drift 0.0383) and HIP114570 (offset 8 Hz, drift 0.0099) both pass, so the same frequency and drift appear toward two other stars. HIP91233 (drift 0.0574, difference 0.0673) and HIP75718 (drift -2.55) fail on drift, and the rest are more than 300 Hz away. D1 is not met: off_scans_stacked.margin_over_control_max is -63.0, only scans[5] has track_exceeds_all_controls true with margin 0.2, and the entry at -277 Hz in scans[1].strongest_in_cutout has drift -0.128, outside tolerance. D4 is not met: largest_single_sample_share is 0.26 and track_without_strongest_sample keeps snr 122.7 against a control max of 7.9 (share 0.82). D2 cannot be tested because clock_probes was not run. The context agrees with D3: allocation is a mobile satellite downlink band, lookalikes_1khz reports 143 other targets, and same_drift_twins shows 60 of 60 lines also present in OFF. The mechanism is not established, so the verdict is rfi_probable."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1525.0,
+      "hi": 1559.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 0.82,
+    "satellite": {
+     "name": "MERIDIAN 7",
+     "separation_deg": 4.358,
+     "seconds_from_peak": 39.0,
+     "in_window": true,
+     "share_this_close": 0.855
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "match_not_counted",
+     "scans_counted": 5,
+     "scans_matched": 1
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_210/holding/spliced_blc0001020304050607_guppi_57540_46780_HIP112915_0009.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1538.687512,
+     "catalogue_drift": 0.009853,
+     "ra_deg": 343.0023,
+     "dec_deg": 57.716913,
+     "header_dec_deg": 57.7158,
+     "hit_snr": 63.94
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "a line at the same frequency toward another star in 1 of 5 scans, not counted: chance of unrelated lines 0.1041",
    "satellites": "closest payload MERIDIAN 7 at 4.358 deg, +39 s from the peak; a pass this close in 86% of other times that night"
@@ -8234,6 +8886,46 @@
      "text": "I checked each D1-D4 item against the brief and none qualifies. D1 margins: off_scans_stacked.margin_over_control_max is -49.9, which is not above 1.0. OFF scans[1], [3] and [5] have track_vs_controls.margin_over_control_max of -83.0, -73.2 and -139.2, all far below 1.5. track_exceeds_all_controls is false in all three OFF scans, so the 'two or more OFF scans' clause fails too. D1 blind-detection clause: no OFF strongest_in_cutout list holds an entry within 300 Hz of the prediction. The nearest entries are at +2176 Hz, -2671 Hz, +497 Hz and -40 Hz on the track in scans[5], and the 497 Hz line fails the 300 Hz limit. Lines of the same drift sit farther away in every OFF list, so the band is crowded and the clause cannot apply. D2: clock_probes.done is false, so it cannot be tested. D3: lookalikes_1khz.strongest_other has only one target, HIP28696 (1548.663173 MHz, drift -0.0096), near enough in frequency and drift. HIP69357 is 600 Hz away at drift +0.0099, and the zero-drift entries are 240-800 Hz away, so one target is context only. D4: largest_single_sample_share is 0.09-0.12 in the ON scans, and share_of_full_snr is 0.95 with track_without_strongest_sample snr 276.9 against a control max of 211.3. So the line is steady and exceeds its controls in all three ON scans (margins 69.6, 81.1 and 2.1), and the last margin is thin. The first verdict admits it rests 'on a weak reading of D1' and states that the OFF scans do not exceed their controls. That is a miscount: OFF tracks of SNR 165-205 below control maxima of 264-305 are consistent with the crowded noise floor and do not show the candidate itself in OFF. Closing on this basis is exactly the context-only closure the process forbids. The context is strongly suspicious: the band is an Inmarsat-type mobile satellite downlink band (allocation), geo_belt_separation_deg is 0.1, the drift of -0.0096 Hz/s is nowhere near the expected -0.1078 (context only), and there are 2,866 lookalike hits. Because of that, I would keep the case open but at low priority."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1525.0,
+      "hi": 1559.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 0.95,
+    "satellite": {
+     "name": "TELSTAR 12 (ORION 2)",
+     "separation_deg": 0.003,
+     "seconds_from_peak": -1.0,
+     "in_window": true,
+     "share_this_close": 0.0
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_24/holding/spliced_blc0001020304050607_guppi_57645_51896_Hip31167_0023.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1548.663178,
+     "catalogue_drift": 0.009566,
+     "ra_deg": 98.096372,
+     "dec_deg": -5.868819,
+     "header_dec_deg": -5.869
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
    "satellites": "closest payload TELSTAR 12 (ORION 2) at 0.003 deg, -1 s from the peak; a pass this close in 0% of other times that night"
@@ -8810,6 +9502,46 @@
      "text": "The seed is recovered (seed.snr 139.2), and all three ON scans exceed their controls (scans[0], [2], [4] track_exceeds_all_controls true). On its own that would leave the case open. D3 is clearly met by lookalikes_1khz.strongest_other, which lists eight targets within 300 Hz at drift about 0, so the verdict survives. D4 does not apply: seed-scan largest_single_sample_share is 0.11 and track_without_strongest_sample.share_of_full_snr is 0.91. D2 cannot be tested because clock_probes.done is false. I do not accept the first verdict's D1 claim. All OFF track margins are negative (scans[1] -72.9, scans[3] -71.3, scans[5] -49.3), no OFF scan has track_exceeds_all_controls true, and off_scans_stacked.margin_over_control_max is -105.8. The only route left is the strongest_in_cutout clause, and that fails because the band is crowded. The OFF scans list other drift-0 entries well away from the prediction (scans[1] at +950 and -3051 Hz, scans[3] at -3051 and +950 Hz, scans[5] at -3051 and +950 Hz). Under the rule, a near-prediction entry then counts only if two or more OFF scans each hold one. Only scans[5] does (offsets 0.3 and -50.8 Hz). scans[1] and [3] have nothing in strongest_in_cutout within 300 Hz, and the followed_line OFF points at -50 Hz are not in those lists. The OFF detections are therefore context. The allocation (radionavigation-satellite downlink, 1164-1215 MHz) and the 3000 Hz and 2000 Hz comb-like lines in the ON scans raise suspicion but do not establish a mechanism. So rfi_probable is correct, based on D3 alone."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1164.0,
+      "hi": 1215.0,
+      "kind": "sat_down",
+      "service": "Radionavigation satellite"
+     }
+    ],
+    "share_of_full_snr": 0.91,
+    "satellite": {
+     "name": "ICO G1",
+     "separation_deg": 2.324,
+     "seconds_from_peak": 39.0,
+     "in_window": true,
+     "share_this_close": 0.75
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 3,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_215/holding/spliced_blc0001020304050607_guppi_57544_57391_HIP12530_0049.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1181.178559,
+     "catalogue_drift": 0.009853,
+     "ra_deg": 40.308322,
+     "dec_deg": -0.695662,
+     "header_dec_deg": -0.6963
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
    "satellites": "closest payload ICO G1 at 2.324 deg, +39 s from the peak; a pass this close in 75% of other times that night"
@@ -9057,6 +9789,38 @@
      "text": "D3 is met: three different targets (HIP82020, HIP77409, HIP45593) in lookalikes_1khz.strongest_other each lie within 300 Hz of the seed frequency 1923.302453 MHz, with drift differences of 0.0095, 0.0192 and 0.0383 Hz/s, all under the 0.0596 tolerance. D1 does not apply: off_scans_stacked.margin_over_control_max is -3.0, the OFF-scan track_vs_controls margins are -4.2, -4.3 and -1.3, and no OFF scan has track_exceeds_all_controls true. The near-prediction OFF entries in strongest_in_cutout sit among many same-drift lines farther away, so they are context only. D2 cannot be tested because clock_probes.done is false. D4 does not apply: largest_single_sample_share is 0.11 and track_without_strongest_sample.share_of_full_snr is 0.97. Context supports a local emitter: same_drift_twins.n_twins_also_in_off is 60, lookalikes_1khz reports 722 hits toward other targets, and the waterfall shows a dense comb of lines in every panel. The mechanism is not established, so rfi_probable rather than rfi_identified."
     }
    ],
+   "detail": {
+    "share_of_full_snr": 0.97,
+    "satellite": {
+     "name": "SATCOM C1",
+     "separation_deg": 2.955,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.845
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_16/holding/spliced_blc0001020304050607_guppi_57812_30186_HIP66249_0016.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1923.302411,
+     "catalogue_drift": -0.066965,
+     "ra_deg": 203.673297,
+     "dec_deg": -0.595816,
+     "header_dec_deg": -0.5956
+    }
+   },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
    "satellites": "closest payload SATCOM C1 at 2.955 deg, +39 s from the peak; a pass this close in 84% of other times that night"
@@ -9390,6 +10154,47 @@
      "text": "D3 is met: lookalikes_1khz.strongest_other lists HIP24689 (+55 Hz), HIP6069 (-238 Hz) and HIP59406 (-260 Hz), three different targets inside 300 Hz with drifts within 0.0524 Hz/s of -0.0096, and lookalikes_1khz.other_targets_similar_drift is 585. D4 does not apply: largest_single_sample_share is 0.25 (under 0.5) and share_of_full_snr is 0.82 (above 0.70), with snr still above control_max_snr. The margin-based D1 criteria fail (off_scans_stacked.margin_over_control_max -5013.5; no OFF scan has margin of 1.5 or more; no two OFF scans have track_exceeds_all_controls true). The D1 proximity clause also fails, because no OFF-scan entry lies within 300 Hz of the prediction. D2 cannot be tested because clock_probes.done is false. The allocation (2110-2200 MHz mobile downlink) and the waterfall comb, equally strong in OFF pointings 1 and 2, are context that supports the verdict and are not what closes it. The strongest D3 rows are nearly 10 times the candidate's SNR, which fits a persistent local emitter."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2110.0,
+      "hi": 2200.0,
+      "kind": "terrestrial",
+      "service": "Mobile broadband downlink (AWS)"
+     }
+    ],
+    "share_of_full_snr": 0.82,
+    "satellite": {
+     "name": "OPS 9316 (IDSCS 6)",
+     "separation_deg": 2.367,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.855
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_54/holding/spliced_blc0001020304050607_guppi_57869_76210_HIP26624_0002.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2188.392505,
+     "catalogue_drift": 0.009566,
+     "ra_deg": 84.879794,
+     "dec_deg": -3.564704,
+     "header_dec_deg": -3.5644,
+     "hit_snr": 3595.76
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
    "satellites": "closest payload OPS 9316 (IDSCS 6) at 2.367 deg, +39 s from the peak; a pass this close in 86% of other times that night"
@@ -10349,6 +11154,47 @@
      "text": "I applied D3 to lookalikes_1khz.strongest_other myself. HIP53483 sits 246 Hz from the candidate frequency with a drift difference of 0.038 Hz/s, and HIP99655 sits 42 Hz away with a drift difference of 0.105 Hz/s. The D3 limit is 300 Hz and 0.05 + 0.335/4 = 0.134 Hz/s, so both qualify and they are two different targets. That meets D3 and closes the case as rfi_probable. D4 does not apply: seed track_time_profile.largest_single_sample_share is 0.17 (below 0.5) and track_without_strongest_sample.share_of_full_snr is 0.86. D1 is not met: off_scans_stacked.margin_over_control_max is -35.8, no OFF scan has a track margin of 1.5 or more, and OFF 3's near entry is in a crowded band, so it is context only. D2 cannot be checked because clock_probes was not done. Context pushes strongly toward interference: allocation is military radar, there are 852 lookalikes within 1 kHz toward 652 other targets, and 60 same-drift twins appear across hundreds of kHz."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1350.0,
+      "hi": 1390.0,
+      "kind": "radar",
+      "service": "Fixed/mobile/radiolocation"
+     }
+    ],
+    "share_of_full_snr": 0.86,
+    "satellite": {
+     "name": "COSMOS 1295",
+     "separation_deg": 1.641,
+     "seconds_from_peak": 21.0,
+     "in_window": true,
+     "share_this_close": 0.515
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_181/holding/spliced_blc0001020304050607_guppi_57516_50384_HIP116106_0003.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1380.749708,
+     "catalogue_drift": 0.32515,
+     "ra_deg": 352.881262,
+     "dec_deg": -4.087403,
+     "header_dec_deg": -4.0883,
+     "hit_snr": 2564.69
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
    "satellites": "closest payload COSMOS 1295 at 1.641 deg, +21 s from the peak; a pass this close in 52% of other times that night"
@@ -10761,6 +11607,47 @@
      "text": "The first verdict reaches rfi_probable, but its D3 evidence is wrong. It cites HIP116819, HIP103441, HIP71827 and HIP114622, and none of those qualify. HIP116819 is 184 Hz away but its drift of -0.1244 differs from -0.3731 by 0.249 Hz/s, outside the 0.143 allowance. The other three are 369-870 Hz away, outside 300 Hz. The first verdict also says strict D3 gives zero or one target, which contradicts the verdict it then gives. Going through lookalikes_1khz.strongest_other entry by entry, two entries do pass. HIP81052 is at 1380.759527 MHz (+160 Hz) with drift -0.2463, and HIP82003 is at 1380.759431 MHz (+64 Hz) with drift -0.2463. Both drift offsets are 0.127 Hz/s, under 0.143, so D3 is satisfied by two distinct targets. (HIP54677 at -307 Hz just misses the 300 Hz limit and does not count.) The two qualifying hits share an mjd of about 57533.27, so they could be one local emitter seen on one day; D3 as written only asks for two targets. D1 is not met: scans[1], [3] and [5] have margins of -0.6, -384.5 and -0.9, off_scans_stacked.margin_over_control_max is -165.9, and no OFF strongest_in_cutout entry is within 300 Hz of the prediction at a compatible drift. D4 is not met: the seed-scan largest_single_sample_share is 0.17 and share_of_full_snr is 0.95. D2 cannot be tested because clock_probes was not done. Context is strongly suspicious. The band is 1350-1390 MHz military radar, there are 60 strong same-drift twins in ON with none in OFF 1, and a regular comb with about 1 kHz spacing in the plot appears only in ON scans (plus weakly in OFF 2). Seed.drift_sign_differs_from_catalogue is true, and 853 lookalike hits toward 639 other targets sit within 1 kHz. None of that is direct evidence. Mechanism remains unestablished."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1350.0,
+      "hi": 1390.0,
+      "kind": "radar",
+      "service": "Fixed/mobile/radiolocation"
+     }
+    ],
+    "share_of_full_snr": 0.95,
+    "satellite": {
+     "name": "AMC-18",
+     "separation_deg": 1.456,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.62
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_233/holding/spliced_blc0001020304050607_guppi_57574_37371_HIP109388_0045.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1380.75937,
+     "catalogue_drift": 0.38266,
+     "ra_deg": 332.418101,
+     "dec_deg": -4.640736,
+     "header_dec_deg": -4.6408,
+     "hit_snr": 1281.5
+    }
+   },
    "repeat": "absent in 1 other observation",
    "session": "absent toward other stars in 5 scans within 30 minutes",
    "satellites": "closest payload AMC-18 at 1.456 deg, +39 s from the peak; a pass this close in 62% of other times that night"
@@ -11563,6 +12450,38 @@
      "text": "The first verdict gets the D1-D4 tests right and reaches the wrong label. The label should still be 'unresolved', not 'not_a_tone'; my verdict field above is therefore an error that I correct here: the final verdict is `unresolved` (see below). Checking each test: D1 does not qualify. off_scans_stacked.margin_over_control_max is -0.7 (not above 1.0). The only OFF scan whose track exceeds all controls is scans[5], with track_vs_controls.margin_over_control_max of 0.0 (under the 1.5 threshold), and scans[1] (-0.5) and scans[3] (-1.2) do not exceed theirs, so fewer than two OFF scans qualify. scans[5].strongest_in_cutout entries all have drift -0.2009 at 2.4-3.4 kHz offset, so none matches the candidate's drift. D2 cannot be assessed because clock_probes.done is false. D3 does not qualify: no two different targets in lookalikes_1khz.strongest_other sit within 300 Hz of 1923.215543 MHz with drift within about 0.05 Hz/s plus a quarter of 0.0287. HIP110526 (1923.21554 MHz, drift 0.0096) is one target, and HIP109820 at 1923.214965 is 578 Hz away. D4 does not qualify: scans[4].track_time_profile.largest_single_sample_share is 0.15 (under 0.5) and track_without_strongest_sample.share_of_full_snr is 0.80 (above 0.70). The first verdict's closing logic is sound. Where it errs is the premise for 'unresolved': that verdict requires the candidate to exceed its controls in at least one ON scan, but scans[0], scans[2] and scans[4] all have track_exceeds_all_controls false (margins -0.4, -1.5, -1.9) and scans[4].track_vs_controls.margin_over_control_max is -1.9. With no ON scan above controls and no D1-D4 item, the definition of 'unresolved' is not strictly met, but no other verdict applies either (not_a_tone needs D4, not_recovered needs seed.recovered false, and seed.recovered is true), so 'unresolved' at the lowest priority is the only defensible default. The first verdict's context reading is also slightly low: the band is very crowded (lookalikes_1khz.hits_other_targets 824, same_drift_twins n_twins_also_in_off 18, neighbourhood other_hits_in_cadence 24) and the plot shows the same comb in ON and OFF panels."
     }
    ],
+   "detail": {
+    "share_of_full_snr": 0.8,
+    "satellite": {
+     "name": "COSMOS 382",
+     "separation_deg": 3.565,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.71
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_75/holding/spliced_blc0001020304050607_guppi_57715_74672_HIP81833_0037.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1923.215451,
+     "catalogue_drift": 0.038266,
+     "ra_deg": 250.724021,
+     "dec_deg": 38.922255,
+     "header_dec_deg": 38.9217
+    }
+   },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 4 scans within 30 minutes",
    "satellites": "closest payload COSMOS 382 at 3.565 deg, -39 s from the peak; a pass this close in 71% of other times that night"
@@ -12926,6 +13845,47 @@
      "text": "The first verdict reaches rfi_probable but its D1 and D3 reasoning is partly wrong. First, D1 by margin does not fire: off_scans_stacked.margin_over_control_max is -128.0, and the three OFF track margins (-269.8, -223.4, -468.2) are all negative, so no margin criterion is met. Second, the first verdict's use of scans[3].track and scans[5].track as D1 evidence is not a D1 criterion at all, because D1 does not count OFF tracks that fall below their controls. Third, the entry-near-prediction route in scans[1] is undermined because farther entries of the same drift exist in the OFF scans (scans[1].strongest_in_cutout lists drift -0.0191 at 2498.3, -1502.7 and 997.9 Hz; the comb of lines at about 500 Hz spacing is visible in the plot), so the band is crowded and one near entry is context only. Fourth, the first verdict dismissed D3 by saying only one entry qualified, which misreads lookalikes_1khz.strongest_other: HIP19205 (-22 Hz, drift -0.0096), HIP40080 (-134 Hz, -0.0096), HIP63373, HIP63428 and HIP64457 (about -230 Hz, drift +0.0096 or 0.0) are all within 300 Hz and within 0.0524 Hz/s of the candidate drift of -0.0096. That is at least two, in fact five, distinct targets, so D3 is met. The same frequency recurring toward several unrelated stars marks a local emitter. D4 does not apply (largest_single_sample_share 0.09, share_of_full_snr 0.97), and D2 cannot be tested because clock_probes.done is false. The verdict is rfi_probable on D3, with the mechanism not established; context (spacecraft downlink band, 59 same-drift twins all also in OFF, a regular 500 Hz comb across ON and OFF panels) supports this."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.97,
+    "satellite": {
+     "name": "ARSAT 2",
+     "separation_deg": 1.041,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.795
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_93/holding/spliced_blc0001020304050607_guppi_57740_23533_HIP33955_0039.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2200.923449,
+     "catalogue_drift": 0.009566,
+     "ra_deg": 105.678823,
+     "dec_deg": -6.799226,
+     "header_dec_deg": -6.8007,
+     "hit_snr": 425.58
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
    "satellites": "closest payload ARSAT 2 at 1.041 deg, +39 s from the peak; a pass this close in 80% of other times that night"
@@ -13419,6 +14379,47 @@
      "text": "D4 reads the seed scan only, and there scans[0].track_time_profile.largest_single_sample_share is 0.50, which meets the 'is 0.5 or more' threshold exactly. The first verdict leaned mainly on scans[2], which is not the seed scan (seed_pos is 0), and it called the seed scan 'at the threshold' without saying it qualifies. It does qualify. The first verdict also mixed in the share_of_full_snr 0.55 figure. That item is context only, because snr 2351.06 is above control_max_snr 898.07. It is not the basis for the closure. The waterfall supports a burst: in each ON panel one time row (about 150 s, 265 s, 50 s) is bright across the whole cutout and no tilted narrow line is visible. D1 is not met (off_scans_stacked.margin_over_control_max -183.3; OFF track margins -27.3, -1.4, -179.8, and none above 1.5). D2 is not available (clock_probes not done). D3 is not met: the lookalike list has many targets near this frequency with similar drift, but the brief gives no scan-by-scan check of 300 Hz and the drift tolerance (0.05 + 0.25*0.3054 = about 0.126 Hz/s) beyond a few entries, so I treat it as context. The call rests on D4 in the seed scan, which is a borderline value (0.50 exactly, and 0.53 in the corroborating scan), so confidence is moderate. Context (military radar band, 59 ON-only same-drift twins, drift-sign disagreement with the catalogue) raises suspicion but is not what closes the case."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1350.0,
+      "hi": 1390.0,
+      "kind": "radar",
+      "service": "Fixed/mobile/radiolocation"
+     }
+    ],
+    "share_of_full_snr": 0.55,
+    "satellite": {
+     "name": "INTEGRAL",
+     "separation_deg": 2.25,
+     "seconds_from_peak": 39.0,
+     "in_window": true,
+     "share_this_close": 0.36
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_191/holding/spliced_blc0001020304050607_guppi_57523_22406_HIP74981_0003.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1381.069292,
+     "catalogue_drift": 0.216767,
+     "ra_deg": 229.838138,
+     "dec_deg": 29.206174,
+     "header_dec_deg": 29.2078,
+     "hit_snr": 1200.71
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
    "satellites": "closest payload INTEGRAL at 2.25 deg, +39 s from the peak; a pass this close in 36% of other times that night"
@@ -13825,6 +14826,46 @@
      "text": "The first verdict's D3 claim fails the drift condition. D3 requires entries from at least two targets within 300 Hz of 1180.076561 MHz AND with drift within 0.05 + 0.25*0.3157 = 0.129 Hz/s of the candidate's drift, which is -0.3157 Hz/s. That means drifts between about -0.445 and -0.237 Hz/s. Every entry in lookalikes_1khz.strongest_other has drift 0.0 or 0.0099 Hz/s, which is 0.31-0.33 Hz/s away from the candidate. The first verdict compared the lookalike drift to zero, or to the allowed band around zero, instead of to the candidate's drift. None of the listed entries qualifies, so D3 is not met. D1: off_scans_stacked.margin_over_control_max = -11.5, and the OFF scans have margins of -15.3, -15.1 and -0.5, none at 1.5 or above. No OFF scan has track_exceeds_all_controls true. The near-prediction entries in OFF strongest_in_cutout are context only, since the same-drift lines farther away (e.g. scans[1] at +2043.9 Hz with higher SNR) show the band is crowded. D2 is not available: clock_probes was not done. D4: scans[4].track_time_profile.largest_single_sample_share = 0.10, and track_without_strongest_sample shows share_of_full_snr = 0.96 with snr 25.17 against control_max 25.28. Full SNR (26.2) exceeds the full control max (25.66), but the share is far above 0.70, so D4 is not met. The candidate exceeds its controls in only one ON scan, by 0.5 (scans[4]), and does not in scans[0] or scans[2]. It is therefore a weak, marginal hit that stays open by default. Context is very suspicious: the allocation is the GNSS band 1164-1215 MHz, 55 of 60 same_drift_twins are also in OFF, and the drift sign differs from the catalogue. These raise context_suspicion but cannot close the case. Priority is low because the signal is weak, appears in only one ON scan above its controls, and the context is busy."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1164.0,
+      "hi": 1215.0,
+      "kind": "sat_down",
+      "service": "Radionavigation satellite"
+     }
+    ],
+    "share_of_full_snr": 0.96,
+    "satellite": {
+     "name": "COSMOS 2012",
+     "separation_deg": 0.66,
+     "seconds_from_peak": 3.0,
+     "in_window": true,
+     "share_this_close": 0.045
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 3,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_105/holding/spliced_blc0001020304050607_guppi_57753_00542_HIP9153_0043.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1180.077097,
+     "catalogue_drift": 0.373093,
+     "ra_deg": 29.482153,
+     "dec_deg": 23.596063,
+     "header_dec_deg": 23.5958
+    }
+   },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 3 scans within 30 minutes",
    "satellites": "closest payload COSMOS 2012 at 0.66 deg, +3 s from the peak; a pass this close in 4% of other times that night"
@@ -13919,6 +14960,46 @@
      "text": "I checked each D1 route against the numbers. The margin routes all fail: off_scans_stacked.margin_over_control_max is -78.9 (needs >1.0), the largest OFF-scan track margin is -15.2 (needs >=1.5), and zero OFF scans have track_exceeds_all_controls true (needs 2). The strongest_in_cutout route is the only one that can qualify. scans[5].strongest_in_cutout holds an entry at -1.1 Hz from the prediction with drift 0.0296, which equals the seed drift, so it passes the 300 Hz and drift tests. The condition 'no OFF scan lists another entry of that drift farther away' is violated: scans[5] also lists 1681.490641 MHz at -2071.0 Hz with drift 0.0296 (snr 243.9), and scans[4] (ON) lists -2069.5 Hz with the same drift, so the band is crowded with drift-0.0296 lines. Under the rule, a near-prediction entry in a crowded band counts only as context unless two or more OFF scans each hold one. scans[1] has an entry at +40.6 Hz but its drift is -0.0099, and scans[3] has +9.1 Hz with drift 0.0, so neither matches the seed drift of 0.0296. Hence only one OFF scan qualifies, and D1 is not met by the stated rule. D2 is unavailable (clock_probes not done). D3 needs two different targets within 300 Hz and drift within 0.057 of 0.0296: HIP115142 (drift 0.0, 1681.492722), HIP105932 and HIP105301 (drift -0.0096) differ from 0.0296 by 0.0296, 0.0392 and 0.0392, all under 0.057, and all are within 300 Hz of 1681.492702 MHz, so D3 IS met by three distinct targets. D4 is not met (largest_single_sample_share 0.09, share_of_full_snr 0.95). The case therefore closes as rfi_probable on D3, not D1. The context is strongly suspicious: allocation is a meteorological satellite downlink, same_drift_twins shows 59 of 59 also present in the OFF scan, and the line is present at the same frequency in all six scans per followed_line."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1675.0,
+      "hi": 1695.0,
+      "kind": "sat_down",
+      "service": "Meteorological satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 0.95,
+    "satellite": {
+     "name": "SUPERBIRD-B1",
+     "separation_deg": 2.016,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.68
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_170/holding/spliced_blc0001020304050607_guppi_57511_21203_HIP70956_0013.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1681.492711,
+     "catalogue_drift": 0.009853,
+     "ra_deg": 217.69882,
+     "dec_deg": -8.646331,
+     "header_dec_deg": -8.6455
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
    "satellites": "closest payload SUPERBIRD-B1 at 2.016 deg, -39 s from the peak; a pass this close in 68% of other times that night"
@@ -17498,6 +18579,47 @@
      "text": "D3 is clearly met: lookalikes_1khz.strongest_other lists at least eight different targets within about 50 Hz of 1691.038878 MHz with drift -0.0, inside the 0.05 + 0.0025 Hz/s tolerance of the seed drift 0.0099, and lookalikes_1khz.other_targets is 973 across 136 days. The same frequency toward unrelated stars on many days marks a local emitter. This alone closes the case. The first verdict's reading of D3 is correct. Its D1 item is muddled: it first says the margin is -25.0 and then calls the OFF lines 'partial'. The better statement is that scans[3].track.snr 26.4 and scans[5].track.snr 22.1 are real detections at the candidate frequency (offsets 10.5 and 6.9 Hz), though their margins over controls are negative (-25.0, -27.9), and the OFF controls are polluted by strong neighbouring lines. So I treat them as context supporting D3, not as independent D1, because the D1 numeric thresholds (stacked margin -12.7, OFF margins under 1.5, no two OFF scans with track_exceeds_all_controls true) are not met. D4 does not apply: largest_single_sample_share 0.3 is below 0.5, and share_of_full_snr 0.73 with snr 85.79 above control_max_snr 45.85. D2 could not be tested because clock_probes is not done. Allocation (1675-1695 MHz, meteorological satellite downlinks) is context consistent with the verdict."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1675.0,
+      "hi": 1695.0,
+      "kind": "sat_down",
+      "service": "Meteorological satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 0.73,
+    "satellite": {
+     "name": "OPS 9431 (DSCS 2-1)",
+     "separation_deg": 0.606,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.13
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 3,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_125/holding/spliced_blc02030405_2bit_guppi_57482_15591_HIP51007_0015.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1691.038878,
+     "catalogue_drift": 0.009853,
+     "ra_deg": 156.295155,
+     "dec_deg": -10.228692,
+     "header_dec_deg": -10.2281,
+     "hit_snr": 48.09
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
    "satellites": "closest payload OPS 9431 (DSCS 2-1) at 0.606 deg, -39 s from the peak; a pass this close in 13% of other times that night"
@@ -17588,6 +18710,46 @@
      "text": "The first verdict's output is internally inconsistent. It labels 'rfi_identified' and populates direct_evidence, while its own rationale says 'I could not find a clean instance of D1-D4' and treats the case as open; it also says it is 'labelling it per the rules as unresolved-in-practice'. Its verdict field also does not match its own rationale, and 'rfi_identified' requires a nameable mechanism, but mechanism is empty. Its misreading: it wrote that D1's strongest_in_cutout branch is 'context rather than D1' because scans[3].track.snr does not exceed controls. That is the wrong field. The strongest_in_cutout branch does not depend on margin_over_control_max. It depends on scans[].strongest_in_cutout entries within 300 Hz of the prediction (see the 'offset_from_prediction_hz' field), but in this brief the OFF-scan strongest_in_cutout lists contain no entry near zero offset. The near-prediction OFF detections are the track.* values, not strongest_in_cutout entries, so on a strict reading that branch is not literally met either. The OFF strongest_in_cutout lists show lines at about -2011, -1511, -3011 and +1489 Hz, and none at zero. That means the first reviewer's claimed D1 evidence and my own both rest on the track fields, which the D1 text does not list as a trigger. Applying D1-D4 strictly: per-scan margins in OFF are all negative (-2001.6, -290.3, -561.9), stacked margin is -2077.8, no OFF scan has track_exceeds_all_controls true, and the strongest_in_cutout branch has no qualifying near-prediction entry. So no D1-D4 item strictly qualifies, and the strict verdict is unresolved, not rfi_probable. I am recording the strict answer: unresolved. Context is overwhelming (followed_line reaches all 3 OFF scans within 3-11 Hz, same_drift_twins 59/59 also in OFF with net_mb 0.0, PCS uplink allocation, ON scan 0 failing its controls, bright blind lines at the same offsets in ON and OFF), so context_suspicion is 0.95 and follow-up priority is low."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1850.0,
+      "hi": 1915.0,
+      "kind": "terrestrial",
+      "service": "Mobile broadband uplink (PCS)"
+     }
+    ],
+    "share_of_full_snr": 0.88,
+    "satellite": {
+     "name": "DFS 1",
+     "separation_deg": 2.348,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.735
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_40/holding/spliced_blc0001020304050607_guppi_57669_23861_HIP10416_0055.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1861.581727,
+     "catalogue_drift": -0.019133,
+     "ra_deg": 33.556545,
+     "dec_deg": -3.635204,
+     "header_dec_deg": -3.6362
+    }
+   },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
    "satellites": "closest payload DFS 1 at 2.348 deg, -39 s from the peak; a pass this close in 74% of other times that night"
@@ -17681,6 +18843,47 @@
      "text": "D1 fails on every count. off_scans_stacked.margin_over_control_max is -3.5. The OFF track margins are -1.9, -0.9 and -2.0, and no OFF scan has track_exceeds_all_controls true. Strong OFF lines exist (scans[1] at -142.1 Hz, drift -0.067, snr 121.8; scans[3] at -233.5 Hz, drift 0.1435, snr 52.2), but the drift tolerance is 0.05 + 0.0574/4 = 0.064 Hz/s. The drift differences are 0.124 and 0.086, so both are outside it. The scans[5] line is 308 Hz away at drift 0.344, so it is out on both counts. These lines are context only. D2 cannot apply because clock_probes.done is false. D3 fails: no entry in lookalikes_1khz.strongest_other is both within 300 Hz and within drift tolerance. HIP41307 (-19 Hz), HIP63348 (-38 Hz), HIP32766 (-64 Hz) and HIP65148 (+53 Hz) are near in frequency but have drifts of 0.47, 0.36, -0.35 and 0.51. HIP76233 is 235 Hz away at drift -0.134. HIP109388 is 389 Hz away. Even one match would not close the case, and there are none. D4 fails: scans[0].track_time_profile.largest_single_sample_share is 0.29, and track_without_strongest_sample keeps snr 166.8 against control_max_snr 3.95, with share_of_full_snr 0.73 (at least 0.70). The signal exceeds its controls in ON scans 0 and 2 (margins 226 and 180). Closing the case is therefore not permitted, and unresolved is the rule-correct verdict. The context is very loud, which is why follow-up priority is low. The band is a spacecraft downlink allocation. There are 708 catalogue hits within 1 kHz toward 490 other targets. same_drift_twins shows 29 of 34 lines also present in OFF 1. The measured drift (+0.057) does not match the expected -0.17, though that proves nothing. Strong lines sit near the candidate frequency in all three OFF scans with drifts that change sign and size from scan to scan. ON 2 has broadband stripes. In ON 4 the track margin is only 1.0 while a much stronger line sits 82 Hz away at drift -0.019."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.73,
+    "satellite": {
+     "name": "GALAXY 16 (G-16)",
+     "separation_deg": 5.895,
+     "seconds_from_peak": -9.0,
+     "in_window": true,
+     "share_this_close": 0.935
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17B_999_36/holding/spliced_blc1011121314151617_guppi_58018_84559_HIP82588_0028.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2209.00597,
+     "catalogue_drift": 0.038266,
+     "ra_deg": 253.24501,
+     "dec_deg": -0.026422,
+     "header_dec_deg": -0.0337,
+     "hit_snr": 54.48
+    }
+   },
    "repeat": "absent in 1 other observation",
    "session": "absent toward other stars in 4 scans within 30 minutes",
    "satellites": "closest payload GALAXY 16 (G-16) at 5.895 deg, -9 s from the peak; a pass this close in 94% of other times that night"
@@ -18727,6 +19930,46 @@
      "text": "I checked D1-D4 against the numbers. D1 holds on the OFF pointing 1 track alone: scans[1].track_vs_controls.margin_over_control_max is 63.3, far above 1.5, and the track is at the seed's own drift (0.0478, drift_range_95pct [0.0478, 0.0478]) and within 50 Hz of the prediction (offset 49.9 Hz). The control window max there is only 3.9 (control_windows.max_snr), so this is not a chance fluctuation. The track is also not dominated by one sample (largest_single_sample_share 0.20, versus 0.06 expected if even), so the detection is a sustained line. The stacked OFF margin is 27.4 (off_scans_stacked), above the 1.0 threshold; it is mostly driven by scans[1], and scans[3] contributes less because 0.79 of its track power sits in one sample, so I do not lean on scans[3] for the claim. Taking scans[3] out, the evidence stands on scans[1] and the stack. Other tests: D2 cannot be evaluated (clock_probes.done false). D3 is not met: within 300 Hz and with drift within 0.05 + 0.25*0.0478 = about 0.062 Hz/s, strongest_other has HIP91521 (drift 0.0191, 1679.959000), HIP66249 (-0.0383, 1679.959011; and 0.0478 at 1679.959003), HIP22812 (-0.0383, 1679.959014) and HIP86400 (-0.0096, 1679.959004), so at least two distinct targets qualify. D4 is not met: the seed scan largest_single_sample_share is 0.26 and track_without_strongest_sample keeps 0.88 of the full SNR (793.75 versus control max 30.17). Context supports interference: the 1675-1695 MHz meteorological satellite and radiosonde allocation, the high counts at similar drift (other_targets_similar_drift 105), and 59 same-drift twins also present in the OFF scan. The mechanism is not established, so rfi_probable is appropriate rather than rfi_identified."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1675.0,
+      "hi": 1695.0,
+      "kind": "sat_down",
+      "service": "Meteorological satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 0.88,
+    "satellite": {
+     "name": "RADUGA 11",
+     "separation_deg": 0.512,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.095
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_85/holding/spliced_blc1011121314151617_guppi_57927_75257_HIP43790_0042.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1679.958999,
+     "catalogue_drift": -0.019133,
+     "ra_deg": 133.781757,
+     "dec_deg": 1.546504,
+     "header_dec_deg": 1.5417
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
    "satellites": "closest payload RADUGA 11 at 0.512 deg, -39 s from the peak; a pass this close in 10% of other times that night"
@@ -18972,6 +20215,47 @@
      "text": "I re-applied D1-D4 number by number and no item qualifies, so the verdict stays open. D1: off_scans_stacked.margin_over_control_max is -134.3. The OFF track margins are -274.1, -72.7 and -59.0, all under 1.5, and track_exceeds_all_controls is false in all three OFF scans. The blind-detection clause is also not met. OFF scan 3 (scans[3].strongest_in_cutout) lists a line at +6.6 Hz with drift 0.0099, which is within tolerance. But the same list holds many other lines of compatible drift hundreds to thousands of Hz away (-2959 Hz, +528 Hz and +1467 Hz). The band is therefore crowded, and a single OFF scan with a near entry is context only. OFF scan 5 (scans[5]) does not list its +7.9 Hz track among its six strongest entries, so only one OFF scan holds one. D2: clock_probes.done is false. D3: lookalikes_1khz.strongest_other has exactly one target within 300 Hz with a compatible drift. That is HIP64318 at 2178.812477 MHz, about 104 Hz away, with drift -0.0. The other entries lie roughly 800-870 Hz away, outside the limit. One target is context only. D4: scans[0].track_time_profile.largest_single_sample_share is 0.09 against an even share of 0.06, and share_of_full_snr is 0.92 with snr (263.8) still above control_max_snr (258.28), so it is a steady tone, not a burst. The ON tracks exceed all controls in scans[0], [2] and [4] (margins 19.7, 14.9, 25.1), so the case stays open. Context is strongly suspicious. The allocation is a terrestrial mobile downlink (2110-2200 MHz). OFF scans 3 and 5 carry the same-frequency line at SNR 201.5 and 162.0, above their control medians (83.3 and 80.2), with 2 and 4 controls at least as strong (scans[3].control_windows.at_least_track, scans[5].control_windows.at_least_track). 38 of 59 same-drift twins also appear OFF, and 650 other targets have 10 kHz look-alikes at similar drift. The measured drift sign differs from the catalogue and is far from the expected -0.2049 Hz/s."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2110.0,
+      "hi": 2200.0,
+      "kind": "terrestrial",
+      "service": "Mobile broadband downlink (AWS)"
+     }
+    ],
+    "share_of_full_snr": 0.92,
+    "satellite": {
+     "name": "XM-5",
+     "separation_deg": 1.193,
+     "seconds_from_peak": 39.0,
+     "in_window": true,
+     "share_this_close": 0.56
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_160/holding/spliced_blc0001020304050607_guppi_57504_37665_HIP93805_0003.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2178.812373,
+     "catalogue_drift": -0.019706,
+     "ra_deg": 286.562244,
+     "dec_deg": -4.882563,
+     "header_dec_deg": -4.8828,
+     "hit_snr": 57.33
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
    "satellites": "closest payload XM-5 at 1.193 deg, +39 s from the peak; a pass this close in 56% of other times that night"
@@ -20173,6 +21457,47 @@
      "text": "D3 qualifies by the numbers. Five different targets in lookalikes_1khz.strongest_other sit within about 220 Hz of the candidate frequency, and their drifts (-0.0096 and -0.0191) are within the 0.052 Hz/s tolerance. The same line toward many stars is a local emitter. other_days is 138, which supports this. D1 does not qualify. scans[1].track_vs_controls.margin_over_control_max is -427 and scans[3] is -29, so neither reaches 1.5. No OFF scan has track_exceeds_all_controls true. off_scans_stacked.margin_over_control_max is -330.8, which is below 1.0. The strongest_in_cutout entries in OFF scans 1 and 3 near the prediction are at the candidate's drift -0.0096 only at offsets of -3000 and +3500 Hz. The entries within 300 Hz at drift -0.0191 are not listed in strongest_in_cutout. The tracks at drift -0.0191 are the track's own best-fit values and not listed blind detections. The track values of 60.8 and 75.7 are well inside the control distribution (6 and 4 controls match or exceed them), so they carry no weight. D2 is untested because clock_probes was not done. D4 does not apply: the seed's largest_single_sample_share is 0.14, and share_of_full_snr is 0.90. The allocation (2200-2290 MHz, a spacecraft downlink band), 59 same-drift twins all present in the OFF scan, and a busy neighbourhood are context only. The verdict rests on D3 alone, and the mechanism is not established."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.9,
+    "satellite": {
+     "name": "COSMOS 1229",
+     "separation_deg": 3.643,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.725
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_70/holding/spliced_blc0001020304050607_guppi_57708_23930_HIP21556_0021.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2200.929096,
+     "catalogue_drift": 0.009566,
+     "ra_deg": 69.424441,
+     "dec_deg": -11.038881,
+     "header_dec_deg": -11.0398,
+     "hit_snr": 40.84
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
    "satellites": "closest payload COSMOS 1229 at 3.643 deg, -39 s from the peak; a pass this close in 72% of other times that night"
@@ -23036,6 +24361,47 @@
      "text": "D3 is met. Eight different targets in lookalikes_1khz.strongest_other sit within 300 Hz of 2200.929065 MHz with a drift inside the allowed 0.05 + 0.0024 Hz/s. The first reader only checked the nearest two entries, which are 60-75 Hz away. That is well inside the 300 Hz window, so it does not disqualify them, and the other six qualify too. The same frequency and drift toward many different stars marks a local emitter, so the case closes on D3. D1 also qualifies through the exception. scans[1] and scans[3] both list an entry within 300 Hz with drift -0.0191, which is inside tolerance (difference 0.0095 against a limit of 0.0524). The first reader treated the drift gap as marginally outside tolerance, which is a misreading. The first reader was right that D1's margin clauses fail (off_scans_stacked.margin_over_control_max is -1037.3 and every OFF track_vs_controls margin is negative). D4 is not met (largest_single_sample_share 0.1; share_of_full_snr 0.92 with snr 3996 above the 585 control maximum). D2 cannot be tested because clock_probes.done is false. The context agrees with the closure: the allocation is a 2200-2290 MHz space-research downlink, the measured drift (-0.0096) is far from the expected barycentric drift (-0.2282), all 59 same_drift_twins appear in the OFF scan, and the seed drift sign differs from the catalogue. The mechanism is not established, so rfi_probable fits better than rfi_identified."
     }
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.92,
+    "satellite": {
+     "name": "YURI-3B (BS-3B)",
+     "separation_deg": 2.29,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.82
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 3,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_79/holding/spliced_blc0001020304050607_guppi_57722_22058_HIP19855_0021.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2200.929065,
+     "catalogue_drift": 0.009566,
+     "ra_deg": 63.857446,
+     "dec_deg": 6.199653,
+     "header_dec_deg": 6.1989,
+     "hit_snr": 462.24
+    }
+   },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
    "satellites": "closest payload YURI-3B (BS-3B) at 2.29 deg, -39 s from the peak; a pass this close in 82% of other times that night"

@@ -814,6 +814,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.71,
+    "satellite": {
+     "name": "GOKTURK 2",
+     "separation_deg": 4.644,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.59
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_66/holding/spliced_blc0001020304050607_guppi_57701_55487_HIP60910_0045.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2203.720135,
+     "catalogue_drift": 2.649918,
+     "ra_deg": 187.23997,
+     "dec_deg": 8.425319,
+     "header_dec_deg": 8.4242,
+     "hit_snr": 26.09
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -2723,6 +2764,51 @@
     "q00039",
     "q00038"
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2025.0,
+      "hi": 2110.0,
+      "kind": "sat_up",
+      "service": "Space operation and research uplink; broadcast auxiliary"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 25.8
+    },
+    "share_of_full_snr": 0.93,
+    "satellite": {
+     "name": "COSMOS 1417",
+     "separation_deg": 2.877,
+     "seconds_from_peak": -7.0,
+     "in_window": true,
+     "share_this_close": 0.29
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2047.179834,
+     "catalogue_drift": 0.009566,
+     "ra_deg": 68.980163,
+     "dec_deg": 16.509302,
+     "header_dec_deg": 16.5083,
+     "hit_snr": 109.3
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -2804,7 +2890,35 @@
    "others_1khz": 1,
    "others_10khz": 2,
    "status": "member",
-   "parent": "q00034"
+   "parent": "q00034",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2025.0,
+      "hi": 2110.0,
+      "kind": "sat_up",
+      "service": "Space operation and research uplink; broadcast auxiliary"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 7.9
+    },
+    "share_of_full_snr": 0.92,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2047.175397,
+     "catalogue_drift": 0.009566,
+     "ra_deg": 68.980163,
+     "dec_deg": 16.509302,
+     "header_dec_deg": 16.5083,
+     "hit_snr": 52.37
+    }
+   }
   },
   {
    "id": "q00036",
@@ -2872,7 +2986,35 @@
    "others_1khz": 0,
    "others_10khz": 1,
    "status": "member",
-   "parent": "q00034"
+   "parent": "q00034",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2025.0,
+      "hi": 2110.0,
+      "kind": "sat_up",
+      "service": "Space operation and research uplink; broadcast auxiliary"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 23.0
+    },
+    "share_of_full_snr": 0.87,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2047.189585,
+     "catalogue_drift": 0.009566,
+     "ra_deg": 68.980163,
+     "dec_deg": 16.509302,
+     "header_dec_deg": 16.5083,
+     "hit_snr": 46.76
+    }
+   }
   },
   {
    "id": "q00037",
@@ -2940,7 +3082,35 @@
    "others_1khz": 0,
    "others_10khz": 2,
    "status": "member",
-   "parent": "q00034"
+   "parent": "q00034",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2025.0,
+      "hi": 2110.0,
+      "kind": "sat_up",
+      "service": "Space operation and research uplink; broadcast auxiliary"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 33.1
+    },
+    "share_of_full_snr": 0.92,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2047.168273,
+     "catalogue_drift": 0.009566,
+     "ra_deg": 68.980163,
+     "dec_deg": 16.509302,
+     "header_dec_deg": 16.5083,
+     "hit_snr": 45.85
+    }
+   }
   },
   {
    "id": "q00038",
@@ -3008,7 +3178,35 @@
    "others_1khz": 1,
    "others_10khz": 1,
    "status": "member",
-   "parent": "q00034"
+   "parent": "q00034",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2025.0,
+      "hi": 2110.0,
+      "kind": "sat_up",
+      "service": "Space operation and research uplink; broadcast auxiliary"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 50.9
+    },
+    "share_of_full_snr": 0.9,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2047.195148,
+     "catalogue_drift": 0.019133,
+     "ra_deg": 68.980163,
+     "dec_deg": 16.509302,
+     "header_dec_deg": 16.5083,
+     "hit_snr": 44.93
+    }
+   }
   },
   {
    "id": "q00039",
@@ -3076,7 +3274,35 @@
    "others_1khz": 0,
    "others_10khz": 1,
    "status": "member",
-   "parent": "q00034"
+   "parent": "q00034",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2025.0,
+      "hi": 2110.0,
+      "kind": "sat_up",
+      "service": "Space operation and research uplink; broadcast auxiliary"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 2.7
+    },
+    "share_of_full_snr": 0.9,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2047.192647,
+     "catalogue_drift": 0.009566,
+     "ra_deg": 68.980163,
+     "dec_deg": 16.509302,
+     "header_dec_deg": 16.5083,
+     "hit_snr": 43.33
+    }
+   }
   },
   {
    "id": "q00040",
@@ -3144,7 +3370,35 @@
    "others_1khz": 0,
    "others_10khz": 2,
    "status": "member",
-   "parent": "q00034"
+   "parent": "q00034",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2025.0,
+      "hi": 2110.0,
+      "kind": "sat_up",
+      "service": "Space operation and research uplink; broadcast auxiliary"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 13.3
+    },
+    "share_of_full_snr": 0.82,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2047.186523,
+     "catalogue_drift": 0.019133,
+     "ra_deg": 68.980163,
+     "dec_deg": 16.509302,
+     "header_dec_deg": 16.5083,
+     "hit_snr": 32.84
+    }
+   }
   },
   {
    "id": "q00041",
@@ -3590,6 +3844,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.73,
+    "satellite": {
+     "name": "NIGERIASAT-2",
+     "separation_deg": 0.351,
+     "seconds_from_peak": -7.0,
+     "in_window": true,
+     "share_this_close": 0.05
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 2,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17B_999_33/holding/spliced_blc0001020304050607_guppi_58014_57274_HIP51658_0014.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2226.651364,
+     "catalogue_drift": 1.482806,
+     "ra_deg": 158.307875,
+     "dec_deg": 40.425546,
+     "header_dec_deg": 40.4256,
+     "hit_snr": 47.2
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -4636,6 +4931,47 @@
    "members": [
     "q00063"
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.69,
+    "satellite": {
+     "name": "COSMOS 2481",
+     "separation_deg": 1.08,
+     "seconds_from_peak": 15.0,
+     "in_window": true,
+     "share_this_close": 0.125
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_85/holding/spliced_blc1011121314151617_guppi_57927_70932_HIP49973_0030.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1637.591448,
+     "catalogue_drift": 0.573989,
+     "ra_deg": 153.033966,
+     "dec_deg": -18.617795,
+     "header_dec_deg": -18.6178,
+     "hit_snr": 38.61
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -4865,7 +5201,31 @@
    "others_1khz": 0,
    "others_10khz": 2,
    "status": "member",
-   "parent": "q00060"
+   "parent": "q00060",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 1.15,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_85/holding/spliced_blc1011121314151617_guppi_57927_70932_HIP49973_0030.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1637.566439,
+     "catalogue_drift": 0.554856,
+     "ra_deg": 153.033966,
+     "dec_deg": -18.617795,
+     "header_dec_deg": -18.6178,
+     "hit_snr": 28.91
+    }
+   }
   },
   {
    "id": "q00064",
@@ -5452,7 +5812,31 @@
    "others_1khz": 0,
    "others_10khz": 2,
    "status": "member",
-   "parent": "q00072"
+   "parent": "q00072",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 1.02,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_186/holding/spliced_blc0001020304050607_guppi_57521_02775_HIP49699_0011.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1628.447826,
+     "catalogue_drift": 0.118236,
+     "ra_deg": 152.179752,
+     "dec_deg": 34.242263,
+     "header_dec_deg": 34.242,
+     "hit_snr": 28.19
+    }
+   }
   },
   {
    "id": "q00072",
@@ -5534,6 +5918,47 @@
     "q00071",
     "q00074"
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.93,
+    "satellite": {
+     "name": "SPEKTR-R",
+     "separation_deg": 6.566,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.955
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_186/holding/spliced_blc0001020304050607_guppi_57521_02775_HIP49699_0011.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1628.441675,
+     "catalogue_drift": 0.108383,
+     "ra_deg": 152.179752,
+     "dec_deg": 34.242263,
+     "header_dec_deg": 34.242,
+     "hit_snr": 28.18
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -5615,7 +6040,36 @@
    "others_1khz": 1,
    "others_10khz": 4,
    "status": "member",
-   "parent": "q00072"
+   "parent": "q00072",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 1.06,
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_186/holding/spliced_blc0001020304050607_guppi_57521_02775_HIP49699_0011.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1628.400674,
+     "catalogue_drift": 0.088677,
+     "ra_deg": 152.179752,
+     "dec_deg": 34.242263,
+     "header_dec_deg": 34.242,
+     "hit_snr": 27.58
+    }
+   }
   },
   {
    "id": "q00074",
@@ -5683,7 +6137,31 @@
    "others_1khz": 0,
    "others_10khz": 2,
    "status": "member",
-   "parent": "q00072"
+   "parent": "q00072",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.98,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_186/holding/spliced_blc0001020304050607_guppi_57521_02775_HIP49699_0011.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1628.458606,
+     "catalogue_drift": 0.039412,
+     "ra_deg": 152.179752,
+     "dec_deg": 34.242263,
+     "header_dec_deg": 34.242,
+     "hit_snr": 26.31
+    }
+   }
   },
   {
    "id": "q00075",
@@ -5751,7 +6229,31 @@
    "others_1khz": 0,
    "others_10khz": 4,
    "status": "member",
-   "parent": "q00072"
+   "parent": "q00072",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 1.23,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_186/holding/spliced_blc0001020304050607_guppi_57521_02775_HIP49699_0011.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1628.402974,
+     "catalogue_drift": 0.088677,
+     "ra_deg": 152.179752,
+     "dec_deg": 34.242263,
+     "header_dec_deg": 34.242,
+     "hit_snr": 25.61
+    }
+   }
   },
   {
    "id": "q00076",
@@ -5819,7 +6321,31 @@
    "others_1khz": 0,
    "others_10khz": 5,
    "status": "member",
-   "parent": "q00072"
+   "parent": "q00072",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 1.05,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_186/holding/spliced_blc0001020304050607_guppi_57521_02775_HIP49699_0011.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1628.379533,
+     "catalogue_drift": 0.167502,
+     "ra_deg": 152.179752,
+     "dec_deg": 34.242263,
+     "header_dec_deg": 34.242,
+     "hit_snr": 25.58
+    }
+   }
   },
   {
    "id": "q00077",
@@ -6267,7 +6793,35 @@
    "others_1khz": 0,
    "others_10khz": 2,
    "status": "member",
-   "parent": "q00083"
+   "parent": "q00083",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 136.1
+    },
+    "share_of_full_snr": 0.94,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_02/holding/spliced_blc0001020304050607_guppi_57605_69108_Hip46733_0022.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1644.819436,
+     "catalogue_drift": 0.086098,
+     "ra_deg": 142.882117,
+     "dec_deg": 63.06186,
+     "header_dec_deg": 63.0619,
+     "hit_snr": 562.14
+    }
+   }
   },
   {
    "id": "q00083",
@@ -6350,6 +6904,51 @@
     "q00084",
     "q00085"
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 146.5
+    },
+    "share_of_full_snr": 0.89,
+    "satellite": {
+     "name": "MOLNIYA 1-71",
+     "separation_deg": 3.295,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.64
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_02/holding/spliced_blc0001020304050607_guppi_57605_69108_Hip46733_0022.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1644.838468,
+     "catalogue_drift": 0.066965,
+     "ra_deg": 142.882117,
+     "dec_deg": 63.06186,
+     "header_dec_deg": 63.0619,
+     "hit_snr": 516.2
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -6431,7 +7030,35 @@
    "others_1khz": 1,
    "others_10khz": 2,
    "status": "member",
-   "parent": "q00083"
+   "parent": "q00083",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 129.7
+    },
+    "share_of_full_snr": 0.89,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_02/holding/spliced_blc0001020304050607_guppi_57605_69108_Hip46733_0022.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1644.822797,
+     "catalogue_drift": 0.086098,
+     "ra_deg": 142.882117,
+     "dec_deg": 63.06186,
+     "header_dec_deg": 63.0619,
+     "hit_snr": 487.92
+    }
+   }
   },
   {
    "id": "q00085",
@@ -6499,7 +7126,35 @@
    "others_1khz": 0,
    "others_10khz": 2,
    "status": "member",
-   "parent": "q00083"
+   "parent": "q00083",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 170.4
+    },
+    "share_of_full_snr": 0.91,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_02/holding/spliced_blc0001020304050607_guppi_57605_69108_Hip46733_0022.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1644.845193,
+     "catalogue_drift": 0.066965,
+     "ra_deg": 142.882117,
+     "dec_deg": 63.06186,
+     "header_dec_deg": 63.0619,
+     "hit_snr": 388.89
+    }
+   }
   },
   {
    "id": "q00086",
@@ -6567,7 +7222,35 @@
    "others_1khz": 1,
    "others_10khz": 2,
    "status": "member",
-   "parent": "q00083"
+   "parent": "q00083",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 41.7
+    },
+    "share_of_full_snr": 0.97,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_02/holding/spliced_blc0001020304050607_guppi_57605_69108_Hip46733_0022.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1644.813831,
+     "catalogue_drift": 0.066965,
+     "ra_deg": 142.882117,
+     "dec_deg": 63.06186,
+     "header_dec_deg": 63.0619,
+     "hit_snr": 176.44
+    }
+   }
   },
   {
    "id": "q00087",
@@ -7919,6 +8602,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2110.0,
+      "hi": 2200.0,
+      "kind": "terrestrial",
+      "service": "Mobile broadband downlink (AWS)"
+     }
+    ],
+    "share_of_full_snr": 0.81,
+    "satellite": {
+     "name": "DSCS 3-1",
+     "separation_deg": 6.209,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.87
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2191.557303,
+     "catalogue_drift": -0.028699,
+     "ra_deg": 68.980163,
+     "dec_deg": 16.509302,
+     "header_dec_deg": 16.5083,
+     "hit_snr": 52.58
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -8834,6 +9558,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.69,
+    "satellite": {
+     "name": "COSMO-SKYMED 1",
+     "separation_deg": 2.27,
+     "seconds_from_peak": -5.0,
+     "in_window": true,
+     "share_this_close": 0.185
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_27/holding/spliced_blc0001020304050607_guppi_57655_39703_Hip14150_0031.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2253.889109,
+     "catalogue_drift": 3.05171,
+     "ra_deg": 45.608443,
+     "dec_deg": 26.609239,
+     "header_dec_deg": 26.6083,
+     "hit_snr": 29.08
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -8994,6 +9759,47 @@
    "flags": [],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 960.0,
+      "hi": 1164.0,
+      "kind": "aero",
+      "service": "Aeronautical radionavigation"
+     }
+    ],
+    "share_of_full_snr": 1.06,
+    "satellite": {
+     "name": "GLOBALSTAR M043",
+     "separation_deg": 1.562,
+     "seconds_from_peak": 23.0,
+     "in_window": true,
+     "share_this_close": 0.185
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_79/holding/spliced_blc02030405_2bit_guppi_57456_01963_HIP39157_0007.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1140.39236,
+     "catalogue_drift": 2.029726,
+     "ra_deg": 120.133874,
+     "dec_deg": 29.212354,
+     "header_dec_deg": 29.2069,
+     "hit_snr": 34.2
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -9451,6 +10257,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.54,
+    "satellite": {
+     "name": "INTEGRAL",
+     "separation_deg": 3.216,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.76
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_83/holding/spliced_blc02030405_2bit_guppi_57458_66175_HIP105769_0022.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1635.934981,
+     "catalogue_drift": -0.09853,
+     "ra_deg": 321.331454,
+     "dec_deg": 46.714341,
+     "header_dec_deg": 46.7144,
+     "hit_snr": 28.91
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -9697,6 +10544,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.0,
+    "satellite": {
+     "name": "NAVSTAR 59 (USA 192)",
+     "separation_deg": 8.449,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.91
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 2,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT18B_999_71/holding/spliced_blc1011121314151617_guppi_58452_71586_HIP117779_0058.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1646.699274,
+     "catalogue_drift": -1.999396,
+     "ra_deg": 358.285798,
+     "dec_deg": 29.018066,
+     "header_dec_deg": 29.018,
+     "hit_snr": 804.98
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -10009,7 +10897,31 @@
    "others_1khz": 0,
    "others_10khz": 4,
    "status": "member",
-   "parent": "q00134"
+   "parent": "q00134",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2483.5,
+      "hi": 2500.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 1.76,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_61/holding/spliced_blc0001020304050607_guppi_57697_00650_HIP103256_0007.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2495.06535,
+     "catalogue_drift": -0.918383,
+     "ra_deg": 313.778577,
+     "dec_deg": 13.176823,
+     "header_dec_deg": 13.1783,
+     "hit_snr": 399.58
+    }
+   }
   },
   {
    "id": "q00132",
@@ -10077,7 +10989,31 @@
    "others_1khz": 0,
    "others_10khz": 4,
    "status": "member",
-   "parent": "q00134"
+   "parent": "q00134",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2483.5,
+      "hi": 2500.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 1.16,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_61/holding/spliced_blc0001020304050607_guppi_57697_00650_HIP103256_0007.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2495.056929,
+     "catalogue_drift": -2.678617,
+     "ra_deg": 313.778577,
+     "dec_deg": 13.176823,
+     "header_dec_deg": 13.1783,
+     "hit_snr": 143.75
+    }
+   }
   },
   {
    "id": "q00133",
@@ -10145,7 +11081,31 @@
    "others_1khz": 1,
    "others_10khz": 5,
    "status": "member",
-   "parent": "q00134"
+   "parent": "q00134",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2483.5,
+      "hi": 2500.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 1.41,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_61/holding/spliced_blc0001020304050607_guppi_57697_00650_HIP103256_0007.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2495.054059,
+     "catalogue_drift": -3.606567,
+     "ra_deg": 313.778577,
+     "dec_deg": 13.176823,
+     "header_dec_deg": 13.1783,
+     "hit_snr": 59.28
+    }
+   }
   },
   {
    "id": "q00134",
@@ -10229,6 +11189,47 @@
     "q00132",
     "q00131"
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2483.5,
+      "hi": 2500.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 0.78,
+    "satellite": {
+     "name": "OPS 8314 (2)",
+     "separation_deg": 5.013,
+     "seconds_from_peak": 19.0,
+     "in_window": true,
+     "share_this_close": 0.365
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_61/holding/spliced_blc0001020304050607_guppi_57697_00650_HIP103256_0007.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2494.586514,
+     "catalogue_drift": -2.468154,
+     "ra_deg": 313.778577,
+     "dec_deg": 13.176823,
+     "header_dec_deg": 13.1783,
+     "hit_snr": 25.57
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -12212,6 +13213,47 @@
    "members": [
     "q00162"
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.91,
+    "satellite": {
+     "name": "COSMOS 1011",
+     "separation_deg": 4.618,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.63
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_95/holding/spliced_blc02030405_2bit_guppi_57464_15761_HIP49127_0002.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1658.486871,
+     "catalogue_drift": 0.522211,
+     "ra_deg": 150.405395,
+     "dec_deg": -15.424785,
+     "header_dec_deg": -15.2533,
+     "hit_snr": 44.13
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -12370,7 +13412,31 @@
    "others_1khz": 0,
    "others_10khz": 1,
    "status": "member",
-   "parent": "q00160"
+   "parent": "q00160",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.37,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_95/holding/spliced_blc02030405_2bit_guppi_57464_15761_HIP49127_0002.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1658.541854,
+     "catalogue_drift": 1.477956,
+     "ra_deg": 150.405395,
+     "dec_deg": -15.424785,
+     "header_dec_deg": -15.2533,
+     "hit_snr": 27.68
+    }
+   }
   },
   {
    "id": "q00163",
@@ -13280,6 +14346,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2483.5,
+      "hi": 2500.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 0.3,
+    "satellite": {
+     "name": "COSMOS 2330",
+     "separation_deg": 2.408,
+     "seconds_from_peak": 27.0,
+     "in_window": true,
+     "share_this_close": 0.39
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_49/holding/spliced_blc0001020304050607_guppi_57681_30424_HIP14862_0021.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2489.248298,
+     "catalogue_drift": 0.086098,
+     "ra_deg": 47.984455,
+     "dec_deg": 74.393658,
+     "header_dec_deg": 74.3931,
+     "hit_snr": 1235.9
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -13525,6 +14632,51 @@
     "q00178",
     "q00179"
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2025.0,
+      "hi": 2110.0,
+      "kind": "sat_up",
+      "service": "Space operation and research uplink; broadcast auxiliary"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 15.2
+    },
+    "share_of_full_snr": 0.93,
+    "satellite": {
+     "name": "DSCS 3-1",
+     "separation_deg": 6.209,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.87
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2038.438076,
+     "catalogue_drift": 0.009566,
+     "ra_deg": 68.980163,
+     "dec_deg": 16.509302,
+     "header_dec_deg": 16.5083,
+     "hit_snr": 606.3
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -13606,7 +14758,35 @@
    "others_1khz": 1,
    "others_10khz": 7,
    "status": "member",
-   "parent": "q00177"
+   "parent": "q00177",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2025.0,
+      "hi": 2110.0,
+      "kind": "sat_up",
+      "service": "Space operation and research uplink; broadcast auxiliary"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 11.9
+    },
+    "share_of_full_snr": 0.89,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2038.435075,
+     "catalogue_drift": 0.009566,
+     "ra_deg": 68.980163,
+     "dec_deg": 16.509302,
+     "header_dec_deg": 16.5083,
+     "hit_snr": 189.8
+    }
+   }
   },
   {
    "id": "q00179",
@@ -13674,7 +14854,35 @@
    "others_1khz": 0,
    "others_10khz": 7,
    "status": "member",
-   "parent": "q00177"
+   "parent": "q00177",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2025.0,
+      "hi": 2110.0,
+      "kind": "sat_up",
+      "service": "Space operation and research uplink; broadcast auxiliary"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 19.8
+    },
+    "share_of_full_snr": 0.92,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2038.446075,
+     "catalogue_drift": 0.009566,
+     "ra_deg": 68.980163,
+     "dec_deg": 16.509302,
+     "header_dec_deg": 16.5083,
+     "hit_snr": 173.3
+    }
+   }
   },
   {
    "id": "q00180",
@@ -13910,6 +15118,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2483.5,
+      "hi": 2500.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 0.07,
+    "satellite": {
+     "name": "COSMOS 2444 [GLONASS-M]",
+     "separation_deg": 3.824,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.51
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 1,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17B_999_30/holding/spliced_blc1011121314151617_guppi_58008_71363_HIP77257_0048.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2487.998548,
+     "catalogue_drift": -3.482202,
+     "ra_deg": 236.610893,
+     "dec_deg": 7.353069,
+     "header_dec_deg": 7.3528,
+     "hit_snr": 45.38
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -14082,6 +15331,47 @@
    "members": [
     "q00185"
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.41,
+    "satellite": {
+     "name": "MOLNIYA 1-87",
+     "separation_deg": 5.243,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.625
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "match_not_counted",
+     "scans_counted": 4,
+     "scans_matched": 1
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_19/holding/spliced_blc0001020304050607_guppi_57817_07617_HIP39494_0014.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2263.054795,
+     "catalogue_drift": 1.482806,
+     "ra_deg": 121.094724,
+     "dec_deg": 43.961683,
+     "header_dec_deg": 43.9614,
+     "hit_snr": 167.84
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -14163,7 +15453,31 @@
    "others_1khz": 1,
    "others_10khz": 1,
    "status": "member",
-   "parent": "q00184"
+   "parent": "q00184",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.45,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_19/holding/spliced_blc0001020304050607_guppi_57817_07617_HIP39494_0014.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2261.945185,
+     "catalogue_drift": -1.262777,
+     "ra_deg": 121.094724,
+     "dec_deg": 43.961683,
+     "header_dec_deg": 43.9614,
+     "hit_snr": 33.85
+    }
+   }
   },
   {
    "id": "q00186",
@@ -14241,6 +15555,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 2.02,
+    "satellite": {
+     "name": "MOLNIYA 1-32",
+     "separation_deg": 5.541,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.6
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_52/holding/spliced_blc0001020304050607_guppi_57868_23392_HIP77655_0032.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2266.819067,
+     "catalogue_drift": 3.855295,
+     "ra_deg": 237.808047,
+     "dec_deg": 35.657382,
+     "header_dec_deg": 35.6558,
+     "hit_snr": 203.38
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -14718,6 +16073,47 @@
     "q00193",
     "q00194"
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2700.0,
+      "hi": 2900.0,
+      "kind": "radar",
+      "service": "Aeronautical radionavigation and weather radar"
+     }
+    ],
+    "share_of_full_snr": 0.72,
+    "satellite": {
+     "name": "BRASILSAT B4",
+     "separation_deg": 0.961,
+     "seconds_from_peak": 15.0,
+     "in_window": true,
+     "share_this_close": 0.37
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 3,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_31/holding/spliced_blc0001020304050607_guppi_57838_08624_HIP41307_0034.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2751.366087,
+     "catalogue_drift": -0.019133,
+     "ra_deg": 126.415133,
+     "dec_deg": -3.906427,
+     "header_dec_deg": -2.7714,
+     "hit_snr": 192.09
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -14799,7 +16195,31 @@
    "others_1khz": 2,
    "others_10khz": 6,
    "status": "member",
-   "parent": "q00192"
+   "parent": "q00192",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2700.0,
+      "hi": 2900.0,
+      "kind": "radar",
+      "service": "Aeronautical radionavigation and weather radar"
+     }
+    ],
+    "share_of_full_snr": 0.64,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_31/holding/spliced_blc0001020304050607_guppi_57838_08624_HIP41307_0034.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2751.391596,
+     "catalogue_drift": 0.047832,
+     "ra_deg": 126.415133,
+     "dec_deg": -3.906427,
+     "header_dec_deg": -2.7714,
+     "hit_snr": 52.97
+    }
+   }
   },
   {
    "id": "q00194",
@@ -14867,7 +16287,31 @@
    "others_1khz": 1,
    "others_10khz": 5,
    "status": "member",
-   "parent": "q00192"
+   "parent": "q00192",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2700.0,
+      "hi": 2900.0,
+      "kind": "radar",
+      "service": "Aeronautical radionavigation and weather radar"
+     }
+    ],
+    "share_of_full_snr": 0.59,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_31/holding/spliced_blc0001020304050607_guppi_57838_08624_HIP41307_0034.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2751.399492,
+     "catalogue_drift": 3.137809,
+     "ra_deg": 126.415133,
+     "dec_deg": -3.906427,
+     "header_dec_deg": -2.7714,
+     "hit_snr": 27.1
+    }
+   }
   },
   {
    "id": "q00195",
@@ -15852,6 +17296,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.68,
+    "satellite": {
+     "name": "ZHEDA PIXING 1B",
+     "separation_deg": 1.955,
+     "seconds_from_peak": 7.0,
+     "in_window": true,
+     "share_this_close": 0.26
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_17/holding/spliced_blc0001020304050607_guppi_57627_47370_Gj244_0023.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2289.548801,
+     "catalogue_drift": 1.63587,
+     "ra_deg": 101.287155,
+     "dec_deg": -16.716116,
+     "header_dec_deg": -15.9564,
+     "hit_snr": 136.44
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -16102,6 +17587,47 @@
    "members": [
     "q00212"
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 2.03,
+    "satellite": {
+     "name": "ZIYUAN 1-02C (ZY 1-02C)",
+     "separation_deg": 4.598,
+     "seconds_from_peak": 19.0,
+     "in_window": true,
+     "share_this_close": 0.57
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_32/holding/spliced_blc0001020304050607_guppi_57660_58004_HIP44897_0023.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2225.521057,
+     "catalogue_drift": 3.883995,
+     "ra_deg": 137.212793,
+     "dec_deg": 33.882218,
+     "header_dec_deg": 33.8817,
+     "hit_snr": 103.61
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -16256,7 +17782,31 @@
    "others_1khz": 1,
    "others_10khz": 66,
    "status": "member",
-   "parent": "q00210"
+   "parent": "q00210",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.08,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_32/holding/spliced_blc0001020304050607_guppi_57660_58004_HIP44897_0023.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2225.454229,
+     "catalogue_drift": -1.033181,
+     "ra_deg": 137.212793,
+     "dec_deg": 33.882218,
+     "header_dec_deg": 33.8817,
+     "hit_snr": 28.96
+    }
+   }
   },
   {
    "id": "q00213",
@@ -17092,6 +18642,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1695.0,
+      "hi": 1710.0,
+      "kind": "sat_down",
+      "service": "Meteorological satellite downlink; mobile uplink"
+     }
+    ],
+    "share_of_full_snr": 2.19,
+    "satellite": {
+     "name": "COSMOS 2024 (ETALON 2)",
+     "separation_deg": 2.903,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.495
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 1,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_101/holding/spliced_blc0001020304050607_guppi_57749_45843_HIP77655_0049.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1696.669137,
+     "catalogue_drift": 1.549771,
+     "ra_deg": 237.808047,
+     "dec_deg": 35.657382,
+     "header_dec_deg": 35.6558,
+     "hit_snr": 46.89
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -18643,6 +20234,47 @@
    "members": [
     "q00245"
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.36,
+    "satellite": {
+     "name": "OPS 9331 (IDSCS 16)",
+     "separation_deg": 0.031,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.005
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_69/holding/spliced_blc0001020304050607_guppi_57899_04249_HIP54651_0041.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1633.468064,
+     "catalogue_drift": 0.727053,
+     "ra_deg": 167.794586,
+     "dec_deg": -10.950887,
+     "header_dec_deg": -9.7297,
+     "hit_snr": 39.31
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -18801,7 +20433,31 @@
    "others_1khz": 0,
    "others_10khz": 5,
    "status": "member",
-   "parent": "q00243"
+   "parent": "q00243",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 1.12,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_69/holding/spliced_blc0001020304050607_guppi_57899_04249_HIP54651_0041.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1633.487066,
+     "catalogue_drift": 0.487891,
+     "ra_deg": 167.794586,
+     "dec_deg": -10.950887,
+     "header_dec_deg": -9.7297,
+     "hit_snr": 28.72
+    }
+   }
   },
   {
    "id": "q00246",
@@ -18876,6 +20532,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2400.0,
+      "hi": 2483.5,
+      "kind": "ism",
+      "service": "ISM band"
+     }
+    ],
+    "share_of_full_snr": 0.66,
+    "satellite": {
+     "name": "LRE",
+     "separation_deg": 4.444,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.5
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 3,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_55/holding/spliced_blc1011121314151617_guppi_57689_78091_GJ699_0039.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2460.839755,
+     "catalogue_drift": -3.616133,
+     "ra_deg": 269.452077,
+     "dec_deg": 4.693365,
+     "header_dec_deg": 4.7392,
+     "hit_snr": 39.21
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -19128,6 +20825,51 @@
     "q00251",
     "q00250"
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "curvature": {
+     "flag": true,
+     "times_sky": 98.0
+    },
+    "share_of_full_snr": 0.84,
+    "satellite": {
+     "name": "UFO 4 (USA 108)",
+     "separation_deg": 0.99,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.46
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 2,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_18/holding/spliced_blc0001020304050607_guppi_57628_25874_Gj876_0009.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2262.460066,
+     "catalogue_drift": -0.038266,
+     "ra_deg": 343.319719,
+     "dec_deg": -14.263696,
+     "header_dec_deg": -14.4114,
+     "hit_snr": 34.3
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -19209,7 +20951,35 @@
    "others_1khz": 0,
    "others_10khz": 7,
    "status": "member",
-   "parent": "q00249"
+   "parent": "q00249",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "curvature": {
+     "flag": true,
+     "times_sky": 89.3
+    },
+    "share_of_full_snr": 0.89,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_18/holding/spliced_blc0001020304050607_guppi_57628_25874_Gj876_0009.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2262.641883,
+     "catalogue_drift": -0.038266,
+     "ra_deg": 343.319719,
+     "dec_deg": -14.263696,
+     "header_dec_deg": -14.4114,
+     "hit_snr": 28.62
+    }
+   }
   },
   {
    "id": "q00251",
@@ -19277,7 +21047,35 @@
    "others_1khz": 1,
    "others_10khz": 4,
    "status": "member",
-   "parent": "q00249"
+   "parent": "q00249",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "curvature": {
+     "flag": true,
+     "times_sky": 90.7
+    },
+    "share_of_full_snr": 0.85,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_18/holding/spliced_blc0001020304050607_guppi_57628_25874_Gj876_0009.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2262.369158,
+     "catalogue_drift": -0.019133,
+     "ra_deg": 343.319719,
+     "dec_deg": -14.263696,
+     "header_dec_deg": -14.4114,
+     "hit_snr": 26.58
+    }
+   }
   },
   {
    "id": "q00252",
@@ -19357,6 +21155,47 @@
    "members": [
     "q00253"
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.93,
+    "satellite": {
+     "name": "SAUDICOMSAT 2",
+     "separation_deg": 7.585,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.97
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_251/holding/spliced_blc0001020304050607_guppi_57636_69002_HIP45493_0031.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1629.06314,
+     "catalogue_drift": 0.200896,
+     "ra_deg": 139.047196,
+     "dec_deg": 54.021857,
+     "header_dec_deg": 54.0219,
+     "hit_snr": 32.01
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -19438,7 +21277,31 @@
    "others_1khz": 1,
    "others_10khz": 4,
    "status": "member",
-   "parent": "q00252"
+   "parent": "q00252",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.94,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_251/holding/spliced_blc0001020304050607_guppi_57636_69002_HIP45493_0031.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1629.080471,
+     "catalogue_drift": 0.660088,
+     "ra_deg": 139.047196,
+     "dec_deg": 54.021857,
+     "header_dec_deg": 54.0219,
+     "hit_snr": 27.73
+    }
+   }
   },
   {
    "id": "q00254",
@@ -19800,7 +21663,35 @@
    "others_1khz": 1,
    "others_10khz": 3,
    "status": "member",
-   "parent": "q00259"
+   "parent": "q00259",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 960.0,
+      "hi": 1164.0,
+      "kind": "aero",
+      "service": "Aeronautical radionavigation"
+     }
+    ],
+    "curvature": {
+     "flag": true,
+     "times_sky": 554.3
+    },
+    "share_of_full_snr": 0.98,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_244/holding/spliced_blc0001020304050607_guppi_57592_49432_Hip17496_0014.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1144.051247,
+     "catalogue_drift": 0.277428,
+     "ra_deg": 56.213023,
+     "dec_deg": 11.920004,
+     "header_dec_deg": 11.9206,
+     "hit_snr": 28.04
+    }
+   }
   },
   {
    "id": "q00259",
@@ -19882,6 +21773,51 @@
     "q00258",
     "q00260"
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 960.0,
+      "hi": 1164.0,
+      "kind": "aero",
+      "service": "Aeronautical radionavigation"
+     }
+    ],
+    "curvature": {
+     "flag": true,
+     "times_sky": 544.3
+    },
+    "share_of_full_snr": 0.99,
+    "satellite": {
+     "name": "OPS 6392 (FLTSATCOM 2)",
+     "separation_deg": 2.408,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.435
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_244/holding/spliced_blc0001020304050607_guppi_57592_49432_Hip17496_0014.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1144.044444,
+     "catalogue_drift": 0.277428,
+     "ra_deg": 56.213023,
+     "dec_deg": 11.920004,
+     "header_dec_deg": 11.9206,
+     "hit_snr": 25.76
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -19963,7 +21899,35 @@
    "others_1khz": 0,
    "others_10khz": 1,
    "status": "member",
-   "parent": "q00259"
+   "parent": "q00259",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 960.0,
+      "hi": 1164.0,
+      "kind": "aero",
+      "service": "Aeronautical radionavigation"
+     }
+    ],
+    "curvature": {
+     "flag": true,
+     "times_sky": 553.8
+    },
+    "share_of_full_snr": 1.01,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_244/holding/spliced_blc0001020304050607_guppi_57592_49432_Hip17496_0014.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1146.9697,
+     "catalogue_drift": 0.315694,
+     "ra_deg": 56.213023,
+     "dec_deg": 11.920004,
+     "header_dec_deg": 11.9206,
+     "hit_snr": 25.01
+    }
+   }
   },
   {
    "id": "q00261",
@@ -20964,6 +22928,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.33,
+    "satellite": {
+     "name": "ASC 1",
+     "separation_deg": 1.252,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.595
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_61/holding/spliced_blc0001020304050607_guppi_57697_11317_HIP1692_0037.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2287.582356,
+     "catalogue_drift": 3.778763,
+     "ra_deg": 5.305531,
+     "dec_deg": -8.281157,
+     "header_dec_deg": -8.3967,
+     "hit_snr": 397.85
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -21438,6 +23443,47 @@
    "members": [
     "q00280"
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1695.0,
+      "hi": 1710.0,
+      "kind": "sat_down",
+      "service": "Meteorological satellite downlink; mobile uplink"
+     }
+    ],
+    "share_of_full_snr": 1.27,
+    "satellite": {
+     "name": "COSMOS 415",
+     "separation_deg": 2.459,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.38
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_232/holding/spliced_blc0001020304050607_guppi_57573_48527_HIP1242_0015.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1703.561341,
+     "catalogue_drift": 3.845729,
+     "ra_deg": 3.867129,
+     "dec_deg": -16.133786,
+     "header_dec_deg": -16.5414,
+     "hit_snr": 344.19
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -21519,7 +23565,31 @@
    "others_1khz": 0,
    "others_10khz": 6,
    "status": "member",
-   "parent": "q00279"
+   "parent": "q00279",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1695.0,
+      "hi": 1710.0,
+      "kind": "sat_down",
+      "service": "Meteorological satellite downlink; mobile uplink"
+     }
+    ],
+    "share_of_full_snr": 1.08,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_232/holding/spliced_blc0001020304050607_guppi_57573_48527_HIP1242_0015.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1703.300734,
+     "catalogue_drift": 2.554253,
+     "ra_deg": 3.867129,
+     "dec_deg": -16.133786,
+     "header_dec_deg": -16.5414,
+     "hit_snr": 31.43
+    }
+   }
   },
   {
    "id": "q00281",
@@ -21745,6 +23815,47 @@
    "members": [
     "q00284"
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.86,
+    "satellite": {
+     "name": "SIRIUS-3",
+     "separation_deg": 2.477,
+     "seconds_from_peak": 39.0,
+     "in_window": true,
+     "share_this_close": 0.31
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_218/holding/spliced_blc0001020304050607_guppi_57549_77940_HIP44901_0049.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1648.750007,
+     "catalogue_drift": 3.803273,
+     "ra_deg": 137.217737,
+     "dec_deg": 51.604648,
+     "header_dec_deg": 51.6044,
+     "hit_snr": 151.36
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -21826,7 +23937,31 @@
    "others_1khz": 1,
    "others_10khz": 12,
    "status": "member",
-   "parent": "q00283"
+   "parent": "q00283",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.9,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_218/holding/spliced_blc0001020304050607_guppi_57549_77940_HIP44901_0049.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1648.743491,
+     "catalogue_drift": 3.842685,
+     "ra_deg": 137.217737,
+     "dec_deg": 51.604648,
+     "header_dec_deg": 51.6044,
+     "hit_snr": 108.38
+    }
+   }
   },
   {
    "id": "q00285",
@@ -22362,6 +24497,47 @@
    "members": [
     "q00292"
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1695.0,
+      "hi": 1710.0,
+      "kind": "sat_down",
+      "service": "Meteorological satellite downlink; mobile uplink"
+     }
+    ],
+    "share_of_full_snr": 1.46,
+    "satellite": {
+     "name": "TERRESTAR-1",
+     "separation_deg": 0.759,
+     "seconds_from_peak": 39.0,
+     "in_window": true,
+     "share_this_close": 0.49
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 6,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 3,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_187/holding/spliced_blc0001020304050607_guppi_57521_48894_HIP105932_0019.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1703.56041,
+     "catalogue_drift": 1.91149,
+     "ra_deg": 321.820237,
+     "dec_deg": -6.844272,
+     "header_dec_deg": -5.832,
+     "hit_snr": 115.98
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -22443,7 +24619,31 @@
    "others_1khz": 0,
    "others_10khz": 5,
    "status": "member",
-   "parent": "q00291"
+   "parent": "q00291",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1695.0,
+      "hi": 1710.0,
+      "kind": "sat_down",
+      "service": "Meteorological satellite downlink; mobile uplink"
+     }
+    ],
+    "share_of_full_snr": 0.86,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_187/holding/spliced_blc0001020304050607_guppi_57521_48894_HIP105932_0019.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1703.295019,
+     "catalogue_drift": 3.517535,
+     "ra_deg": 321.820237,
+     "dec_deg": -6.844272,
+     "header_dec_deg": -5.832,
+     "hit_snr": 27.85
+    }
+   }
   },
   {
    "id": "q00293",
@@ -22662,7 +24862,31 @@
    "others_1khz": 0,
    "others_10khz": 4,
    "status": "member",
-   "parent": "q00296"
+   "parent": "q00296",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2700.0,
+      "hi": 2900.0,
+      "kind": "radar",
+      "service": "Aeronautical radionavigation and weather radar"
+     }
+    ],
+    "share_of_full_snr": 0.33,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_45/holding/spliced_blc0001020304050607_guppi_57860_28860_HIP82003_0042.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2789.071869,
+     "catalogue_drift": 0.315694,
+     "ra_deg": 251.276461,
+     "dec_deg": 33.509226,
+     "header_dec_deg": 33.5108,
+     "hit_snr": 112.27
+    }
+   }
   },
   {
    "id": "q00296",
@@ -22742,6 +24966,51 @@
    "members": [
     "q00295"
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2700.0,
+      "hi": 2900.0,
+      "kind": "radar",
+      "service": "Aeronautical radionavigation and weather radar"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 1483.6
+    },
+    "share_of_full_snr": 0.85,
+    "satellite": {
+     "name": "NAVSTAR 60 (USA 196)",
+     "separation_deg": 0.386,
+     "seconds_from_peak": -11.0,
+     "in_window": true,
+     "share_this_close": 0.04
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 3,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_45/holding/spliced_blc0001020304050607_guppi_57860_28860_HIP82003_0042.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2790.009128,
+     "catalogue_drift": 2.18116,
+     "ra_deg": 251.276461,
+     "dec_deg": 33.509226,
+     "header_dec_deg": 33.5108,
+     "hit_snr": 65.48
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -23208,6 +25477,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.39,
+    "satellite": {
+     "name": "SOLRAD 3 & INJUN 1",
+     "separation_deg": 2.834,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.34
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_82/holding/spliced_blc3031323334353637_guppi_57915_22703_HIP85295_0016.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2280.758513,
+     "catalogue_drift": -0.411359,
+     "ra_deg": 261.438468,
+     "dec_deg": 2.111423,
+     "header_dec_deg": 2.1061,
+     "hit_snr": 26.9
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -26182,6 +28492,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.8,
+    "satellite": {
+     "name": "PICOSAT 1 & 2 [TETHERED]",
+     "separation_deg": 4.67,
+     "seconds_from_peak": -19.0,
+     "in_window": true,
+     "share_this_close": 0.65
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_80/holding/spliced_blc1011121314151617_guppi_57722_83934_HIP110951_0015.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2228.39998,
+     "catalogue_drift": 3.836162,
+     "ra_deg": 337.191408,
+     "dec_deg": 18.931697,
+     "header_dec_deg": 18.9311,
+     "hit_snr": 54.18
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -26896,6 +29247,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.43,
+    "satellite": {
+     "name": "OPS 9431 (DSCS 2-1)",
+     "separation_deg": 1.76,
+     "seconds_from_peak": -11.0,
+     "in_window": true,
+     "share_this_close": 0.3
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_76/holding/spliced_blc0001020304050607_guppi_57718_46985_HIP49841_0031.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2270.139373,
+     "catalogue_drift": 2.018529,
+     "ra_deg": 152.647036,
+     "dec_deg": -12.354127,
+     "header_dec_deg": -12.3234,
+     "hit_snr": 49.32
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -27143,6 +29535,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.06,
+    "satellite": {
+     "name": "COSMOS 2294 [GLONASS]",
+     "separation_deg": 7.111,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.76
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_64/holding/spliced_blc3031323334353637_guppi_57885_32181_HIP99427_0006.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2244.874317,
+     "catalogue_drift": 2.267258,
+     "ra_deg": 302.718406,
+     "dec_deg": 77.238973,
+     "header_dec_deg": 77.2411,
+     "hit_snr": 50.98
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -28226,6 +30659,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.21,
+    "satellite": {
+     "name": "COSMOS 2403 [GLONASS]",
+     "separation_deg": 2.216,
+     "seconds_from_peak": 37.0,
+     "in_window": true,
+     "share_this_close": 0.285
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_114/holding/spliced_blc0001020304050607_guppi_57760_84881_HIP112918_0013.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2252.343863,
+     "catalogue_drift": -1.578471,
+     "ra_deg": 343.010497,
+     "dec_deg": 23.413238,
+     "header_dec_deg": 23.4136,
+     "hit_snr": 42.89
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -28399,6 +30873,47 @@
    "members": [
     "q00370"
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.36,
+    "satellite": {
+     "name": "NATO 2B",
+     "separation_deg": 1.758,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.285
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_76/holding/spliced_blc0001020304050607_guppi_57718_46985_HIP49841_0031.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2262.155794,
+     "catalogue_drift": 1.425407,
+     "ra_deg": 152.647036,
+     "dec_deg": -12.354127,
+     "header_dec_deg": -12.3234,
+     "hit_snr": 42.0
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -28480,7 +30995,31 @@
    "others_1khz": 0,
    "others_10khz": 1,
    "status": "member",
-   "parent": "q00369"
+   "parent": "q00369",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.04,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_76/holding/spliced_blc0001020304050607_guppi_57718_46985_HIP49841_0031.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2262.152299,
+     "catalogue_drift": 1.951564,
+     "ra_deg": 152.647036,
+     "dec_deg": -12.354127,
+     "header_dec_deg": -12.3234,
+     "hit_snr": 39.51
+    }
+   }
   },
   {
    "id": "q00371",
@@ -28857,6 +31396,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.33,
+    "satellite": {
+     "name": "OPTOS",
+     "separation_deg": 7.611,
+     "seconds_from_peak": 31.0,
+     "in_window": true,
+     "share_this_close": 0.69
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_45/holding/spliced_blc0001020304050607_guppi_57676_85426_HIP98819_0049.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1627.141781,
+     "catalogue_drift": 0.468758,
+     "ra_deg": 301.02592,
+     "dec_deg": 17.070188,
+     "header_dec_deg": 17.0681,
+     "hit_snr": 39.14
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -29488,6 +32068,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2483.5,
+      "hi": 2500.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 1.52,
+    "satellite": {
+     "name": "PALAPA C2",
+     "separation_deg": 2.875,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.775
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_106/holding/spliced_blc0001020304050607_guppi_57753_64532_HIP75101_0011.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2490.580224,
+     "catalogue_drift": -1.501939,
+     "ra_deg": 230.195921,
+     "dec_deg": -2.413336,
+     "header_dec_deg": -2.2639,
+     "hit_snr": 37.69
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -30419,6 +33040,47 @@
    "members": [
     "q00396"
    ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.15,
+    "satellite": {
+     "name": "OPS 9431 (DSCS 2-1)",
+     "separation_deg": 1.76,
+     "seconds_from_peak": 7.0,
+     "in_window": true,
+     "share_this_close": 0.3
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_76/holding/spliced_blc0001020304050607_guppi_57718_46985_HIP49841_0031.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2272.801719,
+     "catalogue_drift": 2.056795,
+     "ra_deg": 152.647036,
+     "dec_deg": -12.354127,
+     "header_dec_deg": -12.3234,
+     "hit_snr": 34.5
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -30500,7 +33162,31 @@
    "others_1khz": 0,
    "others_10khz": 0,
    "status": "member",
-   "parent": "q00395"
+   "parent": "q00395",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.88,
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_76/holding/spliced_blc0001020304050607_guppi_57718_46985_HIP49841_0031.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2272.805226,
+     "catalogue_drift": 1.28191,
+     "ra_deg": 152.647036,
+     "dec_deg": -12.354127,
+     "header_dec_deg": -12.3234,
+     "hit_snr": 28.82
+    }
+   }
   },
   {
    "id": "q00397",
@@ -30887,6 +33573,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.69,
+    "satellite": {
+     "name": "BEIDOU-3S M3S",
+     "separation_deg": 6.244,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.85
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 3,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_114/holding/spliced_blc0001020304050607_guppi_57761_00604_HIP112935_0019.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2208.535083,
+     "catalogue_drift": 3.797896,
+     "ra_deg": 343.10031,
+     "dec_deg": 9.835665,
+     "header_dec_deg": 9.8356,
+     "hit_snr": 34.13
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -31285,6 +34012,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.53,
+    "satellite": {
+     "name": "ASC 1",
+     "separation_deg": 1.179,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.555
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_61/holding/spliced_blc0001020304050607_guppi_57697_11317_HIP1692_0037.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2286.554581,
+     "catalogue_drift": 0.774886,
+     "ra_deg": 5.305531,
+     "dec_deg": -8.281157,
+     "header_dec_deg": -8.3967,
+     "hit_snr": 32.9
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -32063,6 +34831,51 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1435.0,
+      "hi": 1525.0,
+      "kind": "aero",
+      "service": "Aeronautical mobile telemetry"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 2116.6
+    },
+    "share_of_full_snr": 0.87,
+    "satellite": {
+     "name": "GALAXY 25 (G-25)",
+     "separation_deg": 1.57,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.61
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "seen_toward_other_stars",
+     "scans_counted": 5,
+     "scans_matched": 1
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_77/holding/spliced_blc02030405_2bit_guppi_57454_84444_GJ166_0015.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1487.98574,
+     "catalogue_drift": 0.197061,
+     "ra_deg": 63.817998,
+     "dec_deg": -7.65287,
+     "header_dec_deg": -7.01,
+     "hit_snr": 28.74
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -32158,6 +34971,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.62,
+    "satellite": {
+     "name": "METEOR 3-4",
+     "separation_deg": 1.252,
+     "seconds_from_peak": -19.0,
+     "in_window": true,
+     "share_this_close": 0.135
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_66/holding/spliced_blc0001020304050607_guppi_57701_44257_HIP44001_0013.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2228.303268,
+     "catalogue_drift": -2.802981,
+     "ra_deg": 134.396665,
+     "dec_deg": 15.581285,
+     "header_dec_deg": 15.5811,
+     "hit_snr": 31.06
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -32325,6 +35179,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.87,
+    "satellite": {
+     "name": "TRANSIT 5B-2",
+     "separation_deg": 3.504,
+     "seconds_from_peak": -1.0,
+     "in_window": true,
+     "share_this_close": 0.545
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_71/holding/spliced_blc0001020304050607_guppi_57710_72905_HIP86340_0002.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1641.74131,
+     "catalogue_drift": 0.573989,
+     "ra_deg": 264.642065,
+     "dec_deg": 71.332315,
+     "header_dec_deg": 71.3333,
+     "hit_snr": 30.2
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -33567,6 +36462,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.73,
+    "satellite": {
+     "name": "COSMOS 1229",
+     "separation_deg": 4.189,
+     "seconds_from_peak": 21.0,
+     "in_window": true,
+     "share_this_close": 0.515
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "seen_toward_other_stars",
+     "scans_counted": 5,
+     "scans_matched": 1
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_23/holding/spliced_blc0001020304050607_guppi_57642_63588_Hip45688_0027.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1646.527422,
+     "catalogue_drift": 0.392226,
+     "ra_deg": 139.711015,
+     "dec_deg": 36.802596,
+     "header_dec_deg": 36.8017,
+     "hit_snr": 3748.21
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -33660,6 +36596,47 @@
     "ground-like drift (D12)"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1300.0,
+      "hi": 1350.0,
+      "kind": "radar",
+      "service": "Aeronautical radionavigation radar"
+     }
+    ],
+    "share_of_full_snr": 0.87,
+    "satellite": {
+     "name": "COSMOS 1011",
+     "separation_deg": 2.759,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.415
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_95/holding/spliced_blc02030405_2bit_guppi_57464_15761_HIP49127_0002.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1342.888861,
+     "catalogue_drift": -0.029559,
+     "ra_deg": 150.405395,
+     "dec_deg": -15.424785,
+     "header_dec_deg": -15.2533,
+     "hit_snr": 1586.7
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -33830,6 +36807,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1435.0,
+      "hi": 1525.0,
+      "kind": "aero",
+      "service": "Aeronautical mobile telemetry"
+     }
+    ],
+    "share_of_full_snr": 0.27,
+    "satellite": {
+     "name": "GORIZONT 16",
+     "separation_deg": 1.283,
+     "seconds_from_peak": 39.0,
+     "in_window": true,
+     "share_this_close": 0.385
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_77/holding/spliced_blc02030405_2bit_guppi_57454_80453_HIP19719_0003.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1489.358169,
+     "catalogue_drift": -1.054275,
+     "ra_deg": 63.387877,
+     "dec_deg": 7.716116,
+     "header_dec_deg": 7.7158,
+     "hit_snr": 1065.16
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -34225,6 +37243,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 960.0,
+      "hi": 1164.0,
+      "kind": "aero",
+      "service": "Aeronautical radionavigation"
+     }
+    ],
+    "share_of_full_snr": 1.24,
+    "satellite": {
+     "name": "COSMOS 1547",
+     "separation_deg": 5.075,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.84
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT18A_999_36/holding/spliced_blc0001020304050607_guppi_58210_37474_HIP104521_0030.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1155.279476,
+     "catalogue_drift": 0.133931,
+     "ra_deg": 317.585417,
+     "dec_deg": 10.131581,
+     "header_dec_deg": 10.1308,
+     "hit_snr": 488.68
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -34394,6 +37453,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2400.0,
+      "hi": 2483.5,
+      "kind": "ism",
+      "service": "ISM band"
+     }
+    ],
+    "share_of_full_snr": 0.02,
+    "satellite": {
+     "name": "SIRIUS-2",
+     "separation_deg": 2.924,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.93
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_24/holding/spliced_blc0001020304050607_guppi_57825_55624_HIP91608_0033.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2446.346722,
+     "catalogue_drift": 0.89925,
+     "ra_deg": 280.238782,
+     "dec_deg": -13.37961,
+     "header_dec_deg": -13.2953,
+     "hit_snr": 387.59
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -34566,6 +37666,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2483.5,
+      "hi": 2500.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 0.49,
+    "satellite": {
+     "name": "COSMOS 2330",
+     "separation_deg": 2.408,
+     "seconds_from_peak": 9.0,
+     "in_window": true,
+     "share_this_close": 0.37
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_49/holding/spliced_blc0001020304050607_guppi_57681_30424_HIP14862_0021.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2495.849147,
+     "catalogue_drift": 0.047832,
+     "ra_deg": 47.984455,
+     "dec_deg": 74.393658,
+     "header_dec_deg": 74.3931,
+     "hit_snr": 234.76
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -34657,6 +37798,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2400.0,
+      "hi": 2483.5,
+      "kind": "ism",
+      "service": "ISM band"
+     }
+    ],
+    "share_of_full_snr": 1.17,
+    "satellite": {
+     "name": "ATS 3",
+     "separation_deg": 0.551,
+     "seconds_from_peak": 19.0,
+     "in_window": true,
+     "share_this_close": 0.155
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_58/holding/spliced_blc0001020304050607_guppi_57692_59443_HIP58576_0019.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2451.984262,
+     "catalogue_drift": 3.329138,
+     "ra_deg": 180.185251,
+     "dec_deg": -10.44613,
+     "header_dec_deg": -10.2297,
+     "hit_snr": 230.12
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -34754,6 +37936,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1559.0,
+      "hi": 1610.0,
+      "kind": "sat_down",
+      "service": "Radionavigation satellite"
+     }
+    ],
+    "share_of_full_snr": 0.52,
+    "satellite": {
+     "name": "COSMOS 1547",
+     "separation_deg": 4.922,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.83
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT18A_999_36/holding/spliced_blc0001020304050607_guppi_58210_37474_HIP104521_0030.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1588.509102,
+     "catalogue_drift": -0.688787,
+     "ra_deg": 317.585417,
+     "dec_deg": 10.131581,
+     "header_dec_deg": 10.1308,
+     "hit_snr": 208.21
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -34849,6 +38072,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2483.5,
+      "hi": 2500.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 0.27,
+    "satellite": {
+     "name": "COSMOS 2330",
+     "separation_deg": 2.408,
+     "seconds_from_peak": 27.0,
+     "in_window": true,
+     "share_this_close": 0.39
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_49/holding/spliced_blc0001020304050607_guppi_57681_30424_HIP14862_0021.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2492.17801,
+     "catalogue_drift": 0.220029,
+     "ra_deg": 47.984455,
+     "dec_deg": 74.393658,
+     "header_dec_deg": 74.3931,
+     "hit_snr": 191.62
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -35474,6 +38738,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1695.0,
+      "hi": 1710.0,
+      "kind": "sat_down",
+      "service": "Meteorological satellite downlink; mobile uplink"
+     }
+    ],
+    "share_of_full_snr": 3.18,
+    "satellite": {
+     "name": "NSS-703",
+     "separation_deg": 2.671,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.945
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_46/holding/spliced_blc0001020304050607_guppi_57677_47620_HIP40774_0033.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1700.658479,
+     "catalogue_drift": 2.362923,
+     "ra_deg": 124.829381,
+     "dec_deg": 1.338863,
+     "header_dec_deg": 1.3386,
+     "hit_snr": 140.79
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -35568,6 +38873,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.51,
+    "satellite": {
+     "name": "GALAXY 28 (G-28)",
+     "separation_deg": 3.655,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.96
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_34/holding/spliced_blc0001020304050607_guppi_57841_36430_HIP81300_0051.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2224.522432,
+     "catalogue_drift": 2.831681,
+     "ra_deg": 249.089374,
+     "dec_deg": -2.324587,
+     "header_dec_deg": -2.3519,
+     "hit_snr": 139.51
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -35809,6 +39155,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2483.5,
+      "hi": 2500.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 1.25,
+    "satellite": {
+     "name": "VANGUARD 1",
+     "separation_deg": 1.746,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.555
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_64/holding/spliced_blc0001020304050607_guppi_57699_31557_HIP18512_0033.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2492.124579,
+     "catalogue_drift": -3.654399,
+     "ra_deg": 59.369579,
+     "dec_deg": -1.159464,
+     "header_dec_deg": -1.5178,
+     "hit_snr": 126.46
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -36051,6 +39438,51 @@
    "flags": [],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 650.5
+    },
+    "share_of_full_snr": 1.04,
+    "satellite": {
+     "name": "GLOBALSTAR M028",
+     "separation_deg": 3.116,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.54
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_86/holding/spliced_blc0001020304050607_guppi_57928_51615_HIP9724_0036.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1659.020995,
+     "catalogue_drift": -0.19133,
+     "ra_deg": 31.270329,
+     "dec_deg": -17.614649,
+     "header_dec_deg": -17.0625,
+     "hit_snr": 118.72
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -36145,6 +39577,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2483.5,
+      "hi": 2500.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 0.86,
+    "satellite": {
+     "name": "TRANSIT 5E-3",
+     "separation_deg": 4.457,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.44
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 1,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_25/holding/spliced_blc0001020304050607_guppi_57826_45560_HIP91699_0004.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2491.83471,
+     "catalogue_drift": 2.678617,
+     "ra_deg": 280.495982,
+     "dec_deg": 31.83049,
+     "header_dec_deg": 31.8303,
+     "hit_snr": 118.57
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -36536,6 +40009,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1850.0,
+      "hi": 1915.0,
+      "kind": "terrestrial",
+      "service": "Mobile broadband uplink (PCS)"
+     }
+    ],
+    "share_of_full_snr": 0.48,
+    "satellite": {
+     "name": "IRIDIUM 37",
+     "separation_deg": 2.29,
+     "seconds_from_peak": 39.0,
+     "in_window": true,
+     "share_this_close": 0.795
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 2,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_197/holding/spliced_blc0001020304050607_guppi_57529_33332_HIP100064_0003.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1891.25154,
+     "catalogue_drift": 2.473113,
+     "ra_deg": 304.513565,
+     "dec_deg": -12.544852,
+     "header_dec_deg": -12.1331,
+     "hit_snr": 112.38
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -36628,6 +40142,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1435.0,
+      "hi": 1525.0,
+      "kind": "aero",
+      "service": "Aeronautical mobile telemetry"
+     }
+    ],
+    "share_of_full_snr": 0.46,
+    "satellite": {
+     "name": "NAVSTAR 54 (USA 177)",
+     "separation_deg": 3.582,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.565
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_217/holding/spliced_blc0001020304050607_guppi_57548_83898_HIP59496_0002.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1489.680699,
+     "catalogue_drift": 2.266199,
+     "ra_deg": 183.021763,
+     "dec_deg": 58.926391,
+     "header_dec_deg": 58.9264,
+     "hit_snr": 111.22
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -37027,6 +40582,51 @@
     "ground-like drift (D12)"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2700.0,
+      "hi": 2900.0,
+      "kind": "radar",
+      "service": "Aeronautical radionavigation and weather radar"
+     }
+    ],
+    "curvature": {
+     "flag": true,
+     "times_sky": 3619.7
+    },
+    "share_of_full_snr": 0.4,
+    "satellite": {
+     "name": "INTELSAT 709 (IS-709)",
+     "separation_deg": 1.697,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.625
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_73/holding/spliced_blc0001020304050607_guppi_57902_05996_HIP77660_0006.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2706.532913,
+     "catalogue_drift": -0.076532,
+     "ra_deg": 237.814967,
+     "dec_deg": -3.090506,
+     "header_dec_deg": -3.5872,
+     "hit_snr": 107.04
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -37346,6 +40946,47 @@
    "flags": [],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.9,
+    "satellite": {
+     "name": "MOLNIYA 1-86",
+     "separation_deg": 1.683,
+     "seconds_from_peak": 23.0,
+     "in_window": true,
+     "share_this_close": 0.12
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 2,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_03/holding/spliced_blc0001020304050607_guppi_57606_44706_Hip19930_0013.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1650.801237,
+     "catalogue_drift": 2.401189,
+     "ra_deg": 64.136062,
+     "dec_deg": 36.501826,
+     "header_dec_deg": 36.5005,
+     "hit_snr": 99.03
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -37668,6 +41309,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.03,
+    "satellite": {
+     "name": "COSMOS 2465 [GLONASS-M]",
+     "separation_deg": 3.305,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.44
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_110/holding/spliced_blc0001020304050607_guppi_57756_29391_HIP35550_0037.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2275.487935,
+     "catalogue_drift": 3.75963,
+     "ra_deg": 110.030727,
+     "dec_deg": 21.982304,
+     "header_dec_deg": 21.9822,
+     "hit_snr": 89.64
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -37761,6 +41443,51 @@
     "ground-like drift (D12)"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2025.0,
+      "hi": 2110.0,
+      "kind": "sat_up",
+      "service": "Space operation and research uplink; broadcast auxiliary"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 18.8
+    },
+    "share_of_full_snr": 0.91,
+    "satellite": {
+     "name": "DSCS 3-1",
+     "separation_deg": 6.179,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.865
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2045.500075,
+     "catalogue_drift": 0.009566,
+     "ra_deg": 68.980163,
+     "dec_deg": 16.509302,
+     "header_dec_deg": 16.5083,
+     "hit_snr": 89.14
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -38163,6 +41890,55 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "curvature": {
+     "flag": true,
+     "times_sky": 2103.9
+    },
+    "share_of_full_snr": 0.98,
+    "satellite": {
+     "name": "EUTELSAT 2-F2",
+     "separation_deg": 4.183,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.76
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "probe": {
+     "scans": 54,
+     "standing_out": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_51/holding/spliced_blc0001020304050607_guppi_57867_49555_HIP116819_0044.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2271.214701,
+     "catalogue_drift": 0.564423,
+     "ra_deg": 355.157725,
+     "dec_deg": -18.988894,
+     "header_dec_deg": -17.6889,
+     "hit_snr": 82.83
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -38480,6 +42256,51 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "curvature": {
+     "flag": true,
+     "times_sky": 639.8
+    },
+    "share_of_full_snr": 0.92,
+    "satellite": {
+     "name": "METEOR 1-12",
+     "separation_deg": 0.552,
+     "seconds_from_peak": -35.0,
+     "in_window": true,
+     "share_this_close": 0.035
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17B_999_30/holding/spliced_blc1011121314151617_guppi_58008_66653_HIP75761_0034.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2282.561934,
+     "catalogue_drift": 0.717487,
+     "ra_deg": 232.159321,
+     "dec_deg": 1.84208,
+     "header_dec_deg": 1.8417,
+     "hit_snr": 79.02
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -39181,6 +43002,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2110.0,
+      "hi": 2200.0,
+      "kind": "terrestrial",
+      "service": "Mobile broadband downlink (AWS)"
+     }
+    ],
+    "share_of_full_snr": 1.0,
+    "satellite": {
+     "name": "NIMIQ 6",
+     "separation_deg": 0.355,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.445
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_56/holding/spliced_blc1011121314151617_guppi_57691_02230_HIP103800_0039.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2148.741485,
+     "catalogue_drift": 3.855295,
+     "ra_deg": 315.494338,
+     "dec_deg": -6.318742,
+     "header_dec_deg": -6.3206,
+     "hit_snr": 71.49
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -39275,6 +43137,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.97,
+    "satellite": {
+     "name": "TELECOM 2D",
+     "separation_deg": 2.146,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.765
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_31/holding/spliced_blc0001020304050607_guppi_57837_83875_HIP40774_0002.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2270.213863,
+     "catalogue_drift": 3.147375,
+     "ra_deg": 124.829381,
+     "dec_deg": 1.338863,
+     "header_dec_deg": 1.3386,
+     "hit_snr": 71.04
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -39445,6 +43348,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.13,
+    "satellite": {
+     "name": "TELECOM 2D",
+     "separation_deg": 2.146,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.765
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_31/holding/spliced_blc0001020304050607_guppi_57837_83875_HIP40774_0002.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2264.888856,
+     "catalogue_drift": 2.34379,
+     "ra_deg": 124.829381,
+     "dec_deg": 1.338863,
+     "header_dec_deg": 1.3386,
+     "hit_snr": 70.27
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -39616,6 +43560,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.09,
+    "satellite": {
+     "name": "COSMOS 1634",
+     "separation_deg": 5.942,
+     "seconds_from_peak": -29.0,
+     "in_window": true,
+     "share_this_close": 0.705
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17B_999_19/holding/spliced_blc3031323334353637_guppi_57998_45569_HIP12097_0033.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2266.319559,
+     "catalogue_drift": 2.802981,
+     "ra_deg": 38.972112,
+     "dec_deg": 20.219884,
+     "header_dec_deg": 20.2192,
+     "hit_snr": 69.67
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -39785,6 +43770,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.73,
+    "satellite": {
+     "name": "GALAXY 23 (G-23)",
+     "separation_deg": 0.888,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.825
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_33/holding/spliced_blc0001020304050607_guppi_57661_39982_HIP15919_0031.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2261.48919,
+     "catalogue_drift": -0.70792,
+     "ra_deg": 51.248878,
+     "dec_deg": -5.363755,
+     "header_dec_deg": -5.3111,
+     "hit_snr": 68.22
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -39953,6 +43979,55 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1350.0,
+      "hi": 1390.0,
+      "kind": "radar",
+      "service": "Fixed/mobile/radiolocation"
+     }
+    ],
+    "curvature": {
+     "flag": true,
+     "times_sky": 528.0
+    },
+    "share_of_full_snr": 0.9,
+    "satellite": {
+     "name": "MOLNIYA 1-87",
+     "separation_deg": 7.122,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.735
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "probe": {
+     "scans": 52,
+     "standing_out": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_15/holding/spliced_blc0001020304050607_guppi_57626_64039_Hip55718_0009.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1350.091908,
+     "catalogue_drift": 0.124364,
+     "ra_deg": 171.249083,
+     "dec_deg": 40.003521,
+     "header_dec_deg": 40.0033,
+     "hit_snr": 66.36
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -40719,6 +44794,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.56,
+    "satellite": {
+     "name": "SYMPHONIE 2",
+     "separation_deg": 2.966,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.74
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 1,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_84/holding/spliced_blc0001020304050607_guppi_57726_40457_HIP50341_0005.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2289.087763,
+     "catalogue_drift": 1.176678,
+     "ra_deg": 154.191453,
+     "dec_deg": -11.961779,
+     "header_dec_deg": -10.7133,
+     "hit_snr": 60.39
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -40811,6 +44927,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2496.0,
+      "hi": 2690.0,
+      "kind": "terrestrial",
+      "service": "Broadband radio / educational broadband"
+     }
+    ],
+    "share_of_full_snr": 0.3,
+    "satellite": {
+     "name": "NIMBUS 6",
+     "separation_deg": 0.679,
+     "seconds_from_peak": 29.0,
+     "in_window": true,
+     "share_this_close": 0.095
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_19/holding/spliced_blc0001020304050607_guppi_57817_11208_HIP42080_0024.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2500.18056,
+     "catalogue_drift": 0.38266,
+     "ra_deg": 128.65075,
+     "dec_deg": 65.145113,
+     "header_dec_deg": 65.1447,
+     "hit_snr": 59.66
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -40981,6 +45138,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.32,
+    "satellite": {
+     "name": "OPS 9431 (DSCS 2-1)",
+     "separation_deg": 1.76,
+     "seconds_from_peak": -11.0,
+     "in_window": true,
+     "share_this_close": 0.3
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_76/holding/spliced_blc0001020304050607_guppi_57718_46985_HIP49841_0031.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2264.814648,
+     "catalogue_drift": 2.028096,
+     "ra_deg": 152.647036,
+     "dec_deg": -12.354127,
+     "header_dec_deg": -12.3234,
+     "hit_snr": 57.6
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -41397,6 +45595,47 @@
     "ground-like drift (D12)"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.71,
+    "satellite": {
+     "name": "COSMOS 1011",
+     "separation_deg": 2.759,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.415
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_95/holding/spliced_blc02030405_2bit_guppi_57464_15761_HIP49127_0002.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1654.181451,
+     "catalogue_drift": 0.029559,
+     "ra_deg": 150.405395,
+     "dec_deg": -15.424785,
+     "header_dec_deg": -15.2533,
+     "hit_snr": 55.15
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -41491,6 +45730,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.4,
+    "satellite": {
+     "name": "COSMOS 2465 [GLONASS-M]",
+     "separation_deg": 4.446,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.635
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_110/holding/spliced_blc0001020304050607_guppi_57756_29391_HIP35550_0037.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2272.530995,
+     "catalogue_drift": 3.281306,
+     "ra_deg": 110.030727,
+     "dec_deg": 21.982304,
+     "header_dec_deg": 21.9822,
+     "hit_snr": 53.75
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -42046,6 +46326,51 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2400.0,
+      "hi": 2483.5,
+      "kind": "ism",
+      "service": "ISM band"
+     }
+    ],
+    "share_of_full_snr": 0.44,
+    "satellite": {
+     "name": "MOLNIYA 1-69",
+     "separation_deg": 4.266,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.6
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "probe": {
+     "scans": 54,
+     "standing_out": 1
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_54/holding/spliced_blc0001020304050607_guppi_57869_82032_HIP51814_0018.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2413.985296,
+     "catalogue_drift": 3.864862,
+     "ra_deg": 158.790391,
+     "dec_deg": 57.082635,
+     "header_dec_deg": 57.0828,
+     "hit_snr": 50.57
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -42140,6 +46465,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.2,
+    "satellite": {
+     "name": "TELECOM 2D",
+     "separation_deg": 2.134,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.77
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_31/holding/spliced_blc0001020304050607_guppi_57837_83875_HIP40774_0002.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2272.876095,
+     "catalogue_drift": 1.731535,
+     "ra_deg": 124.829381,
+     "dec_deg": 1.338863,
+     "header_dec_deg": 1.3386,
+     "hit_snr": 50.01
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -42695,6 +47061,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1695.0,
+      "hi": 1710.0,
+      "kind": "sat_down",
+      "service": "Meteorological satellite downlink; mobile uplink"
+     }
+    ],
+    "share_of_full_snr": 0.78,
+    "satellite": {
+     "name": "INTELSAT 2-F1",
+     "separation_deg": 13.832,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.95
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 2,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_82/holding/spliced_blc02030405_2bit_guppi_57458_17163_HIP53767_0007.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1699.693192,
+     "catalogue_drift": 2.512525,
+     "ra_deg": 165.017738,
+     "dec_deg": 22.832957,
+     "header_dec_deg": 22.8317,
+     "hit_snr": 47.9
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -44006,6 +48413,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2400.0,
+      "hi": 2483.5,
+      "kind": "ism",
+      "service": "ISM band"
+     }
+    ],
+    "share_of_full_snr": 0.96,
+    "satellite": {
+     "name": "AEHF-2 (USA 235)",
+     "separation_deg": 0.312,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.065
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_75/holding/spliced_blc0001020304050607_guppi_57906_60420_HIP23941_0042.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2418.463433,
+     "catalogue_drift": -2.783849,
+     "ra_deg": 77.182078,
+     "dec_deg": -4.456208,
+     "header_dec_deg": -4.2217,
+     "hit_snr": 44.97
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -44095,6 +48543,47 @@
    "flags": [],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.87,
+    "satellite": {
+     "name": "COSMOS 1317",
+     "separation_deg": 4.508,
+     "seconds_from_peak": 39.0,
+     "in_window": true,
+     "share_this_close": 0.745
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_212/holding/spliced_blc0001020304050607_guppi_57541_61711_HIP21556_0020.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1647.639341,
+     "catalogue_drift": -2.246493,
+     "ra_deg": 69.424441,
+     "dec_deg": -11.038881,
+     "header_dec_deg": -11.6381,
+     "hit_snr": 44.65
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -44190,6 +48679,51 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1525.0,
+      "hi": 1559.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 51.9
+    },
+    "share_of_full_snr": 0.88,
+    "satellite": {
+     "name": "COSMOS 2235 [GLONASS]",
+     "separation_deg": 6.278,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.97
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 8,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_48/holding/spliced_blc0001020304050607_guppi_57680_02536_HIP114622_0003.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1558.570337,
+     "catalogue_drift": -0.019133,
+     "ra_deg": 348.320729,
+     "dec_deg": 57.168357,
+     "header_dec_deg": 57.1692,
+     "hit_snr": 44.54
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -44281,6 +48815,51 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2110.0,
+      "hi": 2200.0,
+      "kind": "terrestrial",
+      "service": "Mobile broadband downlink (AWS)"
+     }
+    ],
+    "curvature": {
+     "flag": true,
+     "times_sky": 14522.1
+    },
+    "share_of_full_snr": 0.9,
+    "satellite": {
+     "name": "SATCOM 2R",
+     "separation_deg": 1.062,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.635
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_87/holding/spliced_blc1011121314151617_guppi_57929_35236_HIP113409_0050.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2172.207547,
+     "catalogue_drift": 2.745583,
+     "ra_deg": 344.526105,
+     "dec_deg": -13.642544,
+     "header_dec_deg": -13.6439,
+     "hit_snr": 43.88
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -44840,6 +49419,51 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 1.9
+    },
+    "share_of_full_snr": 0.96,
+    "satellite": {
+     "name": "COSMOS 535",
+     "separation_deg": 1.279,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.145
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_32/holding/spliced_blc0001020304050607_guppi_57660_62873_HIP44984_0037.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2244.146839,
+     "catalogue_drift": -3.396104,
+     "ra_deg": 137.443434,
+     "dec_deg": 11.564376,
+     "header_dec_deg": 11.5639,
+     "hit_snr": 42.38
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -44933,6 +49557,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.74,
+    "satellite": {
+     "name": "COSMOS 2202",
+     "separation_deg": 0.0,
+     "seconds_from_peak": 31.0,
+     "in_window": true,
+     "share_this_close": 0.0
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 3,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_27/holding/spliced_blc02030405_2bit_guppi_57405_70593_HIP86620_0015.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1640.961583,
+     "catalogue_drift": 1.527221,
+     "ra_deg": 265.492097,
+     "dec_deg": 72.156902,
+     "header_dec_deg": 72.1556,
+     "hit_snr": 42.21
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -45257,6 +49922,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.09,
+    "satellite": {
+     "name": "COSMOS 2270",
+     "separation_deg": 5.968,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.61
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_64/holding/spliced_blc3031323334353637_guppi_57885_32181_HIP99427_0006.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2250.197636,
+     "catalogue_drift": 2.592519,
+     "ra_deg": 302.718406,
+     "dec_deg": 77.238973,
+     "header_dec_deg": 77.2411,
+     "hit_snr": 41.14
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -45352,6 +50058,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.04,
+    "satellite": {
+     "name": "JILIN-1",
+     "separation_deg": 0.872,
+     "seconds_from_peak": 5.0,
+     "in_window": true,
+     "share_this_close": 0.075
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_63/holding/spliced_blc3031323334353637_guppi_57884_58727_HIP7918_0022.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2229.392124,
+     "catalogue_drift": -3.855295,
+     "ra_deg": 25.446362,
+     "dec_deg": 42.613395,
+     "header_dec_deg": 42.6125,
+     "hit_snr": 40.94
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -46062,6 +50809,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1695.0,
+      "hi": 1710.0,
+      "kind": "sat_down",
+      "service": "Meteorological satellite downlink; mobile uplink"
+     }
+    ],
+    "share_of_full_snr": 0.5,
+    "satellite": {
+     "name": "COSMOS 677",
+     "separation_deg": 7.355,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.81
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 3,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_175/holding/spliced_blc0001020304050607_guppi_57513_29894_HIP86742_0007.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1708.522371,
+     "catalogue_drift": 3.133266,
+     "ra_deg": 265.868133,
+     "dec_deg": 4.567304,
+     "header_dec_deg": 4.5678,
+     "hit_snr": 38.56
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -46695,6 +51483,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 960.0,
+      "hi": 1164.0,
+      "kind": "aero",
+      "service": "Aeronautical radionavigation"
+     }
+    ],
+    "share_of_full_snr": 0.18,
+    "satellite": {
+     "name": "IRIDIUM 53",
+     "separation_deg": 0.568,
+     "seconds_from_peak": -21.0,
+     "in_window": true,
+     "share_this_close": 0.18
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 2,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_237/holding/spliced_blc0001020304050607_guppi_57580_24006_Hip103039_0017.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1153.65096,
+     "catalogue_drift": 1.922864,
+     "ra_deg": 313.137569,
+     "dec_deg": -16.974723,
+     "header_dec_deg": -15.703,
+     "hit_snr": 38.03
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -46790,6 +51619,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2483.5,
+      "hi": 2500.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 0.49,
+    "satellite": {
+     "name": "COSMOS 1367",
+     "separation_deg": 2.119,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.33
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_20/holding/spliced_blc0001020304050607_guppi_57817_70445_HIP11783_0010.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2491.804507,
+     "catalogue_drift": 1.28191,
+     "ra_deg": 38.021616,
+     "dec_deg": -15.244904,
+     "header_dec_deg": -15.4325,
+     "hit_snr": 37.64
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -47341,6 +52211,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1427.0,
+      "hi": 1435.0,
+      "kind": "terrestrial",
+      "service": "Telemetry; medical telemetry 1427-1432"
+     }
+    ],
+    "share_of_full_snr": 0.36,
+    "satellite": {
+     "name": "MOLNIYA 1-71",
+     "separation_deg": 0.751,
+     "seconds_from_peak": 19.0,
+     "in_window": true,
+     "share_this_close": 0.07
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 2,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 3,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_248/holding/spliced_blc0001020304050607_guppi_57598_67584_Hip42080_0011.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1427.765045,
+     "catalogue_drift": -0.038266,
+     "ra_deg": 128.65075,
+     "dec_deg": 65.145113,
+     "header_dec_deg": 65.1447,
+     "hit_snr": 37.01
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -47588,6 +52499,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1695.0,
+      "hi": 1710.0,
+      "kind": "sat_down",
+      "service": "Meteorological satellite downlink; mobile uplink"
+     }
+    ],
+    "share_of_full_snr": 0.89,
+    "satellite": {
+     "name": "COSMOS 1223",
+     "separation_deg": 6.036,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.835
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_13/holding/spliced_blc0001020304050607_guppi_57622_30924_Hip115331_0033.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1700.104572,
+     "catalogue_drift": -2.50642,
+     "ra_deg": 350.402135,
+     "dec_deg": 44.097882,
+     "header_dec_deg": 44.0986,
+     "hit_snr": 36.4
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -47981,6 +52933,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2496.0,
+      "hi": 2690.0,
+      "kind": "terrestrial",
+      "service": "Broadband radio / educational broadband"
+     }
+    ],
+    "share_of_full_snr": 0.47,
+    "satellite": {
+     "name": "SDO",
+     "separation_deg": 2.023,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.19
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_72/holding/spliced_blc0001020304050607_guppi_57901_28597_HIP86282_0008.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2500.372299,
+     "catalogue_drift": -0.038266,
+     "ra_deg": 264.452918,
+     "dec_deg": 22.955581,
+     "header_dec_deg": 22.9547,
+     "hit_snr": 36.03
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -48606,6 +53599,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.93,
+    "satellite": {
+     "name": "UFO 4 (USA 108)",
+     "separation_deg": 0.415,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.09
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_40/holding/spliced_blc0001020304050607_guppi_57849_29980_HIP70956_0073.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2264.20249,
+     "catalogue_drift": 1.482806,
+     "ra_deg": 217.69882,
+     "dec_deg": -8.646331,
+     "header_dec_deg": -8.0306,
+     "hit_snr": 35.25
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -48778,6 +53812,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.02,
+    "satellite": {
+     "name": "THEMIS D",
+     "separation_deg": 0.253,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.045
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_20/holding/spliced_blc0001020304050607_guppi_57817_81614_HIP24786_0042.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2227.485885,
+     "catalogue_drift": 3.510902,
+     "ra_deg": 79.710304,
+     "dec_deg": -18.130052,
+     "header_dec_deg": -18.5481,
+     "hit_snr": 35.16
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -48869,6 +53944,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1695.0,
+      "hi": 1710.0,
+      "kind": "sat_down",
+      "service": "Meteorological satellite downlink; mobile uplink"
+     }
+    ],
+    "share_of_full_snr": 0.92,
+    "satellite": {
+     "name": "COSMOS 2180",
+     "separation_deg": 7.356,
+     "seconds_from_peak": -35.0,
+     "in_window": true,
+     "share_this_close": 0.77
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_46/holding/spliced_blc0001020304050607_guppi_57677_45325_HIP40671_0027.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1700.264116,
+     "catalogue_drift": 2.554253,
+     "ra_deg": 124.544912,
+     "dec_deg": 30.600818,
+     "header_dec_deg": 30.5969,
+     "hit_snr": 35.03
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -49033,6 +54149,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1695.0,
+      "hi": 1710.0,
+      "kind": "sat_down",
+      "service": "Meteorological satellite downlink; mobile uplink"
+     }
+    ],
+    "share_of_full_snr": 0.89,
+    "satellite": {
+     "name": "COSMOS 415",
+     "separation_deg": 0.824,
+     "seconds_from_peak": -21.0,
+     "in_window": true,
+     "share_this_close": 0.095
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_232/holding/spliced_blc0001020304050607_guppi_57573_48527_HIP1242_0015.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1696.644285,
+     "catalogue_drift": 3.864862,
+     "ra_deg": 3.867129,
+     "dec_deg": -16.133786,
+     "header_dec_deg": -16.5414,
+     "hit_snr": 34.7
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -49433,6 +54590,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.04,
+    "satellite": {
+     "name": "COSMOS 874",
+     "separation_deg": 2.455,
+     "seconds_from_peak": 19.0,
+     "in_window": true,
+     "share_this_close": 0.215
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 3,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_75/holding/spliced_blc0001020304050607_guppi_57715_79313_HIP102851_0049.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2253.914115,
+     "catalogue_drift": -2.563819,
+     "ra_deg": 312.543993,
+     "dec_deg": 29.384096,
+     "header_dec_deg": 29.3833,
+     "hit_snr": 33.85
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -49604,6 +54802,51 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1525.0,
+      "hi": 1559.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 15.4
+    },
+    "share_of_full_snr": 0.95,
+    "satellite": {
+     "name": "GALAXY 19 (G-19)",
+     "separation_deg": 1.582,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.875
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_237/holding/spliced_blc0001020304050607_guppi_57580_33719_Hip109388_0045.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1530.513173,
+     "catalogue_drift": 0.009566,
+     "ra_deg": 332.418101,
+     "dec_deg": -4.640736,
+     "header_dec_deg": -4.0372,
+     "hit_snr": 33.84
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -50452,6 +55695,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1435.0,
+      "hi": 1525.0,
+      "kind": "aero",
+      "service": "Aeronautical mobile telemetry"
+     }
+    ],
+    "share_of_full_snr": 0.37,
+    "satellite": {
+     "name": "NAVSTAR 54 (USA 177)",
+     "separation_deg": 3.582,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.565
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_217/holding/spliced_blc0001020304050607_guppi_57548_83898_HIP59496_0002.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1492.610386,
+     "catalogue_drift": 2.246493,
+     "ra_deg": 183.021763,
+     "dec_deg": 58.926391,
+     "header_dec_deg": 58.9264,
+     "hit_snr": 32.97
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -51155,6 +56439,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2400.0,
+      "hi": 2483.5,
+      "kind": "ism",
+      "service": "ISM band"
+     }
+    ],
+    "share_of_full_snr": 0.21,
+    "satellite": {
+     "name": "SBS 2",
+     "separation_deg": 0.419,
+     "seconds_from_peak": 7.0,
+     "in_window": true,
+     "share_this_close": 0.08
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_70/holding/spliced_blc0001020304050607_guppi_57899_67155_HIP8051_0035.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2412.010655,
+     "catalogue_drift": 3.156942,
+     "ra_deg": 25.834079,
+     "dec_deg": 4.321655,
+     "header_dec_deg": 4.3181,
+     "hit_snr": 31.79
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -51250,6 +56575,53 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2483.5,
+      "hi": 2500.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     },
+     {
+      "lo": 2496.0,
+      "hi": 2690.0,
+      "kind": "terrestrial",
+      "service": "Broadband radio / educational broadband"
+     }
+    ],
+    "share_of_full_snr": 0.16,
+    "satellite": {
+     "name": "COSMOS 2317 [GLONASS]",
+     "separation_deg": 6.141,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.875
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 2,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_32/holding/spliced_blc0001020304050607_guppi_57838_63578_HIP117795_0004.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2497.652251,
+     "catalogue_drift": 0.440059,
+     "ra_deg": 358.332693,
+     "dec_deg": 59.945116,
+     "header_dec_deg": 59.945,
+     "hit_snr": 31.76
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -51962,6 +57334,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2483.5,
+      "hi": 2500.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 0.44,
+    "satellite": {
+     "name": "COSMOS 2471 [GLONASS-K]",
+     "separation_deg": 2.598,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.365
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 3,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_29/holding/spliced_blc0001020304050607_guppi_57835_01060_HIP27207_0012.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2495.518735,
+     "catalogue_drift": -0.057399,
+     "ra_deg": 86.507857,
+     "dec_deg": 37.28465,
+     "header_dec_deg": 37.2822,
+     "hit_snr": 30.92
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -52056,6 +57469,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1695.0,
+      "hi": 1710.0,
+      "kind": "sat_down",
+      "service": "Meteorological satellite downlink; mobile uplink"
+     }
+    ],
+    "share_of_full_snr": 1.21,
+    "satellite": {
+     "name": "MOLNIYA 3-31",
+     "separation_deg": 3.025,
+     "seconds_from_peak": 39.0,
+     "in_window": true,
+     "share_this_close": 0.45
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_206/holding/spliced_blc0001020304050607_guppi_57536_03529_HIP51248_0021.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1695.0633,
+     "catalogue_drift": 2.719439,
+     "ra_deg": 157.016179,
+     "dec_deg": 48.784901,
+     "header_dec_deg": 48.7808,
+     "hit_snr": 30.88
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -52229,6 +57683,51 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1559.0,
+      "hi": 1610.0,
+      "kind": "sat_down",
+      "service": "Radionavigation satellite"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 1059.8
+    },
+    "share_of_full_snr": 0.98,
+    "satellite": {
+     "name": "BRASILSAT B4",
+     "separation_deg": 0.803,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.19
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_168/holding/spliced_blc0001020304050607_guppi_57509_29158_HIP83591_0009.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1606.205405,
+     "catalogue_drift": -1.822812,
+     "ra_deg": 256.264143,
+     "dec_deg": -5.066511,
+     "header_dec_deg": -5.0636,
+     "hit_snr": 30.82
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -52546,6 +58045,55 @@
    "flags": [],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2025.0,
+      "hi": 2110.0,
+      "kind": "sat_up",
+      "service": "Space operation and research uplink; broadcast auxiliary"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 0.9
+    },
+    "share_of_full_snr": 0.83,
+    "satellite": {
+     "name": "ORBCOMM FM05",
+     "separation_deg": 3.962,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.49
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 1,
+     "scans_matched": 0
+    },
+    "probe": {
+     "scans": 54,
+     "standing_out": 1
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_11/holding/spliced_blc0001020304050607_guppi_57807_05937_HIP36357_0004.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2051.616731,
+     "catalogue_drift": 0.105231,
+     "ra_deg": 112.25737,
+     "dec_deg": 31.993843,
+     "header_dec_deg": 31.9945,
+     "hit_snr": 30.21
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -52872,6 +58420,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1350.0,
+      "hi": 1390.0,
+      "kind": "radar",
+      "service": "Fixed/mobile/radiolocation"
+     }
+    ],
+    "share_of_full_snr": 0.39,
+    "satellite": {
+     "name": "IRIDIUM 104",
+     "separation_deg": 1.103,
+     "seconds_from_peak": -15.0,
+     "in_window": true,
+     "share_this_close": 0.115
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT18A_999_36/holding/spliced_blc0001020304050607_guppi_58210_34736_HIP99452_0022.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1378.020316,
+     "catalogue_drift": -1.626303,
+     "ra_deg": 302.775308,
+     "dec_deg": 16.187998,
+     "header_dec_deg": 16.1897,
+     "hit_snr": 29.65
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -53040,6 +58629,51 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.57,
+    "satellite": {
+     "name": "COSMOS 2209",
+     "separation_deg": 0.135,
+     "seconds_from_peak": 39.0,
+     "in_window": true,
+     "share_this_close": 0.055
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "probe": {
+     "scans": 53,
+     "standing_out": 1
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_117/holding/spliced_blc02030405_2bit_guppi_57477_83190_HIP25578_0025.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1642.323872,
+     "catalogue_drift": 2.098697,
+     "ra_deg": 82.000631,
+     "dec_deg": 9.643932,
+     "header_dec_deg": 9.6406,
+     "hit_snr": 29.57
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -53134,6 +58768,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.85,
+    "satellite": {
+     "name": "MUOS-2",
+     "separation_deg": 2.388,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.85
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 3,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_58/holding/spliced_blc0001020304050607_guppi_57692_58079_HIP58576_0015.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2215.480962,
+     "catalogue_drift": 2.774282,
+     "ra_deg": 180.185251,
+     "dec_deg": -10.44613,
+     "header_dec_deg": -10.2297,
+     "hit_snr": 29.55
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -53297,6 +58972,47 @@
    "flags": [],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.93,
+    "satellite": {
+     "name": "GEOS-1",
+     "separation_deg": 6.255,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.68
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_115/holding/spliced_blc02030405_2bit_guppi_57476_71434_HIP13258_0021.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1648.343405,
+     "catalogue_drift": 3.182532,
+     "ra_deg": 42.653725,
+     "dec_deg": 15.709915,
+     "header_dec_deg": 15.7081,
+     "hit_snr": 29.41
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -53620,6 +59336,51 @@
     "comb toward other stars (D13)"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1930.0,
+      "hi": 1995.0,
+      "kind": "terrestrial",
+      "service": "Mobile broadband downlink (PCS)"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 63.3
+    },
+    "share_of_full_snr": 0.87,
+    "satellite": {
+     "name": "NATO 2B",
+     "separation_deg": 1.789,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.51
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 3,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_79/holding/spliced_blc0001020304050607_guppi_57722_33477_HIP32851_0053.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1989.829515,
+     "catalogue_drift": -0.019133,
+     "ra_deg": 102.707629,
+     "dec_deg": -0.54088,
+     "header_dec_deg": 0.5417,
+     "hit_snr": 29.03
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -53945,6 +59706,55 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2110.0,
+      "hi": 2200.0,
+      "kind": "terrestrial",
+      "service": "Mobile broadband downlink (AWS)"
+     }
+    ],
+    "curvature": {
+     "flag": true,
+     "times_sky": 9174.4
+    },
+    "share_of_full_snr": 0.86,
+    "satellite": {
+     "name": "COSMOS 624",
+     "separation_deg": 3.634,
+     "seconds_from_peak": -21.0,
+     "in_window": true,
+     "share_this_close": 0.655
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "match_not_counted",
+     "scans_counted": 5,
+     "scans_matched": 1
+    },
+    "probe": {
+     "scans": 30,
+     "standing_out": 3
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_20/holding/spliced_blc0001020304050607_guppi_57817_83637_HIP24874_0048.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2173.23396,
+     "catalogue_drift": -2.688184,
+     "ra_deg": 79.998237,
+     "dec_deg": -15.839646,
+     "header_dec_deg": -14.8392,
+     "hit_snr": 28.84
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -55340,6 +61150,51 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2496.0,
+      "hi": 2690.0,
+      "kind": "terrestrial",
+      "service": "Broadband radio / educational broadband"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 7.0
+    },
+    "share_of_full_snr": 0.69,
+    "satellite": {
+     "name": "NIMIQ 6",
+     "separation_deg": 0.302,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.295
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_56/holding/spliced_blc1011121314151617_guppi_57691_02230_HIP103800_0039.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2612.090441,
+     "catalogue_drift": -0.038266,
+     "ra_deg": 315.494338,
+     "dec_deg": -6.318742,
+     "header_dec_deg": -6.3206,
+     "hit_snr": 27.56
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -55586,6 +61441,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1695.0,
+      "hi": 1710.0,
+      "kind": "sat_down",
+      "service": "Meteorological satellite downlink; mobile uplink"
+     }
+    ],
+    "share_of_full_snr": 0.97,
+    "satellite": {
+     "name": "MOLNIYA 2-9",
+     "separation_deg": 3.933,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.415
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_247/holding/spliced_blc0001020304050607_guppi_57598_04934_Hip75761_0023.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1699.856197,
+     "catalogue_drift": 3.730931,
+     "ra_deg": 232.159321,
+     "dec_deg": 1.84208,
+     "header_dec_deg": 1.8417,
+     "hit_snr": 27.41
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -56222,6 +62118,47 @@
    "flags": [],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.92,
+    "satellite": {
+     "name": "YAOGAN-22",
+     "separation_deg": 1.025,
+     "seconds_from_peak": 11.0,
+     "in_window": true,
+     "share_this_close": 0.285
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 2,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_248/holding/spliced_blc0001020304050607_guppi_57598_69582_Hip42220_0017.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1633.197548,
+     "catalogue_drift": 3.166508,
+     "ra_deg": 129.106108,
+     "dec_deg": 67.29494,
+     "header_dec_deg": 67.2953,
+     "hit_snr": 26.94
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -56465,6 +62402,51 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1435.0,
+      "hi": 1525.0,
+      "kind": "aero",
+      "service": "Aeronautical mobile telemetry"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 1453.8
+    },
+    "share_of_full_snr": 0.91,
+    "satellite": {
+     "name": "KAZSAT-1",
+     "separation_deg": 0.192,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.06
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "seen_toward_other_stars",
+     "scans_counted": 5,
+     "scans_matched": 1
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_166/holding/spliced_blc0001020304050607_guppi_57508_17148_HIP69414_0009.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1485.001684,
+     "catalogue_drift": -0.22662,
+     "ra_deg": 213.188493,
+     "dec_deg": -3.320084,
+     "header_dec_deg": -3.3192,
+     "hit_snr": 26.77
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -57327,6 +63309,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1695.0,
+      "hi": 1710.0,
+      "kind": "sat_down",
+      "service": "Meteorological satellite downlink; mobile uplink"
+     }
+    ],
+    "share_of_full_snr": 1.08,
+    "satellite": {
+     "name": "MOLNIYA 3-31",
+     "separation_deg": 5.986,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.785
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 1,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_76/holding/spliced_blc02030405_2bit_guppi_57454_32276_HIP59608_0019.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1700.897924,
+     "catalogue_drift": -3.872244,
+     "ra_deg": 183.35808,
+     "dec_deg": 10.26234,
+     "header_dec_deg": 10.2622,
+     "hit_snr": 26.32
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -57495,6 +63518,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1300.0,
+      "hi": 1350.0,
+      "kind": "radar",
+      "service": "Aeronautical radionavigation radar"
+     }
+    ],
+    "share_of_full_snr": 0.06,
+    "satellite": {
+     "name": "SAUDICOMSAT 4",
+     "separation_deg": 2.191,
+     "seconds_from_peak": 13.0,
+     "in_window": true,
+     "share_this_close": 0.29
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 7,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 3,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_08/holding/spliced_blc0001020304050607_guppi_57803_71538_HIP114622_0006.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1345.805425,
+     "catalogue_drift": -1.004481,
+     "ra_deg": 348.320729,
+     "dec_deg": 57.168357,
+     "header_dec_deg": 57.1692,
+     "hit_snr": 26.23
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -58433,6 +64497,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1435.0,
+      "hi": 1525.0,
+      "kind": "aero",
+      "service": "Aeronautical mobile telemetry"
+     }
+    ],
+    "share_of_full_snr": 0.56,
+    "satellite": {
+     "name": "COSMOS 1199",
+     "separation_deg": 0.274,
+     "seconds_from_peak": 1.0,
+     "in_window": true,
+     "share_this_close": 0.03
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "match_not_counted",
+     "scans_counted": 5,
+     "scans_matched": 1
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_243/holding/spliced_blc0001020304050607_guppi_57591_76791_Hip54426_0019.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1489.730517,
+     "catalogue_drift": 2.965612,
+     "ra_deg": 167.058394,
+     "dec_deg": 38.426632,
+     "header_dec_deg": 38.4267,
+     "hit_snr": 25.77
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -58759,6 +64864,38 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "share_of_full_snr": 1.02,
+    "satellite": {
+     "name": "COSMOS 2076",
+     "separation_deg": 3.962,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.365
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "seen_toward_other_stars",
+     "scans_counted": 4,
+     "scans_matched": 1
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_80/holding/spliced_blc1011121314151617_guppi_57723_06202_HIP10644_0039.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1929.074878,
+     "catalogue_drift": 0.076532,
+     "ra_deg": 34.26346,
+     "dec_deg": 34.224232,
+     "header_dec_deg": 34.2231
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -58850,6 +64987,51 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 960.0,
+      "hi": 1164.0,
+      "kind": "aero",
+      "service": "Aeronautical radionavigation"
+     }
+    ],
+    "curvature": {
+     "flag": true,
+     "times_sky": 527.7
+    },
+    "share_of_full_snr": 0.91,
+    "satellite": {
+     "name": "OPS 6392 (FLTSATCOM 2)",
+     "separation_deg": 2.46,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.445
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_244/holding/spliced_blc0001020304050607_guppi_57592_49432_Hip17496_0014.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1146.974229,
+     "catalogue_drift": 0.277428,
+     "ra_deg": 56.213023,
+     "dec_deg": 11.920004,
+     "header_dec_deg": 11.9206,
+     "hit_snr": 25.67
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -59100,6 +65282,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2496.0,
+      "hi": 2690.0,
+      "kind": "terrestrial",
+      "service": "Broadband radio / educational broadband"
+     }
+    ],
+    "share_of_full_snr": 0.25,
+    "satellite": {
+     "name": "GSAT0202 (GALILEO 6)",
+     "separation_deg": 3.496,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.385
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 4,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_93/holding/spliced_blc0001020304050607_guppi_57740_22044_HIP21029_0035.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2500.146929,
+     "catalogue_drift": -0.478324,
+     "ra_deg": 67.640136,
+     "dec_deg": 16.194014,
+     "header_dec_deg": 16.1939,
+     "hit_snr": 25.53
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -59345,6 +65568,47 @@
     "satellite band"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.86,
+    "satellite": {
+     "name": "ATS 3",
+     "separation_deg": 0.551,
+     "seconds_from_peak": -35.0,
+     "in_window": true,
+     "share_this_close": 0.175
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_58/holding/spliced_blc0001020304050607_guppi_57692_59443_HIP58576_0019.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2286.401617,
+     "catalogue_drift": 2.353356,
+     "ra_deg": 180.185251,
+     "dec_deg": -10.44613,
+     "header_dec_deg": -10.2297,
+     "hit_snr": 25.25
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -59588,6 +65852,47 @@
    "flags": [],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.74,
+    "satellite": {
+     "name": "NAVSTAR 10 (USA 5)",
+     "separation_deg": 1.729,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.355
+    },
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_85/holding/spliced_blc1011121314151617_guppi_57927_60585_HIP22498_0002.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1631.731363,
+     "catalogue_drift": 2.276825,
+     "ra_deg": 72.604544,
+     "dec_deg": 63.332947,
+     "header_dec_deg": 63.3319,
+     "hit_snr": 25.2
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -59679,6 +65984,47 @@
    ],
    "rfi_signs": [],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.76,
+    "satellite": {
+     "name": "COSMOS 2125",
+     "separation_deg": 0.331,
+     "seconds_from_peak": 3.0,
+     "in_window": true,
+     "share_this_close": 0.01
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_61/holding/spliced_blc02030405_2bit_guppi_57445_04610_HIP19990_0012.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1648.843732,
+     "catalogue_drift": 3.803273,
+     "ra_deg": 64.315255,
+     "dec_deg": 20.578597,
+     "header_dec_deg": 20.5781,
+     "hit_snr": 25.15
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
@@ -60100,6 +66446,51 @@
     "comb toward other stars (D13)"
    ],
    "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1930.0,
+      "hi": 1995.0,
+      "kind": "terrestrial",
+      "service": "Mobile broadband downlink (PCS)"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 21.4
+    },
+    "share_of_full_snr": 0.92,
+    "satellite": {
+     "name": "AMC-16",
+     "separation_deg": 1.208,
+     "seconds_from_peak": 39.0,
+     "in_window": true,
+     "share_this_close": 0.63
+    },
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_160/holding/spliced_blc0001020304050607_guppi_57504_37665_HIP93805_0003.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1974.317163,
+     "catalogue_drift": -0.078824,
+     "ra_deg": 286.562244,
+     "dec_deg": -4.882563,
+     "header_dec_deg": -4.8828,
+     "hit_snr": 99.52
+    }
+   },
    "readers": [
     {
      "label": "Reader 1",
