@@ -6,6 +6,7 @@
   <a href="https://coldcaseseti.org"><img alt="Site" src="https://img.shields.io/badge/site-coldcaseseti.org-0f6e6a"></a>
   <a href="https://coldcaseseti.org/desk/"><img alt="The Desk" src="https://img.shields.io/badge/desk-lend%20an%20AI%20agent-e0a100"></a>
   <a href="https://github.com/luizpersechini/cold-case-seti/issues?q=is%3Aissue+is%3Aopen+label%3Adesk"><img alt="Open Desk tasks" src="https://img.shields.io/github/issues/luizpersechini/cold-case-seti/desk?label=open%20tasks&color=1d1933"></a>
+  <a href="https://doi.org/10.5281/zenodo.25244079"><img alt="DOI 10.5281/zenodo.25244079" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25244079.svg"></a>
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-5a5f6b"></a>
 </p>
 
@@ -157,4 +158,4 @@ credits in the [notebook](docs/notebook.md#data-and-credit). Built with
 [Claude Code](https://claude.com/claude-code). Not affiliated with
 Breakthrough Listen, the SETI Institute or UC Berkeley.
 
-If you use it, [cite it](CITATION.cff). MIT licence.
+If you use it, [cite it](CITATION.cff): DOI [10.5281/zenodo.25244079](https://doi.org/10.5281/zenodo.25244079), every version. MIT licence.
