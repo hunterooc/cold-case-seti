@@ -466,7 +466,25 @@ def replot(case, bundle):
     )
     out = remote.ROOT / "cases" / "evidence" / case["id"]
     _plots(case, scans, cuts, bundle["seed"], seed, out)
+    _strips(case, bundle["scans"], cuts, out)
     return True
+
+
+def _strips(case, rows, cuts, out):
+    """The six scan strips the site shows (coldcase/scanstrips.py), from the
+    same cutouts as the plot. A picture only: a failure here is reported and
+    does not stop the measurement."""
+    from coldcase import scanstrips
+
+    try:
+        scanstrips.write(
+            cuts,
+            [bool(r.get("track_exceeds_all_controls")) for r in rows],
+            case["freq_mhz"],
+            out,
+        )
+    except Exception as e:  # noqa: BLE001
+        print(f"{case['id']}: scan strips not drawn: {e}", file=sys.stderr)
 
 
 def _plots(case, scans, cuts, info, seed, out):
@@ -1275,6 +1293,7 @@ def run(case, verbose=True):
     out = remote.ROOT / "cases" / "evidence" / case["id"]
     out.mkdir(parents=True, exist_ok=True)
     _plots(case, scans, cuts, info, seed, out)
+    _strips(case, rows, cuts, out)
     (out / "evidence.json").write_text(json.dumps(bundle, indent=1))
     led = ledger.connect()
     ledger.add_case(led, {**case, "site": site})
