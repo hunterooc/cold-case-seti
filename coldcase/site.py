@@ -34,17 +34,52 @@ EV = ROOT / "cases" / "evidence"
 REPO = "https://github.com/luizpersechini/cold-case-seti"
 F0, F1 = 1100.0, 2800.0
 NAV = (
-    ("open", "/open/", "Open events"),
-    ("closed", "/closed/", "Closed cases"),
-    ("second", "/second/", "Second set"),
-    ("third", "/third/", "Third set"),
-    ("blind", "/blind/", "Blind search"),
+    ("signals", "/open/", "Signals"),
+    ("decide", "/rules/", "How we decide"),
     ("sky", "/sky/", "Sky"),
-    ("rules", "/rules/", "Rules"),
-    ("atlas", "/atlas/", "Atlas"),
-    ("errors", "/errors/", "Errors"),
-    ("desk", "/desk/", "Desk"),
+    ("help", "/desk/", "Help"),
     ("about", "/about/", "About"),
+)
+SECTION = {  # the page's key -> its section in the menu
+    "open": "signals",
+    "closed": "signals",
+    "second": "signals",
+    "third": "signals",
+    "blind": "signals",
+    "case": "signals",
+    "rules": "decide",
+    "atlas": "decide",
+    "errors": "decide",
+    "sky": "sky",
+    "desk": "help",
+    "join": "help",
+    "about": "about",
+}
+# the pages that left the main menu; their names repeat the home page's
+# table of the four groups
+SUBNAV = {
+    "signals": (
+        ("open", "/open/", "The 771, open"),
+        ("closed", "/closed/", "The 771, closed"),
+        ("second", "/second/", "Seen three times"),
+        ("third", "/third/", "Just below the cut"),
+        ("blind", "/blind/", "Galaxies, searched blind"),
+    ),
+    "decide": (
+        ("rules", "/rules/", "Rules"),
+        ("atlas", "/atlas/", "Atlas"),
+        ("errors", "/errors/", "Errors"),
+    ),
+}
+FONTS = (
+    "ibm-plex-sans-latin-wght-normal.woff2",
+    "ibm-plex-serif-latin-500-normal.woff2",
+)
+FOOT = (
+    "Cold Case is run by one person with AI coding agents. Not affiliated with "
+    "Breakthrough Listen, the SETI Institute or UC Berkeley. Data: Breakthrough "
+    "Listen open data (Lebofsky et al. 2019) and the hit tables of Price et al. "
+    "2020. Code under the MIT licence."
 )
 # Sets counted apart from the 771, each from one round of tools/s3_pilot.py,
 # with its own ids, file, pages and counts. pool and drawn are what the draw's
@@ -193,6 +228,144 @@ def _summary(cid, name):
         return None
 
 
+def _json(cid, name):
+    p = EV / cid / name
+    try:
+        return json.loads(p.read_text()) if p.exists() else None
+    except ValueError:
+        return None
+
+
+def detail(cid):
+    """What an open case's page states beyond the ledger entry, from the
+    files in cases/evidence/<id>/ (docs/design-handover/HANDOVER.md 6.2-6.4).
+    A field the files do not hold is left out; the page then leaves out its
+    sentence. The hit table S/N is added by _hit_snr()."""
+    from . import positions
+
+    ev = _json(cid, "evidence.json") or {}
+    seed = ev.get("seed") or {}
+    scans = ev.get("scans") or []
+    sp = seed.get("seed_pos")
+    ss = next((x for x in scans if x.get("pos") == sp), None)
+    out = {}
+    al = [
+        {
+            "lo": float(a["lo_mhz"]),
+            "hi": float(a["hi_mhz"]),
+            "kind": a.get("kind"),
+            "service": a.get("service"),
+        }
+        for a in ev.get("allocation") or []
+    ]
+    if al:
+        out["allocation"] = al
+    k = _json(cid, "curvature.json")
+    if k and k.get("times_sky") is not None:
+        out["curvature"] = {"flag": bool(k.get("flag")), "times_sky": k["times_sky"]}
+    if (
+        ss
+        and (ss.get("track_without_strongest_sample") or {}).get("share_of_full_snr")
+        is not None
+    ):
+        out["share_of_full_snr"] = ss["track_without_strongest_sample"][
+            "share_of_full_snr"
+        ]
+    t = _json(cid, "satellites.json")
+    if t and t.get("closest"):
+        c0 = t["closest"][0]
+        win = t.get("window_s") or [None, None]
+        out["satellite"] = {
+            "name": c0["name"],
+            "separation_deg": c0["separation_deg"],
+            "seconds_from_peak": c0["seconds_from_peak"],
+            "in_window": win[0] is not None
+            and win[0] <= c0["seconds_from_peak"] <= win[1],
+            "share_this_close": (t.get("summary") or {}).get("share_this_close"),
+        }
+    r = _json(cid, "repeat.json")
+    if r and r.get("summary"):
+        out["repeat"] = {
+            k: r["summary"].get(k) for k in ("outcome", "days_counted", "days_matched")
+        }
+    se = _json(cid, "session.json")
+    if se and se.get("summary"):
+        out["session"] = {
+            k: se["summary"].get(k)
+            for k in ("outcome", "scans_counted", "scans_matched")
+        }
+    pr = _json(cid, "probe_perm.json")
+    if pr and pr.get("scans_used") is not None:
+        out["probe"] = {
+            "scans": pr["scans_used"],
+            "standing_out": pr.get("scans_standing_out"),
+        }
+    src = {}
+    if ss:
+        src.update(
+            url=ss.get("url"),
+            scan=sp + 1,
+            chan_hz=ss.get("chan_hz"),
+            tsamp_s=ss.get("tsamp_s"),
+            n_time=ss.get("n_time"),
+        )
+    if seed.get("catalogue_freq_mhz") is not None:
+        src.update(
+            catalogue_freq_mhz=seed["catalogue_freq_mhz"],
+            catalogue_drift=round(seed["catalogue_drift"], 6),
+        )
+    target = (ev.get("case") or {}).get("target")
+    pos = positions.at(target) if target else None
+    if pos:  # the catalogue, never the file header (wrong for southern stars)
+        src.update(ra_deg=round(pos[0], 6), dec_deg=round(pos[1], 6))
+        hd = (ev.get("pointing") or {}).get("dec_deg")
+        if hd is not None:
+            src["header_dec_deg"] = hd
+    if src:
+        out["source"] = src
+    return out
+
+
+def _hit_snr(hits, cases):
+    """The S/N of each case's line in the hit tables: the seed file's row at
+    the catalogue frequency. One query for all."""
+    want = []
+    for c in cases:
+        src = (c.get("detail") or {}).get("source") or {}
+        if src.get("url") and src.get("catalogue_freq_mhz") is not None:
+            want.append(
+                (
+                    c["id"],
+                    _stem(src["url"].rsplit("/", 1)[-1]),
+                    src["catalogue_freq_mhz"],
+                )
+            )
+    if not want:
+        return
+    hits.execute(
+        "create or replace temp table want (id varchar, stem varchar, f double)"
+    )
+    hits.executemany("insert into want values (?, ?, ?)", want)
+    names = hits.sql("select file_id, name from scans").fetchall()
+    stems = {}
+    for fid, name in names:
+        stems.setdefault(_stem(name), []).append(fid)
+    hits.execute("create or replace temp table fid (stem varchar, file_id bigint)")
+    hits.executemany(
+        "insert into fid values (?, ?)",
+        [(st, f) for _, st, _ in want for f in stems.get(st, [])],
+    )
+    got = dict(
+        hits.sql(
+            "select w.id, max(h.snr) from want w join fid using (stem) "
+            "join hits h on h.file_id = fid.file_id and abs(h.freq - w.f) < 5e-7 group by w.id"
+        ).fetchall()
+    )
+    for c in cases:
+        if c["id"] in got:
+            c["detail"]["source"]["hit_snr"] = round(float(got[c["id"]]), 2)
+
+
 def _stars(hits, per):
     """Where each star sits: from the catalogue, since the file headers give
     a wrong declination for most stars south of the equator (positions.py).
@@ -228,6 +401,14 @@ def _plots(ids):
         im = Image.open(src).convert("RGB")
         im.save(out, "WEBP", quality=60, method=4)
         n += 1
+    # the six scan strips (coldcase/scanstrips.py), as they are
+    for cid in ids:
+        for src in sorted((EV / cid).glob("scan[1-6].webp")):
+            out = dst / cid / src.name
+            if out.exists() and out.stat().st_mtime >= src.stat().st_mtime:
+                continue
+            out.parent.mkdir(exist_ok=True)
+            shutil.copy2(src, out)
     return n
 
 
@@ -256,6 +437,7 @@ def export():
             flags=e["flags"],
             rfi_signs=e["rfi_signs"],
             members=[m[0] for m in e["members"]],
+            detail=detail(e["id"]),
             readers=[
                 {
                     "label": label,
@@ -296,7 +478,7 @@ def export():
             continue
         c = _base(cid, target, json.loads(p.read_text()), band_of)
         if status == "open_member":
-            c.update(status="member", parent=note)
+            c.update(status="member", parent=note, detail=detail(cid))
         else:
             r = led.execute(
                 "select verdict, evidence_refs from verdicts where case_id=? and "
@@ -324,6 +506,7 @@ def export():
             )
         cases[cid] = c
 
+    _hit_snr(hits, [c for c in cases.values() if c.get("detail")])
     per = defaultdict(list)
     for c in cases.values():
         per[c["star"].upper()].append(c["id"])
@@ -353,7 +536,7 @@ def export():
     DATA.mkdir(exist_ok=True)
     (DATA / "ledger.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
     (DATA / "stars.json").write_text(json.dumps(stars, ensure_ascii=False))
-    extra = [i for name in SETS for i in export_set(led, band_of, name)]
+    extra = [i for name in SETS for i in export_set(led, band_of, name, hits)]
     extra += export_blind(band_of)
     n = _plots(ids + extra)
     print(out["totals"], f"; {len(stars)} stars; {n} plots written")
@@ -444,7 +627,7 @@ def export_blind(band_of):
     return [c["id"] for c in cases]
 
 
-def export_set(led, band_of, name):
+def export_set(led, band_of, name, hits=None):
     """A set apart from the 771, written to site_data/<name>.json. Nothing of
     the 771 is read or changed. Returns the ids that have a page."""
     st = SETS[name]
@@ -517,6 +700,7 @@ def export_set(led, band_of, name):
                     }
                     for label, v in dossier.readings(cid)
                 ],
+                detail=detail(cid),
                 **checks,
             )
         else:
@@ -569,6 +753,8 @@ def export_set(led, band_of, name):
         "test_signals": summ.get("test_signals") or {},
         "cases": cases,
     }
+    if hits is not None:
+        _hit_snr(hits, [c for c in cases if c.get("detail")])
     (DATA / f"{name}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
     print(f"{name} set:", out["totals"])
     return [c["id"] for c in cases]
@@ -625,10 +811,33 @@ HOME_DESC = (
 )
 
 
-def page(title, active, body, desc="", head=""):
+def page(title, active, body, desc="", head="", shell="legacy"):
+    """Every page's head, header and footer. shell: "full" when the body
+    brings its own .wrap bands (the home page), "new" for a redesigned body,
+    "legacy" for a body not redesigned yet (its old rules, scoped in site.css)."""
+    sec = SECTION.get(active, "")
     nav = "".join(
-        f'<a href="{u}"{' aria-current="page"' if k == active else ""}>{esc(t)}</a>'
+        f'<li><a href="{u}"{' aria-current="true"' if k == sec else ""}>{esc(t)}</a></li>'
         for k, u, t in NAV
+    )
+    subs = SUBNAV.get(sec, ())
+    subnav = ""
+    if any(k == active for k, _, _ in subs):
+        subnav = (
+            '<nav class="subnav" aria-label="In this section"><div class="wrap"><ul>'
+            + "".join(
+                f'<li><a href="{u}"{' aria-current="page"' if k == active else ""}>{esc(t)}</a></li>'
+                for k, u, t in subs
+            )
+            + "</ul></div></nav>"
+        )
+    if shell == "full":
+        main = body
+    else:
+        main = f'<div class="wrap{" legacy" if shell == "legacy" else ""}">{body}</div>'
+    preload = "".join(
+        f'<link rel="preload" href="/fonts/{f}" as="font" type="font/woff2" crossorigin>\n'
+        for f in FONTS
     )
     return f"""<!doctype html>
 <html lang="en">
@@ -637,10 +846,7 @@ def page(title, active, body, desc="", head=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc or HOME_DESC)}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Serif:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="/site.css">
+{preload}<link rel="stylesheet" href="/site.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cold Case">
@@ -653,17 +859,15 @@ def page(title, active, body, desc="", head=""):
 <meta name="twitter:card" content="summary_large_image">
 {head}</head>
 <body>
-<div class="wrap">
-<header class="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
 <a class="brand" href="/">Cold Case</a>
-<nav class="main" aria-label="Main">{nav}</nav>
-</header>
-{body}
-<footer class="bottom">
-<div>Not affiliated with Breakthrough Listen, the SETI Institute or UC Berkeley.</div>
-<div>Data: Breakthrough Listen open data (Lebofsky et al. 2019) and the hit tables of Price et al. 2020. Code under the MIT licence. <a href="/data/ledger.json">The ledger as one file</a></div>
-</footer>
-</div>
+<nav class="nav" aria-label="Main"><ul>{nav}</ul></nav>
+</div></header>
+{subnav}<main id="main">
+{main}
+</main>
+<footer class="foot foot-gap"><div class="wrap"><p>{esc(FOOT)}</p></div></footer>
 </body>
 </html>
 """
@@ -690,55 +894,111 @@ def glyph(c, big=False):
     )
 
 
-def strip(cases, mark=None, label=""):
-    """All signals along the spectrum; the open ones carry a flag."""
-    pos = lambda f: f"{(f - F0) / (F1 - F0) * 100:.3f}%"
-    C, Op = Counter(), Counter()
+STRIPS = {}  # name -> strip() arguments, filled by build()
+STRIP_LO, STRIP_HI = 1100, 2800  # MHz; the strip's viewBox is 1 MHz per unit
+
+
+def strip_svg(cases, name="strip.svg"):
+    """Every signal as a thin mark at its frequency, darker where several
+    share one; the open ones (no closing kind) also carry an amber flag above.
+    Marks only, no text: the axis, the bands and a case's marker are HTML
+    around it (strip()). Written once per build and shared by every page.
+    Returns (signals, open)."""
+    lo, hi = STRIP_LO, STRIP_HI
+    marks, flags = Counter(), Counter()
     for c in cases:
-        (Op if c["status"] in ("open", "member") else C)[round(c["freq"])] += 1
-    op = lambda n: f"{min(1, 0.4 + 0.15 * n):.2f}"
-    h = ['<div class="strip">']
-    if mark is not None:
-        tx = "-100%" if mark > 2500 else "0" if mark < 1400 else "-50%"
-        h.append(
-            f'<div class="strip-mark"><span style="left:{pos(mark)};'
-            f'transform:translateX({tx})">{esc(label)}</span>'
-            f'<b style="left:{pos(mark)}"></b></div>'
+        i = min(max(int(math.floor(c["freq"] - lo)), 0), hi - lo - 1)
+        marks[i] += 1
+        if c.get("kind") is None:
+            flags[i] += 1
+    op = lambda n, a: f"{1 - (1 - a) ** n:.2f}"
+    n_all, n_open = sum(marks.values()), sum(flags.values())
+    svg = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {hi - lo} 64" '
+        f'preserveAspectRatio="none" role="img" aria-label="{n_all:,} signals placed '
+        f'by frequency from {lo} to {hi} MHz; the {n_open:,} open ones flagged above">',
+        '<g fill="#b27a00">',
+    ]
+    for i in sorted(flags):
+        o = op(flags[i], 0.75)
+        svg.append(f'<rect x="{i}" y="2" width="1.2" height="18" fill-opacity="{o}"/>')
+        svg.append(f'<rect x="{i}" y="2" width="4" height="5" fill-opacity="{o}"/>')
+    svg.append('</g><g fill="#1d1933">')
+    for i in sorted(marks):
+        svg.append(
+            f'<rect x="{i}" y="24" width="1.3" height="40" fill-opacity="{op(marks[i], 0.45)}"/>'
         )
-    n_open = sum(Op.values())
-    h.append(
-        f'<div class="strip-band" role="img" aria-label="All {sum(C.values()) + n_open} '
-        "signals placed by radio frequency from 1100 to 2800 MHz. The ones still open "
-        'carry a flag above the band.">'
-    )
-    h += [
-        f'<i style="left:{pos(f)};opacity:{op(n)}"></i>' for f, n in sorted(C.items())
-    ]
-    h += [
-        f'<b style="left:{pos(f)}"><i style="opacity:{op(n)}"></i></b>'
-        for f, n in sorted(Op.items())
-    ]
-    h.append('</div><div class="strip-axis">')
-    for f in range(int(F0), int(F1) + 1, 100):
-        x = "calc(100% - 1px)" if f == F1 else pos(f)
-        h.append(f'<i style="left:{x}"></i>')
-    for f in range(1200, int(F1) + 1, 200):
-        tx = "-100%" if f == F1 else "-50%"
-        h.append(f'<span style="left:{pos(f)};transform:translateX({tx})">{f}</span>')
-    h.append(
-        '</div><div class="strip-bands"><div class="l">L band · 1.10 to 1.90 GHz</div>'
-        '<div class="s">S band · 1.80 to 2.80 GHz</div></div>'
-    )
-    h.append("</div>")
-    return "".join(h)
+    svg.append("</g></svg>")
+    write(name, "".join(svg))
+    return n_all, n_open
 
 
-def strip_legend(t):
+def _axis(ticks, lo, span, end=None):
+    h = ['<div class="axisx" aria-hidden="true">']
+    for f in ticks:
+        x = (f - lo) / span * 100
+        h.append(f'<span style="left: {x:.4f}%">{f}</span>')
+    if end:
+        h.append(f'<span class="end" style="left: 100%">{end} MHz</span>')
+    return "".join(h) + "</div>"
+
+
+def strip(n_all, n_open, mark=None, label="", src="/strip.svg", what="signals"):
+    """The shared strip with its axis and bands, wide and as two rows on a
+    phone; mark puts a case's marker on it."""
+    lo, hi, edge = STRIP_LO, STRIP_HI, 1900
+    alt = f"The {n_all:,} {what} placed by frequency from {lo} to {hi} MHz, " + (
+        f"with this signal marked at {label}."
+        if mark is not None
+        else f"with the {n_open:,} open ones flagged above."
+    )
+    mk = ""
+    if mark is not None:
+        mk = (
+            f'<span class="marker{" flip" if (mark - lo) / (hi - lo) > 0.85 else ""}" '
+            f'style="left: {(mark - lo) / (hi - lo) * 100:.3f}%" '
+            f'aria-hidden="true"><span>{esc(label)}, this signal</span></span>'
+        )
+    wide = (
+        f'<div class="spec-wide"><figure class="strip-wrap{" has-marker" if mk else ""}">'
+        f'<div class="strip"><img src="{src}" alt="{esc(alt)}">'
+        f'<span class="edge" aria-hidden="true"></span>{mk}</div>'
+        + _axis(range(1200, 2700, 200), lo, hi - lo, end=2800)
+        + '<div class="bands"><span style="flex: 800 1 0px">L band, 1.1 to 1.9 GHz</span>'
+        '<span style="flex: 900 1 0px">S band, 1.9 to 2.8 GHz</span></div></figure></div>'
+    )
+    rows = []
+    for name, a, b, ticks, crop in (
+        ("L band, 1.1 to 1.9 GHz", lo, edge, (1200, 1400, 1600, 1800), "crop-l"),
+        ("S band, 1.9 to 2.8 GHz", edge, hi, (2000, 2200, 2400), "crop-s"),
+    ):
+        here = mark is not None and a <= mark < b
+        ralt = f"Signals between {a} and {b} MHz, " + (
+            f"with this signal marked at {label}."
+            if here
+            else "the open ones flagged above."
+        )
+        img = f'<div class="crop {crop}"><img src="{src}" alt="{esc(ralt)}"></div>'
+        if here:
+            img = (
+                f'<div class="strip-wrap has-marker">{img}<span class="marker'
+                f'{" flip" if (mark - a) / (b - a) > 0.5 else ""}" '
+                f'style="left: {(mark - a) / (b - a) * 100:.4f}%; top: 0px" aria-hidden="true">'
+                f"<span>{esc(label)}, this signal</span></span></div>"
+            )
+        rows.append(
+            f'<figure class="band-row"><p class="band-name">{name}</p>{img}'
+            + _axis(ticks, a, b - a, end=2800 if b == hi else None)
+            + "</figure>"
+        )
+    return wide + '<div class="spec-rows">' + "".join(rows) + "</div>"
+
+
+def strip_legend():
     return (
-        '<div class="strip-legend"><span><b class="a"></b>Flagged above the band: the '
-        f"{t['open_signals']} still open, in {t['open_events']} events</span>"
-        f'<span><b class="k"></b>In the band: all {t["examined"]}, darker where they '
-        "pile up</span><span>Scale in MHz</span></div>"
+        '<p class="spec-key"><span><span class="k-tick" aria-hidden="true"></span>one signal, '
+        "darker where several share a frequency</span><span>"
+        '<span class="k-flag" aria-hidden="true"></span>open</span></p>'
     )
 
 
@@ -1141,6 +1401,8 @@ def case_page(c, by, cases, has_plot):
     is_open = c["status"] in ("open", "member")
     second = c.get("set") in SETS
     blind = c.get("set") == "blind"
+    if is_open and not blind:
+        return open_page(c, by, has_plot)
     if blind:
         name = name.replace("_", " ")
         title = f"{name} at {c['freq']:.3f} MHz"
@@ -1261,7 +1523,7 @@ def case_page(c, by, cases, has_plot):
         extra,
         "</section>",
         _facts(c),
-        f'<section class="pad">{strip(cases, mark=c["freq"], label=f"{c['freq']:.3f} MHz")}</section>',
+        f'<section class="pad">{strip(**STRIPS["blind" if blind else "all"], mark=c["freq"], label=f"{c['freq']:.3f} MHz")}</section>',
     ]
     if not is_open and c.get("why") and c["kind"] != "no_data":
         h.append(
@@ -1331,10 +1593,555 @@ def case_page(c, by, cases, has_plot):
             body, lead = body.replace(a, b), lead.replace(a, b)
     return page(
         f"{c['id']}: {title} · Cold Case",
-        c["set"] if second or blind else "open" if is_open else "closed",
+        "case",
         body,
         desc=f"{('Open signal' if second or blind else 'Open event') if is_open else 'Closed case'} "
         f"{c['id']}: {title}. {lead}",
+    )
+
+
+ORD = ("first", "second", "third", "fourth", "fifth", "sixth")
+FLAG_SVG = (
+    '<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true">'
+    '<path d="M1.5 0v16" stroke="#b27a00" stroke-width="2"></path>'
+    '<path d="M2.5 1h10l-3 3.5 3 3.5h-10z" fill="#b27a00"></path></svg>'
+)
+
+
+def _sig2(x):
+    """x with two significant figures, as prose gives a large ratio."""
+    return f"{float(f'{x:.2g}'):,.0f}"
+
+
+def _where_seen(c):
+    """What we know, 1: the scans where the line stands above its controls."""
+    up = [s for s in c["scans"] if s.get("above")]
+    if not c["scans"]:
+        return None
+    if not up:
+        return (
+            "It does not stand above its strongest control window in any of the six "
+            "scans: no rule closes it, so it stays open, but there is little here to explain."
+        )
+
+    def ords(role):
+        same = [s for s in c["scans"] if s["role"] == role]
+        return [ORD[same.index(s)] for s in up if s["role"] == role]
+
+    on, off = ords("ON"), ords("OFF")
+    times = f"{round(c['strongest']):,} times the noise" if c.get("strongest") else None
+    if len(up) == 1:
+        where = "on the star" if on else "off the star"
+        return (
+            f"It is in the {(on or off)[0]} five-minute scan {where}"
+            + (f", {times}," if times else "")
+            + " and in none of the other five."
+        )
+    part = []
+    if on:
+        part.append(f"the {_and(on)} scan{'s' if len(on) > 1 else ''} on the star")
+    if off:
+        part.append(f"the {_and(off)} scan{'s' if len(off) > 1 else ''} off it")
+    return f"It stands above its controls in {' and '.join(part)}" + (
+        f", up to {times}." if times else "."
+    )
+
+
+def _and(xs):
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+def _sat_bands(c):
+    return [
+        a
+        for a in (c.get("detail") or {}).get("allocation") or []
+        if a["kind"] == "sat_down"
+    ]
+
+
+def _know(c, by):
+    """What we know: one sentence per field, none when the field is missing."""
+    d = c.get("detail") or {}
+    out = [_where_seen(c)]
+    for a in _sat_bands(c):
+        out.append(
+            f"It sits in {a['lo']:.0f} to {a['hi']:.0f} MHz, a band satellites use to send "
+            "data down; a band says satellites transmit there, not that this line is one, "
+            "so it is listed apart."
+        )
+    k = d.get("curvature")
+    if k and k["flag"]:
+        out.append(
+            f"Its drift changes within the scan about {_sig2(k['times_sky'])} times faster "
+            "than the Earth's motion would give a source among the stars: what a "
+            "transmitter moving past the telescope does. Not enough to close it."
+        )
+    on = [s for s in c["scans"] if s["role"] == "ON" and not s.get("error")]
+    if c.get("set") in SETS and on_present(c) == len(on) == 3:
+        out.append(
+            "The line stands 1.5 or more above its strongest control in all three "
+            "on-star scans and in no off-star scan, and no rule that was run closes it "
+            "(three were not run on this set). That is this project's written definition "
+            "of a candidate, and it says little: there is one observation, and beside the "
+            f"cases of this set the rules left open {MISSED[c['set']]} test signals placed "
+            f'in every scan, as local interference would be. <a href="/{c["set"]}/">About '
+            "this set</a>"
+        )
+    if c["status"] == "member" and by.get(c.get("parent")):
+        p = by[c["parent"]]
+        out.append(
+            f'One line of a group. The event is filed under <a href="{href(p)}">{p["id"]}</a>, '
+            "its strongest line."
+        )
+    return [x for x in out if x]
+
+
+def _still_open(c):
+    """Why it is still open: one sentence per rule that did not close it."""
+    d = c.get("detail") or {}
+    out = []
+    off = [s for s in c["scans"] if s["role"] == "OFF"]
+    summed = c.get("off_summed") or [None, None]
+    if (
+        len(off) == 3
+        and not any(s.get("above") for s in off)
+        and summed[0] is not None
+        and summed[0] < summed[1]
+        # a flag that a line sits at the place in an off scan says otherwise
+        and not any(
+            re.search(r"OFF scan|off-star scan", f) for f in c.get("flags") or []
+        )
+    ):
+        out.append("Not seen off the star, alone or with the three off scans summed.")
+    where = []
+    if c.get("others_1khz") == 0:
+        where.append("within 1 kHz")
+    if (d.get("session") or {}).get("outcome") == "absent":
+        where.append("the same half hour")
+    pr = d.get("probe")
+    if pr and pr.get("standing_out") == 0:
+        where.append("the days around")
+    if where:
+        if len(where) < 3:  # each part on its own needs its preposition
+            where = [w if w.startswith("within") else "in " + w for w in where]
+        tail = (
+            where[0] if len(where) == 1 else ", ".join(where[:-1]) + " or " + where[-1]
+        )
+        out.append(f"No match toward other stars {tail}.")
+    sh = d.get("share_of_full_snr")
+    if sh is not None and sh >= 0.5:
+        out.append(
+            f"Not a single burst: without its strongest moment it keeps {sh:.0%} of its strength."
+        )
+    r = d.get("repeat") or {}
+    if r.get("outcome") == "no_other_day":
+        out.append("No other observation of this star in this band.")
+    elif r.get("outcome") == "absent" and r.get("days_counted"):
+        n = r["days_counted"]
+        out.append(
+            f"Not found again on the {n} other day{'s' if n > 1 else ''} this star was "
+            "observed in this band."
+        )
+    return out
+
+
+def _check_rows(c):
+    """Every check, in full: (flagged, label, short result)."""
+    d = c.get("detail") or {}
+    rows = []
+    a, b = c.get("off_summed") or [None, None]
+    if a is not None:
+        rows.append((False, "Off the star, three scans summed", f"{a} against {b}"))
+    if c.get("repeat"):
+        rows.append((False, "Same star, another day", c["repeat"]))
+    if c.get("session"):
+        rows.append(
+            (
+                False,
+                "Other stars, same half hour",
+                c["session"].replace(" toward other stars", ""),
+            )
+        )
+    pr = d.get("probe")
+    if pr and pr.get("standing_out") is not None:
+        rows.append(
+            (
+                False,
+                "Other stars, the days around",
+                f"stands out in {pr['standing_out']} of {pr['scans']} scans",
+            )
+        )
+    elif c.get("probe"):
+        rows.append((False, "Other stars, the days around", c["probe"]))
+    if c.get("companions"):
+        m = re.match(r"(\d+) lead\(s\) measured; (.*)", c["companions"])
+        rows.append(
+            (
+                False,
+                "Lines elsewhere that follow it",
+                f"{m.group(1)} measured, {m.group(2)}" if m else c["companions"],
+            )
+        )
+    if "others_1khz" in c:
+        n1, n10 = c["others_1khz"], c.get("others_10khz")
+        res = (
+            "none within 1 kHz"
+            if n1 == 0
+            else f"{n1} star{'s' if n1 != 1 else ''} within 1 kHz"
+        )
+        if n10 is not None:
+            res += f", {n10} star{'s' if n10 != 1 else ''} within 10 kHz"
+        rows.append((False, "Catalogue signals toward other stars", res))
+    t = d.get("satellite")
+    if t:
+        sec = t["seconds_from_peak"]
+        when = (
+            "at the peak"
+            if abs(sec) < 0.5
+            else f"{abs(sec):.0f} s {'before' if sec < 0 else 'after'} the peak"
+        )
+        res = f"{t['name']}, {t['separation_deg']:.1f}° away, {when}"
+        if t.get("share_this_close") is not None:
+            res += (
+                f"; a pass this close happens {t['share_this_close']:.0%} of the time that night"
+                + (", so it says little" if t["share_this_close"] >= 0.5 else "")
+            )
+        rows.append(
+            (bool(t.get("in_window")), "Satellites near the line of sight", res)
+        )
+    elif c.get("satellites"):
+        rows.append((False, "Satellites near the line of sight", c["satellites"]))
+    k = d.get("curvature")
+    if k:
+        rows.append(
+            (
+                k["flag"],
+                "Drift that changes",
+                f"{k['times_sky']:,.0f} times what the Earth's motion gives",
+            )
+        )
+    for a in _sat_bands(c):
+        rows.append(
+            (True, "Satellite band", f"{a['lo']:.0f} to {a['hi']:.0f} MHz downlink")
+        )
+    # the flags no row above says
+    for f in c.get("flags") or []:
+        if (_sat_bands(c) and f.startswith("in a satellite downlink band")) or (
+            k and "drift changes by" in f
+        ):
+            continue
+        rows.append((True, "Also flagged", _cap(f)))
+    return rows
+
+
+def _scantab(c):
+    head_axis = (
+        f'<div class="axis"><span>−2 kHz</span><span class="mid">{c["freq"]:.6f} MHz</span>'
+        "<span>+2 kHz</span></div>"
+    )
+    way = "lower" if (c.get("drift") or 0) < 0 else "higher"
+    rows = []
+    for s in c["scans"]:
+        n, on = s["n"], s["role"] == "ON"
+        who = star(s["source"])
+        where = f"on {who}" if on else f"off the star, toward {who}"
+        pic_path = DATA / "plots" / c["id"] / f"scan{n}.webp"
+        up = bool(s.get("above"))
+        if s.get("snr") is None:
+            pic = '<p class="small sub">This scan could not be read.</p>'
+        elif pic_path.exists():
+            alt = (
+                f"Scan {n}, {where}: a yellow line that drifts to {way} frequency over the "
+                "five minutes, on blue noise."
+                if up
+                else f"Scan {n}, {where}: noise only."
+            )
+            rev = ' class="reveal"' if up else ""
+            pic = f'<img{rev} src="/plots/{c["id"]}/scan{n}.webp" alt="{esc(alt)}">'
+        else:
+            pic = '<p class="small sub">No strip for this scan.</p>'
+        if s.get("snr") is None:
+            cells = '<td class="r snr">—</td><td class="r ctl">—</td><td class="r above">—</td>'
+        elif up:
+            pic += (
+                f'<p class="scan-note phone-only">Strongest control {s["ctrl"]:.1f}. '
+                "Above all controls: yes.</p>"
+            )
+            cells = (
+                f'<td class="r snr">{s["snr"]:.1f}<span class="phone-only"> × noise</span></td>'
+                f'<td class="r ctl">{s["ctrl"]:.1f}</td><td class="r yes above">Yes</td>'
+            )
+        else:
+            cells = (
+                f'<td class="r snr"><span class="num">{s["snr"]:.1f}</span>'
+                f'<span class="phone-only"> × noise, control {s["ctrl"]:.1f}</span></td>'
+                f'<td class="r ctl">{s["ctrl"]:.1f}</td><td class="r above">No</td>'
+            )
+        cls = " ".join(x for x in ("hit" if up else "", "" if on else "off") if x)
+        rows.append(
+            f'<tr{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}><th scope="row"><div class="who">'
+            f'<span class="n">{n}</span><span class="role">{"On" if on else "Off"}</span>'
+            f'<span class="star">{who}</span></div></th><td class="plot">{pic}</td>{cells}</tr>'
+        )
+    return (
+        f'<div class="scans"><div class="scans-head phone-only">{head_axis}</div>'
+        '<table class="scantab"><thead><tr>'
+        '<th scope="col" style="width: 16%">Scan, pointing</th>'
+        f'<th scope="col" class="plot" style="width: 54%">{head_axis}</th>'
+        '<th scope="col" class="r" style="width: 10%">× noise</th>'
+        '<th scope="col" class="r" style="width: 10%">Strongest control</th>'
+        '<th scope="col" class="r" style="width: 10%">Above all controls</th>'
+        f"</tr></thead><tbody>{''.join(rows)}</tbody></table>"
+        '<p class="scans-foot">Six scans of about five minutes each, in the order observed: '
+        "on the star, off it, and so on. Frequency runs left to right, time runs down. Each "
+        "scan is compared with about 45 control positions beside the line; above all "
+        "controls means stronger than every one of them.</p></div>"
+    )
+
+
+def _readers(c):
+    rs = c.get("readers") or []
+    if not rs:
+        return ""
+    says = {r["says"] for r in rs}
+    if all(r["open"] for r in rs) and len(says) == 1:
+        summ = f"{_word(len(rs)).capitalize()} AI reader{'s' if len(rs) > 1 else ''} ranked it {rs[0]['says']} priority."
+    else:
+        summ = (
+            "AI readers: "
+            + "; ".join(
+                f"{r['label']}, "
+                + (
+                    f"priority {r['says']}"
+                    if r["open"]
+                    else f"would close it as {r['says']}, which the rules did not confirm"
+                )
+                for r in rs
+            )
+            + "."
+        )
+    body = "".join(
+        f'<div class="reader"><h3>{esc(r["label"])}: '
+        + (
+            f"priority {esc(r['says'])}"
+            if r["open"]
+            else f"would close it as {esc(r['says'])}"
+        )
+        + f"</h3><p>{esc(r['text'])}</p></div>"
+        for r in rs
+    )
+    return (
+        '<section class="sec sec-fold" aria-label="AI readers"><details class="fold">'
+        f"<summary>{esc(summ)} Readers rank; they cannot close a case.</summary>"
+        f'<div class="fold-body">{body}</div></details></section>'
+    )
+
+
+def _prov(c):
+    """Check it yourself: what is needed to measure the signal again."""
+    src = (c.get("detail") or {}).get("source") or {}
+    rows = []
+    if src.get("url"):
+        u = src["url"]
+        base = u.rsplit("/", 1)
+        where = base[0].split("://", 1)[-1] + "/"
+        rows.append(
+            (
+                "Raw file",
+                f'<a href="{esc(u)}"><code>{esc(base[1])}</code></a><span class="note">Breakthrough '
+                f"Listen open data: {esc(where)}. Scan {src.get('scan', 1)} of the six; the other "
+                "five are listed in the case data.</span>",
+            )
+        )
+    if src.get("catalogue_freq_mhz") is not None:
+        line = f"{src['catalogue_freq_mhz']:.6f} MHz, drift {fsign(src['catalogue_drift'], 6)} Hz/s"
+        if src.get("hit_snr") is not None:
+            line += f", S/N {src['hit_snr']:.2f}"
+        rows.append(
+            (
+                "Hit table line",
+                f'<code>{line}</code><span class="note">From the hit tables of Price et al. '
+                "2020, which give drift with the opposite sign to the data.</span>",
+            )
+        )
+    if src.get("ra_deg") is not None:
+        note = "ICRS, epoch 2000, from SIMBAD."
+        hd = src.get("header_dec_deg")
+        if hd is not None and abs(hd - src["dec_deg"]) > 0.01:
+            note += (
+                f" The file header gives Dec {fnum(hd, 4)}°, the packing error Green Bank "
+                "headers carry for most southern stars."
+                if src["dec_deg"] < 0
+                else f" The file header gives Dec {fnum(hd, 4)}°."
+            )
+        rows.append(
+            (
+                "Position",
+                f'RA {src["ra_deg"]:.6f}°, Dec {fnum(src["dec_deg"], 6)}°<span class="note">{note}</span>',
+            )
+        )
+    rows.append(
+        (
+            "Frequency frame",
+            "Topocentric: as received at the telescope, not corrected for the Earth's motion.",
+        )
+    )
+    if src.get("chan_hz"):
+        rows.append(
+            (
+                "Resolution",
+                f"{src['chan_hz']} Hz per channel; {src['tsamp_s']} s per time sample, "
+                f"{src['n_time']} samples per scan.",
+            )
+        )
+    rows.append(
+        (
+            "This case as data",
+            f'<a href="{href(c)}case.json"><code>coldcaseseti.org{href(c)}case.json</code></a>',
+        )
+    )
+    rows.append(
+        (
+            "Measure it again",
+            f'<code class="cmd">uv run python -I -m coldcase.investigate cases/queue/{c["id"]}.json\n'
+            f'uv run python -I -m coldcase.triage {c["id"]}</code><span class="note">Reads about '
+            'a tenth of each scan\'s file over the network. <span class="ph">placeholder: the '
+            "case files are not in the public repository yet</span></span>",
+        )
+    )
+    return (
+        '<section class="sec sec-near" aria-labelledby="h-check"><div class="sec-head">'
+        '<h2 id="h-check">Check it yourself</h2><p class="small sub">What you need to measure '
+        'this signal again from the public data.</p></div><dl class="prov">'
+        + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)
+        + "</dl></section>"
+    )
+
+
+SET_CRUMB = {"open": ("/open/", "The 771, open")} | {
+    k: (u, label) for k, u, label in SUBNAV["signals"] if k in SETS
+}
+
+
+def open_page(c, by, has_plot):
+    """The page of an open case (docs/design-handover/HANDOVER.md 6). Every
+    sentence comes from the case's data and is left out when its field is."""
+    name = star(c["star"])
+    title = f"{name} at {c['freq']:.3f} MHz"
+    url, label = SET_CRUMB[c.get("set") or "open"]
+    facts = [
+        ("Observed", _date(c["mjd"])),
+        ("Frequency", f"{c['freq']:.6f} MHz"),
+        (
+            "Drift",
+            f"{fsign(c['drift'], 4)} Hz/s"
+            if c.get("drift") is not None
+            else "not measured",
+        ),
+        (
+            "Strongest",
+            f"{c['strongest']:,.1f} × noise" if c.get("strongest") else "not measured",
+        ),
+        ("Telescope", f"Green Bank, {c['band']} band"),
+    ]
+    know, why = _know(c, by), _still_open(c)
+    lst = lambda xs: (
+        '<ul class="plain">' + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
+    )
+    two = ""
+    if know or why:
+        two = (
+            '<div class="two">'
+            + (
+                f'<section aria-labelledby="h-know"><h2 id="h-know">What we know</h2>{lst(know)}</section>'
+                if know
+                else ""
+            )
+            + (
+                f'<section aria-labelledby="h-why"><h2 id="h-why">Why it is still open</h2>'
+                f"{lst([esc(x) for x in why])}</section>"
+                if why
+                else ""
+            )
+            + "</div>"
+        )
+    h = [
+        '<div class="wrap">',
+        '<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/open/">Signals</a></li>'
+        f'<li><a href="{url}">{label}</a></li><li aria-current="page">{c["id"]}</li></ol></nav>',
+        f'<p class="status">{FLAG_SVG}Open: not explained by our checks</p>',
+        f'<h1 class="case-title">{esc(title)}</h1>',
+        '<dl class="facts">'
+        + "".join(f"<div><dt>{k}</dt><dd>{esc(v)}</dd></div>" for k, v in facts)
+        + "</dl>",
+        two,
+    ]
+    if c["scans"]:
+        more = (
+            f'<a class="more" href="/plots/{c["id"]}.webp">The full plot, with axes →</a>'
+            if has_plot
+            else ""
+        )
+        h.append(
+            '<section class="sec sec-near" aria-labelledby="h-scans"><div class="sec-head">'
+            f'<h2 id="h-scans">The six scans</h2>{more}</div>{_scantab(c)}</section>'
+        )
+    h.append(
+        '<section class="sec sec-near" aria-labelledby="h-where"><div class="sec-head">'
+        '<h2 id="h-where">Where it sits in the spectrum</h2><p class="small sub">Each line is '
+        f"one of the {STRIPS['all']['n_all']:,} signals checked; the open ones carry an amber "
+        "flag.</p></div>"
+        + strip(**STRIPS["all"], mark=c["freq"], label=f"{c['freq']:.3f} MHz")
+        + "</section>"
+    )
+    rows = _check_rows(c)
+    if rows:
+        items = []
+        for fl, lab, res in rows:
+            mk = (
+                '<span class="mk mk-flag" role="img" aria-label="Flagged">!</span>'
+                if fl
+                else '<span class="mk" role="img" aria-label="Checked">✓</span>'
+            )
+            items.append(
+                f'<li>{mk}<span class="what">{esc(lab)}</span><span class="res">{esc(res)}</span></li>'
+            )
+        h.append(
+            '<section class="sec sec-near" aria-labelledby="h-checks"><div class="sec-head">'
+            '<h2 id="h-checks">Every check, in full</h2></div><p class="checks-key"><span>'
+            '<span class="mk" aria-hidden="true">✓</span>checked, nothing closes it</span><span>'
+            '<span class="mk mk-flag" aria-hidden="true">!</span>flagged, not enough to close it'
+            f'</span></p><ul class="checks">{"".join(items)}</ul></section>'
+        )
+    note = NOTES.get(c["id"])
+    if note:
+        h.append(
+            '<section class="sec sec-near" aria-labelledby="h-note"><div class="sec-head">'
+            f'<h2 id="h-note">{esc(note[0])}</h2></div><div class="handnote">{note[1]}'
+            '<p class="small sub">Written by hand, not by the rules.</p></div></section>'
+        )
+    if c.get("members"):
+        h.append(
+            '<section class="sec sec-near" aria-labelledby="h-members"><div class="sec-head">'
+            '<h2 id="h-members">Other lines of this event</h2></div><ul class="plain">'
+            + "".join(
+                f'<li><a href="{href(by[m])}">{m}</a>, {by[m]["freq"]:.6f} MHz</li>'
+                for m in c["members"]
+                if m in by
+            )
+            + "</ul></section>"
+        )
+    h.append(_readers(c))
+    h.append(_prov(c))
+    h.append("</div>")
+    lead = " ".join(x for x in why[:2])
+    return page(
+        f"{c['id']}: {title} · Cold Case",
+        "case",
+        "\n".join(x for x in h if x),
+        desc=f"{'Open signal' if c.get('set') else 'Open event'} {c['id']}: {title}. "
+        "Not explained by our checks. " + lead,
+        shell="full",
     )
 
 
@@ -1389,7 +2196,7 @@ def build_open(d, by):
 <h1>Open events</h1>
 <p>{t["open_events"]} events, {t["open_signals"]} signals. Each was measured again, and none of the nine rules found direct evidence that it is local. That is all “open” means. {unseen} of the events do not stand above their control windows in any on-star scan. One observation cannot show more. {len(sat)} lie in a satellite downlink band; they stay open and are listed after the rest, since a band says satellites transmit there, not that a given line is one. {len(many)} show two or more independent signs of interference (a ground-like drift, a comb of lines toward other stars, a satellite band, a line in Green Bank's own RFI scans) and come last; none of these signs closes a case.</p>
 </section>
-<section class="pad">{strip(d["cases"])}{strip_legend(t)}</section>
+<section class="pad">{strip(**STRIPS["all"])}{strip_legend()}</section>
 {_filters("Band", (("all", "All"), ("L", "L, 1.10 to 1.90 GHz"), ("S", "S, 1.80 to 2.80 GHz"), ("clear", f"Outside satellite bands, {len(evs) - len(sat)}"), ("sat", f"In a satellite band, {len(sat)}"), ("many", f"Two or more signs of interference, {len(many)}")), len(evs))}
 <section class="tablewrap"><div class="table open">
 <div class="tr th"><div>Case</div><div>Star</div><div class="r">MHz</div><div class="r">Drift, Hz/s</div><div>Scans</div><div class="r">Strongest</div><div>Another day</div><div>Other stars, same half hour</div><div>Flagged, not closed</div></div>
@@ -1497,6 +2304,20 @@ def home_totals(t, names):
     open_ = t["open_signals"] + sum(x["open"] for x in sets.values())
     cand = sum(x["open_all_three"] for x in sets.values())  # none among the 771
     assert closed + open_ + t["no_data"] == ex, (closed, open_, t["no_data"], ex)
+    # how the closed ones were closed: shown local, a burst, not found again
+    how = {
+        k: t[k] + sum(x[k] for x in sets.values()) for k in ("local", "burst", "none")
+    }
+    assert sum(how.values()) == closed, (how, closed)
+    per = {}
+    for n, x in sets.items():
+        per.update(
+            {
+                f"{n}_examined": x["examined"],
+                f"{n}_closed": x["closed"],
+                f"{n}_open": x["open"],
+            }
+        )
     with_cand = [n for n, x in sets.items() if x["open_all_three"]]
     where = (
         " and ".join(f'the <a href="/{n}/">{n} set</a>' for n in with_cand)
@@ -1505,20 +2326,22 @@ def home_totals(t, names):
     )
     parts = [
         f'<a href="/open/">the 771</a>: {t["examined"]} examined, {t["closed"]} explained, '
-        f'{t["open_signals"]} open, 0 pass the candidate test'
+        f"{t['open_signals']} open, 0 pass the candidate test"
     ]
     for n, x in sets.items():
         parts.append(
             f'<a href="/{n}/">{n} set</a>, {x["drawn"]} drawn from {x["pool"]:,}: '
-            f'{x["examined"]} examined, {x["closed"]} explained, {x["open"]} open, '
-            f'{x["open_all_three"]} pass the candidate test'
+            f"{x['examined']} examined, {x['closed']} explained, {x['open']} open, "
+            f"{x['open_all_three']} pass the candidate test"
         )
     names_open = {"second": "the second set", "third": "the third"}
     split = [f"{t['open_signals']} in the 771 ({t['open_events']} events)"] + [
         f"{x['open']} in {names_open.get(n, f'the {n} set')}" for n, x in sets.items()
     ]
     return dict(
-        all_open_split=" and ".join([", ".join(split[:-1]), split[-1]]) if len(split) > 1 else split[0],
+        all_open_split=" and ".join([", ".join(split[:-1]), split[-1]])
+        if len(split) > 1
+        else split[0],
         all_examined=f"{ex:,}",
         all_closed=f"{closed:,}",
         all_open=f"{open_:,}",
@@ -1526,7 +2349,98 @@ def home_totals(t, names):
         all_sets=1 + len(sets),
         all_cand_where=where,
         all_split=" · ".join(parts),
+        all_closed_n=closed,
+        all_open_n=open_,
+        all_local=f"{how['local']:,}",
+        all_burst=f"{how['burst']:,}",
+        all_none=f"{how['none']:,}",
+        all_local_n=how["local"],
+        all_burst_n=how["burst"],
+        all_none_n=how["none"],
+        all_cand_word=_word(cand).capitalize(),
+        join_line=JOIN_LINE,
+        **per,
     )
+
+
+def _word(n):
+    """A count in words up to nine, as the page's prose writes it."""
+    words = "no one two three four five six seven eight nine".split()
+    return words[n] if 0 <= n < len(words) else f"{n:,}"
+
+
+def scans_block(c, foot=True):
+    """The six scans of a case as strips (coldcase/scanstrips.py), in the
+    order observed: who was pointed at, the picture, and the line against its
+    strongest control. Every number comes from the case's scans."""
+    head = (
+        '<div class="scans-head"><span class="h-who">Scan, pointing</span>'
+        f'<div class="axis"><span>−2 kHz</span><span class="mid">{c["freq"]:.6f} MHz</span>'
+        '<span>+2 kHz</span></div><span class="h-val">× noise, strongest control</span></div>'
+    )
+    way = "lower" if (c.get("drift") or 0) < 0 else "higher"
+    rows = []
+    for s in c["scans"]:
+        n, on = s["n"], s["role"] == "ON"
+        who = star(s["source"])
+        where = f"on {who}" if on else f"off the star, toward {who}"
+        img = f"/plots/{c['id']}/scan{n}.webp"
+        if s.get("above"):
+            alt = (
+                f"Scan {n}, {where}: a yellow line that drifts to {way} frequency over "
+                "the five minutes, on blue noise."
+            )
+            val = (
+                f'<div class="val"><span class="big">{s["snr"]:.1f}</span> × noise'
+                f'<span class="ctl">strongest control {s["ctrl"]:.1f}</span></div>'
+                f'<p class="scan-note">Strongest control {s["ctrl"]:.1f}, so the line is '
+                "above all of them.</p>"
+            )
+            pic = f'<img class="reveal" src="{img}" alt="{esc(alt)}">'
+        else:
+            val = (
+                f'<div class="val"><b>{s["snr"]:.1f}</b> × noise, control {s["ctrl"]:.1f}</div>'
+                if s.get("snr") is not None
+                else '<div class="val">not measured</div>'
+            )
+            pic = f'<img src="{img}" alt="{esc(f"Scan {n}, {where}: noise only.")}">'
+        cls = " ".join(
+            x
+            for x in ("scan", "hit" if s.get("above") else "", "on" if on else "off")
+            if x
+        )
+        rows.append(
+            f'<li class="{cls}"><div class="who"><span class="n">{n}</span>'
+            f'<span class="role">{"On" if on else "Off"}</span><span class="star">{who}</span></div>'
+            f"{pic}{val}</li>"
+        )
+    tail = (
+        '<p class="scans-foot">Six scans of about five minutes each, in the order observed. '
+        "Frequency runs left to right, time runs down.</p>"
+        if foot
+        else ""
+    )
+    return f'<div class="scans">{head}<ol class="scan-list">{"".join(rows)}</ol>{tail}</div>'
+
+
+COVER = "q00491"  # the home page's cover; its caption is fixed text in home.html
+
+
+def cover(cases):
+    """The cover's six scans. The caption under it is written by hand, so the
+    build stops if the ledger no longer says what the caption says."""
+    c = next(x for x in cases if x["id"] == COVER)
+    assert c["status"] == "open", f"{COVER} is no longer open: change the cover"
+    assert round(c["strongest"]) == 307, f"{COVER} strongest is now {c['strongest']}"
+    up = [s["n"] for s in c["scans"] if s.get("above")]
+    assert up == [1], (
+        f"{COVER} stands above its controls in scans {up}, not only scan 1"
+    )
+    have = DATA / "plots" / COVER
+    assert all((have / f"scan{i}.webp").exists() for i in range(1, 7)), (
+        f"no scan strips for {COVER}: python -I -m coldcase.scanstrips {COVER}, then export"
+    )
+    return scans_block(c)
 
 
 _OG_ALT = []
@@ -1550,16 +2464,11 @@ def set_note(name, d2):
     """The line on the home page's list of changes."""
     t = d2["totals"]
     day = datetime.strptime(SETS[name]["day"], "%Y-%m-%d")
-    cand = (
-        f" Of the open ones, {t['open_all_three']} pass our written test for a "
-        "candidate and are listed with the rest."
-        if t["open_all_three"]
-        else ""
+    return (
+        f'<li><time datetime="{day:%Y-%m-%d}">{day.day} {day:%b %Y}</time><p>'
+        f"{SET_TEXT[name]['note'].format(drawn=t['drawn'])} went through the same rules: "
+        f"{t['closed']} closed, {t['open']} open. Counted apart from the 771.</p></li>"
     )
-    return f"""<div style="display: flex; flex-wrap: wrap; gap: 4px 32px; padding: 14px 0; border-top: 1px solid #c6cac7">
-<div style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 14px; color: #5a5f6b; flex: none; width: 110px">{day.day} {day:%b %Y}</div>
-<div style="flex: 1 1 320px; min-width: 0">{SET_TEXT[name]["note"].format(drawn=t["drawn"])} went through the same rules: {t["closed"]} closed, {t["open"]} open.{cand} Counted apart from the 771.</div>
-</div>"""
 
 
 def build_set(name, d2):
@@ -1660,7 +2569,7 @@ def build_set(name, d2):
 <p class="sub">{checked}</p>
 {f'<p class="sub">{tx["reviewed"]}</p>' if tx["reviewed"] else ""}
 </section>
-<section class="pad">{strip(cs)}</section>
+<section class="pad">{strip(**STRIPS["all"])}{strip_legend()}</section>
 {_filters("Outcome", opts, len(cs))}
 <section class="tablewrap"><div class="table closed">
 <div class="tr th"><div>Case</div><div>Star</div><div class="r">MHz</div><div class="r">Drift, Hz/s</div><div>Scans</div><div>Rule</div><div>What was found</div></div>
@@ -1752,7 +2661,7 @@ def build_blind(d3):
 <p>Three test signals are planted in every channel before the search, which is not told where. Of {sky["planted"] - sky["not_searched"]} placed on the galaxy only, it found {sky["found"]}, and the rules wrongly closed {(sky["found"] - sky["open"]) or "none"} of those. Of {leak["planted"] - leak["not_searched"]} placed in every scan, as local interference would be, it found {leak["found"]} and the rules closed {leak["found"] - leak["open"]}; the other {leak["open"]} stayed open, so an open line here may well be local.{f" {crowded} other test signals lay only in scans too crowded to search and are left out of these counts." if crowded else ""}</p>
 {f'<p class="sub">{fault}</p>' if fault else ""}
 </section>
-<section class="pad">{strip(d3["cases"])}</section>
+<section class="pad">{strip(**STRIPS["blind"])}{strip_legend()}</section>
 {_filters("Groups", (("all", "All"), ("clear", f"Outside satellite bands, {len(gs) - n_sat}"), ("sat", f"In a satellite band, {n_sat}"), ("many", f"Two or more signs of interference, {n_many}")), len(gs))}
 <section class="tablewrap"><div class="table groups">
 <div class="tr th"><div>Galaxy</div><div>MHz</div><div class="r">Lines</div><div>Drift, Hz/s</div><div class="r">Strongest</div><div>Signs of interference</div><div>Cases, strongest first</div></div>
@@ -1963,7 +2872,11 @@ JOIN_NOTE = (
 def desk_joinbar(link=False):
     """The join bar: agents holding a unit now, the one line to give an
     agent, and a copy button. On the home page it links to the Desk."""
-    more = ' <a href="/desk/">The Desk</a> lists the units, the hand-ins and who did them.' if link else ""
+    more = (
+        ' <a href="/desk/">The Desk</a> lists the units, the hand-ins and who did them.'
+        if link
+        else ""
+    )
     return f"""<div class="joinbar">
 <span class="now"><i class="livedot" aria-hidden="true"></i><b id="working">&ndash;</b> agents holding a unit now</span>
 <code id="joinline" class="mono">{esc(JOIN_LINE)}</code>
@@ -1971,13 +2884,6 @@ def desk_joinbar(link=False):
 </div>
 <p class="sub small">{esc(JOIN_NOTE)}{more}</p>"""
 
-
-def home_joinbar():
-    """The join bar on the home page, kept live by the same script."""
-    return f"""<section class="deskjoin" id="live" data-api="{esc(DESK_API)}" data-repo="{REPO}" aria-label="Help with your own agent">
-{desk_joinbar(link=True)}
-<script>{DESK_JS}</script>
-</section>"""
 
 def desk_live(desk):
     """The live block of the Desk page: join line, feed, hand-in queue and
@@ -2034,21 +2940,33 @@ def build():
     shutil.copy(TPL / "site.css", OUT / "site.css")
     shutil.copy(TPL / "favicon.svg", OUT / "favicon.svg")
     shutil.copy(TPL / "og.png", OUT / "og.png")
+    shutil.copytree(TPL / "fonts", OUT / "fonts")
     plots = DATA / "plots"
-    have = set()
+    have, strips = set(), set()
     if plots.exists():
         shutil.copytree(plots, OUT / "plots")
         have = {p.stem for p in plots.glob("*.webp")}
+        strips = {p.name for p in plots.iterdir() if (p / "scan1.webp").exists()}
     write("data/ledger.json", json.dumps(d, ensure_ascii=False))
+    sets = {
+        name: json.loads((DATA / f"{name}.json").read_text())
+        for name in SETS
+        if (DATA / f"{name}.json").exists()
+    }
+    # the 771 and the sets counted apart: one strip for the home page, the
+    # lists and the cases; the galaxies searched blind get their own
+    every = cases + [c for d2 in sets.values() for c in d2["cases"]]
+    n, o = strip_svg(every)
+    STRIPS["all"] = dict(n_all=n, n_open=o, src="/strip.svg", what="signals")
+    if (DATA / "blind.json").exists():
+        d3 = json.loads((DATA / "blind.json").read_text())
+        n, o = strip_svg(d3["cases"], "strip-blind.svg")
+        STRIPS["blind"] = dict(n_all=n, n_open=o, src="/strip-blind.svg", what="lines")
 
-    sd, (n_bg, n_ex, n_op) = disc(stars, by, labels=(("HIP21421", "Aldebaran", "r"),))
     # the numbers the static pages state in their copy
     nums = dict(
         t,
         n_stars=f"{len(stars):,}",
-        n_op=n_op,
-        n_ex=n_ex,
-        n_bg=n_bg,
         d1_closed=sum(1 for c in cases if c.get("rule") == "D1"),
         open_unseen=sum(1 for c in cases if c["status"] == "open" and not on_above(c)),
     )
@@ -2060,21 +2978,21 @@ def build():
         assert "{{" not in text, text[text.index("{{") : text.index("{{") + 40]
         return text
 
-    full = strip(cases) + strip_legend(t)
+    full = strip(**STRIPS["all"]) + strip_legend()
     home = (TPL / "home.html").read_text()
-    assert "<!--STRIP-->" in home and "<!--SKYDISC-->" in home
-    home = fill(home).replace("<!--STRIP-->", full).replace("<!--SKYDISC-->", sd)
-    sets = {
-        name: json.loads((DATA / f"{name}.json").read_text())
-        for name in SETS
-        if (DATA / f"{name}.json").exists()
-    }
-    assert "<!--SECOND-->" in home
+    for mark in ("<!--STRIP-->", "<!--COVER-->", "<!--SECOND-->"):
+        assert mark in home, mark
     notes = "".join(set_note(n, sets[n]) for n in reversed(SETS) if n in sets)
-    home = home.replace("<!--SECOND-->", notes)
-    if "<!--DESKJOIN-->" in home:
-        home = home.replace("<!--DESKJOIN-->", home_joinbar())
-    write("index.html", page("Cold Case: a second look at discarded signals", "", home))
+    home = (
+        fill(home)
+        .replace("<!--STRIP-->", full)
+        .replace("<!--COVER-->", cover(cases))
+        .replace("<!--SECOND-->", notes)
+    )
+    write(
+        "index.html",
+        page("Cold Case: a second look at discarded signals", "", home, shell="full"),
+    )
     for name, title in (
         ("rules", "What closes a case"),
         ("atlas", "The interference atlas"),
@@ -2091,6 +3009,12 @@ def build():
         write(
             href(c).strip("/") + "/index.html", case_page(c, by, cases, c["id"] in have)
         )
+        if c["status"] in ("open", "member"):
+            # the case as data: the ledger entry, with the long texts of its checks
+            write(
+                href(c).strip("/") + "/case.json",
+                json.dumps(c, ensure_ascii=False, indent=1),
+            )
     for name, d2 in sets.items():
         lk = (d2.get("test_signals") or {}).get("leak") or {}
         if lk.get("planted_line_found"):
@@ -2106,6 +3030,11 @@ def build():
                 href(c).strip("/") + "/index.html",
                 case_page(c, by2, d2["cases"], c["id"] in have),
             )
+            if c["status"] in ("open", "member"):
+                write(
+                    href(c).strip("/") + "/case.json",
+                    json.dumps(c, ensure_ascii=False, indent=1),
+                )
     if (DATA / "blind.json").exists():
         d3 = json.loads((DATA / "blind.json").read_text())
         write("data/blind.json", json.dumps(d3, ensure_ascii=False))
