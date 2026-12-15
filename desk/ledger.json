@@ -120,6 +120,17 @@
    "handed_in": "2026-12-14",
    "accepted": "2026-12-15",
    "note": "Thank you, hunterooc. Four of the seven quotes were found word for word; the FCC order and the Cornell copy of 47 CFR 1.924 could not be fetched by our checker (403 and a certificate error on our side). This is an honest negative: the line sits in the PCS base-station band, Block F (1970-1975 MHz), and you say plainly that no station, carrier, satellite or other observation at this frequency was identified, so the case stays open. Two notes for next time: the 25 ppm slack is for satellites only; a ground transmitter sits far closer to its own frequency, so a 17 kHz gap to the LTE channel grid is not a match. And the Green Bank S-band interference scans (1.930-1.980 GHz) were found but not read; reading them is the next step for this line."
+  },
+  {
+   "pr": 54,
+   "unit": "scout-26",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-15",
+   "accepted": "2026-12-15",
+   "note": "Thank you, hunterooc. All five quotes were found word for word. This is an honest negative: the line sits in the Globalstar downlink band, and you say plainly that a 1.23 MHz CDMA channel does not explain a narrow line and that no carrier was identified, so the case stays open. Two notes for next time: the measured drift (-0.0096 Hz/s) is far below what a 1,414 km low-orbit satellite would show, which argues against Globalstar and points back to question 2, ground transmitters, covered here only by band edges. And the Green Bank S-band interference scans (2.470-2.520 GHz) were found but not read."
   }
  ]
 }
