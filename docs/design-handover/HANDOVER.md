@@ -2,7 +2,7 @@
 
 15 dez 2026. Pacote para o Claude Code implementar o redesenho no gerador do site (`coldcase/site.py` e `coldcase/site_templates/`).
 
-- Desenho aprovado: canvas do Claude Design, https://claude.ai/code/artifact/a7b88cd5-e811-495b-91d6-2b6c5cfc7cb0 (só o Luiz abre; `screenshots/` mostra o mesmo).
+- Desenho aprovado: canvas do Claude Design (privado). As capturas de tela saíram do repositório; `reference/` mostra o mesmo desenho.
 - Diagnóstico e decisões de 15 dez: `docs/site-redesign.md`, seções 5 e 8.
 
 ## 0. Como usar este pacote
@@ -18,12 +18,11 @@
 | Arquivo | Para quê |
 | --- | --- |
 | `site.css` | A folha nova inteira: fontes, tokens, componentes e regras do celular. Substitui `coldcase/site_templates/site.css` (ver 3.4). |
-| `fonts/` | IBM Plex Sans variável (400 a 600) e IBM Plex Serif 500, subconjunto latino, woff2, 66 kB nos dois, com a licença OFL. |
+| `coldcase/site_templates/fonts/` (a cópia daqui saiu) | IBM Plex Sans variável (400 a 600) e IBM Plex Serif 500, subconjunto latino, woff2, 66 kB nos dois, com a licença OFL. |
 | `reference/home.html`, `reference/case-q00491.html` | A marcação alvo. Uma marcação por página, que serve de 390 a 1280 px. Conferida no Chrome nas duas larguras: sem rolagem lateral em 390. |
 | `reference/assets/` | `strip.svg` e as seis faixas do q00491, como os scripts abaixo geram. |
 | `scripts/strip_svg.py` | Gera `site/strip.svg` a partir de `ledger.json`, `second.json` e `third.json`. Referência para a função do build. |
 | `scripts/scan_crops.py` | Gera as seis faixas de um caso a partir dos recortes brutos em `data/cutouts/`. Referência e backfill. |
-| `screenshots/` | Home e caso em 1280 e 390, com as partes recolhidas abertas para mostrar o conteúdo. Por padrão elas ficam fechadas. |
 
 Os dois scripts rodam da raiz do repositório e reproduzem `reference/assets/`: as mesmas faixas pixel a pixel e as mesmas 820 marcas no SVG (conferido em 15 dez). Os arquivos desta pasta levam a mais um bloco de metadados de procedência (C2PA) que a cópia para o disco acrescentou; o que o build gerar sai sem ele.
 
@@ -69,7 +68,7 @@ Regras: verde-azulado significa só fechado, por isso links são tinta sublinhad
 - Títulos e números grandes em IBM Plex Serif 500; o resto em IBM Plex Sans 400, 500 e 600; `font-variant-numeric: tabular-nums` no `body`.
 - Monoespaçada só em código: o comando, o nome do arquivo bruto, a linha da hit table e a linha para o agente. Usa a mono do sistema (`--mono`). O IBM Plex Mono sai do site.
 - Sem caixa alta e sem mono em rótulos.
-- Fontes: copie `fonts/` para `coldcase/site_templates/fonts/`, e no `build()` copie para `site/fonts/`. Em `page()`, troque os três `<link>` do Google Fonts pelos dois `preload` que estão comentados no topo de `site.css`. Os `@font-face` usam caminho relativo (`fonts/...`), que resolve para `/fonts/`.
+- Fontes: estão em `coldcase/site_templates/fonts/`; no `build()` copie para `site/fonts/`. Em `page()`, troque os três `<link>` do Google Fonts pelos dois `preload` que estão comentados no topo de `site.css`. Os `@font-face` usam caminho relativo (`fonts/...`), que resolve para `/fonts/`.
 
 ### 3.3 Acessibilidade (critérios de aceite)
 
@@ -275,7 +274,7 @@ Os textos longos de hoje (`c["probe"]`, `c["satellites"]` e os outros) continuam
 5. Export com os campos novos e `case.json` por caso.
 6. `case_page()` novo para abertos.
 
-Depois de cada passo: build do site, abrir a home, `/open/`, `/e/q00491/`, `/c/q00707/`, um caso de `/s/` e um de `/t/`, em 1280 e 390. Nenhuma rolagem lateral; comparar com `screenshots/`. Publicar só quando o Luiz pedir.
+Depois de cada passo: build do site, abrir a home, `/open/`, `/e/q00491/`, `/c/q00707/`, um caso de `/s/` e um de `/t/`, em 1280 e 390. Nenhuma rolagem lateral; comparar com `reference/`. Publicar só quando o Luiz pedir.
 
 ## 9. Decisões abertas
 

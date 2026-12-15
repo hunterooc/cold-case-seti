@@ -95,6 +95,7 @@ SETS = {
         "report": "s3_round3.json",
         "pool_key": "of those, S/N 25 or more",
         "pages": "s",  # case pages at /s/<id>/
+        "not_run": ("D6", "D8", "D9"),  # rules not run on this set (paper/REVIEW.md)
     },
     "third": {
         "prefix": "s4a",
@@ -111,8 +112,10 @@ SETS = {
 # is written by `python tools/bl_extra.py report`; case pages at /b/<id>/.
 BLIND = ROOT / "cases" / "bl_extra" / "report.json"
 PRESENT_MARGIN = 1.5  # S/N over the strongest control for a line to count as present
+GEO_NEAR_DEG = 0.5  # a beam this close to the geostationary belt is said on the case page
 # set in build() from each set's test signals
 MISSED = dict.fromkeys(SETS, "some of the")
+REVIEW_URL = "https://github.com/luizpersechini/cold-case-seti/blob/main/paper/REVIEW.md"
 # What the blind review of 9 December found; hand-written, counts from paper/REVIEW.md
 REVIEWED = (
     "Two blind reviews of this set (9 December) found the counts nearly right and our "
@@ -127,8 +130,7 @@ REVIEWED = (
     "it with the same pattern were closed. Counting every test signal placed on the "
     "star where any line was found, 27 of 512 were wrongly closed. The rules D6, D8 and "
     "D9 were not run on this set. "
-    '<a href="https://github.com/luizpersechini/cold-case-seti/blob/main/paper/REVIEW.md">'
-    "The review</a>"
+    f'<a href="{REVIEW_URL}">The review</a>'
 )
 KINDS = {
     "local": "Shown to be local",
@@ -282,7 +284,15 @@ def detail(cid):
             "in_window": win[0] is not None
             and win[0] <= c0["seconds_from_peak"] <= win[1],
             "share_this_close": (t.get("summary") or {}).get("share_this_close"),
+            "geo_belt_deg": t.get("geo_belt_deg"),
         }
+    ns = [
+        (x.get("control_windows") or {}).get("n")
+        for x in scans
+        if (x.get("control_windows") or {}).get("n")
+    ]
+    if ns:
+        out["controls"] = [min(ns), max(ns)]
     r = _json(cid, "repeat.json")
     if r and r.get("summary"):
         out["repeat"] = {
@@ -312,7 +322,9 @@ def detail(cid):
     if seed.get("catalogue_freq_mhz") is not None:
         src.update(
             catalogue_freq_mhz=seed["catalogue_freq_mhz"],
-            catalogue_drift=round(seed["catalogue_drift"], 6),
+            catalogue_drift=None
+            if seed.get("catalogue_drift") is None
+            else round(seed["catalogue_drift"], 6),
         )
     target = (ev.get("case") or {}).get("target")
     pos = positions.at(target) if target else None
@@ -401,8 +413,12 @@ def _plots(ids):
         im = Image.open(src).convert("RGB")
         im.save(out, "WEBP", quality=60, method=4)
         n += 1
-    # the six scan strips (coldcase/scanstrips.py), as they are
+    # the six scan strips (coldcase/scanstrips.py), as they are; a strip no
+    # longer drawn goes here too
     for cid in ids:
+        for old in sorted((dst / cid).glob("scan[1-6].webp")) if (dst / cid).is_dir() else []:
+            if not (EV / cid / old.name).exists():
+                old.unlink()
         for src in sorted((EV / cid).glob("scan[1-6].webp")):
             out = dst / cid / src.name
             if out.exists() and out.stat().st_mtime >= src.stat().st_mtime:
@@ -410,6 +426,28 @@ def _plots(ids):
             out.parent.mkdir(exist_ok=True)
             shutil.copy2(src, out)
     return n
+
+
+def refresh_detail():
+    """Only the "detail" field of the open cases of the 771 and of the sets,
+    from cases/evidence/, written back into their files in site_data. Every
+    other field and file stays as the last export left it."""
+    import duckdb
+
+    from . import db
+
+    hits = duckdb.connect(str(db.DB_PATH), read_only=True)
+    for name in ("ledger", *SETS):
+        f = DATA / f"{name}.json"
+        if not f.exists():
+            continue
+        d = json.loads(f.read_text())
+        opens = [c for c in d["cases"] if c["status"] in ("open", "member")]
+        for c in opens:
+            c["detail"] = detail(c["id"])
+        _hit_snr(hits, opens)
+        f.write_text(json.dumps(d, ensure_ascii=False, indent=1))
+        print(f"{name}: detail of {len(opens)} open cases")
 
 
 def export():
@@ -1629,7 +1667,14 @@ def _where_seen(c):
         return [ORD[same.index(s)] for s in up if s["role"] == role]
 
     on, off = ords("ON"), ords("OFF")
-    times = f"{round(c['strongest']):,} times the noise" if c.get("strongest") else None
+    peak = max((s["snr"] for s in up if s.get("snr") is not None), default=None)
+    times = (
+        None
+        if peak is None
+        else f"{peak:.1f} times the noise"
+        if peak < 10
+        else f"{round(peak):,} times the noise"
+    )
     if len(up) == 1:
         where = "on the star" if on else "off the star"
         return (
@@ -1678,14 +1723,30 @@ def _know(c, by):
         )
     on = [s for s in c["scans"] if s["role"] == "ON" and not s.get("error")]
     if c.get("set") in SETS and on_present(c) == len(on) == 3:
+        nr = SETS[c["set"]].get("not_run") or ()
         out.append(
-            "The line stands 1.5 or more above its strongest control in all three "
-            "on-star scans and in no off-star scan, and no rule that was run closes it "
-            "(three were not run on this set). That is this project's written definition "
-            "of a candidate, and it says little: there is one observation, and beside the "
-            f"cases of this set the rules left open {MISSED[c['set']]} test signals placed "
-            f'in every scan, as local interference would be. <a href="/{c["set"]}/">About '
-            "this set</a>"
+            f"The line stands {PRESENT_MARGIN} or more above its strongest control in all "
+            "three on-star scans: the stricter written test the home page counts. It says "
+            "nothing about where the line comes from"
+            + (
+                f"; the rules {_and(list(nr))} were not run on this set"
+                if nr
+                else ""
+            )
+            + ", and the checks below list what was found off the star. "
+            + (
+                "The blind reviews of this set read these signals as most likely local, "
+                f'which no rule says: <a href="{REVIEW_URL}">the review</a>.'
+                if SET_TEXT[c["set"]].get("reviewed")
+                else ""
+            )
+        )
+    t = d.get("satellite") or {}
+    if t.get("geo_belt_deg") is not None and t["geo_belt_deg"] < GEO_NEAR_DEG:
+        out.append(
+            f"The beam was {t['geo_belt_deg']:.2g}° from the geostationary belt, where "
+            f"satellites hold still in the sky; {t['name']} was {t['separation_deg']:.2g}° "
+            "from the line of sight."
         )
     if c["status"] == "member" and by.get(c.get("parent")):
         p = by[c["parent"]]
@@ -1728,11 +1789,13 @@ def _still_open(c):
             where[0] if len(where) == 1 else ", ".join(where[:-1]) + " or " + where[-1]
         )
         out.append(f"No match toward other stars {tail}.")
+    from .triage import FLASH_KEEP
+
     sh = d.get("share_of_full_snr")
-    if sh is not None and sh >= 0.5:
-        out.append(
-            f"Not a single burst: without its strongest moment it keeps {sh:.0%} of its strength."
-        )
+    bursty = any("time sample" in f for f in c.get("flags") or [])
+    if sh is not None and sh >= FLASH_KEEP and not bursty:
+        keeps = "all of its strength" if sh >= 1 else f"{sh:.0%} of its strength"
+        out.append(f"Not a single burst: without its strongest moment it keeps {keeps}.")
     r = d.get("repeat") or {}
     if r.get("outcome") == "no_other_day":
         out.append("No other observation of this star in this band.")
@@ -1773,7 +1836,7 @@ def _check_rows(c):
         )
     elif c.get("probe"):
         rows.append((False, "Other stars, the days around", c["probe"]))
-    if c.get("companions"):
+    if c.get("companions") and c["companions"] != "not measured":
         m = re.match(r"(\d+) lead\(s\) measured; (.*)", c["companions"])
         rows.append(
             (
@@ -1843,7 +1906,7 @@ def _scantab(c):
     rows = []
     for s in c["scans"]:
         n, on = s["n"], s["role"] == "ON"
-        who = star(s["source"])
+        who = esc(star(s["source"]))
         where = f"on {who}" if on else f"off the star, toward {who}"
         pic_path = DATA / "plots" / c["id"] / f"scan{n}.webp"
         up = bool(s.get("above"))
@@ -1851,13 +1914,12 @@ def _scantab(c):
             pic = '<p class="small sub">This scan could not be read.</p>'
         elif pic_path.exists():
             alt = (
-                f"Scan {n}, {where}: a yellow line that drifts to {way} frequency over the "
-                "five minutes, on blue noise."
-                if up
-                else f"Scan {n}, {where}: noise only."
+                _hit_alt(c["id"], n, where, way) if up else f"Scan {n}, {where}: noise only."
             )
             rev = ' class="reveal"' if up else ""
             pic = f'<img{rev} src="/plots/{c["id"]}/scan{n}.webp" alt="{esc(alt)}">'
+            if up and not line_seen(c["id"], n):
+                pic += f'<p class="faint-note">{FAINT}</p>'
         else:
             pic = '<p class="small sub">No strip for this scan.</p>'
         if s.get("snr") is None:
@@ -1884,7 +1946,7 @@ def _scantab(c):
             f'<span class="star">{who}</span></div></th><td class="plot">{pic}</td>{cells}</tr>'
         )
     return (
-        f'<div class="scans"><div class="scans-head phone-only">{head_axis}</div>'
+        f'<div class="scanblock"><div class="scans-head phone-only">{head_axis}</div>'
         '<table class="scantab"><thead><tr>'
         '<th scope="col" style="width: 16%">Scan, pointing</th>'
         f'<th scope="col" class="plot" style="width: 54%">{head_axis}</th>'
@@ -1893,9 +1955,24 @@ def _scantab(c):
         '<th scope="col" class="r" style="width: 10%">Above all controls</th>'
         f"</tr></thead><tbody>{''.join(rows)}</tbody></table>"
         '<p class="scans-foot">Six scans of about five minutes each, in the order observed: '
-        "on the star, off it, and so on. Frequency runs left to right, time runs down. Each "
-        "scan is compared with about 45 control positions beside the line; above all "
-        "controls means stronger than every one of them.</p></div>"
+        "on the star, off it, and so on. Frequency runs left to right, time runs down. "
+        + _controls_said(c)
+        + "</p></div>"
+    )
+
+
+def _controls_said(c):
+    """How many control positions each scan was compared with, from the data."""
+    n = (c.get("detail") or {}).get("controls")
+    if not n:
+        return (
+            "Each scan is compared with control positions beside the line; above all "
+            "controls means stronger than every one of them."
+        )
+    many = f"{n[0]}" if n[0] == n[1] else f"{n[0]} to {n[1]}"
+    return (
+        f"Each scan is compared with {many} control positions beside the line; above "
+        "all controls means stronger than every one of them."
     )
 
 
@@ -1998,15 +2075,6 @@ def _prov(c):
         (
             "This case as data",
             f'<a href="{href(c)}case.json"><code>coldcaseseti.org{href(c)}case.json</code></a>',
-        )
-    )
-    rows.append(
-        (
-            "Measure it again",
-            f'<code class="cmd">uv run python -I -m coldcase.investigate cases/queue/{c["id"]}.json\n'
-            f'uv run python -I -m coldcase.triage {c["id"]}</code><span class="note">Reads about '
-            'a tenth of each scan\'s file over the network. <span class="ph">placeholder: the '
-            "case files are not in the public repository yet</span></span>",
         )
     )
     return (
@@ -2194,7 +2262,7 @@ def build_open(d, by):
     body = f"""
 <section class="hero">
 <h1>Open events</h1>
-<p>{t["open_events"]} events, {t["open_signals"]} signals. Each was measured again, and none of the nine rules found direct evidence that it is local. That is all “open” means. {unseen} of the events do not stand above their control windows in any on-star scan. One observation cannot show more. {len(sat)} lie in a satellite downlink band; they stay open and are listed after the rest, since a band says satellites transmit there, not that a given line is one. {len(many)} show two or more independent signs of interference (a ground-like drift, a comb of lines toward other stars, a satellite band, a line in Green Bank's own RFI scans) and come last; none of these signs closes a case.</p>
+<p>{t["open_events"]} events, {t["open_signals"]} signals. Each was measured again, and none of the {_word(len(RULES))} rules found direct evidence that it is local. That is all “open” means. {unseen} of the events do not stand above their control windows in any on-star scan. One observation cannot show more. {len(sat)} lie in a satellite downlink band; they stay open and are listed after the rest, since a band says satellites transmit there, not that a given line is one. {len(many)} show two or more independent signs of interference (a ground-like drift, a comb of lines toward other stars, a satellite band, a line in Green Bank's own RFI scans) and come last; none of these signs closes a case.</p>
 </section>
 <section class="pad">{strip(**STRIPS["all"])}{strip_legend()}</section>
 {_filters("Band", (("all", "All"), ("L", "L, 1.10 to 1.90 GHz"), ("S", "S, 1.80 to 2.80 GHz"), ("clear", f"Outside satellite bands, {len(evs) - len(sat)}"), ("sat", f"In a satellite band, {len(sat)}"), ("many", f"Two or more signs of interference, {len(many)}")), len(evs))}
@@ -2274,16 +2342,16 @@ SET_TEXT = {
     },
     "third": {
         "note": 'A <a href="/third/">third set</a> of {drawn} discarded signals, '
-        "the kind of the 771 but just below its cut, at S/N 15 to 25,",
+        "the kind of the 771 but just below its cut, at S/N 15 to under 25,",
         "h1": "A third set: signals just below the cut",
         "intro": "The 771 are signals the catalogue lists in one or two of the three "
         "scans on the star at S/N 25 or more. These are the same kind just under "
-        "that cut, at S/N 15 to 25, with the same filters: inside the receiver "
+        "that cut, at S/N 15 to under 25, with the same filters: inside the receiver "
         "band, drifting under 3.9 Hz/s, no more than one off-star signal nearby, "
         "and in a scan with no more than 20 catalogued hits. The catalogue holds "
         "{pool:,} of them.",
         "desc": "A third set of discarded signals, the kind of the 771 at S/N 15 to "
-        "25, just below its cut, measured again with the same rules and counted "
+        "under 25, just below its cut, measured again with the same rules and counted "
         "apart from the 771.",
         "reviewed": "",
     },
@@ -2358,15 +2426,113 @@ def home_totals(t, names):
         all_burst_n=how["burst"],
         all_none_n=how["none"],
         all_cand_word=_word(cand).capitalize(),
-        join_line=JOIN_LINE,
+        all_cand_line=cand_line(names),
+        join_line=esc(JOIN_LINE),
         **per,
     )
+
+
+def cand_line(names):
+    """The home page's line on the stricter written test: how many open
+    signals pass it, where, and what their pages say. Holds for none, one
+    and many."""
+    cands, where = [], []
+    for n in names:
+        f = DATA / f"{n}.json"
+        if not f.exists():
+            continue
+        got = [
+            c
+            for c in json.loads(f.read_text())["cases"]
+            if c["status"] == "open"
+            and on_present(c) == len([s for s in c["scans"] if s["role"] == "ON"]) == 3
+        ]
+        if got:
+            cands += got
+            where.append(f'the <a href="/{n}/">{n} set</a>')
+    test = (
+        f"stand {PRESENT_MARGIN} or more above the strongest control in all three "
+        "scans on the star, a stricter written test"
+    )
+    k = len(cands)
+    if k == 0:
+        return f"No open signal passes the stricter written test (it must {test.removeprefix('stand ')})."
+    one = k == 1
+    line = (
+        f"{_word(k).capitalize()} open signal{'' if one else 's'}, in {_and(where)}, "
+        + (test.replace("stand ", "stands ", 1) if one else test)
+        + "."
+    )
+    offs = [
+        c
+        for c in cands
+        if any(re.search(r"at the predicted place in \d of 3 OFF", f) for f in c.get("flags") or [])
+    ]
+    if len(offs) == k:
+        line += (
+            " " + ("It also has" if one else "Each also has")
+            + " a line at the predicted place in at least one scan off the star, so we read "
+            + ("it" if one else "them")
+            + " as most likely local; "
+            + ("its page lists" if one else "each page lists")
+            + " those lines."
+        )
+    elif offs:
+        line += (
+            f" {_word(len(offs)).capitalize()} of them also "
+            + ("has" if len(offs) == 1 else "have")
+            + " a line at the predicted place in a scan off the star; their pages list it."
+        )
+    return line
 
 
 def _word(n):
     """A count in words up to nine, as the page's prose writes it."""
     words = "no one two three four five six seven eight nine".split()
     return words[n] if 0 <= n < len(words) else f"{n:,}"
+
+
+_SEEN = {}
+
+
+def line_seen(cid, n):
+    """Whether the strip of scan n shows its line. Each pixel is mapped back to
+    its place on the strip's colour scale (coldcase/scanstrips.py); a line
+    shows when at least SEEN_PX pixels reach z of 7.6 or more (index 180 of
+    255), which the noise does not. Measured on the 375 highlighted strips of
+    the open cases (15 Dec): under 30 such pixels no line could be seen by
+    eye, above it one could. The page then says the line is too faint."""
+    k = (cid, n)
+    if k not in _SEEN:
+        p = DATA / "plots" / cid / f"scan{n}.webp"
+        if not p.exists():
+            _SEEN[k] = False
+        else:
+            import numpy as np
+            from PIL import Image
+
+            from .scanstrips import lut
+
+            a = np.asarray(Image.open(p).convert("RGB"), dtype=int).reshape(-1, 3)
+            u, inv = np.unique(a, axis=0, return_inverse=True)
+            near = ((u[:, None, :] - lut().astype(int)[None, :, :]) ** 2).sum(axis=2).argmin(axis=1)
+            _SEEN[k] = int((near[inv.ravel()] >= 180).sum()) >= SEEN_PX
+    return _SEEN[k]
+
+
+SEEN_PX = 30
+
+
+def _hit_alt(cid, n, where, way):
+    if line_seen(cid, n):
+        return (
+            f"Scan {n}, {where}: a yellow line that drifts to {way} frequency over "
+            "the five minutes, on blue noise."
+        )
+    return f"Scan {n}, {where}: the line is too faint to see at this scale; noise only to the eye."
+
+
+FAINT = "Line too faint to see at this scale."
 
 
 def scans_block(c, foot=True):
@@ -2382,14 +2548,11 @@ def scans_block(c, foot=True):
     rows = []
     for s in c["scans"]:
         n, on = s["n"], s["role"] == "ON"
-        who = star(s["source"])
+        who = esc(star(s["source"]))
         where = f"on {who}" if on else f"off the star, toward {who}"
         img = f"/plots/{c['id']}/scan{n}.webp"
         if s.get("above"):
-            alt = (
-                f"Scan {n}, {where}: a yellow line that drifts to {way} frequency over "
-                "the five minutes, on blue noise."
-            )
+            alt = _hit_alt(c["id"], n, where, way)
             val = (
                 f'<div class="val"><span class="big">{s["snr"]:.1f}</span> × noise'
                 f'<span class="ctl">strongest control {s["ctrl"]:.1f}</span></div>'
@@ -2420,7 +2583,7 @@ def scans_block(c, foot=True):
         if foot
         else ""
     )
-    return f'<div class="scans">{head}<ol class="scan-list">{"".join(rows)}</ol>{tail}</div>'
+    return f'<div class="scanblock">{head}<ol class="scan-list">{"".join(rows)}</ol>{tail}</div>'
 
 
 COVER = "q00491"  # the home page's cover; its caption is fixed text in home.html
@@ -2432,6 +2595,12 @@ def cover(cases):
     c = next(x for x in cases if x["id"] == COVER)
     assert c["status"] == "open", f"{COVER} is no longer open: change the cover"
     assert round(c["strongest"]) == 307, f"{COVER} strongest is now {c['strongest']}"
+    assert _date(c["mjd"]).startswith("24 Apr 2017"), f"{COVER} date is now {_date(c['mjd'])}"
+    assert f"{c['freq']:.3f}" == "2271.215", f"{COVER} frequency is now {c['freq']}"
+    d = c.get("detail") or {}
+    assert _sat_bands(c), f"{COVER} is no longer in a satellite downlink band"
+    assert (d.get("curvature") or {}).get("flag"), f"{COVER}: its drift no longer bends"
+    assert line_seen(COVER, 1), f"{COVER}: the line is not visible in its scan 1 strip"
     up = [s["n"] for s in c["scans"] if s.get("above")]
     assert up == [1], (
         f"{COVER} stands above its controls in scans {up}, not only scan 1"
@@ -2942,11 +3111,10 @@ def build():
     shutil.copy(TPL / "og.png", OUT / "og.png")
     shutil.copytree(TPL / "fonts", OUT / "fonts")
     plots = DATA / "plots"
-    have, strips = set(), set()
+    have = set()
     if plots.exists():
         shutil.copytree(plots, OUT / "plots")
         have = {p.stem for p in plots.glob("*.webp")}
-        strips = {p.name for p in plots.iterdir() if (p / "scan1.webp").exists()}
     write("data/ledger.json", json.dumps(d, ensure_ascii=False))
     sets = {
         name: json.loads((DATA / f"{name}.json").read_text())
@@ -2966,6 +3134,8 @@ def build():
     # the numbers the static pages state in their copy
     nums = dict(
         t,
+        n_rules_word=_word(len(RULES)),
+        n_rules_Word=_word(len(RULES)).capitalize(),
         n_stars=f"{len(stars):,}",
         d1_closed=sum(1 for c in cases if c.get("rule") == "D1"),
         open_unseen=sum(1 for c in cases if c["status"] == "open" and not on_above(c)),
@@ -3107,5 +3277,7 @@ if __name__ == "__main__":
         build()
     if cmd == "mirror":
         mirror(sys.argv[2])
-    if cmd not in ("export", "build", "all", "mirror"):
+    if cmd == "detail":
+        refresh_detail()
+    if cmd not in ("export", "build", "all", "mirror", "detail"):
         print(__doc__)

@@ -829,8 +829,13 @@
      "separation_deg": 4.644,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.59
+     "share_this_close": 0.59,
+     "geo_belt_deg": 14.37
     },
+    "controls": [
+     11,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -2783,8 +2788,13 @@
      "separation_deg": 2.877,
      "seconds_from_peak": -7.0,
      "in_window": true,
-     "share_this_close": 0.29
+     "share_this_close": 0.29,
+     "geo_belt_deg": 22.59
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -2905,6 +2915,10 @@
      "times_sky": 7.9
     },
     "share_of_full_snr": 0.92,
+    "controls": [
+     46,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
      "scan": 1,
@@ -3001,6 +3015,10 @@
      "times_sky": 23.0
     },
     "share_of_full_snr": 0.87,
+    "controls": [
+     46,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
      "scan": 1,
@@ -3097,6 +3115,10 @@
      "times_sky": 33.1
     },
     "share_of_full_snr": 0.92,
+    "controls": [
+     46,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
      "scan": 1,
@@ -3193,6 +3215,10 @@
      "times_sky": 50.9
     },
     "share_of_full_snr": 0.9,
+    "controls": [
+     46,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
      "scan": 1,
@@ -3289,6 +3315,10 @@
      "times_sky": 2.7
     },
     "share_of_full_snr": 0.9,
+    "controls": [
+     46,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
      "scan": 1,
@@ -3385,6 +3415,10 @@
      "times_sky": 13.3
     },
     "share_of_full_snr": 0.82,
+    "controls": [
+     46,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
      "scan": 1,
@@ -3859,8 +3893,13 @@
      "separation_deg": 0.351,
      "seconds_from_peak": -7.0,
      "in_window": true,
-     "share_this_close": 0.05
+     "share_this_close": 0.05,
+     "geo_belt_deg": 46.39
     },
+    "controls": [
+     12,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 2,
@@ -4946,8 +4985,13 @@
      "separation_deg": 1.08,
      "seconds_from_peak": 15.0,
      "in_window": true,
-     "share_this_close": 0.125
+     "share_this_close": 0.125,
+     "geo_belt_deg": 12.71
     },
+    "controls": [
+     42,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -5212,6 +5256,10 @@
      }
     ],
     "share_of_full_snr": 1.15,
+    "controls": [
+     31,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_85/holding/spliced_blc1011121314151617_guppi_57927_70932_HIP49973_0030.gpuspec.0000.h5",
      "scan": 5,
@@ -5823,6 +5871,10 @@
      }
     ],
     "share_of_full_snr": 1.02,
+    "controls": [
+     46,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_186/holding/spliced_blc0001020304050607_guppi_57521_02775_HIP49699_0011.gpuspec.0000.h5",
      "scan": 3,
@@ -5933,8 +5985,13 @@
      "separation_deg": 6.566,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.955
+     "share_this_close": 0.955,
+     "geo_belt_deg": 40.21
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -6051,6 +6108,10 @@
      }
     ],
     "share_of_full_snr": 1.06,
+    "controls": [
+     46,
+     46
+    ],
     "session": {
      "outcome": "absent",
      "scans_counted": 4,
@@ -6148,6 +6209,10 @@
      }
     ],
     "share_of_full_snr": 0.98,
+    "controls": [
+     46,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_186/holding/spliced_blc0001020304050607_guppi_57521_02775_HIP49699_0011.gpuspec.0000.h5",
      "scan": 3,
@@ -6240,6 +6305,10 @@
      }
     ],
     "share_of_full_snr": 1.23,
+    "controls": [
+     46,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_186/holding/spliced_blc0001020304050607_guppi_57521_02775_HIP49699_0011.gpuspec.0000.h5",
      "scan": 3,
@@ -6332,6 +6401,10 @@
      }
     ],
     "share_of_full_snr": 1.05,
+    "controls": [
+     46,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_186/holding/spliced_blc0001020304050607_guppi_57521_02775_HIP49699_0011.gpuspec.0000.h5",
      "scan": 3,
@@ -6808,6 +6881,10 @@
      "times_sky": 136.1
     },
     "share_of_full_snr": 0.94,
+    "controls": [
+     46,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_02/holding/spliced_blc0001020304050607_guppi_57605_69108_Hip46733_0022.gpuspec.0000.h5",
      "scan": 1,
@@ -6923,8 +7000,13 @@
      "separation_deg": 3.295,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.64
+     "share_this_close": 0.64,
+     "geo_belt_deg": 69.0
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -7045,6 +7127,10 @@
      "times_sky": 129.7
     },
     "share_of_full_snr": 0.89,
+    "controls": [
+     46,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_02/holding/spliced_blc0001020304050607_guppi_57605_69108_Hip46733_0022.gpuspec.0000.h5",
      "scan": 1,
@@ -7141,6 +7227,10 @@
      "times_sky": 170.4
     },
     "share_of_full_snr": 0.91,
+    "controls": [
+     46,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_02/holding/spliced_blc0001020304050607_guppi_57605_69108_Hip46733_0022.gpuspec.0000.h5",
      "scan": 1,
@@ -7237,6 +7327,10 @@
      "times_sky": 41.7
     },
     "share_of_full_snr": 0.97,
+    "controls": [
+     46,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_02/holding/spliced_blc0001020304050607_guppi_57605_69108_Hip46733_0022.gpuspec.0000.h5",
      "scan": 1,
@@ -8617,8 +8711,13 @@
      "separation_deg": 6.209,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.87
+     "share_this_close": 0.87,
+     "geo_belt_deg": 22.59
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -9573,8 +9672,13 @@
      "separation_deg": 2.27,
      "seconds_from_peak": -5.0,
      "in_window": true,
-     "share_this_close": 0.185
+     "share_this_close": 0.185,
+     "geo_belt_deg": 32.53
     },
+    "controls": [
+     15,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -9774,8 +9878,13 @@
      "separation_deg": 1.562,
      "seconds_from_peak": 23.0,
      "in_window": true,
-     "share_this_close": 0.185
+     "share_this_close": 0.185,
+     "geo_belt_deg": 35.16
     },
+    "controls": [
+     16,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -10272,8 +10381,13 @@
      "separation_deg": 3.216,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.76
+     "share_this_close": 0.76,
+     "geo_belt_deg": 52.63
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -10559,8 +10673,13 @@
      "separation_deg": 8.449,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.91
+     "share_this_close": 0.91,
+     "geo_belt_deg": 34.73
     },
+    "controls": [
+     18,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -10908,6 +11027,10 @@
      }
     ],
     "share_of_full_snr": 1.76,
+    "controls": [
+     21,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_61/holding/spliced_blc0001020304050607_guppi_57697_00650_HIP103256_0007.gpuspec.0000.h5",
      "scan": 5,
@@ -11000,6 +11123,10 @@
      }
     ],
     "share_of_full_snr": 1.16,
+    "controls": [
+     15,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_61/holding/spliced_blc0001020304050607_guppi_57697_00650_HIP103256_0007.gpuspec.0000.h5",
      "scan": 5,
@@ -11092,6 +11219,10 @@
      }
     ],
     "share_of_full_snr": 1.41,
+    "controls": [
+     13,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_61/holding/spliced_blc0001020304050607_guppi_57697_00650_HIP103256_0007.gpuspec.0000.h5",
      "scan": 5,
@@ -11204,8 +11335,13 @@
      "separation_deg": 5.013,
      "seconds_from_peak": 19.0,
      "in_window": true,
-     "share_this_close": 0.365
+     "share_this_close": 0.365,
+     "geo_belt_deg": 19.28
     },
+    "controls": [
+     15,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -13228,8 +13364,13 @@
      "separation_deg": 4.618,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.63
+     "share_this_close": 0.63,
+     "geo_belt_deg": 9.46
     },
+    "controls": [
+     26,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -13423,6 +13564,10 @@
      }
     ],
     "share_of_full_snr": 0.37,
+    "controls": [
+     17,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_95/holding/spliced_blc02030405_2bit_guppi_57464_15761_HIP49127_0002.gpuspec.0000.h5",
      "scan": 1,
@@ -14361,8 +14506,13 @@
      "separation_deg": 2.408,
      "seconds_from_peak": 27.0,
      "in_window": true,
-     "share_this_close": 0.39
+     "share_this_close": 0.39,
+     "geo_belt_deg": 80.42
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -14651,8 +14801,13 @@
      "separation_deg": 6.209,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.87
+     "share_this_close": 0.87,
+     "geo_belt_deg": 22.59
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -14773,6 +14928,10 @@
      "times_sky": 11.9
     },
     "share_of_full_snr": 0.89,
+    "controls": [
+     46,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
      "scan": 1,
@@ -14869,6 +15028,10 @@
      "times_sky": 19.8
     },
     "share_of_full_snr": 0.92,
+    "controls": [
+     46,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
      "scan": 1,
@@ -15133,8 +15296,13 @@
      "separation_deg": 3.824,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.51
+     "share_this_close": 0.51,
+     "geo_belt_deg": 13.29
     },
+    "controls": [
+     15,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -15346,8 +15514,13 @@
      "separation_deg": 5.243,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.625
+     "share_this_close": 0.625,
+     "geo_belt_deg": 49.96
     },
+    "controls": [
+     12,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -15464,6 +15637,10 @@
      }
     ],
     "share_of_full_snr": 0.45,
+    "controls": [
+     12,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_19/holding/spliced_blc0001020304050607_guppi_57817_07617_HIP39494_0014.gpuspec.0000.h5",
      "scan": 1,
@@ -15570,8 +15747,13 @@
      "separation_deg": 5.541,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.6
+     "share_this_close": 0.6,
+     "geo_belt_deg": 41.66
     },
+    "controls": [
+     8,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -16088,8 +16270,13 @@
      "separation_deg": 0.961,
      "seconds_from_peak": 15.0,
      "in_window": true,
-     "share_this_close": 0.37
+     "share_this_close": 0.37,
+     "geo_belt_deg": 2.07
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -16206,6 +16393,10 @@
      }
     ],
     "share_of_full_snr": 0.64,
+    "controls": [
+     46,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_31/holding/spliced_blc0001020304050607_guppi_57838_08624_HIP41307_0034.gpuspec.0000.h5",
      "scan": 3,
@@ -16298,6 +16489,10 @@
      }
     ],
     "share_of_full_snr": 0.59,
+    "controls": [
+     21,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_31/holding/spliced_blc0001020304050607_guppi_57838_08624_HIP41307_0034.gpuspec.0000.h5",
      "scan": 3,
@@ -17311,8 +17506,13 @@
      "separation_deg": 1.955,
      "seconds_from_peak": 7.0,
      "in_window": true,
-     "share_this_close": 0.26
+     "share_this_close": 0.26,
+     "geo_belt_deg": 10.69
     },
+    "controls": [
+     25,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -17602,8 +17802,13 @@
      "separation_deg": 4.598,
      "seconds_from_peak": 19.0,
      "in_window": true,
-     "share_this_close": 0.57
+     "share_this_close": 0.57,
+     "geo_belt_deg": 39.75
     },
+    "controls": [
+     19,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -17793,6 +17998,10 @@
      }
     ],
     "share_of_full_snr": 1.08,
+    "controls": [
+     27,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_32/holding/spliced_blc0001020304050607_guppi_57660_58004_HIP44897_0023.gpuspec.0000.h5",
      "scan": 3,
@@ -18657,8 +18866,13 @@
      "separation_deg": 2.903,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.495
+     "share_this_close": 0.495,
+     "geo_belt_deg": 41.57
     },
+    "controls": [
+     18,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -20249,8 +20463,13 @@
      "separation_deg": 0.031,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.005
+     "share_this_close": 0.005,
+     "geo_belt_deg": 5.01
     },
+    "controls": [
+     33,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -20444,6 +20663,10 @@
      }
     ],
     "share_of_full_snr": 1.12,
+    "controls": [
+     42,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_69/holding/spliced_blc0001020304050607_guppi_57899_04249_HIP54651_0041.gpuspec.0000.h5",
      "scan": 3,
@@ -20547,8 +20770,13 @@
      "separation_deg": 4.444,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.5
+     "share_this_close": 0.5,
+     "geo_belt_deg": 10.78
     },
+    "controls": [
+     9,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -20844,8 +21072,13 @@
      "separation_deg": 0.99,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.46
+     "share_this_close": 0.46,
+     "geo_belt_deg": 8.17
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -20966,6 +21199,10 @@
      "times_sky": 89.3
     },
     "share_of_full_snr": 0.89,
+    "controls": [
+     46,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_18/holding/spliced_blc0001020304050607_guppi_57628_25874_Gj876_0009.gpuspec.0000.h5",
      "scan": 1,
@@ -21062,6 +21299,10 @@
      "times_sky": 90.7
     },
     "share_of_full_snr": 0.85,
+    "controls": [
+     46,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_18/holding/spliced_blc0001020304050607_guppi_57628_25874_Gj876_0009.gpuspec.0000.h5",
      "scan": 1,
@@ -21170,8 +21411,13 @@
      "separation_deg": 7.585,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.97
+     "share_this_close": 0.97,
+     "geo_belt_deg": 59.71
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -21288,6 +21534,10 @@
      }
     ],
     "share_of_full_snr": 0.94,
+    "controls": [
+     25,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_251/holding/spliced_blc0001020304050607_guppi_57636_69002_HIP45493_0031.gpuspec.0000.h5",
      "scan": 5,
@@ -21678,6 +21928,10 @@
      "times_sky": 554.3
     },
     "share_of_full_snr": 0.98,
+    "controls": [
+     34,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_244/holding/spliced_blc0001020304050607_guppi_57592_49432_Hip17496_0014.gpuspec.0000.h5",
      "scan": 1,
@@ -21792,8 +22046,13 @@
      "separation_deg": 2.408,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.435
+     "share_this_close": 0.435,
+     "geo_belt_deg": 18.01
     },
+    "controls": [
+     34,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -21914,6 +22173,10 @@
      "times_sky": 553.8
     },
     "share_of_full_snr": 1.01,
+    "controls": [
+     40,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_244/holding/spliced_blc0001020304050607_guppi_57592_49432_Hip17496_0014.gpuspec.0000.h5",
      "scan": 1,
@@ -22943,8 +23206,13 @@
      "separation_deg": 1.252,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.595
+     "share_this_close": 0.595,
+     "geo_belt_deg": 2.14
     },
+    "controls": [
+     15,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -23458,8 +23726,13 @@
      "separation_deg": 2.459,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.38
+     "share_this_close": 0.38,
+     "geo_belt_deg": 10.17
     },
+    "controls": [
+     15,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -23576,6 +23849,10 @@
      }
     ],
     "share_of_full_snr": 1.08,
+    "controls": [
+     11,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_232/holding/spliced_blc0001020304050607_guppi_57573_48527_HIP1242_0015.gpuspec.0000.h5",
      "scan": 1,
@@ -23830,8 +24107,13 @@
      "separation_deg": 2.477,
      "seconds_from_peak": 39.0,
      "in_window": true,
-     "share_this_close": 0.31
+     "share_this_close": 0.31,
+     "geo_belt_deg": 57.59
     },
+    "controls": [
+     21,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -23948,6 +24230,10 @@
      }
     ],
     "share_of_full_snr": 0.9,
+    "controls": [
+     17,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_218/holding/spliced_blc0001020304050607_guppi_57549_77940_HIP44901_0049.gpuspec.0000.h5",
      "scan": 3,
@@ -24512,8 +24798,13 @@
      "separation_deg": 0.759,
      "seconds_from_peak": 39.0,
      "in_window": true,
-     "share_this_close": 0.49
+     "share_this_close": 0.49,
+     "geo_belt_deg": 0.84
     },
+    "controls": [
+     16,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 6,
@@ -24630,6 +24921,10 @@
      }
     ],
     "share_of_full_snr": 0.86,
+    "controls": [
+     13,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_187/holding/spliced_blc0001020304050607_guppi_57521_48894_HIP105932_0019.gpuspec.0000.h5",
      "scan": 5,
@@ -24873,6 +25168,10 @@
      }
     ],
     "share_of_full_snr": 0.33,
+    "controls": [
+     39,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_45/holding/spliced_blc0001020304050607_guppi_57860_28860_HIP82003_0042.gpuspec.0000.h5",
      "scan": 5,
@@ -24985,8 +25284,13 @@
      "separation_deg": 0.386,
      "seconds_from_peak": -11.0,
      "in_window": true,
-     "share_this_close": 0.04
+     "share_this_close": 0.04,
+     "geo_belt_deg": 39.53
     },
+    "controls": [
+     14,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -25492,8 +25796,13 @@
      "separation_deg": 2.834,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.34
+     "share_this_close": 0.34,
+     "geo_belt_deg": 8.13
     },
+    "controls": [
+     45,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -28507,8 +28816,13 @@
      "separation_deg": 4.67,
      "seconds_from_peak": -19.0,
      "in_window": true,
-     "share_this_close": 0.65
+     "share_this_close": 0.65,
+     "geo_belt_deg": 25.08
     },
+    "controls": [
+     12,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -29262,8 +29576,13 @@
      "separation_deg": 1.76,
      "seconds_from_peak": -11.0,
      "in_window": true,
-     "share_this_close": 0.3
+     "share_this_close": 0.3,
+     "geo_belt_deg": 6.47
     },
+    "controls": [
+     18,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -29550,8 +29869,13 @@
      "separation_deg": 7.111,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.76
+     "share_this_close": 0.76,
+     "geo_belt_deg": 83.31
     },
+    "controls": [
+     16,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -30674,8 +30998,13 @@
      "separation_deg": 2.216,
      "seconds_from_peak": 37.0,
      "in_window": true,
-     "share_this_close": 0.285
+     "share_this_close": 0.285,
+     "geo_belt_deg": 29.41
     },
+    "controls": [
+     18,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -30888,8 +31217,13 @@
      "separation_deg": 1.758,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.285
+     "share_this_close": 0.285,
+     "geo_belt_deg": 6.47
     },
+    "controls": [
+     20,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -31006,6 +31340,10 @@
      }
     ],
     "share_of_full_snr": 1.04,
+    "controls": [
+     16,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_76/holding/spliced_blc0001020304050607_guppi_57718_46985_HIP49841_0031.gpuspec.0000.h5",
      "scan": 5,
@@ -31411,8 +31749,13 @@
      "separation_deg": 7.611,
      "seconds_from_peak": 31.0,
      "in_window": true,
-     "share_this_close": 0.69
+     "share_this_close": 0.69,
+     "geo_belt_deg": 23.18
     },
+    "controls": [
+     34,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -32083,8 +32426,13 @@
      "separation_deg": 2.875,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.775
+     "share_this_close": 0.775,
+     "geo_belt_deg": 3.24
     },
+    "controls": [
+     24,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -33055,8 +33403,13 @@
      "separation_deg": 1.76,
      "seconds_from_peak": 7.0,
      "in_window": true,
-     "share_this_close": 0.3
+     "share_this_close": 0.3,
+     "geo_belt_deg": 6.47
     },
+    "controls": [
+     17,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -33173,6 +33526,10 @@
      }
     ],
     "share_of_full_snr": 1.88,
+    "controls": [
+     19,
+     46
+    ],
     "source": {
      "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_76/holding/spliced_blc0001020304050607_guppi_57718_46985_HIP49841_0031.gpuspec.0000.h5",
      "scan": 5,
@@ -33588,8 +33945,13 @@
      "separation_deg": 6.244,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.85
+     "share_this_close": 0.85,
+     "geo_belt_deg": 15.76
     },
+    "controls": [
+     13,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -34027,8 +34389,13 @@
      "separation_deg": 1.179,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.555
+     "share_this_close": 0.555,
+     "geo_belt_deg": 2.14
     },
+    "controls": [
+     25,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -34850,8 +35217,13 @@
      "separation_deg": 1.57,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.61
+     "share_this_close": 0.61,
+     "geo_belt_deg": 1.6
     },
+    "controls": [
+     40,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -34986,8 +35358,13 @@
      "separation_deg": 1.252,
      "seconds_from_peak": -19.0,
      "in_window": true,
-     "share_this_close": 0.135
+     "share_this_close": 0.135,
+     "geo_belt_deg": 21.53
     },
+    "controls": [
+     15,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -35194,8 +35571,13 @@
      "separation_deg": 3.504,
      "seconds_from_peak": -1.0,
      "in_window": true,
-     "share_this_close": 0.545
+     "share_this_close": 0.545,
+     "geo_belt_deg": 77.35
     },
+    "controls": [
+     25,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -36477,8 +36859,13 @@
      "separation_deg": 4.189,
      "seconds_from_peak": 21.0,
      "in_window": true,
-     "share_this_close": 0.515
+     "share_this_close": 0.515,
+     "geo_belt_deg": 42.65
     },
+    "controls": [
+     32,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -36611,8 +36998,13 @@
      "separation_deg": 2.759,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.415
+     "share_this_close": 0.415,
+     "geo_belt_deg": 9.46
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -36822,8 +37214,13 @@
      "separation_deg": 1.283,
      "seconds_from_peak": 39.0,
      "in_window": true,
-     "share_this_close": 0.385
+     "share_this_close": 0.385,
+     "geo_belt_deg": 13.81
     },
+    "controls": [
+     18,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -37258,8 +37655,13 @@
      "separation_deg": 5.075,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.84
+     "share_this_close": 0.84,
+     "geo_belt_deg": 16.01
     },
+    "controls": [
+     45,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -37468,8 +37870,13 @@
      "separation_deg": 2.924,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.93
+     "share_this_close": 0.93,
+     "geo_belt_deg": 7.5
     },
+    "controls": [
+     20,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -37681,8 +38088,13 @@
      "separation_deg": 2.408,
      "seconds_from_peak": 9.0,
      "in_window": true,
-     "share_this_close": 0.37
+     "share_this_close": 0.37,
+     "geo_belt_deg": 80.42
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -37813,8 +38225,13 @@
      "separation_deg": 0.551,
      "seconds_from_peak": 19.0,
      "in_window": true,
-     "share_this_close": 0.155
+     "share_this_close": 0.155,
+     "geo_belt_deg": 4.57
     },
+    "controls": [
+     11,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -37951,8 +38368,13 @@
      "separation_deg": 4.922,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.83
+     "share_this_close": 0.83,
+     "geo_belt_deg": 16.01
     },
+    "controls": [
+     22,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -38087,8 +38509,13 @@
      "separation_deg": 2.408,
      "seconds_from_peak": 27.0,
      "in_window": true,
-     "share_this_close": 0.39
+     "share_this_close": 0.39,
+     "geo_belt_deg": 80.42
     },
+    "controls": [
+     45,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -38753,8 +39180,13 @@
      "separation_deg": 2.671,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.945
+     "share_this_close": 0.945,
+     "geo_belt_deg": 7.3
     },
+    "controls": [
+     11,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -38888,8 +39320,13 @@
      "separation_deg": 3.655,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.96
+     "share_this_close": 0.96,
+     "geo_belt_deg": 3.66
     },
+    "controls": [
+     11,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -39170,8 +39607,13 @@
      "separation_deg": 1.746,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.555
+     "share_this_close": 0.555,
+     "geo_belt_deg": 4.79
     },
+    "controls": [
+     8,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -39457,8 +39899,13 @@
      "separation_deg": 3.116,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.54
+     "share_this_close": 0.54,
+     "geo_belt_deg": 11.51
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -39592,8 +40039,13 @@
      "separation_deg": 4.457,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.44
+     "share_this_close": 0.44,
+     "geo_belt_deg": 37.9
     },
+    "controls": [
+     17,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -40024,8 +40476,13 @@
      "separation_deg": 2.29,
      "seconds_from_peak": 39.0,
      "in_window": true,
-     "share_this_close": 0.795
+     "share_this_close": 0.795,
+     "geo_belt_deg": 6.44
     },
+    "controls": [
+     9,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 2,
@@ -40157,8 +40614,13 @@
      "separation_deg": 3.582,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.565
+     "share_this_close": 0.565,
+     "geo_belt_deg": 64.87
     },
+    "controls": [
+     11,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -40601,8 +41063,13 @@
      "separation_deg": 1.697,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.625
+     "share_this_close": 0.625,
+     "geo_belt_deg": 2.71
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -40961,8 +41428,13 @@
      "separation_deg": 1.683,
      "seconds_from_peak": 23.0,
      "in_window": true,
-     "share_this_close": 0.12
+     "share_this_close": 0.12,
+     "geo_belt_deg": 42.59
     },
+    "controls": [
+     12,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -41324,8 +41796,13 @@
      "separation_deg": 3.305,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.44
+     "share_this_close": 0.44,
+     "geo_belt_deg": 27.87
     },
+    "controls": [
+     22,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -41462,8 +41939,13 @@
      "separation_deg": 6.179,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.865
+     "share_this_close": 0.865,
+     "geo_belt_deg": 22.59
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -41909,8 +42391,13 @@
      "separation_deg": 4.183,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.76
+     "share_this_close": 0.76,
+     "geo_belt_deg": 12.86
     },
+    "controls": [
+     25,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -42275,8 +42762,13 @@
      "separation_deg": 0.552,
      "seconds_from_peak": -35.0,
      "in_window": true,
-     "share_this_close": 0.035
+     "share_this_close": 0.035,
+     "geo_belt_deg": 7.66
     },
+    "controls": [
+     42,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -43017,8 +43509,13 @@
      "separation_deg": 0.355,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.445
+     "share_this_close": 0.445,
+     "geo_belt_deg": 0.21
     },
+    "controls": [
+     8,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -43152,8 +43649,13 @@
      "separation_deg": 2.146,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.765
+     "share_this_close": 0.765,
+     "geo_belt_deg": 7.24
     },
+    "controls": [
+     11,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -43363,8 +43865,13 @@
      "separation_deg": 2.146,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.765
+     "share_this_close": 0.765,
+     "geo_belt_deg": 7.24
     },
+    "controls": [
+     12,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -43575,8 +44082,13 @@
      "separation_deg": 5.942,
      "seconds_from_peak": -29.0,
      "in_window": true,
-     "share_this_close": 0.705
+     "share_this_close": 0.705,
+     "geo_belt_deg": 26.07
     },
+    "controls": [
+     21,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -43785,8 +44297,13 @@
      "separation_deg": 0.888,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.825
+     "share_this_close": 0.825,
+     "geo_belt_deg": 0.54
     },
+    "controls": [
+     34,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -43998,8 +44515,13 @@
      "separation_deg": 7.122,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.735
+     "share_this_close": 0.735,
+     "geo_belt_deg": 45.96
     },
+    "controls": [
+     44,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -44809,8 +45331,13 @@
      "separation_deg": 2.966,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.74
+     "share_this_close": 0.74,
+     "geo_belt_deg": 6.0
     },
+    "controls": [
+     27,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -44942,8 +45469,13 @@
      "separation_deg": 0.679,
      "seconds_from_peak": 29.0,
      "in_window": true,
-     "share_this_close": 0.095
+     "share_this_close": 0.095,
+     "geo_belt_deg": 71.14
     },
+    "controls": [
+     41,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -45153,8 +45685,13 @@
      "separation_deg": 1.76,
      "seconds_from_peak": -11.0,
      "in_window": true,
-     "share_this_close": 0.3
+     "share_this_close": 0.3,
+     "geo_belt_deg": 6.47
     },
+    "controls": [
+     16,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -45610,8 +46147,13 @@
      "separation_deg": 2.759,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.415
+     "share_this_close": 0.415,
+     "geo_belt_deg": 9.46
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -45745,8 +46287,13 @@
      "separation_deg": 4.446,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.635
+     "share_this_close": 0.635,
+     "geo_belt_deg": 27.87
     },
+    "controls": [
+     9,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -46341,8 +46888,13 @@
      "separation_deg": 4.266,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.6
+     "share_this_close": 0.6,
+     "geo_belt_deg": 62.88
     },
+    "controls": [
+     13,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -46480,8 +47032,13 @@
      "separation_deg": 2.134,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.77
+     "share_this_close": 0.77,
+     "geo_belt_deg": 7.24
     },
+    "controls": [
+     12,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -47076,8 +47633,13 @@
      "separation_deg": 13.832,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.95
+     "share_this_close": 0.95,
+     "geo_belt_deg": 28.8
     },
+    "controls": [
+     16,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -48428,8 +48990,13 @@
      "separation_deg": 0.312,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.065
+     "share_this_close": 0.065,
+     "geo_belt_deg": 1.6
     },
+    "controls": [
+     19,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -48558,8 +49125,13 @@
      "separation_deg": 4.508,
      "seconds_from_peak": 39.0,
      "in_window": true,
-     "share_this_close": 0.745
+     "share_this_close": 0.745,
+     "geo_belt_deg": 4.95
     },
+    "controls": [
+     11,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -48698,8 +49270,13 @@
      "separation_deg": 6.278,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.97
+     "share_this_close": 0.97,
+     "geo_belt_deg": 63.23
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 8,
@@ -48834,8 +49411,13 @@
      "separation_deg": 1.062,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.635
+     "share_this_close": 0.635,
+     "geo_belt_deg": 7.49
     },
+    "controls": [
+     11,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -49438,8 +50020,13 @@
      "separation_deg": 1.279,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.145
+     "share_this_close": 0.145,
+     "geo_belt_deg": 17.27
     },
+    "controls": [
+     13,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -49572,8 +50159,13 @@
      "separation_deg": 0.0,
      "seconds_from_peak": 31.0,
      "in_window": true,
-     "share_this_close": 0.0
+     "share_this_close": 0.0,
+     "geo_belt_deg": 77.77
     },
+    "controls": [
+     14,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -49937,8 +50529,13 @@
      "separation_deg": 5.968,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.61
+     "share_this_close": 0.61,
+     "geo_belt_deg": 83.31
     },
+    "controls": [
+     15,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -50073,8 +50670,13 @@
      "separation_deg": 0.872,
      "seconds_from_peak": 5.0,
      "in_window": true,
-     "share_this_close": 0.075
+     "share_this_close": 0.075,
+     "geo_belt_deg": 48.74
     },
+    "controls": [
+     20,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -50824,8 +51426,13 @@
      "separation_deg": 7.355,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.81
+     "share_this_close": 0.81,
+     "geo_belt_deg": 10.62
     },
+    "controls": [
+     15,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -51498,8 +52105,13 @@
      "separation_deg": 0.568,
      "seconds_from_peak": -21.0,
      "in_window": true,
-     "share_this_close": 0.18
+     "share_this_close": 0.18,
+     "geo_belt_deg": 10.85
     },
+    "controls": [
+     18,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 2,
@@ -51634,8 +52246,13 @@
      "separation_deg": 2.119,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.33
+     "share_this_close": 0.33,
+     "geo_belt_deg": 9.16
     },
+    "controls": [
+     27,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -52226,8 +52843,13 @@
      "separation_deg": 0.751,
      "seconds_from_peak": 19.0,
      "in_window": true,
-     "share_this_close": 0.07
+     "share_this_close": 0.07,
+     "geo_belt_deg": 71.09
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 2,
@@ -52514,8 +53136,13 @@
      "separation_deg": 6.036,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.835
+     "share_this_close": 0.835,
+     "geo_belt_deg": 50.15
     },
+    "controls": [
+     11,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -52948,8 +53575,13 @@
      "separation_deg": 2.023,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.19
+     "share_this_close": 0.19,
+     "geo_belt_deg": 28.95
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -53614,8 +54246,13 @@
      "separation_deg": 0.415,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.09
+     "share_this_close": 0.09,
+     "geo_belt_deg": 2.72
     },
+    "controls": [
+     14,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -53827,8 +54464,13 @@
      "separation_deg": 0.253,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.045
+     "share_this_close": 0.045,
+     "geo_belt_deg": 12.09
     },
+    "controls": [
+     13,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -53959,8 +54601,13 @@
      "separation_deg": 7.356,
      "seconds_from_peak": -35.0,
      "in_window": true,
-     "share_this_close": 0.77
+     "share_this_close": 0.77,
+     "geo_belt_deg": 36.59
     },
+    "controls": [
+     9,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -54164,8 +54811,13 @@
      "separation_deg": 0.824,
      "seconds_from_peak": -21.0,
      "in_window": true,
-     "share_this_close": 0.095
+     "share_this_close": 0.095,
+     "geo_belt_deg": 10.16
     },
+    "controls": [
+     9,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -54605,8 +55257,13 @@
      "separation_deg": 2.455,
      "seconds_from_peak": 19.0,
      "in_window": true,
-     "share_this_close": 0.215
+     "share_this_close": 0.215,
+     "geo_belt_deg": 35.51
     },
+    "controls": [
+     13,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -54821,8 +55478,13 @@
      "separation_deg": 1.582,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.875
+     "share_this_close": 0.875,
+     "geo_belt_deg": 1.46
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -55710,8 +56372,13 @@
      "separation_deg": 3.582,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.565
+     "share_this_close": 0.565,
+     "geo_belt_deg": 64.87
     },
+    "controls": [
+     11,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -56454,8 +57121,13 @@
      "separation_deg": 0.419,
      "seconds_from_peak": 7.0,
      "in_window": true,
-     "share_this_close": 0.08
+     "share_this_close": 0.08,
+     "geo_belt_deg": 10.12
     },
+    "controls": [
+     9,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -56596,8 +57268,13 @@
      "separation_deg": 6.141,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.875
+     "share_this_close": 0.875,
+     "geo_belt_deg": 66.08
     },
+    "controls": [
+     43,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -57349,8 +58026,13 @@
      "separation_deg": 2.598,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.365
+     "share_this_close": 0.365,
+     "geo_belt_deg": 43.31
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -57484,8 +58166,13 @@
      "separation_deg": 3.025,
      "seconds_from_peak": 39.0,
      "in_window": true,
-     "share_this_close": 0.45
+     "share_this_close": 0.45,
+     "geo_belt_deg": 54.69
     },
+    "controls": [
+     11,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -57702,8 +58389,13 @@
      "separation_deg": 0.803,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.19
+     "share_this_close": 0.19,
+     "geo_belt_deg": 0.97
     },
+    "controls": [
+     13,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -58064,8 +58756,13 @@
      "separation_deg": 3.962,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.49
+     "share_this_close": 0.49,
+     "geo_belt_deg": 37.99
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -58435,8 +59132,13 @@
      "separation_deg": 1.103,
      "seconds_from_peak": -15.0,
      "in_window": true,
-     "share_this_close": 0.115
+     "share_this_close": 0.115,
+     "geo_belt_deg": 22.08
     },
+    "controls": [
+     20,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -58644,8 +59346,13 @@
      "separation_deg": 0.135,
      "seconds_from_peak": 39.0,
      "in_window": true,
-     "share_this_close": 0.055
+     "share_this_close": 0.055,
+     "geo_belt_deg": 15.69
     },
+    "controls": [
+     17,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -58783,8 +59490,13 @@
      "separation_deg": 2.388,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.85
+     "share_this_close": 0.85,
+     "geo_belt_deg": 4.54
     },
+    "controls": [
+     11,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -58987,8 +59699,13 @@
      "separation_deg": 6.255,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.68
+     "share_this_close": 0.68,
+     "geo_belt_deg": 21.83
     },
+    "controls": [
+     11,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -59355,8 +60072,13 @@
      "separation_deg": 1.789,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.51
+     "share_this_close": 0.51,
+     "geo_belt_deg": 5.42
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -59725,8 +60447,13 @@
      "separation_deg": 3.634,
      "seconds_from_peak": -21.0,
      "in_window": true,
-     "share_this_close": 0.655
+     "share_this_close": 0.655,
+     "geo_belt_deg": 9.77
     },
+    "controls": [
+     14,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -61169,8 +61896,13 @@
      "separation_deg": 0.302,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.295
+     "share_this_close": 0.295,
+     "geo_belt_deg": 0.21
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -61456,8 +62188,13 @@
      "separation_deg": 3.933,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.415
+     "share_this_close": 0.415,
+     "geo_belt_deg": 7.82
     },
+    "controls": [
+     13,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -62133,8 +62870,13 @@
      "separation_deg": 1.025,
      "seconds_from_peak": 11.0,
      "in_window": true,
-     "share_this_close": 0.285
+     "share_this_close": 0.285,
+     "geo_belt_deg": 73.2
     },
+    "controls": [
+     21,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 2,
@@ -62421,8 +63163,13 @@
      "separation_deg": 0.192,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.06
+     "share_this_close": 0.06,
+     "geo_belt_deg": 2.66
     },
+    "controls": [
+     43,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -63324,8 +64071,13 @@
      "separation_deg": 5.986,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.785
+     "share_this_close": 0.785,
+     "geo_belt_deg": 16.08
     },
+    "controls": [
+     13,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -63533,8 +64285,13 @@
      "separation_deg": 2.191,
      "seconds_from_peak": 13.0,
      "in_window": true,
-     "share_this_close": 0.29
+     "share_this_close": 0.29,
+     "geo_belt_deg": 63.27
     },
+    "controls": [
+     21,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 7,
@@ -64512,8 +65269,13 @@
      "separation_deg": 0.274,
      "seconds_from_peak": 1.0,
      "in_window": true,
-     "share_this_close": 0.03
+     "share_this_close": 0.03,
+     "geo_belt_deg": 44.38
     },
+    "controls": [
+     10,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -64871,8 +65633,13 @@
      "separation_deg": 3.962,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.365
+     "share_this_close": 0.365,
+     "geo_belt_deg": 40.33
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -65006,8 +65773,13 @@
      "separation_deg": 2.46,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.445
+     "share_this_close": 0.445,
+     "geo_belt_deg": 18.01
     },
+    "controls": [
+     34,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -65297,8 +66069,13 @@
      "separation_deg": 3.496,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.385
+     "share_this_close": 0.385,
+     "geo_belt_deg": 22.18
     },
+    "controls": [
+     44,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -65583,8 +66360,13 @@
      "separation_deg": 0.551,
      "seconds_from_peak": -35.0,
      "in_window": true,
-     "share_this_close": 0.175
+     "share_this_close": 0.175,
+     "geo_belt_deg": 4.57
     },
+    "controls": [
+     16,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -65867,8 +66649,13 @@
      "separation_deg": 1.729,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.355
+     "share_this_close": 0.355,
+     "geo_belt_deg": 69.4
     },
+    "controls": [
+     11,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -65999,8 +66786,13 @@
      "separation_deg": 0.331,
      "seconds_from_peak": 3.0,
      "in_window": true,
-     "share_this_close": 0.01
+     "share_this_close": 0.01,
+     "geo_belt_deg": 26.57
     },
+    "controls": [
+     15,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -66465,8 +67257,13 @@
      "separation_deg": 1.208,
      "seconds_from_peak": 39.0,
      "in_window": true,
-     "share_this_close": 0.63
+     "share_this_close": 0.63,
+     "geo_belt_deg": 1.2
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,

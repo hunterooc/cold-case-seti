@@ -92,13 +92,18 @@ def write(cuts, above, freq, out):
     scan. Returns how many were written."""
     n = 0
     for i, (c, up) in enumerate(zip(cuts, above)):
-        if "error" in c or "data" not in c:
-            continue
-        span = abs(c["foff"]) * c["data"].shape[1] * 1e6 / 2
+        path = out / f"scan{i + 1}.webp"
+        span = (
+            abs(c["foff"]) * c["data"].shape[1] * 1e6 / 2
+            if "error" not in c and "data" in c
+            else 0.0
+        )
         if span < HALF_HZ:
+            # no strip for this scan now: an old one would show another measurement
+            path.unlink(missing_ok=True)
             continue
         draw(c["data"], c["fch1"], c["foff"], freq, up).save(
-            out / f"scan{i + 1}.webp", quality=82, method=6
+            path, quality=82, method=6
         )
         n += 1
     return n

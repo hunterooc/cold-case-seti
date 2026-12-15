@@ -922,8 +922,13 @@
      "separation_deg": 1.306,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.355
+     "share_this_close": 0.355,
+     "geo_belt_deg": 1.6
     },
+    "controls": [
+     12,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -1215,8 +1220,13 @@
      "separation_deg": 2.125,
      "seconds_from_peak": -3.0,
      "in_window": true,
-     "share_this_close": 0.37
+     "share_this_close": 0.37,
+     "geo_belt_deg": 9.37
     },
+    "controls": [
+     14,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -1507,8 +1517,13 @@
      "separation_deg": 1.314,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.175
+     "share_this_close": 0.175,
+     "geo_belt_deg": 63.73
     },
+    "controls": [
+     13,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 2,
@@ -1799,8 +1814,13 @@
      "separation_deg": 1.527,
      "seconds_from_peak": 39.0,
      "in_window": true,
-     "share_this_close": 0.125
+     "share_this_close": 0.125,
+     "geo_belt_deg": 15.65
     },
+    "controls": [
+     31,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -2243,8 +2263,13 @@
      "separation_deg": 11.934,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.995
+     "share_this_close": 0.995,
+     "geo_belt_deg": 29.96
     },
+    "controls": [
+     24,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -2533,8 +2558,13 @@
      "separation_deg": 7.671,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.795
+     "share_this_close": 0.795,
+     "geo_belt_deg": 36.74
     },
+    "controls": [
+     28,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -3296,8 +3326,13 @@
      "separation_deg": 3.614,
      "seconds_from_peak": -1.0,
      "in_window": true,
-     "share_this_close": 0.405
+     "share_this_close": 0.405,
+     "geo_belt_deg": 86.31
     },
+    "controls": [
+     37,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -3904,8 +3939,13 @@
      "separation_deg": 2.128,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.715
+     "share_this_close": 0.715,
+     "geo_belt_deg": 10.42
     },
+    "controls": [
+     36,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -4357,8 +4397,13 @@
      "separation_deg": 3.1,
      "seconds_from_peak": 39.0,
      "in_window": true,
-     "share_this_close": 0.58
+     "share_this_close": 0.58,
+     "geo_belt_deg": 55.39
     },
+    "controls": [
+     40,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -4730,8 +4775,13 @@
      "separation_deg": 2.0,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.185
+     "share_this_close": 0.185,
+     "geo_belt_deg": 20.06
     },
+    "controls": [
+     36,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -5418,8 +5468,13 @@
      "separation_deg": 2.125,
      "seconds_from_peak": -3.0,
      "in_window": true,
-     "share_this_close": 0.37
+     "share_this_close": 0.37,
+     "geo_belt_deg": 9.37
     },
+    "controls": [
+     14,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -5791,8 +5846,13 @@
      "separation_deg": 0.02,
      "seconds_from_peak": 1.0,
      "in_window": true,
-     "share_this_close": 0.0
+     "share_this_close": 0.0,
+     "geo_belt_deg": 36.71
     },
+    "controls": [
+     12,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -6791,8 +6851,13 @@
      "separation_deg": 0.447,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.08
+     "share_this_close": 0.08,
+     "geo_belt_deg": 7.52
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -7002,8 +7067,13 @@
      "separation_deg": 0.687,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.14
+     "share_this_close": 0.14,
+     "geo_belt_deg": 3.39
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -8004,8 +8074,13 @@
      "separation_deg": 0.589,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.255
+     "share_this_close": 0.255,
+     "geo_belt_deg": 16.22
     },
+    "controls": [
+     25,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -8532,8 +8607,13 @@
      "separation_deg": 4.358,
      "seconds_from_peak": 39.0,
      "in_window": true,
-     "share_this_close": 0.855
+     "share_this_close": 0.855,
+     "geo_belt_deg": 63.8
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -8901,8 +8981,13 @@
      "separation_deg": 0.003,
      "seconds_from_peak": -1.0,
      "in_window": true,
-     "share_this_close": 0.0
+     "share_this_close": 0.0,
+     "geo_belt_deg": 0.06
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -9517,8 +9602,13 @@
      "separation_deg": 2.324,
      "seconds_from_peak": 39.0,
      "in_window": true,
-     "share_this_close": 0.75
+     "share_this_close": 0.75,
+     "geo_belt_deg": 5.41
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -9796,8 +9886,13 @@
      "separation_deg": 2.955,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.845
+     "share_this_close": 0.845,
+     "geo_belt_deg": 5.37
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -10169,8 +10264,13 @@
      "separation_deg": 2.367,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.855
+     "share_this_close": 0.855,
+     "geo_belt_deg": 2.49
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -11169,8 +11269,13 @@
      "separation_deg": 1.641,
      "seconds_from_peak": 21.0,
      "in_window": true,
-     "share_this_close": 0.515
+     "share_this_close": 0.515,
+     "geo_belt_deg": 2.06
     },
+    "controls": [
+     35,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -11622,8 +11727,13 @@
      "separation_deg": 1.456,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.62
+     "share_this_close": 0.62,
+     "geo_belt_deg": 1.42
     },
+    "controls": [
+     33,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -12457,8 +12567,13 @@
      "separation_deg": 3.565,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.71
+     "share_this_close": 0.71,
+     "geo_belt_deg": 44.75
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -13860,8 +13975,13 @@
      "separation_deg": 1.041,
      "seconds_from_peak": 39.0,
      "in_window": false,
-     "share_this_close": 0.795
+     "share_this_close": 0.795,
+     "geo_belt_deg": 0.77
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -14394,8 +14514,13 @@
      "separation_deg": 2.25,
      "seconds_from_peak": 39.0,
      "in_window": true,
-     "share_this_close": 0.36
+     "share_this_close": 0.36,
+     "geo_belt_deg": 35.17
     },
+    "controls": [
+     37,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -14841,8 +14966,13 @@
      "separation_deg": 0.66,
      "seconds_from_peak": 3.0,
      "in_window": true,
-     "share_this_close": 0.045
+     "share_this_close": 0.045,
+     "geo_belt_deg": 29.73
     },
+    "controls": [
+     42,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 0,
@@ -14975,8 +15105,13 @@
      "separation_deg": 2.016,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.68
+     "share_this_close": 0.68,
+     "geo_belt_deg": 2.68
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -18594,8 +18729,13 @@
      "separation_deg": 0.606,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.13
+     "share_this_close": 0.13,
+     "geo_belt_deg": 4.31
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -18725,8 +18865,13 @@
      "separation_deg": 2.348,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.735
+     "share_this_close": 0.735,
+     "geo_belt_deg": 2.5
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -18858,8 +19003,13 @@
      "separation_deg": 5.895,
      "seconds_from_peak": -9.0,
      "in_window": true,
-     "share_this_close": 0.935
+     "share_this_close": 0.935,
+     "geo_belt_deg": 5.95
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "absent",
      "days_counted": 1,
@@ -19945,8 +20095,13 @@
      "separation_deg": 0.512,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.095
+     "share_this_close": 0.095,
+     "geo_belt_deg": 7.52
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -20230,8 +20385,13 @@
      "separation_deg": 1.193,
      "seconds_from_peak": 39.0,
      "in_window": true,
-     "share_this_close": 0.56
+     "share_this_close": 0.56,
+     "geo_belt_deg": 1.2
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -21472,8 +21632,13 @@
      "separation_deg": 3.643,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.725
+     "share_this_close": 0.725,
+     "geo_belt_deg": 4.95
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
@@ -24376,8 +24541,13 @@
      "separation_deg": 2.29,
      "seconds_from_peak": -39.0,
      "in_window": true,
-     "share_this_close": 0.82
+     "share_this_close": 0.82,
+     "geo_belt_deg": 12.26
     },
+    "controls": [
+     46,
+     46
+    ],
     "repeat": {
      "outcome": "no_other_day",
      "days_counted": 0,
