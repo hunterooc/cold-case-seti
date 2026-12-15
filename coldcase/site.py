@@ -2426,6 +2426,7 @@ def home_totals(t, names):
         all_cand_word=_word(cand).capitalize(),
         all_cand_line=cand_line(names),
         join_line=esc(JOIN_LINE),
+        desk_api=esc(DESK_API),
         **per,
     )
 
