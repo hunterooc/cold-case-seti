@@ -1656,3 +1656,20 @@ all seven quotes are in their sources word for word; an honest negative;
 nothing within the unit's 25 ppm (56.8 kHz). Nearest documented carriers:
 IMAGE and SGLS channel 15 at 2272.5 MHz, 1.29 MHz away. The verdict is
 Luiz's.
+
+2026-12-15, Desk: scout units for the blind search, and a higher bar.
+The redo of the blocks searched before the fix took the channels of the
+open groups outside the satellite bands first (`run --redo --first`). All
+eight came back with the same open lines as before; NGC 3226 and IC 342
+lost some closed cases and gained a crowded scan. Five scout units now ask
+about these groups (scout-30 to scout-34, issues 49 to 53), one unit per
+group, each line linked to its page. Their text gives what we hold, counted
+again after the redo: catalogue hits within 1 and 10 kHz, lines of other
+galaxy observations within 10 kHz, the allocation. Three lines were found
+twice by the search (same frequency, drift and scan); the units say so and
+count them once. The 19 scout units without an accepted hand-in now state
+the allocation of their frequency and say that the band is not a finding:
+a finding names one emitter, system, channel or carrier with its gap in
+kHz; a negative names the nearest specific carrier found. The ten units
+with accepted hand-ins keep the text those hand-ins answered. The review
+helper now says whether a named frequency is within the unit's 25 ppm.

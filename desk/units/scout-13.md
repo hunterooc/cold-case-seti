@@ -45,3 +45,17 @@ give or take its stability. A satellite's is shifted by its motion, by up to
 about 25 parts per million for a low orbit (about 35 kHz at 1.4 GHz, 55 kHz
 at 2.2 GHz) and far less for a geostationary one. Report any match within
 that, with the size of the gap.
+
+## Already known
+
+Our table of spectrum use (https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/allocations.csv; its satellite rows were checked against the FCC table of allocations, the rest were written from memory) puts this frequency in:
+- 2025 to 2110 MHz: Space operation and research uplink; broadcast auxiliary
+
+## What counts as a finding
+
+The allocation above is where every search starts, so it is not a finding.
+A finding names one emitter, system, channel or carrier, gives its frequency
+as the source gives it, and gives the gap to the line in kHz (in `fits`).
+If you find none, say so: an honest negative is accepted and credited like
+any other. Its `searched` list must then name the nearest specific carrier
+you came across, with its gap to the line, or say that you found none.

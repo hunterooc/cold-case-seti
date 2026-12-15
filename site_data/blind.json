@@ -7,12 +7,12 @@
    "galaxies": 87
   },
   "blocks": 204,
-  "blocks_before_fix": 190,
-  "blocks_again": 13,
+  "blocks_before_fix": 178,
+  "blocks_again": 25,
   "cadences": 41,
   "galaxies": 41,
-  "lines": 1245,
-  "closed": 1166,
+  "lines": 1234,
+  "closed": 1155,
   "open": 79,
   "groups": 36,
   "many": 10,
@@ -289,7 +289,7 @@
    "satellite_band": null,
    "cases": [
     "bx8854ba_1889648_h02",
-    "bx8854ba_1889648_h19"
+    "bx8854ba_1889648_h09"
    ]
   },
   {
@@ -371,8 +371,8 @@
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
-    "bxf38093_1889648_h12",
-    "bxf38093_1889648_h13"
+    "bxf38093_1889648_h09",
+    "bxf38093_1889648_h10"
    ]
   },
   {
@@ -655,24 +655,6 @@
    ]
   },
   {
-   "star": "UGC04879",
-   "lines": 1,
-   "freq": [
-    1121.985538,
-    1121.985538
-   ],
-   "drift": [
-    3.7501,
-    3.7501
-   ],
-   "strongest": 16.5,
-   "rfi_signs": [],
-   "satellite_band": null,
-   "cases": [
-    "bx385974_1122070_h18"
-   ]
-  },
-  {
    "star": "DW1",
    "lines": 1,
    "freq": [
@@ -690,6 +672,24 @@
    "satellite_band": "Radionavigation satellite, 1164 to 1215 MHz",
    "cases": [
     "bx96efee_1177734_h12"
+   ]
+  },
+  {
+   "star": "UGC04879",
+   "lines": 1,
+   "freq": [
+    1121.985538,
+    1121.985538
+   ],
+   "drift": [
+    3.7501,
+    3.7501
+   ],
+   "strongest": 16.5,
+   "rfi_signs": [],
+   "satellite_band": null,
+   "cases": [
+    "bx385974_1122070_h18"
    ]
   },
   {
@@ -4807,12 +4807,12 @@
    ],
    "rfi_signs": [],
    "members": [
-    "bx8854ba_1889648_h19"
+    "bx8854ba_1889648_h09"
    ],
    "readers": []
   },
   {
-   "id": "bx8854ba_1889648_h19",
+   "id": "bx8854ba_1889648_h09",
    "star": "NGC3226",
    "freq": 1890.031415,
    "drift": -0.0287,
@@ -5354,7 +5354,7 @@
    "readers": []
   },
   {
-   "id": "bxf38093_1889648_h12",
+   "id": "bxf38093_1889648_h09",
    "star": "IC0342",
    "freq": 1889.975809,
    "drift": -0.0287,
@@ -5425,12 +5425,12 @@
    ],
    "rfi_signs": [],
    "members": [
-    "bxf38093_1889648_h13"
+    "bxf38093_1889648_h10"
    ],
    "readers": []
   },
   {
-   "id": "bxf38093_1889648_h13",
+   "id": "bxf38093_1889648_h10",
    "star": "IC0342",
    "freq": 1889.975809,
    "drift": -0.0287,
@@ -5501,7 +5501,7 @@
    ],
    "rfi_signs": [],
    "members": [
-    "bxf38093_1889648_h12"
+    "bxf38093_1889648_h09"
    ],
    "readers": []
   },
@@ -6566,80 +6566,6 @@
    "readers": []
   },
   {
-   "id": "bx385974_1122070_h18",
-   "star": "UGC04879",
-   "freq": 1121.982708,
-   "drift": -4.5823,
-   "found_again": true,
-   "mjd": 59247.08204861111,
-   "band": "L",
-   "strongest": 23.2,
-   "scans": [
-    {
-     "n": 1,
-     "role": "ON",
-     "source": "UGC04879",
-     "snr": 23.2,
-     "ctrl": 18.5,
-     "above": true
-    },
-    {
-     "n": 2,
-     "role": "OFF",
-     "source": "HIP45132",
-     "snr": 19.2,
-     "ctrl": 19.3,
-     "above": false
-    },
-    {
-     "n": 3,
-     "role": "ON",
-     "source": "UGC04879",
-     "snr": 3.9,
-     "ctrl": 19.9,
-     "above": false
-    },
-    {
-     "n": 4,
-     "role": "OFF",
-     "source": "HIP44840",
-     "snr": 15.7,
-     "ctrl": 20.8,
-     "above": false
-    },
-    {
-     "n": 5,
-     "role": "ON",
-     "source": "UGC04879",
-     "snr": 10.5,
-     "ctrl": 18.9,
-     "above": false
-    },
-    {
-     "n": 6,
-     "role": "OFF",
-     "source": "HIP44861",
-     "snr": 9.6,
-     "ctrl": 24.0,
-     "above": false
-    }
-   ],
-   "off_summed": [
-    44.5,
-    43.8
-   ],
-   "set": "blind",
-   "status": "open",
-   "flags": [
-    "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 1: S/N 19.2 at +435.5 Hz, where 1 of 17 control windows hold one as strong); chance of an unrelated line that close 0.213",
-    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 23.2, 8%, scan 2: S/N 3.9, 70%, scan 4: S/N 10.5, 66%)"
-   ],
-   "rfi_signs": [],
-   "members": [],
-   "readers": []
-  },
-  {
    "id": "bx96efee_1177734_h12",
    "star": "DW1",
    "freq": 1177.010327,
@@ -6711,6 +6637,80 @@
    "rfi_signs": [
     "satellite band"
    ],
+   "members": [],
+   "readers": []
+  },
+  {
+   "id": "bx385974_1122070_h18",
+   "star": "UGC04879",
+   "freq": 1121.982708,
+   "drift": -4.5823,
+   "found_again": true,
+   "mjd": 59247.08204861111,
+   "band": "L",
+   "strongest": 23.2,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "UGC04879",
+     "snr": 23.2,
+     "ctrl": 18.5,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP45132",
+     "snr": 19.2,
+     "ctrl": 19.3,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "UGC04879",
+     "snr": 3.9,
+     "ctrl": 19.9,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP44840",
+     "snr": 15.7,
+     "ctrl": 20.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "UGC04879",
+     "snr": 10.5,
+     "ctrl": 18.9,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP44861",
+     "snr": 9.6,
+     "ctrl": 24.0,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    44.5,
+    43.8
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+    "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 1: S/N 19.2 at +435.5 Hz, where 1 of 17 control windows hold one as strong); chance of an unrelated line that close 0.213",
+    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 23.2, 8%, scan 2: S/N 3.9, 70%, scan 4: S/N 10.5, 66%)"
+   ],
+   "rfi_signs": [],
    "members": [],
    "readers": []
   },

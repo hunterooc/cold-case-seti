@@ -138,6 +138,53 @@ that, with the size of the gap.
 """
 
 
+# The bar for a finding was raised on 2026-12-15. Units with a hand-in accepted
+# before that keep the text their hand-ins answered.
+OLD_TERMS = {
+    "scout-01",
+    "scout-03",
+    "scout-04",
+    "scout-05",
+    "scout-06",
+    "scout-07",
+    "scout-08",
+    "scout-09",
+    "scout-11",
+    "scout-14",
+}
+SCOUT_BAR = """
+## What counts as a finding
+
+The allocation above is where every search starts, so it is not a finding.
+A finding names one emitter, system, channel or carrier, gives its frequency
+as the source gives it, and gives the gap to the line in kHz (in `fits`).
+If you find none, say so: an honest negative is accepted and credited like
+any other. Its `searched` list must then name the nearest specific carrier
+you came across, with its gap to the line, or say that you found none.
+"""
+
+
+def known_block(body):
+    """What our own table of spectrum use says of the unit's frequencies."""
+    from coldcase.checks import allocation
+
+    rows = []
+    for f in sorted({float(x) for x in re.findall(r"frequency (\d+\.\d+) MHz", body)}):
+        for r in allocation(f):
+            line = f"- {float(r['lo_mhz']):g} to {float(r['hi_mhz']):g} MHz: {r['service']}\n"
+            if line not in rows:
+                rows.append(line)
+    return (
+        "\n## Already known\n\n"
+        f"Our table of spectrum use ({BLOB}/coldcase/allocations.csv; its satellite "
+        "rows were checked against the FCC table of allocations, the rest were "
+        "written from memory) puts "
+        + ("these frequencies" if len(rows) > 1 else "this frequency")
+        + " in:\n"
+        + ("".join(rows) if rows else "- no row of the table\n")
+    )
+
+
 def unit_md(u):
     head = (
         f"# {u['id']}: {u['title']}\n\n"
@@ -147,7 +194,11 @@ def unit_md(u):
         f"Hand-in format: {BLOB}/desk/HANDIN.md, file "
         f"desk/handins/{u['id']}/<your-github-name>.json\n\n"
     )
-    return head + u["body"] + (SCOUT_NOTE if u["kind"] == "scout" else "")
+    if u["kind"] != "scout":
+        return head + u["body"]
+    if u["id"] in OLD_TERMS:
+        return head + u["body"] + SCOUT_NOTE
+    return head + u["body"] + SCOUT_NOTE + known_block(u["body"]) + SCOUT_BAR
 
 
 def scout_units(d, d2, ext, pos):
@@ -488,6 +539,168 @@ def comb_units(d, d2, pos, units):
     return units + new
 
 
+# Open groups of the blind search of galaxies (tools/bl_extra.py), outside the
+# satellite bands, each as (title, [(galaxy, MHz)], what we already hold).
+# The text is ours, from cases/bl_extra/xcheck (2026-12-14); the lines come
+# from site_data/blind.json when the units are written.
+_CAT = (
+    "The survey's catalogue of signals toward stars (hit tables of Price et al. "
+    "2020; Green Bank, January 2016 to November 2018) "
+)
+BLIND_GROUPS = [
+    (
+        "1712.48 to 1712.52 MHz toward Andromeda I (14 lines, 2018)",
+        [("AND_I", 1712.5)],
+        "Fourteen lines within 37 kHz, each with its own drift (-1.3 to +4.3 Hz/s), "
+        "in one observation. "
+        + _CAT
+        + "holds about 460 hits within 50 kHz, nearly all at 1712.4925 to 1712.4975 "
+        "MHz in 2016, but none within 1 kHz of any of these lines; the nearest is "
+        "7.8 kHz away. No other galaxy observation of our search covered this "
+        "frequency. 1710 to 1780 MHz is a mobile broadband uplink band (AWS).",
+    ),
+    (
+        "1774.97 to 1775.04 MHz toward Messier 59 (10 lines, 2020)",
+        [("MESSIER59", 1775.0)],
+        "Ten lines within 67 kHz in one observation, drifts -1.3 to +1.9 Hz/s. "
+        + _CAT
+        + "lists signals within 1 kHz of these lines toward 95 stars on 29 days of "
+        "2016, and within 10 kHz toward 360 stars on 80 days (2016 and 2017): the "
+        "frequency was in use then. Two other galaxy observations of our search "
+        "covered it and found no line within 100 kHz. 1710 to 1780 MHz is a mobile "
+        "broadband uplink band (AWS).",
+    ),
+    (
+        "1121.98 MHz toward NGC 185 and UGC 4879 (2019, 2021)",
+        [("NGC0185", 1121.98), ("UGC04879", 1121.985)],
+        "The same frequency in two observations of two galaxies. The NGC 185 line "
+        "does not drift; the UGC 4879 line, measured again, drifts -4.6 Hz/s. "
+        + _CAT
+        + "lists signals within 1 kHz toward 72 stars on 12 days (2016 and 2017). "
+        "Two other galaxy observations of our search (Messier 86, NGC 6503) hold 15 "
+        "lines within 10 kHz, the nearest 0.24 kHz away, all closed by rule D1 "
+        "(present off the galaxy too). 960 to 1164 MHz is aeronautical "
+        "radionavigation.",
+    ),
+    (
+        "1889.98 and 1890.03 MHz toward IC 342 and NGC 3226 (2020, 2022)",
+        [("IC0342", 1889.98), ("NGC3226", 1890.03)],
+        "Two lines toward NGC 3226 (2022) and one toward IC 342 (2020, found twice "
+        "by the search), 55 kHz apart, with almost no drift. "
+        + _CAT
+        + "lists signals within 1 kHz of them toward 38 stars on 15 days of 2016. "
+        "Three other galaxy observations of our search (Maffei 2, NGC 2403, NGC "
+        "4244) hold 29 lines within 10 kHz, the nearest 0.07 kHz away, all closed "
+        "by rule D1. 1850 to 1915 MHz is a mobile broadband uplink band (PCS).",
+    ),
+    (
+        "1661.955 MHz toward Andromeda I (2018)",
+        [("AND_I", 1661.955)],
+        "Two lines 2.6 kHz apart in one observation, with almost no drift (the "
+        "search found one of them twice). "
+        + _CAT
+        + "has nothing within 1 kHz and one star within 10 kHz. The observation of "
+        "Messier 59 a year later, on the same recorder node, holds 4 lines 1.2 to "
+        "2.3 kHz away, closed by rule D1. 1660 to 1670 MHz is reserved for radio "
+        "astronomy: nothing should transmit there.",
+    ),
+]
+BLIND_ASK = (
+    "For this unit take questions 2, 3 and 4 before 1. These lines were found "
+    "by our own search, so no other survey lists them; and several lines a few "
+    "kHz apart, each with its own drift, are most likely a transmitter near the "
+    "telescope, an aircraft or a satellite.\n"
+)
+
+
+def blind_block(c):
+    b = json.loads((ROOT / "cases" / "evidence" / c["id"] / "evidence.json").read_text())
+    f = lambda role: ", ".join(
+        f"{s['snr']:.0f}" + ("" if s["above"] else " (not above)")
+        for s in c["scans"]
+        if s["role"] == role and s.get("snr") is not None
+    )
+    p, g = b.get("pointing") or {}, b.get("geometry") or {}
+    at = (
+        f"RA {p['ra_hours'] * 15:.4f} deg, Dec {p['dec_deg']:+.4f} deg (file header), "
+        f"elevation {g['elevation_deg']:.1f} deg, azimuth {g['azimuth_deg']:.1f} deg"
+        if p.get("ra_hours") is not None and g.get("elevation_deg") is not None
+        else "position not in our table"
+    )
+    return (
+        f"- {c['id']}: galaxy {c['star'].replace('_', ' ')}, {at}\n"
+        f"  frequency {c['freq']:.6f} MHz (topocentric, as measured), drift "
+        f"{c['drift']:+.4f} Hz/s, start of scan {utc(c['mjd'])}, Green Bank Telescope, "
+        f"band {c.get('band', '?')}\n"
+        f"  S/N on the galaxy {f('ON')}; off it, on a star beside it, {f('OFF')}\n"
+        f"  page: {WEB}/b/{c['id']}/\n"
+    )
+
+
+def twin(i, ids, by):
+    """An earlier line of the unit that measured the same: the search found
+    one line twice (two tracks that the measurement brought together)."""
+    c = by[i]
+    for j in ids[: ids.index(i)]:
+        o = by[j]
+        if (
+            abs(o["freq"] - c["freq"]) < 2e-6
+            and o["drift"] == c["drift"]
+            and o["mjd"] == c["mjd"]
+        ):
+            return j
+    return None
+
+
+def blind_units(units):
+    """Scout units for open groups of the blind search, after all the others
+    so that no earlier unit changes its number."""
+    p = SITE / "blind.json"
+    if not (BLIND_GROUPS and p.exists()):
+        return units
+    d3 = json.loads(p.read_text())
+    by = {c["id"]: c for c in d3["cases"]}
+    for title, members, known in BLIND_GROUPS:
+        ids = [
+            i
+            for g in d3["groups"]
+            for i in g["cases"]
+            if any(
+                g["star"].upper() == t.upper()
+                and g["freq"][0] - 0.1 <= m <= g["freq"][1] + 0.1
+                for t, m in members
+            )
+        ]
+        assert ids, f"no open line left for {title}"
+        n = sum(1 for i in ids if not twin(i, ids, by))
+        units.append(
+            {
+                "kind": "scout",
+                "ref": ids,
+                "title": title,
+                "body": "## Inputs\n\n"
+                f"Found by our own blind search of Breakthrough Listen's observations "
+                f"of nearby galaxies ({WEB}/blind/), not taken from the survey's "
+                f"catalogue. The three off scans point at stars beside the galaxy. "
+                f"{n} line{'s' if n > 1 else ''}, strongest first "
+                "within each observation; lines within 100 kHz of each other in one "
+                "observation most likely have one source.\n\n"
+                + "".join(
+                    blind_block(by[i]) if not twin(i, ids, by) else
+                    f"- {i}: the same line as {twin(i, ids, by)}, found twice by the "
+                    "search\n"
+                    for i in ids
+                )
+                + "\n"
+                + known
+                + "\n\n## What to do\n\n"
+                + SCOUT_ASK
+                + BLIND_ASK,
+            }
+        )
+    return units
+
+
 def refute_units(d):
     by = {c["id"]: c for c in d["cases"]}
     units = []
@@ -594,7 +807,9 @@ def main():
         private, seed = {}, secrets.randbits(64)
     rng = random.Random(seed)
     units = number(
-        comb_units(d, d2, pos, ground_units(d, pos, scout_units(d, d2, ext, pos)))
+        blind_units(
+            comb_units(d, d2, pos, ground_units(d, pos, scout_units(d, d2, ext, pos)))
+        )
     )
     if not private.get("labels"):
         reads, labels = read_units(d, rng)

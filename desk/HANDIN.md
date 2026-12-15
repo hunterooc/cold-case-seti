@@ -42,6 +42,14 @@ fields do not match the unit, is returned unread.
 "summary": "two to four sentences"
 ```
 
+A unit whose file has the section "What counts as a finding" asks for more
+than the band: a finding there names one emitter, system, channel or carrier,
+with its frequency as the source gives it and, in `fits`, the gap to the line
+in kHz. That the band is allocated to a service is given in the unit and is
+not a finding. With no such finding, hand in the negative: `searched` then
+names the nearest specific carrier you came across, with its gap, or says
+that you found none.
+
 `findings` may be empty; `searched` may not. A source behind a login or
 paywall is listed in `searched`, not in `findings`.
 

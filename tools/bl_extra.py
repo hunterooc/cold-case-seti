@@ -39,6 +39,8 @@ usage: python tools/bl_extra.py catalogue      fetch the archive's GBT file list
        python tools/bl_extra.py run [--max-gb 150] [--cadences N] [--redo]
                                        --redo: first search again the blocks
                                        searched before the fix of 2026-12-14
+                                       --first AND_I:1712.5,...: of those,
+                                       these targets' blocks before the rest
        python tools/bl_extra.py report
 """
 
@@ -479,10 +481,11 @@ def do_block(led, cad, f_c, say):
     return mb
 
 
-def run(max_gb=150.0, max_cadences=None, redo=False, say=print):
+def run(max_gb=150.0, max_cadences=None, redo=False, first=(), say=print):
     """With redo, the blocks searched before SEARCH_FIXED are searched again
     first, in the plan's order; what they held goes to the _old tables. The
-    cap counts every download, those of the old searches too."""
+    cap counts every download, those of the old searches too. `first` names
+    (target, MHz) pairs whose blocks are searched again before the others."""
     led = ledger.connect()
     tables(led)
     done = {
@@ -510,12 +513,22 @@ def run(max_gb=150.0, max_cadences=None, redo=False, say=print):
     order = plan()
     n_cad = 0
     with repeat._turn():
-        for again, cad in [(True, c) for c in order if redo] + [(False, c) for c in order]:
+        wanted = lambda c, f: any(
+            c["target"].upper() == t.upper() and abs(f - m) < 187.5 / 64 / 2
+            for t, m in first
+        )
+        passes = (
+            [("first", c) for c in order if redo and first]
+            + [(True, c) for c in order if redo]
+            + [(False, c) for c in order]
+        )
+        for again, cad in passes:
             todo = [
                 f
                 for f in cad["blocks"]
                 if (
                     (cad["key"], round(f, 4)) in old
+                    and (again != "first" or wanted(cad, f))
                     if again
                     else (cad["key"], round(f, 4)) not in done
                 )
@@ -823,6 +836,10 @@ def main():
             float(a[a.index("--max-gb") + 1]) if "--max-gb" in a else 150.0,
             int(a[a.index("--cadences") + 1]) if "--cadences" in a else None,
             redo="--redo" in a,
+            first=[
+                (x.split(":")[0], float(x.split(":")[1]))
+                for x in (a[a.index("--first") + 1].split(",") if "--first" in a else [])
+            ],
         )
     elif cmd == "report":
         report()

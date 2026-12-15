@@ -194,9 +194,11 @@ def check_scout(h, unit_md):
         lines.append(f"finding {i}: {f.get('type')} — {str(f.get('claim'))[:200]}")
         named = [float(x) for x in MHZ.findall(f"{f.get('claim')} {f.get('quote')}")]
         if named and ufs:
-            gap = min(abs(a - b) for a in named for b in ufs)
+            gap, line = min((abs(a - b), b) for a in named for b in ufs)
+            lim = 25e-6 * line  # MHz: the unit's "how close is close"
             lines.append(
                 f"  frequencies named {named}; nearest to the unit's {ufs}: {gap * 1000:.1f} kHz apart"
+                f" ({'within' if gap <= lim else 'beyond'} 25 ppm, {lim * 1000:.1f} kHz)"
             )
         if not url.startswith("https://"):
             lines.append("  source not https: not fetched")
