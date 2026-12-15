@@ -98,6 +98,17 @@
    "handed_in": "2026-12-14",
    "accepted": "2026-12-14",
    "note": "Band match (RNSS 1164-1215 MHz, the GPS L5 peak seen at the GBT), no specific carrier. The line does not drift (D12: like ground), while a navigation satellite in medium orbit would, and L5/E5a are spread-spectrum signals, not narrow lines; the same zero-drift line appears toward 3 of 5 other stars in the window. Open; points to a source fixed on the ground or geostationary."
+  },
+  {
+   "pr": 47,
+   "unit": "scout-09",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-14",
+   "accepted": "2026-12-15",
+   "note": "Band match (2200-2290 MHz space-to-Earth telemetry), no specific carrier: an honest, sourced negative. Nothing within the unit's 25 ppm (56.8 kHz). The nearest documented carriers we know of are at 2272.5 MHz (IMAGE, which was transmitting around this date; USA 209), 1.29 MHz from the line and so far beyond 25 ppm; that lead was in 'searched' and would have been worth a finding with its gap. Open."
   }
  ]
 }
