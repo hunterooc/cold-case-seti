@@ -109,6 +109,17 @@
    "handed_in": "2026-12-14",
    "accepted": "2026-12-15",
    "note": "Band match (2200-2290 MHz space-to-Earth telemetry), no specific carrier: an honest, sourced negative. Nothing within the unit's 25 ppm (56.8 kHz). The nearest documented carriers we know of are at 2272.5 MHz (IMAGE, which was transmitting around this date; USA 209), 1.29 MHz from the line and so far beyond 25 ppm; that lead was in 'searched' and would have been worth a finding with its gap. Open."
+  },
+  {
+   "pr": 48,
+   "unit": "scout-16",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-14",
+   "accepted": "2026-12-15",
+   "note": "Thank you, hunterooc. Four of the seven quotes were found word for word; the FCC order and the Cornell copy of 47 CFR 1.924 could not be fetched by our checker (403 and a certificate error on our side). This is an honest negative: the line sits in the PCS base-station band, Block F (1970-1975 MHz), and you say plainly that no station, carrier, satellite or other observation at this frequency was identified, so the case stays open. Two notes for next time: the 25 ppm slack is for satellites only; a ground transmitter sits far closer to its own frequency, so a 17 kHz gap to the LTE channel grid is not a match. And the Green Bank S-band interference scans (1.930-1.980 GHz) were found but not read; reading them is the next step for this line."
   }
  ]
 }
