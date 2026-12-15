@@ -2392,16 +2392,6 @@ def home_totals(t, names):
         if with_cand
         else "no set"
     )
-    parts = [
-        f'<a href="/open/">the 771</a>: {t["examined"]} examined, {t["closed"]} explained, '
-        f"{t['open_signals']} open, 0 pass the candidate test"
-    ]
-    for n, x in sets.items():
-        parts.append(
-            f'<a href="/{n}/">{n} set</a>, {x["drawn"]} drawn from {x["pool"]:,}: '
-            f"{x['examined']} examined, {x['closed']} explained, {x['open']} open, "
-            f"{x['open_all_three']} pass the candidate test"
-        )
     names_open = {"second": "the second set", "third": "the third"}
     split = [f"{t['open_signals']} in the 771 ({t['open_events']} events)"] + [
         f"{x['open']} in {names_open.get(n, f'the {n} set')}" for n, x in sets.items()
@@ -2416,7 +2406,6 @@ def home_totals(t, names):
         all_cand=cand,
         all_sets=1 + len(sets),
         all_cand_where=where,
-        all_split=" · ".join(parts),
         all_closed_n=closed,
         all_open_n=open_,
         all_local=f"{how['local']:,}",
@@ -2615,16 +2604,22 @@ def cover(cases):
 _OG_ALT = []
 
 
+def og_numbers():
+    """The home page's combined totals, for the link-preview card
+    (tools/og_card.py) and its alt text."""
+    t = json.loads((DATA / "ledger.json").read_text())["totals"]
+    return home_totals(t, SETS)
+
+
 def og_alt():
-    """The link preview's alt text, from the same totals as the home page
-    and the picture (tools/og_card.py)."""
+    """The link preview's alt text: what the card (tools/og_card.py) shows,
+    from the same totals as the home page."""
     if not _OG_ALT:
-        t = json.loads((DATA / "ledger.json").read_text())["totals"]
-        h = home_totals(t, SETS)
+        h = og_numbers()
         _OG_ALT.append(
-            f"Cold Case: {h['all_examined']} discarded signals examined, "
-            f"{h['all_closed']} explained, {h['all_open']} still open, "
-            f"{h['all_cand']} pass our written candidate test"
+            f"Cold Case: {h['all_examined']} discarded signals examined. "
+            f"{h['all_local']} shown to be local, {h['all_burst']} bursts, "
+            f"{h['all_none']} not found again, {h['all_open']} still open."
         )
     return _OG_ALT[0]
 
