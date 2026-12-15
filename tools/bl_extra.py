@@ -48,7 +48,7 @@ import sys
 import time
 import urllib.request
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -255,36 +255,55 @@ def injections(chunk, key):
     return out
 
 
+def _fetch(job):
+    """In a process of its own: h5py holds one lock for a whole process, so
+    threads read the six scans one after the other. The chunk is left in the
+    disk cache; returns the megabytes that came over the network."""
+    url, f_c = job
+    c = remote.read_chunk(url, f_c)
+    return 0.0 if c["cached"] else c["net_bytes"] / 1e6
+
+
+def _search(job):
+    data, fo, tsamp = job
+    step = dd.drift_step(fo, tsamp, data.shape[0])
+    # steady lines (no drift) mask their ghosts but are not counted: in
+    # satellite bands they used to fill `top` before any drifting line
+    # was reached, and the scan was not even called crowded (2026-12-14)
+    return dd.search(
+        data,
+        fo,
+        tsamp,
+        max_drift=MAX_DRIFT,
+        snr_min=SNR_MIN,
+        top=CROWDED + 1,
+        examine=None,
+        min_drift=0.5 * step,
+    )
+
+
 def search_block(cad, f_c, say):
     """Chunks of the six scans, the test signals, and the hits of the blind
     search: (chunks, tests, hits per ON scan, crowded flags, MB downloaded)."""
     scans = cad["scans"]
-    with ThreadPoolExecutor(6) as ex:
-        chunks = list(ex.map(lambda s: remote.read_chunk(s["url"], f_c), scans))
-    mb = sum(0 if c["cached"] else c["net_bytes"] for c in chunks) / 1e6
+    with ProcessPoolExecutor(6) as ex:
+        mb = sum(ex.map(_fetch, [(s["url"], f_c) for s in scans]))
+    chunks = [remote.read_chunk(s["url"], f_c) for s in scans]  # from the cache
     tests = injections(chunks[0], f"{cad['key']}:{f_c}")
     cuts = [dict(c, data=c["data"].astype(np.float32, copy=True)) for c in chunks]
     for t in tests:
         investigate.apply_injection(t, scans, cuts)
     t0 = cuts[0]["tstart"]
     found, n_hits, crowded = [], [], []
-    for q in (0, 2, 4):
-        cu = cuts[q]
-        fo = cu["foff"] * 1e6
-        step = dd.drift_step(fo, cu["tsamp"], cu["data"].shape[0])
-        # steady lines (no drift) mask their ghosts but are not counted: in
-        # satellite bands they used to fill `top` before any drifting line
-        # was reached, and the scan was not even called crowded (2026-12-14)
-        hs = dd.search(
-            cu["data"],
-            fo,
-            cu["tsamp"],
-            max_drift=MAX_DRIFT,
-            snr_min=SNR_MIN,
-            top=CROWDED + 1,
-            examine=None,
-            min_drift=0.5 * step,
+    with ProcessPoolExecutor(3) as ex:  # the three ON scans at once
+        searched = list(
+            ex.map(
+                _search,
+                [(cuts[q]["data"], cuts[q]["foff"] * 1e6, cuts[q]["tsamp"]) for q in (0, 2, 4)],
+            )
         )
+    for q, hs in zip((0, 2, 4), searched):
+        cu = cuts[q]
         n_hits.append(len(hs))
         crowded.append(len(hs) > CROWDED)
         if len(hs) > CROWDED:

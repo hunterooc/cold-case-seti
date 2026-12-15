@@ -1579,3 +1579,80 @@ report's `searched_again`). The download cap counts the old downloads too.
 Case ids are numbered by strength within a channel, so an id of a channel
 searched again may now name another line. A copy of the ledger from before:
 `cases/ledger.before_redo_2026-12-14.sqlite`.
+
+Faster, same results (14 December, evening). h5py holds one lock for a whole
+process, so the six scans of a block were being downloaded one after the
+other although six threads asked for them. `bl_extra.search_block` now
+fetches each scan in a process of its own and searches the three on-galaxy
+scans in three processes. Checked on DW1 1133.789 MHz: hits per scan
+[7, 10, 6] and the same 13 cases as the ledger holds. The run was also
+taken off background priority, which had held its downloads under 1 MB/s
+where the line gives about 5.
+
+The open groups of the blind search against what we already hold (14
+December; scripts and tables in `cases/bl_extra/xcheck/`, not in the
+repository). The catalogue check that the star cases get was never run on
+these lines, since the galaxies are not in the catalogue; this is that
+check done by frequency. The catalogue here runs January 2016 to November
+2018 and the galaxies were observed 2018 to 2022, so a match says the
+frequency was occupied in 2016-17, never that the same line was seen the
+same day. Background: same-width windows over the 3 MHz around, the group's
+own 100 kHz left out. Of the 39 groups, 9 have a catalogue feature within
+1 kHz of an open line that is above background, 3 more within 10 kHz only,
+and 19 lie in bands so dense that a count says nothing.
+- MESSIER59 1774.970-1775.037 (10 lines): 89 stars on 27 days within 1 kHz
+  of an open line, where the 95th percentile of nearby windows is 1 star.
+- NGC0185 and UGC04879 1121.98: 65 stars on 13 days within 1 kHz; and the
+  three other galaxy observations that searched this channel hold 25 lines
+  within 10 kHz that rule D1 closed, the nearest 0.34 kHz away.
+- IC0342 1889.976: 38 stars on 14 days within 1 kHz; a D1-closed line toward
+  NGC4244 0.14 kHz away.
+- NGC3226 1890.031: nothing above background in the catalogue, but four
+  other galaxy observations have a D1-closed line within 1 kHz.
+- AND_I 1661.955: nothing in the catalogue; MESSIER59, on the same recorder
+  node a year later, has D1-closed lines within 2.3 kHz.
+- AND_I 1712.479-1712.516 (14 lines): the catalogue has a feature toward
+  102 stars at 1712.4925-1712.4975, in 2016 and one day of 2017, but no hit
+  within 1 kHz of any of the 14; they lie 5 to 13 kHz to either side. No
+  other galaxy observation searched this channel.
+- DW1 1133.006: 27 stars within 10 kHz, none within 1 kHz; 6.5% of nearby
+  windows hold as many, so not above background.
+- NGC4244 1885.140: nothing anywhere, though six other observations
+  searched the channel.
+None of this closes a case: no rule was run. It says most of the groups
+outside the satellite bands sit on frequencies that were occupied toward
+many stars, and that AND_I 1712.5 is the one large group for which that is
+not shown at the lines themselves.
+
+What could transmit there (14 December; a web search by an agent, leads
+only, nothing verified against a licence database). No Green Bank RFI
+report names any of the six frequencies.
+- 1121.98 and 1133.006 MHz: DME. 1122 MHz and 1133 MHz are DME channel
+  frequencies (47 CFR 87.475; 14 CFR 171.311: ground reply of channels 35Y
+  and 46Y, aircraft interrogation of 98X and 109X). Aircraft using Baltimore
+  (98X, 289 km) and Greensboro (109X, 266 km) interrogate there; no ground
+  station replying on either was found. NRAO EDIR 313 measured a DME carrier
+  at Green Bank 21 kHz under its nominal frequency; ours are 18.3 kHz under
+  and 6 kHz over. Medium for the channel, low for the emitter.
+- 1712.5, 1775.0 and 1890.0 MHz: centres of mobile-phone uplink channels
+  (AWS-1 block A, AWS-3 block J, the PCS E/F boundary). Low: a handset
+  locked to its network sits within 0.2 kHz of centre, and ours are spread
+  over 20 to 37 kHz with drifts of several Hz/s. The SGLS uplink channels
+  nearest 1775 are 730 kHz away.
+- 1661.955 MHz: nothing; the band is passive (radio astronomy).
+The agent's own remark, which the data bear out: these lines lie close to
+multiples of 0.5 MHz. Counted over the blind search (old and new results,
+each line once), outside the satellite bands 287 of 494 closed lines and 7
+of 13 open groups lie within 45 kHz of a multiple of 0.5 MHz, where 18%
+would by chance; counting one line per observation, channel and 100 kHz,
+60 of 148 (41%). Inside the satellite bands 183 of 755 (24%). Grids of 0.2
+and 0.3 MHz with the same 18% window give 30% and 23% outside the bands. So
+outside the satellite bands much of what the search finds sits on a
+channel plan, as ground and airborne transmitters do. Counted after the
+pattern was seen, and too common by chance (18%) to mark a single case.
+
+Hand-in scout-09 (pull request 47) read by an agent against its sources:
+all seven quotes are in their sources word for word; an honest negative;
+nothing within the unit's 25 ppm (56.8 kHz). Nearest documented carriers:
+IMAGE and SGLS channel 15 at 2272.5 MHz, 1.29 MHz away. The verdict is
+Luiz's.
