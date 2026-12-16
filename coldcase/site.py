@@ -95,7 +95,6 @@ SETS = {
         "report": "s3_round3.json",
         "pool_key": "of those, S/N 25 or more",
         "pages": "s",  # case pages at /s/<id>/
-        "not_run": ("D6", "D8", "D9"),  # rules not run on this set (paper/REVIEW.md)
     },
     "third": {
         "prefix": "s4a",
@@ -129,7 +128,9 @@ REVIEWED = (
     "toward about 2,000 other stars, a count made after they were seen; two others in "
     "it with the same pattern were closed. Counting every test signal placed on the "
     "star where any line was found, 27 of 512 were wrongly closed. The rules D6, D8 and "
-    "D9 were not run on this set. "
+    "D9 were run afterwards on the nine (16 December): D8 closed two, whose lines rise "
+    "and fall with a line elsewhere in the band that is itself local, and seven stay "
+    "open. "
     f'<a href="{REVIEW_URL}">The review</a>'
 )
 KINDS = {
@@ -1485,7 +1486,7 @@ def case_page(c, by, cases, has_plot):
             extra = (
                 '<p class="note">The line stands 1.5 or more above its strongest '
                 "control in all three on-star scans and in no off-star scan, and no "
-                "rule that was run closes it (three were not run on this set). That "
+                "rule closes it. That "
                 "is this project's written "
                 "definition of a candidate, and it says little: there is one "
                 f"observation, and beside the cases of this set the rules left open "
