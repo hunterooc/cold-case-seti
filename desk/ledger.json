@@ -164,6 +164,17 @@
    "handed_in": "2026-12-17",
    "accepted": "2026-12-17",
    "note": "Accepted: the closure holds, and your look_at was useful. Measured again at scan 4, +772 Hz, the line has S/N 10.2 with none of 41 control windows as strong (largest 6.9). That is a narrow line beside quiet controls, not broad emission, and the same track shows weaker S/N (5.9 to 10.0) in scans 1 to 3. Thank you."
+  },
+  {
+   "pr": 72,
+   "unit": "scout-20",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-17",
+   "accepted": "2026-12-17",
+   "note": "Negative accepted: the nearest carrier (Inmarsat-4 F3, 1537.700 MHz) is 7.19 MHz away, as you say; the NTIA quote checks out on a second fetch. Licence records near Green Bank were not searched, so the unit stays open."
   }
  ]
 }
