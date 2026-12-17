@@ -266,9 +266,15 @@ def check_refute(h):
 
     cid, la = h.get("case"), h.get("look_at") or {}
     try:
-        case = runner._case_from_queue(runner.queue_db(), cid)
         bundle = json.loads(
             (ROOT / "cases" / "evidence" / cid / "evidence.json").read_text()
+        )
+        # a line of the blind search is not in the queue; its bundle keeps
+        # the case it was measured as
+        case = (
+            bundle["case"]
+            if str(cid).startswith("bx")
+            else runner._case_from_queue(runner.queue_db(), cid)
         )
         got = investigate._cached_cuts(case, bundle)
     except Exception as e:  # noqa: BLE001

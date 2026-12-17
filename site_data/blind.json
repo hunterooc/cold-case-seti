@@ -5030,5 +5030,367 @@
    "members": [],
    "readers": []
   }
+ ],
+ "refute": [
+  {
+   "id": "bx638545_1599609_h02",
+   "star": "NGC720",
+   "freq": 1599.966262,
+   "drift": 0.0383,
+   "found_again": true,
+   "mjd": 59886.043032407404,
+   "band": "L",
+   "strongest": 391.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC720",
+     "snr": 391.0,
+     "ctrl": 1709.0,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP8564",
+     "snr": 290.6,
+     "ctrl": 1745.4,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC720",
+     "snr": 303.7,
+     "ctrl": 2531.8,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP9056",
+     "snr": 442.6,
+     "ctrl": 3310.9,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC720",
+     "snr": 221.7,
+     "ctrl": 1415.8,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP8590",
+     "snr": 157.3,
+     "ctrl": 559.3,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    890.5,
+    3322.0
+   ],
+   "set": "blind",
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D1: a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 442.6 at -33.7 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.047"
+   ],
+   "rule": "D1"
+  },
+  {
+   "id": "bx96efee_1177734_h17",
+   "star": "DW1",
+   "freq": 1176.58537,
+   "drift": -0.1435,
+   "found_again": true,
+   "mjd": 59860.20988425926,
+   "band": "L",
+   "strongest": 11.8,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "DW1",
+     "snr": 2.0,
+     "ctrl": 5.4,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP13472",
+     "snr": 2.7,
+     "ctrl": 6.3,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "DW1",
+     "snr": 2.4,
+     "ctrl": 6.9,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP14431",
+     "snr": 3.9,
+     "ctrl": 5.3,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "DW1",
+     "snr": 11.8,
+     "ctrl": 14.3,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP14658",
+     "snr": 14.0,
+     "ctrl": 20.8,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    20.6,
+    24.7
+   ],
+   "set": "blind",
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D1: a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 14.0 at +3.9 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.046"
+   ],
+   "rule": "D1"
+  },
+  {
+   "id": "bxace8d7_1889648_h11",
+   "star": "NGC2403",
+   "freq": 1890.036335,
+   "drift": 0.0478,
+   "found_again": true,
+   "mjd": 59860.27082175926,
+   "band": "S",
+   "strongest": 20.6,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC2403",
+     "snr": 15.8,
+     "ctrl": 44.4,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP35953",
+     "snr": 20.2,
+     "ctrl": 67.8,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC2403",
+     "snr": 20.6,
+     "ctrl": 3.3,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP35857",
+     "snr": 16.7,
+     "ctrl": 31.4,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC2403",
+     "snr": 19.7,
+     "ctrl": 69.4,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP37882",
+     "snr": 3.3,
+     "ctrl": 8.5,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    40.1,
+    101.0
+   ],
+   "set": "blind",
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D1: a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 16.7 at -12.3 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.037"
+   ],
+   "rule": "D1"
+  },
+  {
+   "id": "bx957624_1122070_h10",
+   "star": "NGC1052",
+   "freq": 1121.982314,
+   "drift": 0.0191,
+   "found_again": true,
+   "mjd": 59405.613333333335,
+   "band": "L",
+   "strongest": 57.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC1052",
+     "snr": 55.2,
+     "ctrl": 145.1,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP12746",
+     "snr": 57.6,
+     "ctrl": 159.3,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC1052",
+     "snr": 57.0,
+     "ctrl": 154.5,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP12350",
+     "snr": 55.1,
+     "ctrl": 157.2,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC1052",
+     "snr": 53.4,
+     "ctrl": 162.2,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP12953",
+     "snr": 53.5,
+     "ctrl": 153.9,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    166.2,
+    320.0
+   ],
+   "set": "blind",
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans (scan 1: S/N 57.6 at +11 Hz); chance of an unrelated line 0.033"
+   ],
+   "rule": "D1"
+  },
+  {
+   "id": "bx57ea43_1775977_h08",
+   "star": "MESSIER59",
+   "freq": 1774.969892,
+   "drift": 0.0287,
+   "found_again": true,
+   "mjd": 58874.55384259259,
+   "band": "L",
+   "strongest": 24.6,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "MESSIER59",
+     "snr": 9.0,
+     "ctrl": 19.8,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP62457",
+     "snr": 9.4,
+     "ctrl": 22.9,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "MESSIER59",
+     "snr": 24.6,
+     "ctrl": 17.8,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP62509",
+     "snr": 12.1,
+     "ctrl": 20.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "MESSIER59",
+     "snr": 14.8,
+     "ctrl": 17.3,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP62394",
+     "snr": 14.9,
+     "ctrl": 19.4,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    36.5,
+    44.5
+   ],
+   "set": "blind",
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D1: a line at the candidate's drift within 1000 Hz of the predicted place in 1 of 3 OFF scans (scan 3: S/N 20.8 at -633 Hz); chance of an unrelated line 0.030"
+   ],
+   "rule": "D1"
+  }
  ]
 }

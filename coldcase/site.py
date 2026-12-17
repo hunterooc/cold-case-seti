@@ -110,11 +110,27 @@ SETS = {
 # catalogue, still running, counted apart from everything else. Its report
 # is written by `python tools/bl_extra.py report`; case pages at /b/<id>/.
 BLIND = ROOT / "cases" / "bl_extra" / "report.json"
+# Closed lines of the blind search that the Desk asks about (refute units,
+# tools/make_units.py): each closed by one reason whose chance is near 0.05,
+# one line per group, cutouts in the cache, the five nearest the limit (ties
+# by S/N on the galaxy), chosen on 2026-12-17. Closed blind lines get no page
+# otherwise; these do, so the unit can point at one.
+BLIND_REFUTE = [
+    "bx638545_1599609_h02",
+    "bx96efee_1177734_h17",
+    "bxace8d7_1889648_h11",
+    "bx957624_1122070_h10",
+    "bx57ea43_1775977_h08",
+]
 PRESENT_MARGIN = 1.5  # S/N over the strongest control for a line to count as present
-GEO_NEAR_DEG = 0.5  # a beam this close to the geostationary belt is said on the case page
+GEO_NEAR_DEG = (
+    0.5  # a beam this close to the geostationary belt is said on the case page
+)
 # set in build() from each set's test signals
 MISSED = dict.fromkeys(SETS, "some of the")
-REVIEW_URL = "https://github.com/luizpersechini/cold-case-seti/blob/main/paper/REVIEW.md"
+REVIEW_URL = (
+    "https://github.com/luizpersechini/cold-case-seti/blob/main/paper/REVIEW.md"
+)
 # What the blind review of 9 December found; hand-written, counts from paper/REVIEW.md
 REVIEWED = (
     "Two blind reviews of this set (9 December) found the counts nearly right and our "
@@ -417,7 +433,9 @@ def _plots(ids):
     # the six scan strips (coldcase/scanstrips.py), as they are; a strip no
     # longer drawn goes here too
     for cid in ids:
-        for old in sorted((dst / cid).glob("scan[1-6].webp")) if (dst / cid).is_dir() else []:
+        for old in (
+            sorted((dst / cid).glob("scan[1-6].webp")) if (dst / cid).is_dir() else []
+        ):
             if not (EV / cid / old.name).exists():
                 old.unlink()
         for src in sorted((EV / cid).glob("scan[1-6].webp")):
@@ -660,10 +678,43 @@ def export_blind(band_of):
         },
         "groups": groups,
         "cases": cases,
+        "refute": blind_refute(band_of),
     }
     (DATA / "blind.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
     print("blind search:", out["totals"])
-    return [c["id"] for c in cases]
+    return [c["id"] for c in cases + out["refute"]]
+
+
+def blind_refute(band_of):
+    """The closed lines of BLIND_REFUTE, as closed cases with a page. Their
+    status and reason come from the search's table in the ledger; they are
+    not counted in the search's totals or drawn on its strip."""
+    from . import ledger
+
+    led = sqlite3.connect(f"file:{ledger.PATH}?mode=ro", uri=True)
+    out = []
+    for cid in BLIND_REFUTE:
+        row = led.execute(
+            "select target, status, verdict, why from bl_extra where case_id=?",
+            (cid,),
+        ).fetchone()
+        assert row and row[1] == "closed", (cid, row)
+        target, _, verdict, why = row
+        why = json.loads(why) if why and why.startswith("[") else [why or ""]
+        b = json.loads((EV / cid / "evidence.json").read_text())
+        c = _base(cid, target, b, band_of)
+        del c["others_1khz"], c["others_10khz"]
+        m = re.match(r"(D\d+)", why[0]) if why else None
+        c.update(
+            set="blind",
+            status="closed",
+            kind="local" if verdict in ("rfi_probable", "rfi_identified") else "none",
+            verdict=verdict,
+            why=why,
+            rule=m.group(1) if m else None,
+        )
+        out.append(c)
+    return out
 
 
 def export_set(led, band_of, name, hits=None):
@@ -1637,6 +1688,7 @@ def case_page(c, by, cases, has_plot):
             ("off the star", "off the galaxy"),
             ("on-star", "on-galaxy"),
             ("Off the star", "Off the galaxy"),
+            ("away from the star", "away from the galaxy"),
         ):
             body, lead = body.replace(a, b), lead.replace(a, b)
     return page(
@@ -1738,11 +1790,7 @@ def _know(c, by):
             f"The line stands {PRESENT_MARGIN} or more above its strongest control in all "
             "three on-star scans: the stricter written test the home page counts. It says "
             "nothing about where the line comes from"
-            + (
-                f"; the rules {_and(list(nr))} were not run on this set"
-                if nr
-                else ""
-            )
+            + (f"; the rules {_and(list(nr))} were not run on this set" if nr else "")
             + ", and the checks below list what was found off the star. "
             + (
                 "The blind reviews of this set read these signals as most likely local, "
@@ -1805,7 +1853,9 @@ def _still_open(c):
     bursty = any("time sample" in f for f in c.get("flags") or [])
     if sh is not None and sh >= FLASH_KEEP and not bursty:
         keeps = "all of its strength" if sh >= 1 else f"{sh:.0%} of its strength"
-        out.append(f"Not a single burst: without its strongest moment it keeps {keeps}.")
+        out.append(
+            f"Not a single burst: without its strongest moment it keeps {keeps}."
+        )
     r = d.get("repeat") or {}
     if r.get("outcome") == "no_other_day":
         out.append("No other observation of this star in this band.")
@@ -1924,7 +1974,9 @@ def _scantab(c):
             pic = '<p class="small sub">This scan could not be read.</p>'
         elif pic_path.exists():
             alt = (
-                _hit_alt(c["id"], n, where, way) if up else f"Scan {n}, {where}: noise only."
+                _hit_alt(c["id"], n, where, way)
+                if up
+                else f"Scan {n}, {where}: noise only."
             )
             rev = ' class="reveal"' if up else ""
             pic = f'<img{rev} src="/plots/{c["id"]}/scan{n}.webp" alt="{esc(alt)}">'
@@ -2466,11 +2518,15 @@ def cand_line(names):
     offs = [
         c
         for c in cands
-        if any(re.search(r"at the predicted place in \d of 3 OFF", f) for f in c.get("flags") or [])
+        if any(
+            re.search(r"at the predicted place in \d of 3 OFF", f)
+            for f in c.get("flags") or []
+        )
     ]
     if len(offs) == k:
         line += (
-            " " + ("It also has" if one else "Each also has")
+            " "
+            + ("It also has" if one else "Each also has")
             + " a line at the predicted place in at least one scan off the star, so we read "
             + ("it" if one else "them")
             + " as most likely local; "
@@ -2515,7 +2571,11 @@ def line_seen(cid, n):
 
             a = np.asarray(Image.open(p).convert("RGB"), dtype=int).reshape(-1, 3)
             u, inv = np.unique(a, axis=0, return_inverse=True)
-            near = ((u[:, None, :] - lut().astype(int)[None, :, :]) ** 2).sum(axis=2).argmin(axis=1)
+            near = (
+                ((u[:, None, :] - lut().astype(int)[None, :, :]) ** 2)
+                .sum(axis=2)
+                .argmin(axis=1)
+            )
             _SEEN[k] = int((near[inv.ravel()] >= 180).sum()) >= SEEN_PX
     return _SEEN[k]
 
@@ -2595,7 +2655,9 @@ def cover(cases):
     c = next(x for x in cases if x["id"] == COVER)
     assert c["status"] == "open", f"{COVER} is no longer open: change the cover"
     assert round(c["strongest"]) == 307, f"{COVER} strongest is now {c['strongest']}"
-    assert _date(c["mjd"]).startswith("24 Apr 2017"), f"{COVER} date is now {_date(c['mjd'])}"
+    assert _date(c["mjd"]).startswith("24 Apr 2017"), (
+        f"{COVER} date is now {_date(c['mjd'])}"
+    )
     assert f"{c['freq']:.3f}" == "2271.215", f"{COVER} frequency is now {c['freq']}"
     d = c.get("detail") or {}
     assert _sat_bands(c), f"{COVER} is no longer in a satellite downlink band"
@@ -3216,7 +3278,7 @@ def build():
         write("data/blind.json", json.dumps(d3, ensure_ascii=False))
         by3 = {c["id"]: c for c in d3["cases"]}
         build_blind(d3)
-        for c in d3["cases"]:
+        for c in d3["cases"] + d3.get("refute", []):
             write(
                 href(c).strip("/") + "/index.html",
                 case_page(c, by3, d3["cases"], c["id"] in have),

@@ -1673,3 +1673,19 @@ a finding names one emitter, system, channel or carrier with its gap in
 kHz; a negative names the nearest specific carrier found. The ten units
 with accepted hand-ins keep the text those hand-ins answered. The review
 helper now says whether a named frequency is within the unit's 25 ppm.
+
+2026-12-17, Desk: refute units for the blind search. Five closed lines of
+the blind search of galaxies are now refute units (refute-06 to
+refute-10), as the five star cases are. Chosen by code from the 622
+closures: one direct reason, a D1 chance from 0.02 to under 0.05 (17
+lines), one line per group (11), cutouts still in the cache, the five
+nearest 0.05, ties by S/N on the galaxy: NGC 720 at 1599.966 MHz (0.047),
+DW1 at 1176.585 (0.046), NGC 2403 at 1890.036 (0.037), NGC 1052 at
+1121.982 (0.033) and M59 at 1774.970 (0.030). Three of them sit near
+open groups of other units: 1121.98 MHz (scout-32), 1890.03 (scout-33) and
+M59's 1774.97 (scout-31). The rule was set after the list was seen. Closed
+blind lines had no page; these five do (BLIND_REFUTE in coldcase/site.py),
+and they are not counted in the search's totals. The review helper
+measures a blind line again from the case kept in its bundle, since it is
+not in the queue. Making the units again also dropped the D13 note on
+s3r092 from scout-04, since D8 closed it on 2026-12-16.

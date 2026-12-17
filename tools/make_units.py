@@ -734,6 +734,45 @@ def refute_units(d):
     return units
 
 
+def blind_refute_units():
+    """Refute units for closed lines of the blind search (BLIND_REFUTE in
+    coldcase/site.py), numbered after the refute units of the stars."""
+    p = SITE / "blind.json"
+    if not p.exists():
+        return []
+    units = []
+    for c in json.loads(p.read_text()).get("refute", []):
+        i = c["id"]
+        units.append(
+            {
+                "kind": "refute",
+                "ref": [i],
+                "title": f"Does the closure of {i} hold? ({c['star'].replace('_', ' ')}, "
+                f"{c['freq']:.3f} MHz)",
+                "body": (
+                    "## Inputs\n\n"
+                    "Found by our own blind search of Breakthrough Listen's observations "
+                    f"of nearby galaxies ({WEB}/blind/), not taken from the survey's "
+                    "catalogue. The three off scans point at stars beside the galaxy.\n\n"
+                    + blind_block(c).replace(", position not in our table", "")
+                    + f"  closed by {c['rule']} on one reason (index 0 on the page):\n"
+                    f"  {c['why'][0]}\n"
+                    f"  the search as one file: {WEB}/data/blind.json\n"
+                    f"  the rules and their error rates: {WEB}/rules/\n\n"
+                    "## What to do\n\nThe closure rests on one reason whose chance figure "
+                    "is close to the 0.05 limit. Look at the page, the plot and the "
+                    "per-scan numbers (the reason counts scans from 0 across all six; the "
+                    "page's table counts from 1). Is the line off the galaxy the same line "
+                    "as the one on it (frequency, drift, shape)? Is the chance figure "
+                    "computed on a fair window? Is there a data problem? If the closure "
+                    "holds, say so: that is a result too. Hand in where the code should "
+                    "measure again; it decides.\n"
+                ),
+            }
+        )
+    return units
+
+
 def number(units):
     n = {}
     for u in units:
@@ -818,7 +857,7 @@ def main():
         reads = [u for u in json.loads(dj.read_text())["units"] if u["kind"] == "read"]
         for u in reads:
             u["body"] = (UNITS / f"{u['id']}.md").read_text().split("\n\n", 2)[2]
-    units += reads + number(refute_units(d))
+    units += reads + number(refute_units(d) + blind_refute_units())
     for u in units:
         u["issue"] = old.get(u["id"])
     if "--issues" in sys.argv:

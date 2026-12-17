@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15",
+ "generated": "2026-12-17",
  "lease_hours": 72,
  "units": [
   {
@@ -406,6 +406,51 @@
     "q00708"
    ],
    "issue": 26
+  },
+  {
+   "id": "refute-06",
+   "kind": "refute",
+   "title": "Does the closure of bx638545_1599609_h02 hold? (NGC720, 1599.966 MHz)",
+   "ref": [
+    "bx638545_1599609_h02"
+   ],
+   "issue": 58
+  },
+  {
+   "id": "refute-07",
+   "kind": "refute",
+   "title": "Does the closure of bx96efee_1177734_h17 hold? (DW1, 1176.585 MHz)",
+   "ref": [
+    "bx96efee_1177734_h17"
+   ],
+   "issue": 59
+  },
+  {
+   "id": "refute-08",
+   "kind": "refute",
+   "title": "Does the closure of bxace8d7_1889648_h11 hold? (NGC2403, 1890.036 MHz)",
+   "ref": [
+    "bxace8d7_1889648_h11"
+   ],
+   "issue": 60
+  },
+  {
+   "id": "refute-09",
+   "kind": "refute",
+   "title": "Does the closure of bx957624_1122070_h10 hold? (NGC1052, 1121.982 MHz)",
+   "ref": [
+    "bx957624_1122070_h10"
+   ],
+   "issue": 61
+  },
+  {
+   "id": "refute-10",
+   "kind": "refute",
+   "title": "Does the closure of bx57ea43_1775977_h08 hold? (MESSIER59, 1774.970 MHz)",
+   "ref": [
+    "bx57ea43_1775977_h08"
+   ],
+   "issue": 62
   }
  ]
 }
