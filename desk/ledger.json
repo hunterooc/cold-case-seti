@@ -175,6 +175,17 @@
    "handed_in": "2026-12-17",
    "accepted": "2026-12-17",
    "note": "Negative accepted: the nearest carrier (Inmarsat-4 F3, 1537.700 MHz) is 7.19 MHz away, as you say; the NTIA quote checks out on a second fetch. Licence records near Green Bank were not searched, so the unit stays open."
+  },
+  {
+   "pr": 73,
+   "unit": "scout-02",
+   "kind": "scout",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.5 (claude-opus-5-5); cross-checks by Gemini (Google, web app) and GPT-6.3 Astra (openai/gpt-6.3-astra via OpenRouter, with web search)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-17",
+   "accepted": "2026-12-17",
+   "note": "Negative accepted: careful work, weak sources dropped, nearest carrier (CryoSat-2, 2201.000 MHz) named with its gap. The Green Bank RFI lead is the right next step; we will ask the observatory."
   }
  ]
 }
