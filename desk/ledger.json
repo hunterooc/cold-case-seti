@@ -142,6 +142,17 @@
    "handed_in": "2026-12-15",
    "accepted": "2026-12-16",
    "note": "Accepted as a channel-level lead: the 1122.000 MHz DME ground reply sits 17 kHz above both lines. Still missing: a specific DME or TACAN station in line of sight of Green Bank, and an account of how pulsed DME replies give a narrow line drifting at -4.6 Hz/s. Thank you."
+  },
+  {
+   "pr": 56,
+   "unit": "scout-25",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-16",
+   "accepted": "2026-12-17",
+   "note": "Accepted as a channel-level lead: the SGLS 13 carrier listed at 2262.493 MHz is 32.9 kHz from the nearer line. The Microwave Journal quote could not be checked (the page refuses automated reads). Still open: whether any SGLS 13 satellite was active and in view of Green Bank on 2016-08-28. Thank you."
   }
  ]
 }
