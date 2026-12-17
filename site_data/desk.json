@@ -342,6 +342,75 @@
    "issue": 53
   },
   {
+   "id": "scout-35",
+   "kind": "scout",
+   "title": "1856.43 MHz toward Andromeda XI (6 lines, 2018)",
+   "ref": [
+    "bxc5ea69_1855078_h02",
+    "bxc5ea69_1855078_h03",
+    "bxc5ea69_1855078_h04",
+    "bxc5ea69_1855078_h07",
+    "bxc5ea69_1855078_h08",
+    "bxc5ea69_1855078_h10"
+   ],
+   "issue": 63
+  },
+  {
+   "id": "scout-36",
+   "kind": "scout",
+   "title": "1658.84 MHz toward Leo A (2021)",
+   "ref": [
+    "bx38f502_1658203_h01"
+   ],
+   "issue": 64
+  },
+  {
+   "id": "scout-37",
+   "kind": "scout",
+   "title": "1830.55 MHz toward NGC 4239 (2022)",
+   "ref": [
+    "bx01299d_1831055_h01"
+   ],
+   "issue": 65
+  },
+  {
+   "id": "scout-38",
+   "kind": "scout",
+   "title": "1133.01 MHz toward DW1 (2022)",
+   "ref": [
+    "bx96efee_1133789_h14"
+   ],
+   "issue": 66
+  },
+  {
+   "id": "scout-39",
+   "kind": "scout",
+   "title": "1512.58 MHz toward Leo A (2021)",
+   "ref": [
+    "bx38f502_1511719_h05"
+   ],
+   "issue": 67
+  },
+  {
+   "id": "scout-40",
+   "kind": "scout",
+   "title": "1116.66 and 1116.68 MHz toward NGC 185 and UGC 4879 (2019, 2021)",
+   "ref": [
+    "bx385974_1116211_h14",
+    "bx53f298_1116211_h13"
+   ],
+   "issue": 68
+  },
+  {
+   "id": "scout-41",
+   "kind": "scout",
+   "title": "1885.14 MHz toward NGC 4244 (2020)",
+   "ref": [
+    "bx4ea79b_1883789_h07"
+   ],
+   "issue": 69
+  },
+  {
    "id": "read-01",
    "kind": "read",
    "title": "Read ten blinded briefs (batch 1)",
@@ -451,6 +520,24 @@
     "bx57ea43_1775977_h08"
    ],
    "issue": 62
+  },
+  {
+   "id": "refute-11",
+   "kind": "refute",
+   "title": "Does the closure of s3r092 by D8 hold? (HIP21402, 1380.501 MHz)",
+   "ref": [
+    "s3r092"
+   ],
+   "issue": 70
+  },
+  {
+   "id": "refute-12",
+   "kind": "refute",
+   "title": "Does the closure of s3r236 by D8 hold? (HIP93805, 2178.812 MHz)",
+   "ref": [
+    "s3r236"
+   ],
+   "issue": 71
   }
  ]
 }

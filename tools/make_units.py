@@ -604,6 +604,89 @@ BLIND_GROUPS = [
         "2.3 kHz away, closed by rule D1. 1660 to 1670 MHz is reserved for radio "
         "astronomy: nothing should transmit there.",
     ),
+    # added 2026-12-17: the open groups outside the satellite bands that had
+    # no unit; counts from the hit tables and the ledger that day
+    (
+        "1856.43 MHz toward Andromeda XI (6 lines, 2018)",
+        [("AND_XI", 1856.43)],
+        "Six lines within 20 kHz in one observation, with almost no drift. "
+        + _CAT
+        + "lists signals within 1 kHz of them toward 1,005 stars on 111 days "
+        "(2016 to 2018): the frequency was in common use then. No other galaxy "
+        "observation of our search holds a line within 10 kHz. 1850 to 1915 MHz is "
+        "a mobile broadband uplink band (PCS).",
+    ),
+    (
+        "1658.84 MHz toward Leo A (2021)",
+        [("LEOA", 1658.84)],
+        "One line, the strongest open line of the search (S/N 274), with almost "
+        "no drift (+0.01 Hz/s). Each off scan holds a stronger line of another "
+        "drift beside the predicted place, so those scans are not counted. "
+        + _CAT
+        + "lists signals within 1 kHz toward 2 stars on 2 days of 2016, and within "
+        "10 kHz toward 124 stars on 22 days (2016 and 2017); the nearest is 0.42 "
+        "kHz away. No other galaxy observation of our search holds a line within "
+        "10 kHz. 1626.5 to 1660.5 MHz is a mobile satellite uplink band (Inmarsat "
+        "user terminals, including aircraft and ships).",
+    ),
+    (
+        "1830.55 MHz toward NGC 4239 (2022)",
+        [("NGC4239", 1830.55)],
+        "One line, drifting +0.11 Hz/s. "
+        + _CAT
+        + "lists signals within 1 kHz toward 1 star on 1 day of 2016, and within "
+        "10 kHz toward 6 stars on 3 days (2016 and 2018); the nearest is 0.81 kHz "
+        "away. No other galaxy observation of our search holds a line within 10 "
+        "kHz. 1780 to 1850 MHz is federal fixed and mobile, with space operations "
+        "uplinks at 1761 to 1842 MHz.",
+    ),
+    (
+        "1133.01 MHz toward DW1 (2022)",
+        [("DW1", 1133.0)],
+        "One line, drifting -0.10 Hz/s. Green Bank's own RFI scan TRFI_101922_L1, "
+        "taken 10.8 days later, shows a line 0.3 kHz from it (NRAO DRIFT); the "
+        "code flags this and closes nothing. "
+        + _CAT
+        + "lists no signal within 1 kHz, and within 10 kHz toward 27 stars on 8 "
+        "days of 2016; the nearest is 1.2 kHz away. No other galaxy observation of "
+        "our search holds a line within 10 kHz. 960 to 1164 MHz is aeronautical "
+        "radionavigation (DME and TACAN pulses).",
+    ),
+    (
+        "1512.58 MHz toward Leo A (2021)",
+        [("LEOA", 1512.58)],
+        "One line, drifting +0.37 Hz/s, in the same observation as the 1658.84 "
+        "MHz line of another unit. "
+        + _CAT
+        + "lists no signal within 1 kHz, and within 10 kHz one, toward 1 star in "
+        "2016, 6.6 kHz away. No other galaxy observation of our search holds a "
+        "line within 10 kHz. 1435 to 1525 MHz is aeronautical mobile telemetry "
+        "(flight-test telemetry from aircraft).",
+    ),
+    (
+        "1116.66 and 1116.68 MHz toward NGC 185 and UGC 4879 (2019, 2021)",
+        [("NGC0185", 1116.656), ("UGC04879", 1116.676)],
+        "One line toward each galaxy, 21 kHz apart, both with little drift (+0.01 "
+        "and +0.08 Hz/s); the code says the NGC 185 line drifts like a transmitter "
+        "on the ground. The same two galaxies hold the 1121.98 MHz lines of "
+        "scout-32, 5.3 MHz higher. "
+        + _CAT
+        + "lists signals within 1 kHz of the UGC 4879 line toward 142 stars on 11 "
+        "days (2016 and 2017), and none within 1 kHz of the NGC 185 line. Three "
+        "other galaxy observations of our search (Messier 86, NGC 1052, NGC 6503) "
+        "hold 30 lines within 10 kHz, the nearest 0.11 kHz away, all closed by rule "
+        "D1. 960 to 1164 MHz is aeronautical radionavigation (DME and TACAN "
+        "pulses).",
+    ),
+    (
+        "1885.14 MHz toward NGC 4244 (2020)",
+        [("NGC4244", 1885.14)],
+        "One line, drifting -3.10 Hz/s. "
+        + _CAT
+        + "lists no signal within 10 kHz of it. No other galaxy observation of our "
+        "search holds a line within 10 kHz. 1850 to 1915 MHz is a mobile broadband "
+        "uplink band (PCS).",
+    ),
 ]
 BLIND_ASK = (
     "For this unit take questions 2, 3 and 4 before 1. These lines were found "
@@ -773,6 +856,49 @@ def blind_refute_units():
     return units
 
 
+# Second-set cases closed by D8 on 2026-12-16, the first closures by that rule
+SECOND_REFUTE = ["s3r092", "s3r236"]
+
+
+def second_refute_units(d2):
+    """Refute units for the closures by D8 (a line elsewhere in the band that
+    rises and falls with the signal is itself closed), numbered last."""
+    by = {c["id"]: c for c in d2["cases"]}
+    units = []
+    for i in SECOND_REFUTE:
+        c = by[i]
+        units.append(
+            {
+                "kind": "refute",
+                "ref": [i],
+                "title": f"Does the closure of {i} by D8 hold? ({c['star']}, "
+                f"{c['freq']:.3f} MHz)",
+                "body": (
+                    "## Inputs\n\n"
+                    + signal_block(c, {}, f"{WEB}/s/{i}/").replace(
+                        ", position not in our table", ""
+                    )
+                    + f"  closed by {c['rule']} (index 0 on the page):\n"
+                    f"  {c['why'][0]}\n"
+                    f"  the set as one file: {WEB}/data/second.json\n"
+                    f"  the rules and their error rates: {WEB}/rules/\n\n"
+                    "## What to do\n\nThis case met the written definition of a "
+                    "candidate until rule D8 closed it, the first closure by that "
+                    "rule. D8 finds lines elsewhere in the band whose strength rises "
+                    "and falls with the signal across the six scans, measures each as "
+                    "a case of its own, and closes the signal when one of them is "
+                    "itself closed as local. Is the companion the same source as the "
+                    "signal (same scans, same drift behaviour, a plausible frequency "
+                    "relation), or could two unrelated lines rise and fall together "
+                    "by chance or because of the receiver? Is the companion's own "
+                    "closure sound? If the closure holds, say so: that is a result "
+                    "too. Hand in where the code should measure again; it decides.\n"
+                ),
+            }
+        )
+    return units
+
+
 def number(units):
     n = {}
     for u in units:
@@ -857,7 +983,9 @@ def main():
         reads = [u for u in json.loads(dj.read_text())["units"] if u["kind"] == "read"]
         for u in reads:
             u["body"] = (UNITS / f"{u['id']}.md").read_text().split("\n\n", 2)[2]
-    units += reads + number(refute_units(d) + blind_refute_units())
+    units += reads + number(
+        refute_units(d) + blind_refute_units() + second_refute_units(d2)
+    )
     for u in units:
         u["issue"] = old.get(u["id"])
     if "--issues" in sys.argv:

@@ -1689,3 +1689,16 @@ and they are not counted in the search's totals. The review helper
 measures a blind line again from the case kept in its bundle, since it is
 not in the queue. Making the units again also dropped the D13 note on
 s3r092 from scout-04, since D8 closed it on 2026-12-16.
+
+2026-12-17, Desk: nine more units. Seven scout units (scout-35 to
+scout-41) for the open groups of the blind search outside the satellite
+bands that had none: Andromeda XI at 1856.43 MHz (six lines; the
+catalogue lists the frequency toward 1,005 stars), Leo A at 1658.84 MHz
+(S/N 274, the strongest open line of the search) and 1512.58 MHz, NGC 4239
+at 1830.55, DW1 at 1133.01 (flagged by a Green Bank RFI scan), NGC 185 and
+UGC 4879 at 1116.66 and 1116.68 (the same two galaxies as the 1121.98 MHz
+lines of scout-32, 5.3 MHz higher) and NGC 4244 at 1885.14. Their context
+was counted from the hit tables and the ledger that day. Two refute units
+(refute-11 and refute-12) ask whether the first closures by D8 hold:
+s3r092 (HIP21402) and s3r236 (HIP93805). The review helper measures a
+second-set case again from the case kept in its bundle.
