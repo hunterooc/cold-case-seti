@@ -1724,3 +1724,25 @@ same drift in one observation), so six groups became three units;
 scout-45 to scout-49 for the second set; scout-50 to scout-57 for the third
 set; refute-13 to refute-15 for the D4 closures s4a261, s4a031 and s4a112.
 The review helper measures a third-set case again from its bundle.
+
+2026-12-17, cutout cache: a budget, approved by Luiz. On this day
+data/cutouts held 49,783 files and 35.0 GB, none older than 60 days
+(tools/cache_report.py, read only): open cases 23.2 GB (20.1 GB of it the
+wide cutouts of the D9 probes, +-355 to +-580 kHz), closed cases 4.8 GB,
+blind search 2.1 GB, controls and synthetic injections 4.6 GB, other 0.3 GB,
+and 2 files with no reference. The rule: (1) no download while data/cutouts
+holds more than 50 GB or the disk has less than 40 GB free, a warning above
+45 GB (coldcase/remote.py, budget_check before every HDF5 or filterbank
+read; reading what is cached is never refused). (2) Never removed
+automatically: open cases; cases in any Desk unit, open or done; the D9
+probes of the events in its family of 32; the known answers; the controls
+and injections behind the published error rates, until the paper is out and
+the per-case evidence deposited. (3) Above the cap, removal only by a
+command that first lists what it would remove and acts on Luiz's yes,
+logging each file (scan URL, frequency, half-width, size) so it can be
+downloaded again, in this order: cutouts with no reference; cutouts whose
+owner names the scan but not their frequency, of closed cases; closed cases
+in no unit and older than 30 days; closed lines of the blind search once
+its report is published. That command is not written yet: today it would
+free at most about 5 GB, so the cap and the download stop are the useful
+part. The three D9 probes waiting in the queue add at most 9 GB.

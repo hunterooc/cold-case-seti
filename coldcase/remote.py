@@ -18,6 +18,51 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("COLDCASE_DATA") or ROOT / "data")
 API = "http://seti.berkeley.edu/opendata/api/query-files"
 
+# Cutout budget (approved 17 December 2026, docs/notebook.md): no download
+# while data/cutouts holds more than CACHE_CAP_GB or the disk has less than
+# MIN_FREE_GB free; a warning above CACHE_WARN_GB. Reading what is already
+# cached is never refused. GB are 10^9 bytes. Change only with approval.
+CACHE_CAP_GB, CACHE_WARN_GB, MIN_FREE_GB = 50.0, 45.0, 40.0
+CACHE_SIZE_TTL_S = 600  # the cache is summed again after this many seconds
+_cache_size = {"t": -1e9, "bytes": 0, "warned": False}
+
+
+class CacheFull(RuntimeError):
+    """A download refused by the cutout budget."""
+
+
+def cutout_cache_bytes():
+    """Bytes in data/cutouts, summed at most once per CACHE_SIZE_TTL_S."""
+    if time.time() - _cache_size["t"] > CACHE_SIZE_TTL_S:
+        total = 0
+        folder = DATA / "cutouts"
+        if folder.exists():
+            with os.scandir(folder) as it:
+                total = sum(e.stat().st_size for e in it if e.is_file())
+        _cache_size.update(t=time.time(), bytes=total)
+    return _cache_size["bytes"]
+
+
+def budget_check():
+    """Raise CacheFull when a download would break the cutout budget."""
+    import shutil
+    import sys
+
+    free = shutil.disk_usage(DATA if DATA.exists() else ROOT).free / 1e9
+    cache = cutout_cache_bytes() / 1e9
+    if free < MIN_FREE_GB or cache > CACHE_CAP_GB:
+        raise CacheFull(
+            f"download refused by the cutout budget: data/cutouts holds {cache:.1f} GB "
+            f"(cap {CACHE_CAP_GB:g}), the disk has {free:.1f} GB free (minimum "
+            f"{MIN_FREE_GB:g}); see tools/cache_report.py"
+        )
+    if cache > CACHE_WARN_GB and not _cache_size["warned"]:
+        _cache_size["warned"] = True
+        print(
+            f"warning: data/cutouts holds {cache:.1f} GB, near the cap of {CACHE_CAP_GB:g}",
+            file=sys.stderr,
+        )
+
 
 def api_files(target, limit=5000):
     """All files the open data API lists for a target name (cached on disk)."""
@@ -80,6 +125,7 @@ COARSE_CHANS = 1 << 20  # channels of one coarse channel, fine-resolution produc
 
 
 def _read_h5(url, f_center, half_khz, whole_chunk=False):
+    budget_check()
     import h5py
     import hdf5plugin  # noqa: F401
 
@@ -169,6 +215,7 @@ def _dec_parkes(x):
 
 
 def _read_fil(url, f_center, half_khz):
+    budget_check()
     import fsspec
 
     fs = fsspec.filesystem("http")
@@ -234,7 +281,7 @@ def read_chunk(url, f_center):
             break
         except Exception as e:
             # a frequency the file does not hold will not appear on a retry
-            if attempt == 3 or "outside the file's band" in str(e):
+            if attempt == 3 or isinstance(e, CacheFull) or "outside the file's band" in str(e):
                 raise
             time.sleep(20 * (attempt + 1))
     info = {
