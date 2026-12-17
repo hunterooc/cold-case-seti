@@ -186,6 +186,17 @@
    "handed_in": "2026-12-17",
    "accepted": "2026-12-17",
    "note": "Negative accepted: careful work, weak sources dropped, nearest carrier (CryoSat-2, 2201.000 MHz) named with its gap. The Green Bank RFI lead is the right next step; we will ask the observatory."
+  },
+  {
+   "pr": 93,
+   "unit": "scout-44",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-17",
+   "accepted": "2026-12-17",
+   "note": "Thank you. An honest negative with every quote checked: the GPS L5 / Galileo E5a centre is 306 kHz away, far outside the Doppler allowance. A next check could read the Green Bank L-band RFI scan for 1145-1195 MHz."
   }
  ]
 }
