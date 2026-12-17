@@ -273,7 +273,7 @@ def check_refute(h):
         # queue; its bundle keeps the case it was measured as
         case = (
             bundle["case"]
-            if str(cid).startswith(("bx", "s3r"))
+            if str(cid).startswith(("bx", "s3r", "s4a"))
             else runner._case_from_queue(runner.queue_db(), cid)
         )
         got = investigate._cached_cuts(case, bundle)

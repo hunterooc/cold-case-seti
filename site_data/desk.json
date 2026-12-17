@@ -411,6 +411,162 @@
    "issue": 69
   },
   {
+   "id": "scout-42",
+   "kind": "scout",
+   "title": "1680.98 to 1683.34 MHz toward Andromeda I (6 lines, 2018)",
+   "ref": [
+    "bx55656c_1682227_h11",
+    "bx55656c_1682227_h14",
+    "bx55656c_1682227_h20",
+    "bx55656c_1682227_h10",
+    "bx55656c_1682227_h15",
+    "bx55656c_1682227_h19"
+   ],
+   "issue": 74
+  },
+  {
+   "id": "scout-43",
+   "kind": "scout",
+   "title": "1599.96 MHz toward NGC 720 (2 lines, 2022)",
+   "ref": [
+    "bx638545_1599609_h09",
+    "bx638545_1599609_h16"
+   ],
+   "issue": 75
+  },
+  {
+   "id": "scout-44",
+   "kind": "scout",
+   "title": "1176.76 and 1177.01 MHz toward DW1 (2022)",
+   "ref": [
+    "bx96efee_1177734_h12",
+    "bx96efee_1177734_h23"
+   ],
+   "issue": 76
+  },
+  {
+   "id": "scout-45",
+   "kind": "scout",
+   "title": "1380.750 to 1380.759 MHz toward HIP109388 and HIP116106 (second set)",
+   "ref": [
+    "s3r128",
+    "s3r133"
+   ],
+   "issue": 77
+  },
+  {
+   "id": "scout-46",
+   "kind": "scout",
+   "title": "1599.535 to 1599.553 MHz toward HIP114886 and Hip61174 (second set)",
+   "ref": [
+    "s3r066",
+    "s3r045"
+   ],
+   "issue": 78
+  },
+  {
+   "id": "scout-47",
+   "kind": "scout",
+   "title": "1599.657 to 1599.731 MHz toward Hip114971 (second set)",
+   "ref": [
+    "s3r014",
+    "s3r062"
+   ],
+   "issue": 79
+  },
+  {
+   "id": "scout-48",
+   "kind": "scout",
+   "title": "1600.401 to 1600.427 MHz toward GJ166 and Hip32010 (second set)",
+   "ref": [
+    "s3r025",
+    "s3r011"
+   ],
+   "issue": 80
+  },
+  {
+   "id": "scout-49",
+   "kind": "scout",
+   "title": "1923.216 to 1923.302 MHz toward HIP66249 and HIP81833 (second set)",
+   "ref": [
+    "s3r143",
+    "s3r112"
+   ],
+   "issue": 81
+  },
+  {
+   "id": "scout-50",
+   "kind": "scout",
+   "title": "1492.660 MHz toward Hip54426 (third set)",
+   "ref": [
+    "s4a156"
+   ],
+   "issue": 82
+  },
+  {
+   "id": "scout-51",
+   "kind": "scout",
+   "title": "1956.232 MHz toward HIP80366 (third set)",
+   "ref": [
+    "s4a073"
+   ],
+   "issue": 83
+  },
+  {
+   "id": "scout-52",
+   "kind": "scout",
+   "title": "2032.166 MHz toward HIP77725 (third set)",
+   "ref": [
+    "s4a311"
+   ],
+   "issue": 84
+  },
+  {
+   "id": "scout-53",
+   "kind": "scout",
+   "title": "1125.281 MHz toward Hip62956 (third set)",
+   "ref": [
+    "s4a375"
+   ],
+   "issue": 85
+  },
+  {
+   "id": "scout-54",
+   "kind": "scout",
+   "title": "1499.153 MHz toward Hip42080 (third set)",
+   "ref": [
+    "s4a303"
+   ],
+   "issue": 86
+  },
+  {
+   "id": "scout-55",
+   "kind": "scout",
+   "title": "2482.430 MHz toward HIP86282 (third set)",
+   "ref": [
+    "s4a386"
+   ],
+   "issue": 87
+  },
+  {
+   "id": "scout-56",
+   "kind": "scout",
+   "title": "2482.119 MHz toward HIP98416 (third set)",
+   "ref": [
+    "s4a197"
+   ],
+   "issue": 88
+  },
+  {
+   "id": "scout-57",
+   "kind": "scout",
+   "title": "1353.292 MHz toward HIP31703 (third set)",
+   "ref": [
+    "s4a289"
+   ],
+   "issue": 89
+  },
+  {
    "id": "read-01",
    "kind": "read",
    "title": "Read ten blinded briefs (batch 1)",
@@ -538,6 +694,33 @@
     "s3r236"
    ],
    "issue": 71
+  },
+  {
+   "id": "refute-13",
+   "kind": "refute",
+   "title": "Does the closure of s4a261 by D4 hold? (HIP18324, 2210.778 MHz)",
+   "ref": [
+    "s4a261"
+   ],
+   "issue": 90
+  },
+  {
+   "id": "refute-14",
+   "kind": "refute",
+   "title": "Does the closure of s4a031 by D4 hold? (HIP112748, 2266.342 MHz)",
+   "ref": [
+    "s4a031"
+   ],
+   "issue": 91
+  },
+  {
+   "id": "refute-15",
+   "kind": "refute",
+   "title": "Does the closure of s4a112 by D4 hold? (HIP82817, 2266.276 MHz)",
+   "ref": [
+    "s4a112"
+   ],
+   "issue": 92
   }
  ]
 }

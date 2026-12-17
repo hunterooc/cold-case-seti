@@ -687,6 +687,50 @@ BLIND_GROUPS = [
         "search holds a line within 10 kHz. 1850 to 1915 MHz is a mobile broadband "
         "uplink band (PCS).",
     ),
+    # added 2026-12-17 (third batch): the open groups inside satellite bands
+    # that had no unit, one unit per observation block; counts from the hit
+    # tables and the ledger that day
+    (
+        "1680.98 to 1683.34 MHz toward Andromeda I (6 lines, 2018)",
+        [("AND_I", 1680.984), ("AND_I", 1681.295), ("AND_I", 1683.30)],
+        "Six lines in three groups 2.4 MHz apart, from one observation block of "
+        "15 December 2018, drifts -0.60 to +0.16 Hz/s; the code says the 1680.98 "
+        "MHz pair drifts like a transmitter on the ground. Other lines toward "
+        "Andromeda I at 1661.95 and 1712.48 MHz are scout-34 and scout-30. "
+        + _CAT
+        + "lists signals within 1 kHz of 1680.984 MHz toward 391 stars on 91 days, "
+        "of 1681.295 MHz toward 44 stars on 29 days, and of the 1683.30 MHz group "
+        "toward 3 stars on 2 days (2016 and 2017). One other galaxy observation of "
+        "our search (Messier 59) holds 12 lines within 10 kHz of the 1683.30 MHz "
+        "group, the nearest 0.51 kHz away, all closed. 1675 to 1695 MHz is the "
+        "meteorological satellite downlink band (GOES); radiosondes use 1675 to "
+        "1683 MHz.",
+    ),
+    (
+        "1599.96 MHz toward NGC 720 (2 lines, 2022)",
+        [("NGC720", 1599.964)],
+        "Two lines 1.2 kHz apart, drifts -0.22 and +0.02 Hz/s, in one observation "
+        "of 3 November 2022. A third line of the same observation, 1599.966 MHz, "
+        "was closed by rule D1; whether that closure holds is refute-06. "
+        + _CAT
+        + "lists signals within 1 kHz toward 1,169 stars on 135 days (2016 to "
+        "2018): the frequency was in common use. No other galaxy observation of "
+        "our search holds a line within 10 kHz. 1559 to 1610 MHz is the "
+        "radionavigation satellite band; GLONASS L1 uses 1598.1 to 1605.4 MHz.",
+    ),
+    (
+        "1176.76 and 1177.01 MHz toward DW1 (2022)",
+        [("DW1", 1176.756), ("DW1", 1177.010)],
+        "Two lines 254 kHz apart, in one observation of 8 October 2022, both "
+        "drifting -2.30 Hz/s. Another line of the same observation, 1176.585 MHz, "
+        "was closed by rule D1; whether that closure holds is refute-07. "
+        + _CAT
+        + "lists signals within 1 kHz of each toward about 1,100 stars on 109 to "
+        "114 days (2016 to 2018). Within 10 kHz of 1176.756 MHz one other galaxy "
+        "observation of our search (NGC 636) holds one line, 8.87 kHz away, "
+        "closed. 1164 to 1215 MHz is the radionavigation satellite band; GPS L5 "
+        "and Galileo E5a use 1176.45 MHz.",
+    ),
 ]
 BLIND_ASK = (
     "For this unit take questions 2, 3 and 4 before 1. These lines were found "
@@ -697,7 +741,9 @@ BLIND_ASK = (
 
 
 def blind_block(c):
-    b = json.loads((ROOT / "cases" / "evidence" / c["id"] / "evidence.json").read_text())
+    b = json.loads(
+        (ROOT / "cases" / "evidence" / c["id"] / "evidence.json").read_text()
+    )
     f = lambda role: ", ".join(
         f"{s['snr']:.0f}" + ("" if s["above"] else " (not above)")
         for s in c["scans"]
@@ -769,8 +815,9 @@ def blind_units(units):
                 "within each observation; lines within 100 kHz of each other in one "
                 "observation most likely have one source.\n\n"
                 + "".join(
-                    blind_block(by[i]) if not twin(i, ids, by) else
-                    f"- {i}: the same line as {twin(i, ids, by)}, found twice by the "
+                    blind_block(by[i])
+                    if not twin(i, ids, by)
+                    else f"- {i}: the same line as {twin(i, ids, by)}, found twice by the "
                     "search\n"
                     for i in ids
                 )
@@ -899,6 +946,131 @@ def second_refute_units(d2):
     return units
 
 
+# Third batch, 2026-12-17: drawn by the rules in docs/notebook.md that day
+SECOND_SCOUT = [
+    ["s3r128", "s3r133"],
+    ["s3r066", "s3r045"],
+    ["s3r014", "s3r062"],
+    ["s3r025", "s3r011"],
+    ["s3r143", "s3r112"],
+]
+THIRD_SCOUT = [
+    "s4a156",
+    "s4a073",
+    "s4a311",
+    "s4a375",
+    "s4a303",
+    "s4a386",
+    "s4a197",
+    "s4a289",
+]
+THIRD_REFUTE = ["s4a261", "s4a031", "s4a112"]
+
+
+def set_context(c):
+    """What the case page already says, as lines for a unit."""
+    a = (c.get("detail") or {}).get("allocation") or []
+    out = [
+        f"  other stars in the survey's hit tables: {c['others_1khz']} within 1 kHz, "
+        f"{c['others_10khz']} within 10 kHz",
+        f"  other observations of this star: {c['repeat']}",
+        f"  other stars that session: {c['session']}",
+    ]
+    if a:
+        out.append(
+            "  allocation: "
+            + "; ".join(f"{x['lo']:g} to {x['hi']:g} MHz, {x['service']}" for x in a)
+        )
+    out += [f"  note: {f}" for f in c["flags"]]
+    return "\n".join(out) + "\n"
+
+
+def set_scout_units(d2, d4, pos, units):
+    """Scout units for open cases of the second and third sets, after all the
+    others so that no earlier unit changes its number."""
+    by = {c["id"]: c for c in d2["cases"] + d4["cases"]}
+    for ids in SECOND_SCOUT + [[i] for i in THIRD_SCOUT]:
+        cs = [by[i] for i in ids]
+        assert all(c["status"] == "open" for c in cs), ids
+        third = cs[0]["set"] == "third"
+        page = "t" if third else "s"
+        f0, f1 = min(c["freq"] for c in cs), max(c["freq"] for c in cs)
+        fr = f"{f0:.3f}" if f1 - f0 < 0.0005 else f"{f0:.3f} to {f1:.3f}"
+        stars = sorted({c["star"] for c in cs})
+        what = (
+            "Above its controls in the scan where the survey found it, and not "
+            "closed by any rule we run. Rule D4 closes a line as a burst when half "
+            "or more of its track's power sits in one time sample and nothing of the "
+            "track stands above its controls without that sample; the notes say how "
+            "close this one comes."
+            if third
+            else (
+                "Lines within 100 kHz of each other toward "
+                + (f"{len(stars)} stars" if len(stars) > 1 else "one star")
+                + ", none closed by the rules we run; a line lies at the predicted "
+                "place in at least one off-star scan, which our rule does not count "
+                "as enough to close it."
+            )
+        )
+        units.append(
+            {
+                "kind": "scout",
+                "ref": ids,
+                "title": f"{fr} MHz toward {' and '.join(stars)} "
+                f"({'third' if third else 'second'} set)",
+                "body": "## Inputs\n\n"
+                + "".join(
+                    signal_block(c, pos, f"{WEB}/{page}/{c['id']}/") + set_context(c)
+                    for c in cs
+                )
+                + f"  the set as one file: {WEB}/data/{'third' if third else 'second'}.json\n"
+                + "\n"
+                + what
+                + "\n\n## What to do\n\n"
+                + SCOUT_ASK,
+            }
+        )
+    return units
+
+
+def third_refute_units(d4):
+    """Refute units for closures by D4 nearest its threshold."""
+    by = {c["id"]: c for c in d4["cases"]}
+    units = []
+    for i in THIRD_REFUTE:
+        c = by[i]
+        units.append(
+            {
+                "kind": "refute",
+                "ref": [i],
+                "title": f"Does the closure of {i} by D4 hold? ({c['star']}, "
+                f"{c['freq']:.3f} MHz)",
+                "body": (
+                    "## Inputs\n\n"
+                    + signal_block(c, {}, f"{WEB}/t/{i}/").replace(
+                        ", position not in our table", ""
+                    )
+                    + f"  closed by {c['rule']} (index 0 on the page):\n"
+                    f"  {c['why'][0]}\n"
+                    f"  the set as one file: {WEB}/data/third.json\n"
+                    f"  the rules and their error rates: {WEB}/rules/\n\n"
+                    "## What to do\n\nRule D4 closes a line when half or more of "
+                    "its track's power sits in one time sample of the scan and the "
+                    "track does not stand above its controls without that sample: a "
+                    "burst, "
+                    "which a steady transmitter far away would not make. This closure "
+                    "is one of the three nearest that threshold. Is the burst real, "
+                    "or could a steady line look like this, for example by drifting "
+                    "out of the measured track, by a gap or glitch in the data, or by "
+                    "scintillation? Is there a sample where the code should measure "
+                    "the track again? If the closure holds, say so: that is a result "
+                    "too. Hand in where the code should measure again; it decides.\n"
+                ),
+            }
+        )
+    return units
+
+
 def number(units):
     n = {}
     for u in units:
@@ -971,9 +1143,17 @@ def main():
     else:
         private, seed = {}, secrets.randbits(64)
     rng = random.Random(seed)
+    d4 = json.loads((SITE / "third.json").read_text())
     units = number(
-        blind_units(
-            comb_units(d, d2, pos, ground_units(d, pos, scout_units(d, d2, ext, pos)))
+        set_scout_units(
+            d2,
+            d4,
+            pos,
+            blind_units(
+                comb_units(
+                    d, d2, pos, ground_units(d, pos, scout_units(d, d2, ext, pos))
+                )
+            ),
         )
     )
     if not private.get("labels"):
@@ -984,7 +1164,10 @@ def main():
         for u in reads:
             u["body"] = (UNITS / f"{u['id']}.md").read_text().split("\n\n", 2)[2]
     units += reads + number(
-        refute_units(d) + blind_refute_units() + second_refute_units(d2)
+        refute_units(d)
+        + blind_refute_units()
+        + second_refute_units(d2)
+        + third_refute_units(d4)
     )
     for u in units:
         u["issue"] = old.get(u["id"])

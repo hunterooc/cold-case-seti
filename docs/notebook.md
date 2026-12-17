@@ -1702,3 +1702,25 @@ was counted from the hit tables and the ledger that day. Two refute units
 (refute-11 and refute-12) ask whether the first closures by D8 hold:
 s3r092 (HIP21402) and s3r236 (HIP93805). The review helper measures a
 second-set case again from the case kept in its bundle.
+
+2026-12-17, Desk: selection rules for the third batch of units, written
+before the lists were drawn. Third set, scout: group the open cases with no
+unit by frequency (lines less than 100 kHz apart in one group), drop any
+group with a case that carries an RFI sign, and take the 8 groups whose
+strongest line has the highest S/N. Third set, refute: among the closures by
+D4 whose reason is a share of the track's power in one time sample, take the
+3 with the lowest share (the rule closes at 50%), ties broken by the higher
+S/N. Second set, scout: the 5 groups of two or more open cases with no unit.
+Blind search, scout: the 6 open groups inside satellite bands with no unit.
+Correction after the first draw: s4a382 (HIP36357, 2051.617 MHz) is the
+same signal as q00671 of the first set, already unit scout-11 with an
+accepted hand-in. The rule now also drops a case that is the same signal as
+a case already in a unit (same star, same scan start, frequency within
+1 kHz), in every set; the next group in order takes its place.
+The units: scout-42 to scout-44 for the satellite-band groups of the blind
+search, one per observation block (Andromeda I 1680.98 to 1683.34 MHz,
+three groups from one block; NGC 720 1599.96; DW1 1176.76 and 1177.01, the
+same drift in one observation), so six groups became three units;
+scout-45 to scout-49 for the second set; scout-50 to scout-57 for the third
+set; refute-13 to refute-15 for the D4 closures s4a261, s4a031 and s4a112.
+The review helper measures a third-set case again from its bundle.
