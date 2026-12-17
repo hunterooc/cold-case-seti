@@ -23,6 +23,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -40,15 +41,63 @@ HANDIN_RE = re.compile(r"^desk/handins/([a-z]+-\d\d)/([A-Za-z0-9-]+)\.json$")
 MAX_BYTES = 200_000
 
 
+RETRY_WAITS = (5, 20)  # seconds before the second and third try
+TRANSIENT_RE = re.compile(
+    r"HTTP 5\d\d|\b50[0234]\b|timed? ?out|timeout|connection (reset|refused)|"
+    r"\bEOF\b|TLS|handshake|could not resolve|no such host|temporary failure|"
+    r"network is unreachable|broken pipe",
+    re.I,
+)
+
+
+def is_read(args):
+    """True for a `gh api` call that only reads (GET). Writes are never
+    repeated: an answer lost after GitHub stored the write would post the
+    comment or label twice."""
+    if not args or args[0] != "api":
+        return False
+    args = list(args)
+    for flag in ("-X", "--method"):
+        if flag in args and args.index(flag) + 1 < len(args):
+            return args[args.index(flag) + 1].upper() == "GET"
+    return not any(a in ("--input", "-f", "-F", "--field", "--raw-field") for a in args)
+
+
 def gh(*args, data=None):
-    r = subprocess.run(
-        ["gh", *args],
-        input=None if data is None else json.dumps(data),
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    return r.stdout
+    """Run gh. A read that fails with what looks like a passing network or
+    server fault (5xx, timeout, reset, TLS, DNS) is tried again after
+    RETRY_WAITS; anything else fails at once. The last failure is raised
+    with the end of gh's own error message."""
+    tries = 1 + (len(RETRY_WAITS) if is_read(args) else 0)
+    for n in range(tries):
+        r = subprocess.run(
+            ["gh", *args],
+            input=None if data is None else json.dumps(data),
+            capture_output=True,
+            text=True,
+        )
+        if r.returncode == 0:
+            return r.stdout
+        err = (r.stderr or "").strip()
+        if n + 1 < tries and TRANSIENT_RE.search(err):
+            time.sleep(RETRY_WAITS[n])
+            continue
+        raise GhError(
+            r.returncode, ["gh", *args], output=r.stdout, stderr=r.stderr, tries=n + 1
+        )
+
+
+class GhError(subprocess.CalledProcessError):
+    """A failed gh call; its text ends with gh's own last error line."""
+
+    def __init__(self, *a, tries=1, **kw):
+        super().__init__(*a, **kw)
+        self.tries = tries
+
+    def __str__(self):
+        err = (self.stderr or "").strip()
+        last = err.splitlines()[-1] if err else "no message"
+        return f"{super().__str__()} after {self.tries} try(ies): {last}"
 
 
 def api(path, method="GET", data=None, paginate=False):
