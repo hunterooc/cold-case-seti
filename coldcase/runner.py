@@ -712,8 +712,8 @@ def _run(force=False, dry=False, max_groups=None, now=False):
                     complete = False  # no chunks, so no controls for this group
                     continue
                 except BaseException as e:
-                    if isinstance(e, KeyboardInterrupt):
-                        raise
+                    if isinstance(e, (KeyboardInterrupt, remote.CacheFull)):
+                        raise  # a stop; the budget refuses every case alike
                     if type(e).__name__ == "BrokenProcessPool":  # workers left: a stop
                         raise KeyboardInterrupt from e
                     set_status(con, case_id, "retry", f"{type(e).__name__}: {e}"[:200])

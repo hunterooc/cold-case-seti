@@ -396,5 +396,7 @@ def read_wide(url, f_center, fil_half_khz=500.0):
             )
         ch = read_chunk(url, f_center)
         return {**ch, "net_bytes": 0 if ch["cached"] else ch["net_bytes"]}
+    except CacheFull:
+        raise  # the budget stops the run, as in investigate._fetch
     except Exception as e:
         return {"error": f"{type(e).__name__}: {e}", "url": url}

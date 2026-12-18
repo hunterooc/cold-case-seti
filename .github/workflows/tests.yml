@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - "coldcase/**"
+      - "tools/**"
       - "tests/**"
       - "pyproject.toml"
       - "uv.lock"

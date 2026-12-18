@@ -25,7 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import fast_drift_check as fdc  # noqa: E402
 
-from coldcase import backfill, investigate, triage  # noqa: E402
+from coldcase import backfill, investigate, remote, triage  # noqa: E402
 
 VARIANTS = (("sky", 15, 0.0), ("sky", 30, 0.0), ("sky", 60, 0.0), ("leak", 30, 0.5))
 
@@ -109,6 +109,8 @@ def one(job):
                     }
                 )
         return out
+    except remote.CacheFull:
+        raise  # the cutout budget stops the run
     except Exception as e:
         return f"{case['id']}: {type(e).__name__}: {e}"[:200]
 

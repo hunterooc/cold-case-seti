@@ -39,6 +39,10 @@ def _fetch(job):
     url, f, half = job
     try:
         return remote.read_cutout(url, f, half)
+    except remote.CacheFull:
+        # the cutout budget stops the run: a bundle with refused scans would
+        # go to triage like one with a failed download
+        raise
     except Exception as e:  # reported in the bundle, not hidden
         return {"error": f"{type(e).__name__}: {e}", "url": url}
 

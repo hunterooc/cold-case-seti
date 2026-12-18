@@ -41,11 +41,35 @@ def no_network(monkeypatch):
     monkeypatch.setattr(remote, "_counted", fail)
 
 
+def no_sleep(monkeypatch):
+    def fail(*a, **kw):
+        raise AssertionError("retried a refusal")
+
+    monkeypatch.setattr(remote.time, "sleep", fail)
+
+
 def test_low_disk_refuses_download(monkeypatch, data):
     free_gb(monkeypatch, remote.MIN_FREE_GB - 1)
     no_network(monkeypatch)
+    no_sleep(monkeypatch)
     with pytest.raises(remote.CacheFull, match="GB free"):
         remote.read_cutout(URL, 1500.0, 5)
+
+
+def test_refusal_is_not_retried_and_stops_the_run(monkeypatch, data):
+    from coldcase import investigate
+
+    free_gb(monkeypatch, remote.MIN_FREE_GB - 1)
+    no_network(monkeypatch)
+    no_sleep(monkeypatch)
+    # the whole-chunk read has its own retry loop
+    with pytest.raises(remote.CacheFull):
+        remote.read_chunk(URL, 1500.0)
+    with pytest.raises(remote.CacheFull):
+        remote.read_wide(URL, 1500.0)
+    # and the fetch of a case does not turn it into a scan with an error
+    with pytest.raises(remote.CacheFull):
+        investigate._fetch((URL, 1500.0, 5))
 
 
 def test_full_cache_refuses_download(monkeypatch, data):
