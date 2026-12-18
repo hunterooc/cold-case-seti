@@ -21,9 +21,10 @@ Carriers come from two tables:
                                   contributors entered; a row's precision is
                                   read from its trailing zeros
 
-A carrier can close a case only when it is known to 100 Hz or better
-(CLOSE_TOL_HZ) and the catalogue lists its payload as working (OPERATIONAL);
-the rest only flag. The catalogue gives today's status, not the status on
+A carrier can close a case only when its row in transmitters.csv says so, it
+is known to 100 Hz or better (CLOSE_TOL_HZ) and the catalogue lists its payload
+as working (OPERATIONAL); the rest only flag. SatNOGS rows only flag
+(SATNOGS_CAN_CLOSE). The catalogue gives today's status, not the status on
 the event's date: a payload working now and in orbit then was working then,
 while one dead now may or may not have been, so it only flags. The survey kept drifts within about
 4 Hz/s, so low satellites, which drift far faster, rarely match: navigation
@@ -31,6 +32,8 @@ and geostationary satellites do.
 
 The chance of a match by coincidence is measured the way D3 and D5 do it: the
 same fit with the event moved to N_NULL pretend frequencies 8 to 15 kHz away.
+triage.doppler_rule closes only when the 95% upper bound of that share is
+under 5%, and a line of a code's comb only when measured in two scans.
 
 Nothing here closes a case by itself. triage.doppler_rule reads the file.
 --open writes no evidence files: it lists what D10 would close, in
@@ -66,7 +69,13 @@ CLOSE_TOL_HZ = 100.0
 # CelesTrak operational status codes: operational, partially operational,
 # backup, spare, extended mission
 OPERATIONAL = {"+", "P", "B", "S", "X"}
-N_NULL = 40
+# 400, not 40 (2026-12-18): triage.doppler_rule asks for a 95% upper bound
+# under 5%, which 40 tries cannot give even with none matching
+N_NULL = 400
+# SatNOGS rows only flag (2026-12-18): the digits a contributor typed say
+# nothing about the oscillator, some rows are FM or wideband, and no SatNOGS
+# line was ever planted in tools/d10_test.py
+SATNOGS_CAN_CLOSE = False
 
 
 def _precision_hz(f):
@@ -120,7 +129,9 @@ def carriers(pay=None):
                         "tol": tol,
                         "comb": 0.0,
                         "half": 0.0,
-                        "close": tol <= CLOSE_TOL_HZ and working(norad),
+                        "close": SATNOGS_CAN_CLOSE
+                        and tol <= CLOSE_TOL_HZ
+                        and working(norad),
                         "label": f"SatNOGS {r['mode']} {r['description']}".strip(),
                         "source": f"SatNOGS DB {r['uuid']} (fetched {r['fetched']})",
                     }
@@ -178,9 +189,11 @@ def fit(fm, dm, v, a, above, table):
 
 
 def null_offsets():
-    """N_NULL pretend offsets, 8 to 15 kHz either side, fixed."""
-    m = np.linspace(8e3, 15e3, N_NULL // 2)
-    return np.concatenate([m, -m])
+    """N_NULL pretend offsets, 8 to 15 kHz either side, fixed but not round:
+    evenly spaced ones put four on whole kilohertz, where a 1 kHz code comb
+    always matches again (found 2026-12-18, tools/d10_test.py)."""
+    m = np.random.default_rng(20261218).uniform(8e3, 15e3, N_NULL)
+    return m * np.where(np.arange(N_NULL) % 2, -1.0, 1.0)
 
 
 def run(case_id, b=None, save=False, say=print, fm=None, dm=None):
@@ -243,6 +256,7 @@ def run(case_id, b=None, save=False, say=print, fm=None, dm=None):
                 "source": rows[i][1]["source"],
                 "can_close": bool(close[i]),
                 "comb_line": int(n[i]),
+                "comb_hz": float(table["comb"][i]),
                 "range_rate_km_s": [round(float(x), 4) for x in V[i]],
                 "freq_residual_hz": [round(float(x), 1) for x in rf[i]],
                 "drift_residual_hz_s": [round(float(x), 4) for x in rd[i]],

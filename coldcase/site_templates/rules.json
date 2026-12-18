@@ -68,9 +68,9 @@
  {
   "id": "D10",
   "name": "A satellite's own Doppler",
-  "plain": "A working satellite with a carrier known to 100 Hz is predicted, from its orbit, at the line's frequency and drift in every scan on the star.",
+  "plain": "A working navigation satellite is predicted, from its orbit, at the line's frequency and drift in every scan on the star, and pretend frequencies rarely match; a code comb's line needs two scans.",
   "closed": 0,
-  "tested": "not measured yet"
+  "tested": "0 of 1,256 pretend sky signals wrongly closed (0 of 224 inside a code comb); 0 of 516 satellite lines caught, so it closes nothing until its chance test is redone for combs"
  },
  {
   "id": "R1",

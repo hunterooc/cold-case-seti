@@ -714,15 +714,91 @@ def test_d10_rule_closes_only_on_a_precise_carrier_rarely_matched_by_chance():
         "comb_line": 0,
         "freq_residual_hz": [2.0],
     }
-    ok = {"matches": [m], "null": {"offsets": 40, "share_closing_match": 0.0, "share_any_match": 0.0}}
+    ok = {"matches": [m], "null": {"offsets": 400, "share_closing_match": 0.0, "share_any_match": 0.0}}
     assert triage.doppler_rule(ok)[0].startswith("D10:")
-    busy = {"matches": [m], "null": {"offsets": 40, "share_closing_match": 0.1, "share_any_match": 0.1}}
+    busy = {"matches": [m], "null": {"offsets": 400, "share_closing_match": 0.1, "share_any_match": 0.1}}
     assert triage.doppler_rule(busy)[0] is None
     rough = {"matches": [dict(m, can_close=False)], "null": ok["null"]}
     text, st = triage.doppler_rule(rough)
     assert text is None and "roughly" in st["flag"]
     band = {"matches": [dict(m, can_close=False)], "null": dict(ok["null"], share_any_match=1.0)}
     assert "flag" not in triage.doppler_rule(band)[1]
+
+
+def test_d10_needs_the_upper_bound_under_five_percent():
+    # 40 tries with none matching cannot close: the bound is 7.2%
+    assert triage.binom_upper(0, 40) > triage.CHANCE_MAX
+    assert triage.binom_upper(0, 400) < 0.01
+    assert triage.binom_upper(12, 400) < triage.CHANCE_MAX < triage.binom_upper(13, 400)
+    m = {
+        "norad": 1,
+        "name": "SAT",
+        "carrier": "GPS L1 C/A",
+        "can_close": True,
+        "comb_line": 0,
+        "comb_hz": 0.0,
+        "freq_residual_hz": [2.0, 3.0],
+    }
+    one_in_40 = {"offsets": 40, "share_closing_match": 0.025, "share_any_match": 0.025}
+    assert triage.doppler_rule({"matches": [m], "null": one_in_40})[0] is None
+    old = dict(one_in_40, share_closing_match=0.0, share_any_match=0.0)
+    assert triage.doppler_rule({"matches": [m], "null": old})[0] is None
+
+
+def test_d10_comb_line_in_one_scan_only_flags():
+    m = {
+        "norad": 1,
+        "name": "SAT",
+        "carrier": "BeiDou B3I",
+        "can_close": True,
+        "comb_line": 4,
+        "comb_hz": 1000.0,
+        "freq_residual_hz": [2.0],
+    }
+    null = {"offsets": 400, "share_closing_match": 0.0, "share_any_match": 0.0}
+    text, st = triage.doppler_rule({"matches": [m], "null": null})
+    assert text is None and "one on-star scan" in st["flag"]
+    # the carrier's own line of a comb is a comb line too
+    m0 = dict(m, comb_line=0)
+    assert triage.doppler_rule({"matches": [m0], "null": null})[0] is None
+    two = dict(m, freq_residual_hz=[2.0, -4.0])
+    assert triage.doppler_rule({"matches": [two], "null": null})[0].startswith("D10:")
+    # a file written before comb_hz was saved
+    legacy = {k: v for k, v in m.items() if k != "comb_hz"}
+    assert triage.doppler_rule({"matches": [legacy], "null": null})[0] is None
+
+
+def test_d10_pretend_offsets_avoid_whole_kilohertz():
+    offs = sat_doppler.null_offsets()
+    assert len(offs) == sat_doppler.N_NULL >= 400
+    a = np.abs(offs)
+    assert np.all((a >= 8e3) & (a <= 15e3))
+    assert (offs > 0).sum() == (offs < 0).sum()
+    # off a 1 kHz comb by more than the fit's tolerance (a few channels)
+    gap = np.abs(a - np.round(a / 1e3) * 1e3)
+    assert np.mean(gap < 3 * sat_doppler.CHAN_HZ + 5) < 0.05
+    assert np.array_equal(offs, sat_doppler.null_offsets())
+
+
+def test_d10_carrier_names_match_working_payloads():
+    import csv
+    import re
+
+    import pytest
+
+    try:
+        pay = sat_doppler.payloads()
+    except FileNotFoundError:
+        pytest.skip("satellite catalogue not downloaded")
+    with open(sat_doppler.HAND, newline="") as fh:
+        rows = list(csv.DictReader(x for x in fh if not x.startswith("#")))
+    working = [r["OBJECT_NAME"] for r in pay.values() if r.get("OPS_STATUS_CODE", "") in sat_doppler.OPERATIONAL]
+    for system in sorted({r["system"] for r in rows}):
+        rx = [re.compile(r["name_regex"]) for r in rows if r["system"] == system]
+        assert any(x.search(n) for x in rx for n in working), system
+    # SatNOGS rows only flag
+    tab = sat_doppler.carriers(pay)
+    assert not any(c["close"] for v in tab.values() for c in v if c["source"].startswith("SatNOGS"))
 
 
 def test_satnogs_precision_is_read_from_trailing_zeros():

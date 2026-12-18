@@ -1782,3 +1782,31 @@ in no unit and older than 30 days; closed lines of the blind search once
 its report is published. That command is not written yet: today it would
 free at most about 5 GB, so the cap and the download stop are the useful
 part. The three D9 probes waiting in the queue add at most 9 GB.
+
+2026-12-18, D10 reviewed: safe now, and it closes nothing. A code review
+found that D10's chance test could not rule out coincidence. With 40 pretend
+frequencies, "under 5%" meant at most one match in 40, and both wrong
+closures of the first test (2 of 1,032 sky signals) were code lines of a
+spreading code's comb, measured in one on-star scan, that passed that way.
+Changes: 400 pretend frequencies, set at random 8 to 15 kHz away rather than
+evenly (evenly spaced ones put four on whole kilohertz); a closure needs the
+95% upper bound of their share under 5% (triage.binom_upper); a line of a
+comb needs two on-star scans; GPS L2 and L3, BeiDou B1C and QZSS L2 and L6
+only flag until checked against their documents, having no narrow line to
+match; SatNOGS rows only flag; GLONASS rows now match the working payloads
+(GLONASS-M and -K; the old pattern matched only retired ones) but only flag,
+since each satellite sends on one of the 14 channels and which one in
+2016-2018 is not in our table. tools/d10_test.py adds sky signals planted
+inside the comb of a carrier on a payload above the horizon, and splits the
+rates by comb and by number of scans. Result: wrongly closed 0 of 516 sky
+signals anywhere in the band, 0 of 516 within 20 kHz of a carrier, 0 of 224
+inside a comb (12 of those 224 matched a closing carrier, 5%). Caught 0 of
+516 satellite lines: every carrier left that can close is a comb, and inside
+a comb a pretend frequency 8 to 15 kHz away lands on another code line in
+4% of tries or more (4 to 20% for the 76 lines seen in two scans or more), so no
+match clears the bound. The shift test measures the comb's duty cycle, not
+the chance that an unrelated line fits. Until a comb gets its own chance
+test, D10 closes nothing. It never closed a case. Also from the review: a
+CacheFull refusal now stops the run (investigate._fetch, remote.read_wide,
+the runner, tools/fast_controls.py) instead of leaving a scan with an error
+in a bundle, and the tests run on changes to tools/ too.

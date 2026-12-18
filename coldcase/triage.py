@@ -39,9 +39,11 @@ a case is closed or stays open. A case is closed only on direct evidence:
   D10 a catalogued satellite with a carrier known to 100 Hz or better
       (coldcase/transmitters.csv, SatNOGS) is predicted from its orbit at the
       line's frequency and drift in every on-star scan where the line was
-      measured, and a pretend frequency 8 to 15 kHz away matches in under 5%
-      of tries (needs the Doppler fit, coldcase/sat_doppler.py; it is not part
-      of the first pass). A match on a carrier known only roughly is flagged
+      measured, and pretend frequencies 8 to 15 kHz away match so rarely
+      that the 95% upper bound of their share is under 5%. A line of a
+      spreading code's comb needs two on-star scans (needs the Doppler fit,
+      coldcase/sat_doppler.py; it is not part of the first pass). A match on
+      a carrier known only roughly, or a comb line seen in one scan, is flagged
 
 One rule counts the other way and never closes anything:
 
@@ -72,6 +74,7 @@ usage: python -m coldcase.triage CASE_ID ...     (prints the decision)
 """
 
 import json
+import math
 import sys
 
 from . import comb, curvature, drift_rfi, driftcheck
@@ -546,19 +549,41 @@ def satellite_rule(sat):
     ), stats
 
 
+def binom_upper(k, n, conf=0.95):
+    """One-sided upper bound on a share seen k times in n tries (exact,
+    Clopper-Pearson): the largest p with P(X <= k | p) >= 1 - conf."""
+    if k >= n:
+        return 1.0
+
+    def cdf(p):
+        return sum(math.comb(n, i) * p**i * (1 - p) ** (n - i) for i in range(k + 1))
+
+    lo, hi = k / n, 1.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if cdf(mid) > 1 - conf else (lo, mid)
+    return hi
+
+
 def doppler_rule(sd):
     """D10, from a Doppler fit (coldcase/sat_doppler.py). Closes when the best
-    match is on a carrier that can close and pretend frequencies matched such
-    a carrier in under CHANCE_MAX of tries. A match that cannot close comes
-    back as a flag in the numbers. Returns (text or None, numbers)."""
+    match is on a carrier that can close, the 95% upper bound of the share of
+    pretend frequencies that matched such a carrier is under CHANCE_MAX, and,
+    for a line of a spreading code's comb, the line was measured in two
+    on-star scans or more. Set 2026-12-18: with 40 pretend frequencies, "under
+    5%" meant 1 match in 40, and the two wrong closures of tools/d10_test.py,
+    both code lines in a single scan, passed that way. A match that cannot
+    close comes back as a flag in the numbers. Returns (text or None, numbers)."""
     ms, null = sd.get("matches") or [], sd.get("null") or {}
     if not ms or not null:
         return None, {}
-    share = null["share_closing_match"]
+    share, tries = null["share_closing_match"], null["offsets"]
+    upper = binom_upper(round(share * tries), tries)
     stats = {
         "matches": len(ms),
         "closing_matches": sum(m["can_close"] for m in ms),
         "share_closing_match": share,
+        "share_closing_upper": round(upper, 4),
         "share_any_match": null["share_any_match"],
     }
     m = ms[0]
@@ -568,21 +593,27 @@ def doppler_rule(sd):
         + (f", code line {m['comb_line']:+d}" if m["comb_line"] else "")
     )
     n = len(m["freq_residual_hz"])
-    if m["can_close"] and share < CHANCE_MAX:
+    # files written before comb_hz was saved: a code line other than the
+    # carrier's own marks a comb
+    on_comb = m.get("comb_hz", 1.0 if m["comb_line"] else 0.0) > 0
+    lone_comb = on_comb and n < 2
+    if m["can_close"] and upper < CHANCE_MAX and not lone_comb:
         return (
             f"D10: the satellite {what} is predicted from its orbit within {res:.0f} Hz "
             f"of the line, at its drift, in {n} on-star scan{'s' if n > 1 else ''}; "
-            f"a pretend frequency matched in {share:.1%} of {null['offsets']} tries"
+            f"a pretend frequency matched in {share:.1%} of {tries} tries "
+            f"(95% bound {upper:.1%})"
         ), stats
     if null["share_any_match"] >= CHANCE_MAX:
         # pretend frequencies match as often: the fit says nothing (a band-level
         # carrier matches anywhere in its band)
         return None, stats
-    why = (
-        "the carrier is known only roughly"
-        if not m["can_close"]
-        else f"a pretend frequency matched in {share:.1%} of tries"
-    )
+    if not m["can_close"]:
+        why = "the carrier is known only roughly"
+    elif upper >= CHANCE_MAX:
+        why = f"a pretend frequency matched in {share:.1%} of tries (95% bound {upper:.1%})"
+    else:
+        why = "it is a line of a spreading code's comb, measured in one on-star scan only"
     stats["flag"] = (
         f"the satellite {what} fits the line's frequency and drift within {res:.0f} Hz, "
         f"but {why}; not counted as evidence"

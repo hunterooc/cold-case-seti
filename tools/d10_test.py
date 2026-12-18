@@ -5,16 +5,21 @@ pointing; nothing is downloaded and the measurement itself is not tested.
 
   sky        a transmitter at the star: fixed frequency in the solar system
              barycentre frame, its drift from the telescope's motion only.
-             Planted anywhere in the event's receiver band, and again within
-             20 kHz of a carrier that can close, where D10 is most at risk.
-             Every closure is a false one.
+             Planted anywhere in the event's receiver band, again within
+             20 kHz of a carrier that can close, and again anywhere inside the
+             code comb of a carrier that can close on a payload above the
+             horizon in every scan (comb zone), where a frequency lands on a
+             code line by chance and D10 is most at risk. Every closure is a
+             false one; "matched" counts how often the fit found a closing
+             carrier at all.
   satellite  a line that follows a working payload's predicted Doppler curve
              on a carrier that can close (drift within 4 Hz/s, above the
              horizon), plus a measurement error of up to 3 Hz and 0.01 Hz/s.
              D10 should close it.
 
-Rates are given for navigation carriers and SatNOGS carriers apart.
-Writes cases/d10_test.json.
+Rates are given by kind, by comb spacing (plain carrier, 1 kHz, 250 Hz) and
+by the number of on-star scans measured. Writes cases/d10_test.json, with the
+chance shares of every test signal.
 
 usage: uv run python tools/d10_test.py [--per-event 4]
 """
@@ -33,8 +38,20 @@ OUT = ROOT / "cases" / "d10_test.json"
 BANDS = {"L": (1100e6, 1900e6), "S": (1800e6, 2800e6)}
 
 
-def closed(r):
-    return bool(triage.doppler_rule(r)[0])
+def result(r):
+    text, st = triage.doppler_rule(r)
+    null = r.get("null") or {}
+    return {
+        "closed": bool(text),
+        "matched": any(m["can_close"] for m in r.get("matches") or []),
+        "share_closing_match": null.get("share_closing_match"),
+        "share_closing_upper": st.get("share_closing_upper"),
+        "n_scans": len(r.get("scans") or []),
+    }
+
+
+def comb_class(comb):
+    return "plain" if not comb else f"comb {comb:g} Hz"
 
 
 def main():
@@ -67,17 +84,39 @@ def main():
         def quiet(*_):
             pass
 
+        # comb zones: closing comb carriers of payloads above the horizon in
+        # every scan, inside the receiver band
+        lo, hi = BANDS[band]
+        up_k = [int(k) for k in sets if int(k) in tab]
+        zones = []
+        if up_k:
+            _, _, up = sat_doppler.kinematics([sets[str(k)] for k in up_k], mjds)
+            zones = sorted(
+                {
+                    (c["f0"], c["half"])
+                    for k, u in zip(up_k, up)
+                    if u.all()
+                    for c in tab[k]
+                    if c["close"] and c["comb"] and lo <= c["f0"] <= hi
+                }
+            )
+
         for i in range(per):
             lo, hi = BANDS[band]
             fm, dm = sky(g.uniform(lo, hi))
             r = sat_doppler.run(cid, b=b, fm=fm, dm=dm, say=quiet)
-            rows.append({"case": cid, "kind": "sky_anywhere", "closed": closed(r)})
+            rows.append({"case": cid, "kind": "sky_anywhere", **result(r)})
             near = [f for f in closing if lo <= f <= hi]
             if near:
                 fm, dm = sky(g.choice(near) + g.uniform(-20e3, 20e3))
                 r = sat_doppler.run(cid, b=b, fm=fm, dm=dm, say=quiet)
+                rows.append({"case": cid, "kind": "sky_near_carrier", **result(r)})
+            if zones:
+                f0, half = zones[g.integers(len(zones))]
+                fm, dm = sky(f0 + g.uniform(-half, half))
+                r = sat_doppler.run(cid, b=b, fm=fm, dm=dm, say=quiet)
                 rows.append(
-                    {"case": cid, "kind": "sky_near_carrier", "closed": closed(r)}
+                    {"case": cid, "kind": "sky_comb_zone", "zone_mhz": f0 / 1e6, **result(r)}
                 )
         # satellite lines: every working payload above the horizon with a carrier
         # that can close, up to per of them
@@ -117,23 +156,32 @@ def main():
                     else "navigation",
                     "norad": k,
                     "carrier": c["label"],
-                    "closed": closed(r),
+                    "comb": comb_class(c["comb"]),
+                    **result(r),
                 }
             )
     OUT.write_text(json.dumps(rows, indent=1))
-    for kind, src in (
-        ("sky_anywhere", None),
-        ("sky_near_carrier", None),
-        ("satellite", "navigation"),
-        ("satellite", "satnogs"),
-    ):
-        xs = [
-            r
-            for r in rows
-            if r["kind"] == kind and (src is None or r.get("source") == src)
-        ]
+
+    def line(name, xs):
         k = sum(r["closed"] for r in xs)
-        print(f"{kind}{' ' + src if src else ''}: {k} of {len(xs)} closed")
+        mt = sum(r["matched"] for r in xs)
+        print(f"{name}: {k} of {len(xs)} closed, {mt} matched a closing carrier")
+
+    for kind in ("sky_anywhere", "sky_near_carrier", "sky_comb_zone"):
+        xs = [r for r in rows if r["kind"] == kind]
+        line(kind, xs)
+        for one in (True, False):
+            ys = [r for r in xs if (r["n_scans"] < 2) == one]
+            line(f"  {'1 scan' if one else '2+ scans'}", ys)
+    sat = [r for r in rows if r["kind"] == "satellite"]
+    line("satellite", sat)
+    for cls in sorted({r["comb"] for r in sat}):
+        for one in (True, False):
+            ys = [r for r in sat if r["comb"] == cls and (r["n_scans"] < 2) == one]
+            if ys:
+                line(f"  {cls}, {'1 scan' if one else '2+ scans'}", ys)
+    for src in sorted({r["source"] for r in sat}):
+        line(f"  {src}", [r for r in sat if r["source"] == src])
 
 
 if __name__ == "__main__":
