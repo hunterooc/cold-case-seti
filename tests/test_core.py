@@ -594,3 +594,137 @@ def test_steady_lines_do_not_use_up_the_search_budget():
     assert not found([h for h in old if abs(h["drift"]) > 0.5 * step])
     assert found(new)
     assert all(abs(h["drift"]) > 0.5 * step for h in new)
+
+
+# --- R1: back at the Earth-shifted frequency (flags, never closes)
+
+
+def _day(outcome, off=True, shift=8000.0, on=4.0, mjd=58100.0):
+    same = 4.0 if outcome == "same_telescope_frequency" else 0.2
+    return {
+        "mjd": mjd,
+        "usable": True,
+        "shift_hz": shift,
+        "off_scans_available": off,
+        "outcome": outcome,
+        "same": {"best_margin": same},
+        "shifted": {"best_margin_on": on, "best_margin_off": 0.1},
+    }
+
+
+def test_r1_flags_a_sky_frame_repeat_with_off_scans():
+    b = {"lookalikes_10khz": {"other_targets_similar_drift": 0}}
+    rp = {"days": [_day("shifted_frequency_on_star_only"), _day("absent")]}
+    text, st = triage.sky_repeat_rule(b, rp)
+    assert text and text.startswith("R1:")
+    assert st["days_counted"] == 2 and st["days_matched"] == 1
+
+
+def test_r1_does_not_count_a_day_with_on_star_scans_only():
+    b = {"lookalikes_10khz": {"other_targets_similar_drift": 0}}
+    rp = {"days": [_day("shifted_frequency_on_star_only", off=False)]}
+    text, st = triage.sky_repeat_rule(b, rp)
+    assert text is None
+    assert st["days_matched"] == 0 and st["on_star_only_matches"] == 1
+
+
+def test_r1_ignores_days_the_earth_barely_moved():
+    rp = {"days": [_day("shifted_frequency_on_star_only", shift=1000.0)]}
+    assert triage.sky_repeat_rule({}, rp)[0] is None
+
+
+def test_r1_is_silent_in_a_crowded_band():
+    # 40 lookalikes within 10 kHz: a match on 1 of 1 day is likely chance
+    b = {"lookalikes_10khz": {"other_targets_similar_drift": 40}}
+    rp = {"days": [_day("shifted_frequency_on_star_only")]}
+    text, st = triage.sky_repeat_rule(b, rp)
+    assert text is None and st["chance_of_this_many_matches"] >= triage.CHANCE_MAX
+
+
+def test_r1_never_closes_and_d5_still_does():
+    local = {"days": [_day("same_telescope_frequency")]}
+    sky = {"days": [_day("shifted_frequency_on_star_only")]}
+    assert triage.repeat_rule({}, local)[0]
+    assert triage.repeat_rule({}, sky)[0] is None
+    assert triage.sky_repeat_rule({}, local)[0] is None
+
+
+# --- D10: satellite Doppler fit
+
+from coldcase import sat_doppler  # noqa: E402
+
+
+def _tab(f0, tol=5.0, comb=0.0, half=0.0):
+    return {k: np.array([x]) for k, x in zip(("f0", "tol", "comb", "half"), (f0, tol, comb, half))}
+
+
+def _line(f0, v, a):
+    """Measured frequency and drift of a carrier f0 (Hz) at range rates v
+    (km/s) and range accelerations a (km/s2), one per scan."""
+    v, a = np.asarray(v), np.asarray(a)
+    return f0 * (1 - v / sat_doppler.C_KMS), -f0 * a / sat_doppler.C_KMS
+
+
+def test_d10_fits_a_geostationary_carrier():
+    v, a = np.array([[0.002, 0.0021, 0.0022]]), np.array([[1e-8, 1e-8, 1e-8]])
+    fm, dm = _line(1381.05e6, v[0], a[0])
+    m, *_ = sat_doppler.fit(fm + 2, dm, v, a, np.ones_like(v, bool), _tab(1381.05e6))
+    assert m[0]
+
+
+def test_d10_fits_a_navigation_satellite_drifting_a_hertz_a_second():
+    # MEO: range rate up to ~0.8 km/s, range acceleration ~2e-4 km/s2 (~1 Hz/s at L2)
+    v, a = np.array([[-0.5, -0.3, -0.1]]), np.array([[2.4e-4, 2.4e-4, 2.4e-4]])
+    fm, dm = _line(1227.6e6, v[0], a[0])
+    assert np.all(np.abs(dm) > 0.9)
+    m, *_ = sat_doppler.fit(fm, dm, v, a, np.ones_like(v, bool), _tab(1227.6e6))
+    assert m[0]
+
+
+def test_d10_rejects_a_line_1_khz_off_the_carrier():
+    v, a = np.array([[0.002, 0.002, 0.002]]), np.zeros((1, 3))
+    fm, dm = _line(1381.05e6, v[0], a[0])
+    m, *_ = sat_doppler.fit(fm + 1000, dm, v, a, np.ones_like(v, bool), _tab(1381.05e6))
+    assert not m[0]
+
+
+def test_d10_takes_a_code_line_but_only_the_same_one_in_every_scan():
+    v, a = np.array([[0.1, 0.1, 0.1]]), np.zeros((1, 3))
+    tab = _tab(1575.42e6, comb=1000.0, half=1.023e6)
+    fm, dm = _line(1575.42e6 + 3000, v[0], a[0])
+    m, n, *_ = sat_doppler.fit(fm, dm, v, a, np.ones_like(v, bool), tab)
+    assert m[0] and n[0] == 3
+    fm[1] += 1000  # the next code line in one scan: not one emitter's line
+    assert not sat_doppler.fit(fm, dm, v, a, np.ones_like(v, bool), tab)[0][0]
+
+
+def test_d10_needs_the_satellite_above_the_horizon():
+    v, a = np.array([[0.002, 0.002, 0.002]]), np.zeros((1, 3))
+    fm, dm = _line(1381.05e6, v[0], a[0])
+    up = np.array([[True, False, True]])
+    assert not sat_doppler.fit(fm, dm, v, a, up, _tab(1381.05e6))[0][0]
+
+
+def test_d10_rule_closes_only_on_a_precise_carrier_rarely_matched_by_chance():
+    m = {
+        "norad": 1,
+        "name": "SAT",
+        "carrier": "GPS L3",
+        "can_close": True,
+        "comb_line": 0,
+        "freq_residual_hz": [2.0],
+    }
+    ok = {"matches": [m], "null": {"offsets": 40, "share_closing_match": 0.0, "share_any_match": 0.0}}
+    assert triage.doppler_rule(ok)[0].startswith("D10:")
+    busy = {"matches": [m], "null": {"offsets": 40, "share_closing_match": 0.1, "share_any_match": 0.1}}
+    assert triage.doppler_rule(busy)[0] is None
+    rough = {"matches": [dict(m, can_close=False)], "null": ok["null"]}
+    text, st = triage.doppler_rule(rough)
+    assert text is None and "roughly" in st["flag"]
+    band = {"matches": [dict(m, can_close=False)], "null": dict(ok["null"], share_any_match=1.0)}
+    assert "flag" not in triage.doppler_rule(band)[1]
+
+
+def test_satnogs_precision_is_read_from_trailing_zeros():
+    assert sat_doppler._precision_hz(2304100000) == 100000
+    assert sat_doppler._precision_hz(1544512345) == 1

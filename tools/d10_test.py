@@ -1,0 +1,140 @@
+"""Test signals for rule D10 (satellite Doppler fit). D10 reads only the
+measured frequency and drift of the line in each on-star scan, so the test
+signals are planted in those numbers, at each open event's own scan times and
+pointing; nothing is downloaded and the measurement itself is not tested.
+
+  sky        a transmitter at the star: fixed frequency in the solar system
+             barycentre frame, its drift from the telescope's motion only.
+             Planted anywhere in the event's receiver band, and again within
+             20 kHz of a carrier that can close, where D10 is most at risk.
+             Every closure is a false one.
+  satellite  a line that follows a working payload's predicted Doppler curve
+             on a carrier that can close (drift within 4 Hz/s, above the
+             horizon), plus a measurement error of up to 3 Hz and 0.01 Hz/s.
+             D10 should close it.
+
+Rates are given for navigation carriers and SatNOGS carriers apart.
+Writes cases/d10_test.json.
+
+usage: uv run python tools/d10_test.py [--per-event 4]
+"""
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+from coldcase import checks, sat_doppler, triage
+from coldcase.remote import ROOT
+
+OUT = ROOT / "cases" / "d10_test.json"
+BANDS = {"L": (1100e6, 1900e6), "S": (1800e6, 2800e6)}
+
+
+def closed(r):
+    return bool(triage.doppler_rule(r)[0])
+
+
+def main():
+    args = sys.argv[1:]
+    per = int(args[args.index("--per-event") + 1]) if "--per-event" in args else 4
+    pay = sat_doppler.payloads()
+    tab = sat_doppler.carriers(pay)
+    closing = sorted({c["f0"] for v in tab.values() for c in v if c["close"]})
+    rows = []
+    for cid in sat_doppler.open_ids():
+        ep = sat_doppler.ELEMENTS / f"{cid}.json"
+        if not ep.exists():
+            continue
+        b = json.loads(
+            (ROOT / "cases" / "evidence" / cid / "evidence.json").read_text()
+        )
+        scans = sat_doppler.measured_scans(b)
+        sets = json.loads(ep.read_text())["sets"]
+        if not scans or not sets or "pointing" not in b:
+            continue
+        g = np.random.default_rng(int(hashlib.sha1(f"d10:{cid}".encode()).hexdigest()[:8], 16))
+        mjds = [s["mjd"] for s in scans]
+        ra, dec = b["pointing"]["ra_hours"], b["pointing"]["dec_deg"]
+        band = "L" if b["seed"]["freq_mhz"] < 1900 else "S"
+
+        def sky(f_hz):
+            p = checks.sky_frame_prediction(ra, dec, "GBT", mjds[0], f_hz / 1e6, mjds)
+            return np.array(p["freq_mhz"]) * 1e6, np.array(p["drift"])
+
+        def quiet(*_):
+            pass
+
+        for i in range(per):
+            lo, hi = BANDS[band]
+            fm, dm = sky(g.uniform(lo, hi))
+            r = sat_doppler.run(cid, b=b, fm=fm, dm=dm, say=quiet)
+            rows.append({"case": cid, "kind": "sky_anywhere", "closed": closed(r)})
+            near = [f for f in closing if lo <= f <= hi]
+            if near:
+                fm, dm = sky(g.choice(near) + g.uniform(-20e3, 20e3))
+                r = sat_doppler.run(cid, b=b, fm=fm, dm=dm, say=quiet)
+                rows.append(
+                    {"case": cid, "kind": "sky_near_carrier", "closed": closed(r)}
+                )
+        # satellite lines: every working payload above the horizon with a carrier
+        # that can close, up to per of them
+        ks = [
+            int(k)
+            for k in sets
+            if int(k) in tab and any(c["close"] for c in tab[int(k)])
+        ]
+        if not ks:
+            continue
+        v, a, above = sat_doppler.kinematics([sets[str(k)] for k in ks], mjds)
+        tried = 0
+        for j in g.permutation(len(ks)):
+            if tried >= per or not above[j].all():
+                continue
+            k = ks[j]
+            c = [c for c in tab[k] if c["close"]]
+            c = c[g.integers(len(c))]
+            f0 = c["f0"] + (
+                c["comb"] * g.integers(-3, 4) if c["comb"] and c["half"] >= 3e3 else 0
+            )
+            d = 1 - v[j] / sat_doppler.C_KMS
+            fm = f0 * d + g.uniform(-3, 3, len(mjds))
+            dm = -f0 * a[j] * 1e3 / (sat_doppler.C_KMS * 1e3) + g.uniform(
+                -0.01, 0.01, len(mjds)
+            )
+            if np.any(np.abs(dm) > 4):
+                continue
+            tried += 1
+            r = sat_doppler.run(cid, b=b, fm=fm, dm=dm, say=quiet)
+            rows.append(
+                {
+                    "case": cid,
+                    "kind": "satellite",
+                    "source": "satnogs"
+                    if c["source"].startswith("SatNOGS")
+                    else "navigation",
+                    "norad": k,
+                    "carrier": c["label"],
+                    "closed": closed(r),
+                }
+            )
+    OUT.write_text(json.dumps(rows, indent=1))
+    for kind, src in (
+        ("sky_anywhere", None),
+        ("sky_near_carrier", None),
+        ("satellite", "navigation"),
+        ("satellite", "satnogs"),
+    ):
+        xs = [
+            r
+            for r in rows
+            if r["kind"] == kind and (src is None or r.get("source") == src)
+        ]
+        k = sum(r["closed"] for r in xs)
+        print(f"{kind}{' ' + src if src else ''}: {k} of {len(xs)} closed")
+
+
+if __name__ == "__main__":
+    main()

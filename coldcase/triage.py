@@ -36,6 +36,21 @@ a case is closed or stays open. A case is closed only on direct evidence:
       measurement's accuracy, as a carrier and its sidebands are. A plain
       companion is only flagged (needs the companion measurement; it is not
       part of the first pass)
+  D10 a catalogued satellite with a carrier known to 100 Hz or better
+      (coldcase/transmitters.csv, SatNOGS) is predicted from its orbit at the
+      line's frequency and drift in every on-star scan where the line was
+      measured, and a pretend frequency 8 to 15 kHz away matches in under 5%
+      of tries (needs the Doppler fit, coldcase/sat_doppler.py; it is not part
+      of the first pass). A match on a carrier known only roughly is flagged
+
+One rule counts the other way and never closes anything:
+
+  R1  back on another day at the frequency the Earth's motion moved it to,
+      on the star and in none of that day's off-star scans, where an
+      unrelated line that close is unlikely (needs the repeat check). A
+      match on a day with on-star scans only is reported and not counted:
+      with nothing to compare off the star, a local line can look the same.
+      R1 is a flag for a human, never a claim about the source.
 
 Context (band, drift, neighbours) never closes a case; readers use it to rank
 the open ones. The satellite check (coldcase/satellites.py) is context too: a
@@ -371,6 +386,53 @@ def repeat_rule(b, rp):
     ), stats
 
 
+def sky_repeat_rule(b, rp):
+    """R1, from a repeat check (coldcase/repeat.py): the mirror of D5. A day
+    counts when it could be measured, has off-star scans and the Earth's
+    motion moved a sky signal by at least REPEAT_MIN_SHIFT_HZ. It is a match
+    when the line is at the shifted frequency on the star and not off it
+    (repeat.py's shifted_frequency_on_star_only). The chance of an unrelated
+    line is taken as in D5. Days with on-star scans only are counted apart,
+    in on_star_only_matches, and never make the rule apply.
+    Returns (text or None, numbers). It flags; it never closes."""
+    from math import comb
+
+    days = [
+        d
+        for d in rp.get("days", [])
+        if d.get("usable") and abs(d["shift_hz"]) >= REPEAT_MIN_SHIFT_HZ
+    ]
+    sky = [d for d in days if d["outcome"] == "shifted_frequency_on_star_only"]
+    hits = [d for d in sky if d.get("off_scans_available")]
+    counted = [d for d in days if d.get("off_scans_available")]
+    near = (b.get("lookalikes_10khz") or {}).get("other_targets_similar_drift", 0)
+    p = min(1.0, near * (2 * SAME_HZ / 20000.0))
+    n, k = len(counted), len(hits)
+    tail = (
+        sum(comb(n, i) * p**i * (1 - p) ** (n - i) for i in range(k, n + 1))
+        if k
+        else 1.0
+    )
+    stats = {
+        "days_counted": n,
+        "days_matched": k,
+        "on_star_only_matches": len(sky) - k,
+        "chance_per_day": round(p, 3),
+        "chance_of_this_many_matches": round(tail, 4),
+    }
+    if not k or tail >= CHANCE_MAX:
+        return None, stats
+    best = max(hits, key=lambda d: d["shifted"]["best_margin_on"])
+    return (
+        f"R1: back at the Earth-shifted frequency in {k} of {n} other observations "
+        f"that include scans away from the star (MJD {best['mjd']:.2f}: "
+        f"+{best['shifted']['best_margin_on']} over controls on the star, "
+        f"{best['shift_hz'] / 1e3:+.1f} kHz from the event's telescope frequency), "
+        f"absent away from the star; chance of unrelated matches "
+        f"{tail:.3f}. A flag for a human, not a claim about the source"
+    ), stats
+
+
 def session_scans(sess):
     """The scans of a session check that count: read, measured against at
     least two control windows, and pointed a degree or more from the event."""
@@ -484,6 +546,50 @@ def satellite_rule(sat):
     ), stats
 
 
+def doppler_rule(sd):
+    """D10, from a Doppler fit (coldcase/sat_doppler.py). Closes when the best
+    match is on a carrier that can close and pretend frequencies matched such
+    a carrier in under CHANCE_MAX of tries. A match that cannot close comes
+    back as a flag in the numbers. Returns (text or None, numbers)."""
+    ms, null = sd.get("matches") or [], sd.get("null") or {}
+    if not ms or not null:
+        return None, {}
+    share = null["share_closing_match"]
+    stats = {
+        "matches": len(ms),
+        "closing_matches": sum(m["can_close"] for m in ms),
+        "share_closing_match": share,
+        "share_any_match": null["share_any_match"],
+    }
+    m = ms[0]
+    res = max(abs(x) for x in m["freq_residual_hz"])
+    what = (
+        f"{m['name']} (catalogue number {m['norad']}), {m['carrier']}"
+        + (f", code line {m['comb_line']:+d}" if m["comb_line"] else "")
+    )
+    n = len(m["freq_residual_hz"])
+    if m["can_close"] and share < CHANCE_MAX:
+        return (
+            f"D10: the satellite {what} is predicted from its orbit within {res:.0f} Hz "
+            f"of the line, at its drift, in {n} on-star scan{'s' if n > 1 else ''}; "
+            f"a pretend frequency matched in {share:.1%} of {null['offsets']} tries"
+        ), stats
+    if null["share_any_match"] >= CHANCE_MAX:
+        # pretend frequencies match as often: the fit says nothing (a band-level
+        # carrier matches anywhere in its band)
+        return None, stats
+    why = (
+        "the carrier is known only roughly"
+        if not m["can_close"]
+        else f"a pretend frequency matched in {share:.1%} of tries"
+    )
+    stats["flag"] = (
+        f"the satellite {what} fits the line's frequency and drift within {res:.0f} Hz, "
+        f"but {why}; not counted as evidence"
+    )
+    return None, stats
+
+
 # D8, first part: two spacings count as equal when they differ by no more than
 # this many channels of the seed scan, plus a few hertz for the drift
 SIDEBAND_CHANNELS = 3
@@ -544,6 +650,7 @@ def decide(
     rfi_scan=None,
     ground=None,
     comb_rec=None,
+    sat_doppler=None,
 ):
     seed = b["seed"]
     if not seed.get("recovered"):
@@ -703,6 +810,9 @@ def decide(
         text, _ = repeat_rule(b, repeat)
         if text:
             direct.append(text)
+        text, _ = sky_repeat_rule(b, repeat)
+        if text:
+            flags.append(text)
     if session:
         text, st = session_rule(b, session)
         if text:
@@ -717,6 +827,12 @@ def decide(
         text, _ = satellite_rule(satellites)
         if text:
             flags.append(text)
+    if sat_doppler:
+        text, st = doppler_rule(sat_doppler)
+        if text:
+            direct.append(text)
+        elif st.get("flag"):
+            flags.append(st["flag"])
     text = curvature.rule(bend)
     if text:
         flags.append(text)
@@ -835,6 +951,7 @@ def decide_case(case_id):
     kp = folder / "curvature.json"
     dp = folder / drift_rfi.NAME
     gp, mp = folder / "drift.json", folder / "comb.json"
+    sd = folder / "sat_doppler.json"
     cp = ROOT / "cases" / "companions" / f"{case_id}.json"
     b = json.loads((folder / "evidence.json").read_text())
     return decide(
@@ -847,4 +964,5 @@ def decide_case(case_id):
         rfi_scan=json.loads(dp.read_text()) if dp.exists() else None,
         ground=json.loads(gp.read_text()) if gp.exists() else None,
         comb_rec=json.loads(mp.read_text()) if mp.exists() else None,
+        sat_doppler=json.loads(sd.read_text()) if sd.exists() else None,
     )

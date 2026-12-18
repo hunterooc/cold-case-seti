@@ -773,7 +773,8 @@ def export_set(led, band_of, name, hits=None):
                 flags = list(dec.get("flags", []))
                 signs = list(dec.get("rfi_signs", []))
         checks = {
-            k: _summary(cid, f"{k}.json") for k in ("repeat", "session", "satellites")
+            k: _summary(cid, f"{k}.json")
+            for k in ("repeat", "session", "satellites", "sat_doppler")
         }
         if status == "open":
             c.update(
@@ -1362,6 +1363,10 @@ RULES = (
 )
 
 
+# the rules that close a case (D1 to D9); R1 only flags and is not one of them
+CLOSING = [r for r in RULES if r["id"].startswith("D")]
+
+
 def rule(rid):
     r = next((x for x in RULES if x["id"] == rid), None)
     if not r:
@@ -1876,7 +1881,7 @@ def _check_rows(c):
     if a is not None:
         rows.append((False, "Off the star, three scans summed", f"{a} against {b}"))
     if c.get("repeat"):
-        rows.append((False, "Same star, another day", c["repeat"]))
+        rows.append(("R1:" in c["repeat"], "Same star, another day", c["repeat"]))
     if c.get("session"):
         rows.append(
             (
@@ -1934,6 +1939,8 @@ def _check_rows(c):
         )
     elif c.get("satellites"):
         rows.append((False, "Satellites near the line of sight", c["satellites"]))
+    if c.get("sat_doppler"):
+        rows.append((False, "Satellite carriers, Doppler fit", c["sat_doppler"]))
     k = d.get("curvature")
     if k:
         rows.append(
@@ -1949,8 +1956,10 @@ def _check_rows(c):
         )
     # the flags no row above says
     for f in c.get("flags") or []:
-        if (_sat_bands(c) and f.startswith("in a satellite downlink band")) or (
-            k and "drift changes by" in f
+        if (
+            (_sat_bands(c) and f.startswith("in a satellite downlink band"))
+            or (k and "drift changes by" in f)
+            or f.startswith("R1:")  # in the another-day row above
         ):
             continue
         rows.append((True, "Also flagged", _cap(f)))
@@ -2324,7 +2333,7 @@ def build_open(d, by):
     body = f"""
 <section class="hero">
 <h1>Open events</h1>
-<p>{t["open_events"]} events, {t["open_signals"]} signals. Each was measured again, and none of the {_word(len(RULES))} rules found direct evidence that it is local. That is all “open” means. {unseen} of the events do not stand above their control windows in any on-star scan. One observation cannot show more. {len(sat)} lie in a satellite downlink band; they stay open and are listed after the rest, since a band says satellites transmit there, not that a given line is one. {len(many)} show two or more independent signs of interference (a ground-like drift, a comb of lines toward other stars, a satellite band, a line in Green Bank's own RFI scans) and come last; none of these signs closes a case.</p>
+<p>{t["open_events"]} events, {t["open_signals"]} signals. Each was measured again, and none of the {_word(len(CLOSING))} rules found direct evidence that it is local. That is all “open” means. {unseen} of the events do not stand above their control windows in any on-star scan. One observation cannot show more. {len(sat)} lie in a satellite downlink band; they stay open and are listed after the rest, since a band says satellites transmit there, not that a given line is one. {len(many)} show two or more independent signs of interference (a ground-like drift, a comb of lines toward other stars, a satellite band, a line in Green Bank's own RFI scans) and come last; none of these signs closes a case.</p>
 </section>
 <section class="pad">{strip(**STRIPS["all"])}{strip_legend()}</section>
 {_filters("Band", (("all", "All"), ("L", "L, 1.10 to 1.90 GHz"), ("S", "S, 1.80 to 2.80 GHz"), ("clear", f"Outside satellite bands, {len(evs) - len(sat)}"), ("sat", f"In a satellite band, {len(sat)}"), ("many", f"Two or more signs of interference, {len(many)}")), len(evs))}
@@ -3202,8 +3211,8 @@ def build():
     # the numbers the static pages state in their copy
     nums = dict(
         t,
-        n_rules_word=_word(len(RULES)),
-        n_rules_Word=_word(len(RULES)).capitalize(),
+        n_rules_word=_word(len(CLOSING)),
+        n_rules_Word=_word(len(CLOSING)).capitalize(),
         n_stars=f"{len(stars):,}",
         d1_closed=sum(1 for c in cases if c.get("rule") == "D1"),
         open_unseen=sum(1 for c in cases if c["status"] == "open" and not on_above(c)),

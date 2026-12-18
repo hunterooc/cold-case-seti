@@ -13,8 +13,9 @@ Each measurement is forced photometry within +-300 Hz against about 45 control
 windows, as in investigate.measure. Writes cases/evidence/<id>/repeat.json and
 one plot per day. Rule D5 in triage.py turns a repeat at the same telescope
 frequency into a closure; a repeat at the shifted frequency is only flagged
-for a human. "Absent" proves little: a transmitter on an orbiting planet can
-be shifted by an unknown amount, and this check does not search for it.
+for a human, and rule R1 in triage.py says when that flag is unlikely to be
+chance. "Absent" proves little: a transmitter on an orbiting planet can be
+shifted by an unknown amount, and this check does not search for it.
 
 usage: python -m coldcase.repeat CASE_ID ...       queue or control ids
        python -m coldcase.repeat --open            every open queue event
@@ -345,7 +346,10 @@ def _summarise(bundle, out):
             f"absent in {len(days)} other observation{'s' if len(days) != 1 else ''}"
             + (f" ({on_only} with on-star scans only)" if on_only else "")
         )
-    if sky:
+    r1, r1_stats = triage.sky_repeat_rule(bundle, out)
+    if r1:
+        parts.append(r1)
+    elif sky:
         parts.append(
             "SEEN AGAIN at the Earth-shifted frequency on MJD "
             + ", ".join(
@@ -365,6 +369,8 @@ def _summarise(bundle, out):
         "text": "; ".join(parts),
         **stats,
         "direct_evidence": text,
+        "r1": r1,
+        "r1_stats": r1_stats,
         "net_mb": round(sum(d["net_mb"] for d in out["days"]), 1),
     }
     return out
@@ -624,6 +630,12 @@ def selftest(case_id):
             text, stats = triage.repeat_rule(bundle, res)
             label += (
                 f"; D5 {'applies' if text else 'does not apply'}, chance of "
+                f"unrelated matches {stats['chance_of_this_many_matches']}"
+            )
+        else:
+            text, stats = triage.sky_repeat_rule(bundle, res)
+            label += (
+                f"; R1 {'applies' if text else 'does not apply'}, chance of "
                 f"unrelated matches {stats['chance_of_this_many_matches']}"
             )
         results.append((label, bool(day) and day["outcome"] == want))
