@@ -241,6 +241,17 @@
    "handed_in": "2026-12-18",
    "accepted": "2026-12-18",
    "note": "Accepted. Quotes check out and the arithmetic is right: the nearest GLONASS L1 channel, k = -3 at 1600.3125 MHz, is 88.1 and 114.1 kHz from the two lines, beyond 25 ppm, so no carrier fits. An honest negative; both lines stay open."
+  },
+  {
+   "pr": 98,
+   "unit": "scout-49",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-18",
+   "accepted": "2026-12-18",
+   "note": "Accepted: an honest negative. The DECT carrier gaps, the 10 ppm limit, the neighbouring carriers, the scan edges and the accelerations check out, as do the quotes from 47 CFR 15.323, the DECT channel plan, Price et al., the RFI scan index and Table 1 of the S-band survey. One slip: finding 5 names 1814.6 MHz as the strong component below the line, but its 79.216 MHz gap is to 1844.0 MHz, as your searched list says; the conclusion stands."
   }
  ]
 }
