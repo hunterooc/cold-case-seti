@@ -768,6 +768,23 @@ def test_d10_comb_line_in_one_scan_only_flags():
     assert triage.doppler_rule({"matches": [legacy], "null": null})[0] is None
 
 
+def test_d10_line_wandering_off_the_curve_only_flags():
+    m = {
+        "norad": 1,
+        "name": "SAT",
+        "carrier": "GPS L1 C/A",
+        "can_close": True,
+        "comb_line": 2,
+        "comb_hz": 1000.0,
+        "freq_residual_hz": [1.0, 4.0, -2.0],
+    }
+    null = {"offsets": 400, "share_closing_match": 0.0, "share_any_match": 0.0}
+    assert triage.doppler_rule({"matches": [m], "null": null})[0].startswith("D10:")
+    off = dict(m, freq_residual_hz=[1.0, 17.0])
+    text, st = triage.doppler_rule({"matches": [off], "null": null})
+    assert text is None and "scan to scan" in st["flag"] and st["residual_spread_hz"] == 16.0
+
+
 def test_d10_pretend_offsets_avoid_whole_kilohertz():
     offs = sat_doppler.null_offsets()
     assert len(offs) == sat_doppler.N_NULL >= 400
@@ -778,6 +795,41 @@ def test_d10_pretend_offsets_avoid_whole_kilohertz():
     gap = np.abs(a - np.round(a / 1e3) * 1e3)
     assert np.mean(gap < 3 * sat_doppler.CHAN_HZ + 5) < 0.05
     assert np.array_equal(offs, sat_doppler.null_offsets())
+
+
+def test_d10_null_track_in_one_scan_is_the_line():
+    tf, td = sat_doppler.null_track({}, [58000.0], [1575.42e6 + 300.0], [-0.4])
+    assert np.allclose(tf, [1575.42e6 + 300.0]) and np.allclose(td, [-0.4])
+
+
+def test_d10_null_track_tells_a_satellite_from_a_sky_line():
+    """A satellite's line bends with its Doppler curve between scans; a line
+    from the sky that matches it in the first scan drifts straight on, and so
+    does every pretend line, so a satellite seen twice passes the chance
+    test and the mimic does not match."""
+    f0 = 1575.42e6 + 3 * 1000.0
+    mjds = [58000.0, 58000.0 + 600 / 86400]
+    v = np.array([[0.5, 0.5 + (-1.25e-4) * 600]])
+    a = np.array([[-1.0e-4, -1.5e-4]])
+    fm, dm = _line(f0, v[0], a[0])
+    up = np.ones_like(v, bool)
+    tab = _tab(1575.42e6, comb=1000.0, half=1.023e6)
+    assert sat_doppler.fit(fm, dm, v, a, up, tab)[0][0]
+    tf, td = sat_doppler.null_track({}, mjds, fm, dm)
+    assert tf[0] == fm[0] and td[0] == dm[0]
+    assert not sat_doppler.fit(tf, td, v, a, up, tab)[0][0]
+    hits = sum(
+        sat_doppler.fit(tf + off, td, v, a, up, tab)[0][0]
+        for off in sat_doppler.null_offsets()
+    )
+    assert hits == 0
+    # the old test, the measured track moved as a whole, matched again on
+    # whole kilohertz
+    moved = sum(
+        sat_doppler.fit(fm + off, dm, v, a, up, tab)[0][0]
+        for off in np.arange(8e3, 15e3, 10.0)
+    )
+    assert moved > 0
 
 
 def test_d10_carrier_names_match_working_payloads():

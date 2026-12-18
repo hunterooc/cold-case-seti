@@ -30,8 +30,11 @@ while one dead now may or may not have been, so it only flags. The survey kept d
 4 Hz/s, so low satellites, which drift far faster, rarely match: navigation
 and geostationary satellites do.
 
-The chance of a match by coincidence is measured the way D3 and D5 do it: the
-same fit with the event moved to N_NULL pretend frequencies 8 to 15 kHz away.
+The chance of a match by coincidence: the same fit for N_NULL pretend lines
+8 to 15 kHz away, each seen at the line's frequency and drift in its first
+scan and then drifting as a line from the sky would (null_track). With one
+scan that is the line moved; with more, a pretend line must follow a
+satellite's Doppler curve from scan to scan, as a satellite's own line does.
 triage.doppler_rule closes only when the 95% upper bound of that share is
 under 5%, and a line of a code's comb only when measured in two scans.
 
@@ -196,6 +199,36 @@ def null_offsets():
     return m * np.where(np.arange(N_NULL) % 2, -1.0, 1.0)
 
 
+def null_track(b, mjds, fm, dm):
+    """The track an unrelated line would follow: seen at the line's frequency
+    and drift in its first measured scan, then drifting as a line from the
+    sky does, by the telescope's motion (checks.sky_frame_prediction) plus the
+    line's own drift, held constant. Frequencies (Hz) and drifts (Hz/s) per
+    scan. With one scan it is the line itself.
+
+    Set 2026-12-18: the pretend frequencies used to be the measured track
+    moved as a whole, which keeps its shape; inside a code comb a move of
+    about a whole number of comb lines then matches again in every scan, so
+    the test measured the comb's duty cycle (4% or more), not the chance that
+    an unrelated line follows a satellite's Doppler curve from scan to scan."""
+    from . import checks
+
+    t = np.asarray(mjds, dtype=float)
+    fm, dm = np.asarray(fm, dtype=float), np.asarray(dm, dtype=float)
+    i0 = int(np.argmin(t))
+    p = b.get("pointing")
+    if p:
+        pr = checks.sky_frame_prediction(
+            p["ra_hours"], p["dec_deg"], b.get("site", "GBT"), t[i0], fm[i0] / 1e6, t
+        )
+        sky_f, sky_d = np.array(pr["freq_mhz"]) * 1e6, np.array(pr["drift"])
+    else:
+        sky_f, sky_d = np.full_like(t, fm[i0]), np.zeros_like(t)
+    own = dm[i0] - sky_d[i0]
+    dt = (t - t[i0]) * 86400.0
+    return sky_f + own * dt, sky_d + own
+
+
 def run(case_id, b=None, save=False, say=print, fm=None, dm=None):
     """Fit one event. fm, dm override the measured frequencies and drifts
     (test signals). Returns the result dict."""
@@ -267,12 +300,14 @@ def run(case_id, b=None, save=False, say=print, fm=None, dm=None):
     )
     hit_any = hit_close = 0
     offs = null_offsets()
+    tf, td = null_track(b, mjds, fm, dm)
     for off in offs:
-        m, *_ = fit(fm + off, dm, V, A, U, table)
+        m, *_ = fit(tf + off, td, V, A, U, table)
         hit_any += bool(m.any())
         hit_close += bool((m & close).any())
     out["null"] = {
         "offsets": len(offs),
+        "track": "sky line from the first scan",
         "share_any_match": round(hit_any / len(offs), 4),
         "share_closing_match": round(hit_close / len(offs), 4),
     }

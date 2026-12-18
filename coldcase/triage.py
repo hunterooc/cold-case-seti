@@ -39,11 +39,14 @@ a case is closed or stays open. A case is closed only on direct evidence:
   D10 a catalogued satellite with a carrier known to 100 Hz or better
       (coldcase/transmitters.csv, SatNOGS) is predicted from its orbit at the
       line's frequency and drift in every on-star scan where the line was
-      measured, and pretend frequencies 8 to 15 kHz away match so rarely
-      that the 95% upper bound of their share is under 5%. A line of a
+      measured, and pretend lines 8 to 15 kHz away, drifting from the first
+      scan as a line from the sky would, match so rarely that the 95% upper
+      bound of their share is under 5%. A line of a
       spreading code's comb needs two on-star scans (needs the Doppler fit,
-      coldcase/sat_doppler.py; it is not part of the first pass). A match on
-      a carrier known only roughly, or a comb line seen in one scan, is flagged
+      coldcase/sat_doppler.py; it is not part of the first pass), and its
+      offset from the predicted curve may change by at most three channels
+      from scan to scan. A match on a carrier known only roughly, or a comb
+      line seen in one scan, is flagged
 
 One rule counts the other way and never closes anything:
 
@@ -549,6 +552,15 @@ def satellite_rule(sat):
     ), stats
 
 
+# D10 across scans (2026-12-18): a satellite's line keeps nearly the same
+# offset from its predicted curve in every scan (the orbit's error changes
+# little in half an hour); a line from the sky that matched in the first scan
+# wanders off it. Three channels of 2.79 Hz. In a trial of 152 planted
+# satellite lines seen in 2 or more scans, those D10 closed wandered at most
+# 5.8 Hz; the 6 mimics it closed, 14.7 to 20.8 Hz.
+D10_SPREAD_HZ = 3 * 2.7939677
+
+
 def binom_upper(k, n, conf=0.95):
     """One-sided upper bound on a share seen k times in n tries (exact,
     Clopper-Pearson): the largest p with P(X <= k | p) >= 1 - conf."""
@@ -588,16 +600,18 @@ def doppler_rule(sd):
     }
     m = ms[0]
     res = max(abs(x) for x in m["freq_residual_hz"])
-    what = (
-        f"{m['name']} (catalogue number {m['norad']}), {m['carrier']}"
-        + (f", code line {m['comb_line']:+d}" if m["comb_line"] else "")
+    what = f"{m['name']} (catalogue number {m['norad']}), {m['carrier']}" + (
+        f", code line {m['comb_line']:+d}" if m["comb_line"] else ""
     )
     n = len(m["freq_residual_hz"])
     # files written before comb_hz was saved: a code line other than the
     # carrier's own marks a comb
     on_comb = m.get("comb_hz", 1.0 if m["comb_line"] else 0.0) > 0
     lone_comb = on_comb and n < 2
-    if m["can_close"] and upper < CHANCE_MAX and not lone_comb:
+    spread = max(m["freq_residual_hz"]) - min(m["freq_residual_hz"])
+    stats["residual_spread_hz"] = round(spread, 1)
+    wanders = spread > D10_SPREAD_HZ
+    if m["can_close"] and upper < CHANCE_MAX and not lone_comb and not wanders:
         return (
             f"D10: the satellite {what} is predicted from its orbit within {res:.0f} Hz "
             f"of the line, at its drift, in {n} on-star scan{'s' if n > 1 else ''}; "
@@ -612,8 +626,15 @@ def doppler_rule(sd):
         why = "the carrier is known only roughly"
     elif upper >= CHANCE_MAX:
         why = f"a pretend frequency matched in {share:.1%} of tries (95% bound {upper:.1%})"
+    elif lone_comb:
+        why = (
+            "it is a line of a spreading code's comb, measured in one on-star scan only"
+        )
     else:
-        why = "it is a line of a spreading code's comb, measured in one on-star scan only"
+        why = (
+            f"the line's offset from the predicted curve changes by {spread:.0f} Hz "
+            "from scan to scan, as a line from the sky would, not a satellite's"
+        )
     stats["flag"] = (
         f"the satellite {what} fits the line's frequency and drift within {res:.0f} Hz, "
         f"but {why}; not counted as evidence"

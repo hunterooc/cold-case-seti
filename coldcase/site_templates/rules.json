@@ -68,9 +68,9 @@
  {
   "id": "D10",
   "name": "A satellite's own Doppler",
-  "plain": "A working navigation satellite is predicted, from its orbit, at the line's frequency and drift in every scan on the star, and pretend frequencies rarely match; a code comb's line needs two scans.",
+  "plain": "A working navigation satellite is predicted, from its orbit, at the line's frequency and drift in every scan on the star; pretend lines moving as sky lines rarely match, the line stays within three channels of the curve, and a code comb's line needs two scans.",
   "closed": 0,
-  "tested": "0 of 1,256 pretend sky signals wrongly closed (0 of 224 inside a code comb); 0 of 516 satellite lines caught, so it closes nothing until its chance test is redone for combs"
+  "tested": "0 of 1,996 pretend sky signals wrongly closed (0 of 448 inside a code comb, 0 of 516 planted on a satellite's own line); 46 of 516 satellite lines caught, 46 of the 76 seen in two scans or more"
  },
  {
   "id": "R1",

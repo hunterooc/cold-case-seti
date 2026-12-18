@@ -1810,3 +1810,23 @@ test, D10 closes nothing. It never closed a case. Also from the review: a
 CacheFull refusal now stops the run (investigate._fetch, remote.read_wide,
 the runner, tools/fast_controls.py) instead of leaving a scan with an error
 in a bundle, and the tests run on changes to tools/ too.
+
+2026-12-18, D10 gets a chance test for combs, and closes again. The shift
+test moved the measured line by a constant, which keeps its shape, so inside
+a 1 kHz code comb it measured the comb's duty cycle. The new null
+(sat_doppler.null_track) starts a pretend line at the line's first-scan
+frequency and drift and lets it move as a line from the sky would
+(checks.sky_frame_prediction plus the line's own drift); in one scan it is
+the old test. That alone wrongly closed 7 of the 76 two-scan lines planted on
+a satellite's own line in the first scan (tools/d10_test.py, sky_mimic): they
+fit the curve to within the tolerance but their offset from it changed by
+14.7 to 20.8 Hz between scans, while the 152 satellite lines that matched
+wandered at most 5.8 Hz. So a closure also needs the offset to stay within
+three channels, 8.4 Hz (triage.D10_SPREAD_HZ); a line that wanders more only
+flags. Result: wrongly closed 0 of 1,996 pretend sky signals (0 of 516
+anywhere, 0 of 516 near a carrier, 0 of 224 inside a comb, 0 of 224 inside
+a comb with their own drift, 0 of 516 on a satellite's own line, 0 of 76 of
+those in two scans or more). Caught 46 of 516 satellite lines: 43 of 71 on a
+1 kHz comb and 3 of 5 on a 250 Hz comb seen in two scans or more; a line seen
+in one scan never closes. No case has been closed by D10 yet; closures still
+wait for Luiz.

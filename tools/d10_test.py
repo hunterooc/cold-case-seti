@@ -11,7 +11,11 @@ pointing; nothing is downloaded and the measurement itself is not tested.
              horizon in every scan (comb zone), where a frequency lands on a
              code line by chance and D10 is most at risk. Every closure is a
              false one; "matched" counts how often the fit found a closing
-             carrier at all.
+             carrier at all. In the comb zone again with a drift of its own
+             (up to 4 Hz/s either way). And a mimic per satellite line: on
+             the satellite's line and at its drift in the first scan, then
+             drifting as a line from the sky does, the hardest case for D10's
+             chance test, which only the later scans can tell apart.
   satellite  a line that follows a working payload's predicted Doppler curve
              on a carrier that can close (drift within 4 Hz/s, above the
              horizon), plus a measurement error of up to 3 Hz and 0.01 Hz/s.
@@ -77,9 +81,10 @@ def main():
         ra, dec = b["pointing"]["ra_hours"], b["pointing"]["dec_deg"]
         band = "L" if b["seed"]["freq_mhz"] < 1900 else "S"
 
-        def sky(f_hz):
+        def sky(f_hz, own=0.0):
             p = checks.sky_frame_prediction(ra, dec, "GBT", mjds[0], f_hz / 1e6, mjds)
-            return np.array(p["freq_mhz"]) * 1e6, np.array(p["drift"])
+            dt = (np.array(mjds) - mjds[0]) * 86400.0
+            return np.array(p["freq_mhz"]) * 1e6 + own * dt, np.array(p["drift"]) + own
 
         def quiet(*_):
             pass
@@ -117,6 +122,13 @@ def main():
                 r = sat_doppler.run(cid, b=b, fm=fm, dm=dm, say=quiet)
                 rows.append(
                     {"case": cid, "kind": "sky_comb_zone", "zone_mhz": f0 / 1e6, **result(r)}
+                )
+                # the same, with a drift of its own
+                f0, half = zones[g.integers(len(zones))]
+                fm, dm = sky(f0 + g.uniform(-half, half), g.uniform(-4, 4))
+                r = sat_doppler.run(cid, b=b, fm=fm, dm=dm, say=quiet)
+                rows.append(
+                    {"case": cid, "kind": "sky_comb_drift", "zone_mhz": f0 / 1e6, **result(r)}
                 )
         # satellite lines: every working payload above the horizon with a carrier
         # that can close, up to per of them
@@ -160,6 +172,20 @@ def main():
                     **result(r),
                 }
             )
+            # a mimic: a line from the sky that sits on this satellite's line,
+            # at its drift, in the first scan, then drifts as a sky line does
+            tf, td = sat_doppler.null_track(b, mjds, fm, dm)
+            r = sat_doppler.run(cid, b=b, fm=tf, dm=td, say=quiet)
+            rows.append(
+                {
+                    "case": cid,
+                    "kind": "sky_mimic",
+                    "norad": k,
+                    "carrier": c["label"],
+                    "comb": comb_class(c["comb"]),
+                    **result(r),
+                }
+            )
     OUT.write_text(json.dumps(rows, indent=1))
 
     def line(name, xs):
@@ -167,7 +193,13 @@ def main():
         mt = sum(r["matched"] for r in xs)
         print(f"{name}: {k} of {len(xs)} closed, {mt} matched a closing carrier")
 
-    for kind in ("sky_anywhere", "sky_near_carrier", "sky_comb_zone"):
+    for kind in (
+        "sky_anywhere",
+        "sky_near_carrier",
+        "sky_comb_zone",
+        "sky_comb_drift",
+        "sky_mimic",
+    ):
         xs = [r for r in rows if r["kind"] == kind]
         line(kind, xs)
         for one in (True, False):
