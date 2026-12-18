@@ -230,6 +230,17 @@
    "handed_in": "2026-12-18",
    "accepted": "2026-12-18",
    "note": "Accepted. Quotes check out and the arithmetic is right: the nearest GLONASS L1 channel, k = -4 at 1599.75 MHz, is 215.2 and 197.4 kHz from the two lines, beyond 25 ppm, so no carrier fits. An honest negative; both lines stay open."
+  },
+  {
+   "pr": 97,
+   "unit": "scout-48",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-18",
+   "accepted": "2026-12-18",
+   "note": "Accepted. Quotes check out and the arithmetic is right: the nearest GLONASS L1 channel, k = -3 at 1600.3125 MHz, is 88.1 and 114.1 kHz from the two lines, beyond 25 ppm, so no carrier fits. An honest negative; both lines stay open."
   }
  ]
 }
