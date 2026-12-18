@@ -1126,6 +1126,40 @@ transmitter on a fast-spinning planet would bend as much.
 - On 1158 new sky-like tones beside the fast cases (`tools/curvature_controls.py`),
   2 of the 578 measurable are flagged (0.3%), both faster than 2.5 Hz/s.
 
+### Lines tied to the recorder's channel grid
+
+The recorder splits the band into coarse channels of 2.9296875 MHz, each cut
+into 2^20 fine channels of 2.79 Hz. A line made by the instrument can sit at
+the same place inside its coarse channel at many sky frequencies; a signal
+from the sky cannot, since the Earth's motion moves it from one observation
+to the next. Checked on 18 December 2026 as a candidate rule (D11), from the
+hit table alone, nothing downloaded. Not made a rule: it closes nothing.
+
+- A persistent line: hits at one fine channel and one sky frequency (to
+  1 kHz) toward 5 or more targets. The 94.8 million hits hold 1.5 million,
+  outside the centre spike (+-1.5 kHz, already left out).
+- For each fine-channel position, the count is the number of other sky
+  frequencies (whole MHz, distinct) with a persistent line within +-2 fine
+  channels. Over all positions: median 3, 99th percentile 7, 99.99th 12.
+- The instrument's lines stand out. Nine positions reach 50 or more, up to 293. Most sit at round fractions of the coarse channel: +-390.6, +-781.2
+  and +-1171.9 kHz from its centre (multiples of 195.3 kHz), +-91.6 and
+  +-183.1 kHz (1/32 and 1/16 of it), and one line at -21.45 kHz is in 307
+  coarse channels.
+- The 129 open events, each matched to its own hit, counting only sky
+  frequencies 10 MHz or more from the event: at most 7 (q00677, a chance of
+  1.7% on its own). A closure would need about 11, the chance of 5% shared
+  over the 129 events. None qualifies, so no open event sits on a line of
+  the channel grid.
+- The same check by position in a recorder node (blocks of 64 coarse
+  channels, about 187.5 MHz; D12) was dropped. Lines do pile up at some
+  node boundaries (coarse channels 128 and 256 in files of 308 coarse
+  channels, 64 and 192 in files of 343) and not at others. The survey
+  always tuned the same way, so a node position is always the same sky
+  frequency, and those piles cannot be told from busy radio bands.
+- Not checked: the open signals of the second and third sets and the blind
+  search, and lines that a coarse channel's filter mirrors into its
+  neighbour (that would need the raw data).
+
 ### Errors found and fixed
 
 **A drift-sign error, found and fixed.** Until 19 November every case was
@@ -1600,6 +1634,7 @@ same day. Background: same-width windows over the 3 MHz around, the group's
 own 100 kHz left out. Of the 39 groups, 9 have a catalogue feature within
 1 kHz of an open line that is above background, 3 more within 10 kHz only,
 and 19 lie in bands so dense that a count says nothing.
+
 - MESSIER59 1774.970-1775.037 (10 lines): 89 stars on 27 days within 1 kHz
   of an open line, where the 95th percentile of nearby windows is 1 star.
 - NGC0185 and UGC04879 1121.98: 65 stars on 13 days within 1 kHz; and the
@@ -1619,14 +1654,15 @@ and 19 lie in bands so dense that a count says nothing.
   windows hold as many, so not above background.
 - NGC4244 1885.140: nothing anywhere, though six other observations
   searched the channel.
-None of this closes a case: no rule was run. It says most of the groups
-outside the satellite bands sit on frequencies that were occupied toward
-many stars, and that AND_I 1712.5 is the one large group for which that is
-not shown at the lines themselves.
+  None of this closes a case: no rule was run. It says most of the groups
+  outside the satellite bands sit on frequencies that were occupied toward
+  many stars, and that AND_I 1712.5 is the one large group for which that is
+  not shown at the lines themselves.
 
 What could transmit there (14 December; a web search by an agent, leads
 only, nothing verified against a licence database). No Green Bank RFI
 report names any of the six frequencies.
+
 - 1121.98 and 1133.006 MHz: DME. 1122 MHz and 1133 MHz are DME channel
   frequencies (47 CFR 87.475; 14 CFR 171.311: ground reply of channels 35Y
   and 46Y, aircraft interrogation of 98X and 109X). Aircraft using Baltimore
@@ -1640,16 +1676,16 @@ report names any of the six frequencies.
   over 20 to 37 kHz with drifts of several Hz/s. The SGLS uplink channels
   nearest 1775 are 730 kHz away.
 - 1661.955 MHz: nothing; the band is passive (radio astronomy).
-The agent's own remark, which the data bear out: these lines lie close to
-multiples of 0.5 MHz. Counted over the blind search (old and new results,
-each line once), outside the satellite bands 287 of 494 closed lines and 7
-of 13 open groups lie within 45 kHz of a multiple of 0.5 MHz, where 18%
-would by chance; counting one line per observation, channel and 100 kHz,
-60 of 148 (41%). Inside the satellite bands 183 of 755 (24%). Grids of 0.2
-and 0.3 MHz with the same 18% window give 30% and 23% outside the bands. So
-outside the satellite bands much of what the search finds sits on a
-channel plan, as ground and airborne transmitters do. Counted after the
-pattern was seen, and too common by chance (18%) to mark a single case.
+  The agent's own remark, which the data bear out: these lines lie close to
+  multiples of 0.5 MHz. Counted over the blind search (old and new results,
+  each line once), outside the satellite bands 287 of 494 closed lines and 7
+  of 13 open groups lie within 45 kHz of a multiple of 0.5 MHz, where 18%
+  would by chance; counting one line per observation, channel and 100 kHz,
+  60 of 148 (41%). Inside the satellite bands 183 of 755 (24%). Grids of 0.2
+  and 0.3 MHz with the same 18% window give 30% and 23% outside the bands. So
+  outside the satellite bands much of what the search finds sits on a
+  channel plan, as ground and airborne transmitters do. Counted after the
+  pattern was seen, and too common by chance (18%) to mark a single case.
 
 Hand-in scout-09 (pull request 47) read by an agent against its sources:
 all seven quotes are in their sources word for word; an honest negative;
