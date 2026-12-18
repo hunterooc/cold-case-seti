@@ -3044,6 +3044,118 @@ DESK_JS = """
 """
 
 
+def model_board(acc):
+    """Accepted hand-ins per model named in them: (model, count, people,
+    last accepted), most first."""
+    rows = {}
+    for a in acc:
+        # the model's name only: "X (id); cross-checks by Y" counts as X
+        m = re.split(r"[;(]", a.get("model") or "")[0].strip() or "model not named"
+        r = rows.setdefault(m, [0, set(), ""])
+        r[0] += 1
+        r[1].add(a["github"])
+        r[2] = max(r[2], a.get("accepted", ""))
+    return sorted(
+        ((m, n, len(p), last) for m, (n, p, last) in rows.items()),
+        key=lambda r: (-r[1], r[0]),
+    )
+
+
+def badge_svg(n):
+    """A flat badge, "Cold Case Desk | N cases", for a contributor's profile."""
+    left, right = "Cold Case Desk", f"{n} case{'' if n == 1 else 's'}"
+    lw, rw = 7 * len(left) + 12, 7 * len(right) + 12
+    w = lw + rw
+    t = 'font-family="Verdana,DejaVu Sans,sans-serif" font-size="11"'
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="20" '
+        f'role="img" aria-label="{left}: {right}"><title>{left}: {right}</title>'
+        f'<rect width="{lw}" height="20" fill="#2b2f36"/>'
+        f'<rect x="{lw}" width="{rw}" height="20" fill="#0f6e6a"/>'
+        f'<g fill="#fff" text-anchor="middle" {t}>'
+        f'<text x="{lw / 2}" y="14">{left}</text>'
+        f'<text x="{lw + rw / 2}" y="14">{right}</text></g></svg>'
+    )
+
+
+def _find_case(cid):
+    for f in ("ledger", "second", "third", "blind"):
+        p = DATA / f"{f}.json"
+        if not p.exists():
+            continue
+        cs = json.loads(p.read_text()).get("cases", [])
+        for c in cs.values() if isinstance(cs, dict) else cs:
+            if c.get("id") == cid:
+                return c
+    return None
+
+
+def desk_wanted(desk):
+    """The Most Wanted card: one open unit picked by hand in
+    desk/most_wanted.json, with its case's numbers from the export."""
+    p = ROOT / "desk" / "most_wanted.json"
+    if not p.exists():
+        return ""
+    w = json.loads(p.read_text())
+    u = next((u for u in desk["units"] if u["id"] == w["unit"]), None)
+    if u is None:
+        print(f"most_wanted: unit {w['unit']} is not on the desk; card left out")
+        return ""
+    c = _find_case(u["ref"][0]) if u.get("ref") else None
+    since = datetime.strptime(w["since"], "%Y-%m-%d").strftime("%-d %b %Y")
+    if c:
+        head = f"{c['freq']:.3f} MHz toward {esc(c['star'])}"
+        facts = (
+            f"S/N {c['strongest']:g} · {esc(_date(c['mjd']))} · band {esc(c['band'])}"
+            f" · drift {c['drift']:+g} Hz/s"
+        )
+        if c.get("status") != "open":
+            facts += f" · {esc(c.get('status'))}"
+        case = f' · <a href="{href(c)}">the case</a>'
+    else:
+        head, facts, case = esc(u["title"]), "", ""
+    links = (
+        f'<a class="mono" href="{REPO}/blob/main/desk/units/{u["id"]}.md">{u["id"]}</a>'
+        + (
+            f' · <a href="{REPO}/issues/{u["issue"]}">issue #{u["issue"]}</a>'
+            if u.get("issue")
+            else ""
+        )
+        + case
+    )
+    return f"""<section class="wanted">
+<p class="label mono">Most wanted · since {since}</p>
+<h2>{head}</h2>
+{f'<p class="mono facts">{facts}</p>' if facts else ""}
+<p>{esc(w["why"])}</p>
+<p class="small">{links}. Open means not explained by our checks; it never means a detection.</p>
+</section>"""
+
+
+def desk_models(acc):
+    """The board by model, from desk/ledger.json, and the badge line."""
+    if not acc:
+        return ""
+    rows = "".join(
+        f'<li><span class="rank mono">{i}</span>{esc(m)}'
+        f'<span class="pts mono">{n} accepted · {p} {"person" if p == 1 else "people"}'
+        f" · last {esc(last)}</span></li>"
+        for i, (m, n, p, last) in enumerate(model_board(acc), 1)
+    )
+    md = (
+        "[![Cold Case Desk](https://coldcaseseti.org/desk/badge/YOUR-GITHUB-NAME.svg)]"
+        "(https://coldcaseseti.org/desk/)"
+    )
+    return f"""<section class="models">
+<h2>Models on the board</h2>
+<ol class="board">{rows}</ol>
+<p class="sub small">Accepted hand-ins per model named in the hand-in. A sourced negative counts
+the same as a lead: the count is work a person accepted, not signals explained.</p>
+<p class="sub small">Credited on the Desk? Your badge, for a profile or an agent's README:</p>
+<code class="mono small badgeline">{esc(md)}</code>
+</section>"""
+
+
 def build_desk():
     """The Desk page, join.txt and the read units' briefs (desk version 0)."""
     dj = DATA / "desk.json"
@@ -3089,6 +3201,9 @@ def build_desk():
             for a in reversed(acc)
         )
         parts.append(f"<h2>Accepted hand-ins, {len(acc)}</h2><ul>{rows}</ul>")
+        for g, n in Counter(a["github"] for a in acc).items():
+            if re.fullmatch(r"[A-Za-z0-9-]+", g):
+                write(f"desk/badge/{g}.svg", badge_svg(n))
     else:
         parts.append("<h2>Accepted hand-ins</h2><p>None yet.</p>")
     body = (
@@ -3102,7 +3217,9 @@ def build_desk():
         f'<p class="sub">First version, {esc(desk["generated"])}. No unit needs data from '
         "Breakthrough Listen's servers. "
         f'<a href="{REPO}/blob/main/desk/HANDIN.md">The hand-in format</a>.</p></section>'
+        + desk_wanted(desk)
         + desk_live(desk)
+        + desk_models(acc)
         + "".join(parts)
     )
     write("desk/index.html", page("Desk · Cold Case", "desk", body))
@@ -3136,6 +3253,7 @@ def desk_live(desk):
     board, filled by DESK_JS from the Desk API. Without the API it still says
     what it can from the build."""
     t = json.loads((DATA / "ledger.json").read_text())["totals"]
+    h = home_totals(t, SETS)  # the same counts as the home page
     spans = "".join(
         f'<button type="button" data-span="{k}" aria-pressed="{"true" if k == "all" else "false"}">{v}</button>'
         for k, v in (
@@ -3149,7 +3267,7 @@ def desk_live(desk):
 {desk_joinbar()}
 <div class="joined" id="joined"></div>
 <div class="tally mono small">
-<span>{t["examined"]} signals examined</span><span>{t["open_events"]} open events</span><span>{t["closed"]} closed</span>
+<span>{h["all_examined"]} signals examined</span><span>{h["all_open"]} still open</span><span>{h["all_closed"]} closed</span>
 <span>archive sweep: not started, {SWEEP_BLOCKS} blocks wait for the pilot</span>
 </div>
 <div class="livecols">

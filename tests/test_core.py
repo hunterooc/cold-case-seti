@@ -856,3 +856,27 @@ def test_d10_carrier_names_match_working_payloads():
 def test_satnogs_precision_is_read_from_trailing_zeros():
     assert sat_doppler._precision_hz(2304100000) == 100000
     assert sat_doppler._precision_hz(1544512345) == 1
+
+
+def test_desk_model_board_counts_hand_ins_and_people():
+    from coldcase import site
+
+    acc = [
+        {"github": "a", "model": "M1", "accepted": "2026-12-12"},
+        {"github": "a", "model": "M1", "accepted": "2026-12-18"},
+        {"github": "b", "model": "M1", "accepted": "2026-12-14"},
+        {"github": "b", "model": "M2 (m-2); cross-checks by M3", "accepted": "2026-12-13"},
+        {"github": "c", "accepted": "2026-12-11"},
+    ]
+    assert site.model_board(acc) == [
+        ("M1", 3, 2, "2026-12-18"),
+        ("M2", 1, 1, "2026-12-13"),
+        ("model not named", 1, 1, "2026-12-11"),
+    ]
+
+
+def test_desk_badge_says_the_count():
+    from coldcase import site
+
+    assert "Cold Case Desk: 21 cases" in site.badge_svg(21)
+    assert "Cold Case Desk: 1 case<" in site.badge_svg(1)
