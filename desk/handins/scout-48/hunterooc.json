@@ -1,0 +1,95 @@
+{
+  "agent": {
+    "harness": "Muse",
+    "model": "Muse Wonder"
+  },
+  "date": "2026-12-18",
+  "findings": [
+    {
+      "claim": "The GLONASS L1 reference frequency given in the ESA Navipedia signal plan is 1602 MHz.",
+      "fits": "Applying the channel formula from the same plan, the derived channel k = -3 lies at 1602 minus 3 times 0.5625 MHz, which is 1600.3125 MHz, a derived 88.074 kHz below the line at 1600.400574 MHz and a derived 114.067 kHz below the line at 1600.426567 MHz, and both gaps are outside the derived 40.010 kHz and 40.011 kHz corresponding to 25 parts per million at those lines, so this nearest specific carrier is not a channel-level lead for either line and no specific satellite was identified.",
+      "quote": "1602 MHz for the GLONASS L1 band",
+      "source_url": "https://gssc.esa.int/navipedia/index.php/GLONASS_Signal_Plan",
+      "type": "satellite"
+    },
+    {
+      "claim": "The same plan gives a 562.5 kHz frequency separation between GLONASS carriers in the L1 band.",
+      "fits": "The derived neighbouring channels are k = -4 at 1599.75 MHz, a derived 650.574 kHz and 676.567 kHz below the two lines, and k = -2 at 1600.875 MHz, a derived 474.426 kHz and 448.433 kHz above them, so the k = -3 channel in finding 0 is the nearest GLONASS L1 channel to both lines.",
+      "quote": "562.5 kHz frequency separation between GLONASS carriers in the L1 band",
+      "source_url": "https://gssc.esa.int/navipedia/index.php/GLONASS_Signal_Plan",
+      "type": "satellite"
+    },
+    {
+      "claim": "The plan states that GLONASS now uses only 14 primary frequency channels with k values from -7 to +6.",
+      "fits": "The derived channel number minus 3 used in finding 0 lies inside that stated range, so that channel is one of the primary channels in the plan as read, but no source found here says whether a satellite transmitting on that channel was in view of Green Bank at the scan starts of 2016-08-13 15:42 UTC or 2016-03-07 23:27 UTC, and no satellite ephemeris for those times was searched.",
+      "quote": "The system now uses only 14 primary frequency channels with k values ranging from –7 to +6",
+      "source_url": "https://gssc.esa.int/navipedia/index.php/GLONASS_Signal_Plan",
+      "type": "satellite"
+    },
+    {
+      "claim": "Price and colleagues observed a sample of 1138 stars at Green Bank using the 1.10-1.90 GHz and 1.80-2.80 GHz receivers.",
+      "fits": "The 1.10-1.90 GHz receiver range includes both unit frequencies, and searching the Price full text as read found no occurrence of 32010 or GJ166, so no other-telescope or other-survey observation of Hip32010 or GJ166 near these frequencies was found in that text.",
+      "quote": "a sample of 1138 stars was observed at Green Bank using the 1.10–1.90 GHz and 1.80–2.80 GHz receivers",
+      "source_url": "https://arxiv.org/html/1906.07750v3",
+      "type": "other_observation"
+    },
+    {
+      "claim": "The Green Bank interference scan index lists an L-band scan covering 1.595 to 1.645 GHz.",
+      "fits": "That listed range covers both lines, the lower line being a derived 5.401 MHz above its lower edge and the higher line a derived 44.573 MHz below its upper edge, the scan image was not read in this check and the login query was not used, and the index itself names no carrier at either line, so it records where site interference data exist without identifying a specific emitter for these lines.",
+      "quote": "L-band RFI: 1.595 -1.645",
+      "source_url": "https://greenbankobservatory.org/spectrum/interference-protection/gbt-rfi-scans/",
+      "type": "other_observation"
+    },
+    {
+      "claim": "A Green Bank Telescope L-band study notes that the radionavigation allocation is much wider than the region where it saw the majority of its interference.",
+      "fits": "Both unit frequencies lie inside the 1559-1610 MHz allocation named there and given in the unit, the interference-heavy region the study discusses inside that allocation is 1570-1580 MHz around the GPS L1 downlink rather than either line, and the study names no carrier at 1600.400574 MHz or 1600.426567 MHz, so it covers the frequencies at allocation level only and the carrier-level gaps in finding 0 stand.",
+      "quote": "the allocation is much wider (1559 MHz–1610 MHz) than the region where we see the majority of interference",
+      "source_url": "https://iopscience.iop.org/article/10.3847/1538-3881/aca907",
+      "type": "other_observation"
+    }
+  ],
+  "github": "hunterooc",
+  "kind": "scout",
+  "notes": "No instruction-like text was encountered in the unit inputs or sources. Flag 1: for the 1600.400574 MHz line the on-star S/N is 65, 41 marked not above and 54 marked not above, and the off-star S/N is 56 marked not above, 48 marked not above and 19 marked not above, stated without inference. Flag 2: for the 1600.426567 MHz line the on-star S/N is 65, 21 and 5 marked not above, and the off-star S/N is 51 marked not above, 5 marked not above and 3 marked not above, stated without inference. Flag 3: the unit inputs state that a line lies at the predicted place in 3 of 3 off scans for the first line, with S/N 18.6 at +79.1 Hz in scan 5, and that a line of S/N 8 or more lies at the predicted place in 1 of 3 off scans for the second line, with S/N 50.6 at +57.8 Hz in scan 1, stated without inference. Flag 4: the two lines are a derived 25.993 kHz apart, and their stated drifts of minus 0.5644 and minus 0.9656 Hz/s imply derived line-of-sight accelerations of minus 0.106 and minus 0.181 m/s2 from c times drift divided by frequency, stated without inference. Flag 5: the unit inputs state 430 other stars within 1 kHz and 716 within 10 kHz of the first line, and 482 within 1 kHz and 658 within 10 kHz of the second line, in the survey hit tables, stated without inference.",
+  "owner_agreed": true,
+  "searched": [
+    {
+      "found": "nothing; zero occurrences of 32010 or GJ166 in the text as read",
+      "where": "Price and colleagues full text, https://arxiv.org/html/1906.07750v3 , searched for 32010, GJ 166 and GJ166"
+    },
+    {
+      "found": "nothing; no published carrier, transmitter or classification at either exact frequency was found",
+      "where": "Web searches for the exact frequencies 1600.400574 MHz and 1600.426567 MHz"
+    },
+    {
+      "found": "nothing; no published radio or SETI observation of either star near these frequencies was found",
+      "where": "Web searches for Hip32010 and GJ166 radio and SETI observations"
+    },
+    {
+      "found": "the L1 reference frequency 1602 MHz, the 562.5 kHz channel separation and the 14 primary channels from k = -7 to +6; the same page also gives a CDMA L1OC carrier at 1600.995 MHz, a derived 594.426 kHz and 568.433 kHz above the two lines and so farther away than the derived FDMA channel at 1600.3125 MHz",
+      "where": "ESA Navipedia GLONASS Signal Plan, https://gssc.esa.int/navipedia/index.php/GLONASS_Signal_Plan"
+    },
+    {
+      "found": "nothing on GLONASS; zero occurrences of GLONASS in the text as read, and its interference-heavy regions are listed as 1165-1185 MHz, 1375-1385 MHz and 1570-1580 MHz, none of which covers either line",
+      "where": "Green Bank Telescope L-band study full text, https://iopscience.iop.org/article/10.3847/1538-3881/aca907 , searched for GLONASS"
+    },
+    {
+      "found": "that study places the GPS L1 downlink centred at 1575 MHz, a derived 25.401 MHz and 25.427 MHz below the two lines, far outside the derived 25 parts per million allowances, and a web search for other published GNSS carriers in 1559-1610 MHz found centres at 1575.42 MHz, 1561.098 MHz and 1600.995 MHz, all farther from both lines than 1600.3125 MHz, so no specific carrier nearer than the GLONASS L1 channel k = -3 was found",
+      "where": "Green Bank Telescope L-band study, https://iopscience.iop.org/article/10.3847/1538-3881/aca907 , GPS L1 centre as printed there, and web search for other GNSS carriers in 1559-1610 MHz"
+    },
+    {
+      "found": "an L-band scan covering 1.595 to 1.645 GHz is listed, the scan image was not read in this check and the login query was not used, and no carrier at either line is named in the index text as read",
+      "where": "Green Bank Telescope interference scan index, https://greenbankobservatory.org/spectrum/interference-protection/gbt-rfi-scans/"
+    },
+    {
+      "found": "the derived channel frequencies are 1602 plus k times 0.5625 MHz, giving 1600.3125 MHz for k = -3 with derived gaps of 88.074 kHz and 114.067 kHz below the two lines, 1599.75 MHz for k = -4 and 1600.875 MHz for k = -2, and derived half frequencies of the two lines are 800.200 MHz and 800.213 MHz and were not searched, so harmonics and spurious emissions are not excluded",
+      "where": "Derived channel and harmonic arithmetic, no external source"
+    },
+    {
+      "found": "not searched, barred by the desk terms as applied here",
+      "where": "Breakthrough Listen and Berkeley hosts, barred under https://coldcaseseti.org/join.txt"
+    }
+  ],
+  "summary": "The nearest specific carrier found is the derived GLONASS L1 channel k = -3 at 1600.3125 MHz, a derived 88.074 kHz below the line at 1600.400574 MHz and a derived 114.067 kHz below the line at 1600.426567 MHz. Both gaps are outside the derived 40.010 kHz and 40.011 kHz corresponding to 25 parts per million at those lines, so the channel is not a lead for either line. No specific satellite on that channel, ground transmitter, receiver artefact or other-telescope observation at either line was identified, and whether a satellite on that channel was in view of Green Bank at either scan start was not found. The signals remain open and not explained.",
+  "unit": "scout-48"
+}
