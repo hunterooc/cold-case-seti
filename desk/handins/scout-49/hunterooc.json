@@ -1,0 +1,107 @@
+{
+  "agent": {
+    "harness": "Muse",
+    "model": "Muse Wonder"
+  },
+  "date": "2026-12-18",
+  "findings": [
+    {
+      "claim": "The DECT channel plan lists carrier 24 at 1923.264 MHz.",
+      "fits": "That carrier is a derived 48.457 kHz above the line at 1923.215543 MHz and a derived 38.453 kHz below the line at 1923.302453 MHz, and both gaps are outside the derived 19.233 kHz corresponding to the plus or minus 10 parts per million ground carrier stability in finding 2, so this nearest specific carrier is not a channel-level lead for either line and no specific DECT device was identified.",
+      "quote": "Carrier ID 24 / Channel 24 - 1923.264 MHz",
+      "source_url": "https://wiki.hfunderground.com/index.php?title=DECT&diff=prev&oldid=16580",
+      "type": "transmitter"
+    },
+    {
+      "claim": "The same plan lists the 1920 MHz to 1930 MHz range in the United States and Canada as DECT 6.0 in the Unlicensed Personal Communications Service.",
+      "fits": "The derived neighbouring carriers in that plan are 1921.536 MHz, a derived 1679.543 kHz and 1766.453 kHz below the two lines, and 1924.992 MHz, a derived 1776.457 kHz and 1689.547 kHz above them, so the carrier at 1923.264 MHz in finding 0 is the nearest DECT carrier to both lines, and the stated channel spacing in the plan is 1.728 MHz.",
+      "quote": "1920 MHz - 1930 MHz - United States and Canada - DECT 6.0 - Unlicensed Personal Communications Service or UPCS",
+      "source_url": "https://wiki.hfunderground.com/index.php?title=DECT&diff=prev&oldid=16580",
+      "type": "transmitter"
+    },
+    {
+      "claim": "United States rules for devices operating in the 1920-1930 MHz band require the frequency stability of the carrier frequency to be maintained within plus or minus 10 parts per million.",
+      "fits": "The derived plus or minus 10 parts per million at the 1923.264 MHz carrier is 19.233 kHz, and at the two lines it is a derived 19.232 kHz and 19.233 kHz, so the derived gaps of 48.457 kHz and 38.453 kHz in finding 0 are both outside the stability a ground transmitter in this band must hold, and the satellite allowance of about 25 parts per million in the unit does not apply to this ground system, while the first gap also exceeds the derived 48.080 kHz that 25 parts per million would give at the first line.",
+      "quote": "The frequency stability of the carrier frequency of the intentional radiator shall be maintained within ±10 ppm over 1 hour",
+      "source_url": "https://www.law.cornell.edu/cfr/text/47/15.323",
+      "type": "transmitter"
+    },
+    {
+      "claim": "Price and colleagues observed a sample of 1138 stars at Green Bank using the 1.10-1.90 GHz and 1.80-2.80 GHz receivers.",
+      "fits": "The 1.80-2.80 GHz receiver range includes both unit frequencies, and searching the Price full text as read found no occurrence of 81833 or 66249, so no other-telescope or other-survey observation of HIP81833 or HIP66249 near these frequencies was found in that text.",
+      "quote": "a sample of 1138 stars was observed at Green Bank using the 1.10–1.90 GHz and 1.80–2.80 GHz receivers",
+      "source_url": "https://arxiv.org/html/1906.07750v3",
+      "type": "other_observation"
+    },
+    {
+      "claim": "The Green Bank interference scan index lists an S-band scan covering 1.885 to 1.935 GHz.",
+      "fits": "That listed range covers both lines, the first line being a derived 38.216 MHz above its lower edge and a derived 11.784 MHz below its upper edge and the second line a derived 38.302 MHz above its lower edge and a derived 11.698 MHz below its upper edge, the scan image was not read in this check and the login query was not used, and the index itself names no carrier at either line, so it records where site interference data exist without identifying a specific emitter for these lines.",
+      "quote": "S-band: 1.885-1.935 GHz",
+      "source_url": "https://greenbankobservatory.org/spectrum/interference-protection/gbt-rfi-scans/",
+      "type": "other_observation"
+    },
+    {
+      "claim": "A Green Bank S-band interference survey was done with the GBT receiver over the frequency range 1.7 to 2.6 GHz using the Spectral Processor.",
+      "fits": "Both unit frequencies lie inside that surveyed range, the strongest components listed in its Table 1 as read are at 1814.6 MHz and 2118.0 MHz on either side, a derived 79.216 MHz below the first line and a derived 194.698 MHz above the second line, and no component at or near either line is listed in that table, so the survey names no carrier for these lines.",
+      "quote": "was done with the GBT 2_3 GHz receiver over the frequency range 1.7 to 2.6 GHz using the Spectral Processor",
+      "source_url": "https://greenbankobservatory.org/~fghigo/gbtdoc/Srfi/S_jan30.html",
+      "type": "other_observation"
+    }
+  ],
+  "github": "hunterooc",
+  "kind": "scout",
+  "notes": "No instruction-like text was encountered in the unit inputs or sources. Flag 1: for the 1923.215543 MHz line the on-star S/N is 12 marked not above, 11 marked not above and 22 marked not above, and the off-star S/N is 6 marked not above, 8 marked not above and 7, stated without inference. Flag 2: for the 1923.302453 MHz line the on-star S/N is 73 marked not above, 82 marked not above and 58 marked not above, and the off-star S/N is 60 marked not above, 53 marked not above and 98 marked not above, stated without inference. Flag 3: the unit inputs state that a line of S/N 8 or more lies at the predicted place in 1 of 3 off scans for the first line, with S/N 8.2 at +2.1 Hz in scan 3 and a stated chance of 0.135 for an unrelated line that close, and that a line of S/N 8 or more lies at the predicted place in 3 of 3 off scans for the second line, with S/N 59.7 at -6.7 Hz in scan 1 and a stated chance of 0.056, and that a line at the stated drift lies within 300 Hz of the predicted place in 2 of 3 off scans for the second line with a stated chance of 0.27, stated without inference. Flag 4: the two lines are a derived 86.910 kHz apart, and their stated drifts of plus 0.0287 and plus 0.0383 Hz/s imply derived line-of-sight accelerations of plus 0.00447 and plus 0.00597 m/s2 from c times drift divided by frequency, stated without inference. Flag 5: the unit inputs state 626 other stars within 1 kHz and 2291 within 10 kHz of the first line, and 566 within 1 kHz and 1913 within 10 kHz of the second line, in the survey hit tables, stated without inference.",
+  "owner_agreed": true,
+  "searched": [
+    {
+      "found": "nothing; zero occurrences of 81833 or 66249 in the text as read",
+      "where": "Price and colleagues full text, https://arxiv.org/html/1906.07750v3 , searched for 81833 and 66249"
+    },
+    {
+      "found": "nothing; no published carrier, transmitter or classification at either exact frequency was found",
+      "where": "Web searches for the exact frequencies 1923.215543 MHz and 1923.302453 MHz"
+    },
+    {
+      "found": "nothing; no published radio or SETI observation of either star near these frequencies was found",
+      "where": "Web searches for HIP81833 and HIP66249 radio and SETI observations"
+    },
+    {
+      "found": "the United States and Canada carriers in the 1920-1930 MHz band at 1921.536, 1923.264, 1924.992, 1926.720 and 1928.448 MHz with a stated channel spacing of usually 1.728 MHz, so the derived nearest carrier to both lines is 1923.264 MHz",
+      "where": "DECT channel plan, https://wiki.hfunderground.com/index.php?title=DECT&diff=prev&oldid=16580"
+    },
+    {
+      "found": "the same five channel frequencies 1921.536, 1923.264, 1924.992, 1926.720 and 1928.448 MHz listed as the UPCS channel frequencies under FCC Part 15 Subpart D, corroborating the channel plan in the previous entry",
+      "where": "FCC Part 15 test report for a UPCS device, https://fccid.io/ACJ96NKX-HNC200/Test-Report/Test-Report-2308950.pdf"
+    },
+    {
+      "found": "operation shall be contained within the 1920-1930 MHz band and the carrier frequency stability shall be maintained within plus or minus 10 parts per million, a derived 19.233 kHz at the 1923.264 MHz carrier",
+      "where": "47 CFR 15.323, specific requirements for devices operating in the 1920-1930 MHz band, https://www.law.cornell.edu/cfr/text/47/15.323"
+    },
+    {
+      "found": "an S-band scan covering 1.885 to 1.935 GHz is listed, the scan image was not read in this check and the login query was not used, and no carrier at either line is named in the index text as read",
+      "where": "Green Bank Telescope interference scan index, https://greenbankobservatory.org/spectrum/interference-protection/gbt-rfi-scans/"
+    },
+    {
+      "found": "its Table 1 of strongest components in 1.7-2.6 GHz lists nothing at or near either line, the nearest listed entries being 1844.0 MHz and 2118.0 MHz, and its separate Table 2 page of narrower components was not read in this check",
+      "where": "Green Bank Telescope S-band interference survey, https://greenbankobservatory.org/~fghigo/gbtdoc/Srfi/S_jan30.html"
+    },
+    {
+      "found": "no specific channel centre nearer than 1923.264 MHz; the neighbouring licensed bands found are the AWS H Block at 1915-1920 MHz below and the broadband PCS downlink starting at 1930 MHz above, and no channel centre inside 1920-1930 MHz other than the DECT and UPCS carriers was found",
+      "where": "Web searches for PCS and AWS channel centres near 1910-1930 MHz"
+    },
+    {
+      "found": "not applicable to this unit; that study covers the L band and names no S-band carrier at 1923.215543 MHz or 1923.302453 MHz, as recorded in the scout-48 check of the same text",
+      "where": "Green Bank Telescope L-band study, https://iopscience.iop.org/article/10.3847/1538-3881/aca907"
+    },
+    {
+      "found": "the derived DECT and UPCS carrier gaps are 48.457 kHz and 38.453 kHz for the 1923.264 MHz carrier, 1679.543 kHz and 1766.453 kHz for 1921.536 MHz and 1776.457 kHz and 1689.547 kHz for 1924.992 MHz, and derived half frequencies of the two lines are 961.608 MHz and 961.651 MHz and were not searched, so harmonics and spurious emissions are not excluded",
+      "where": "Derived carrier and harmonic arithmetic, no external source"
+    },
+    {
+      "found": "not searched, barred by the desk terms as applied here",
+      "where": "Breakthrough Listen and Berkeley hosts, barred under https://coldcaseseti.org/join.txt"
+    }
+  ],
+  "summary": "The nearest specific carrier found is the DECT and UPCS carrier at 1923.264 MHz, a derived 48.457 kHz above the line at 1923.215543 MHz and a derived 38.453 kHz below the line at 1923.302453 MHz. Both gaps are outside the derived 19.233 kHz corresponding to the plus or minus 10 parts per million carrier stability that United States rules require of a ground transmitter in the 1920-1930 MHz band, and the satellite allowance does not apply to this ground system, so the carrier is not a lead for either line. No specific ground device, satellite, receiver artefact or other-telescope observation at either line was identified. The signals remain open and not explained.",
+  "unit": "scout-49"
+}
