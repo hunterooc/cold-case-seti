@@ -197,6 +197,17 @@
    "handed_in": "2026-12-17",
    "accepted": "2026-12-17",
    "note": "Thank you. An honest negative with every quote checked: the GPS L5 / Galileo E5a centre is 306 kHz away, far outside the Doppler allowance. A next check could read the Green Bank L-band RFI scan for 1145-1195 MHz."
+  },
+  {
+   "pr": 94,
+   "unit": "scout-45",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-17",
+   "accepted": "2026-12-18",
+   "note": "Thank you. An honest negative: the GPS L3 carrier at 1381.05 MHz is about 290 kHz away, far outside the Doppler allowance, though both lines sit inside the 1375-1385 MHz L3 band reported at Green Bank. A next check could read the Green Bank L-band RFI scan near 1380 MHz."
   }
  ]
 }
