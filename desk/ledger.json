@@ -263,6 +263,17 @@
    "handed_in": "2026-12-18",
    "accepted": "2026-12-19",
    "note": "Accepted: an honest negative. The telemetry channel gap, the shared frequencies, the 0.002 percent tolerance, the scan edges, the acceleration and the 10.23 MHz multiple check out, as do the quotes from 47 CFR 87.303 and 87.133, the RFI scan index and Painter et al., whose HIP 54426 mention is near 1498.445 MHz, not this line, as you say."
+  },
+  {
+   "pr": 100,
+   "unit": "scout-51",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-19",
+   "accepted": "2026-12-19",
+   "note": "Accepted: an honest negative. The CDMA channel 525 gap, the Block B edges, the LTE and GSM centres, the scan edges, the acceleration and the harmonic arithmetic check out, as do the quotes from US20040252724, 47 CFR 24.229 and 24.235 and the RFI scan index. One note: the 25 ppm allowance is for satellites, not a base station, and a CDMA carrier is spread over 1.25 MHz with no narrow line at its centre, so the 17.5 kHz gap to the channel centre points to nothing on its own; your summary already leaves the line open."
   }
  ]
 }
