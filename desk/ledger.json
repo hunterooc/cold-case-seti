@@ -252,6 +252,17 @@
    "handed_in": "2026-12-18",
    "accepted": "2026-12-18",
    "note": "Accepted: an honest negative. The DECT carrier gaps, the 10 ppm limit, the neighbouring carriers, the scan edges and the accelerations check out, as do the quotes from 47 CFR 15.323, the DECT channel plan, Price et al., the RFI scan index and Table 1 of the S-band survey. One slip: finding 5 names 1814.6 MHz as the strong component below the line, but its 79.216 MHz gap is to 1844.0 MHz, as your searched list says; the conclusion stands."
+  },
+  {
+   "pr": 99,
+   "unit": "scout-50",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-18",
+   "accepted": "2026-12-19",
+   "note": "Accepted: an honest negative. The telemetry channel gap, the shared frequencies, the 0.002 percent tolerance, the scan edges, the acceleration and the 10.23 MHz multiple check out, as do the quotes from 47 CFR 87.303 and 87.133, the RFI scan index and Painter et al., whose HIP 54426 mention is near 1498.445 MHz, not this line, as you say."
   }
  ]
 }
