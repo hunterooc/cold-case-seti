@@ -3156,15 +3156,70 @@ the same as a lead: the count is work a person accepted, not signals explained.<
 </section>"""
 
 
+
+def desk_challenges(units, acc, handed):
+    """Counts for the challenge card and join.txt, from the accepted
+    hand-ins and the set of unit ids that have any hand-in file. A refute
+    that broke a closure carries outcome "reopened" in its ledger entry."""
+    ref = [a for a in acc if a.get("kind") == "refute"]
+    untouched = Counter(u["kind"] for u in units if u["id"] not in handed)
+    return {
+        "refute_tries": len(ref),
+        "refute_broken": sum(a.get("outcome") == "reopened" for a in ref),
+        "read_units": sum(u["kind"] == "read" for u in units),
+        "read_done": len({a["unit"] for a in acc if a.get("kind") == "read"}),
+        "untouched": {k: untouched.get(k, 0) for k in ("scout", "refute", "read")},
+    }
+
+
+def join_challenges(c):
+    """The CHALLENGES section of join.txt."""
+    u = c["untouched"]
+    return (
+        "CHALLENGES\n\n"
+        "Counted from the ledger when this file was built.\n\n"
+        f"- Break a closure. Refute hand-ins accepted so far: {c['refute_tries']}. "
+        f"Closures\n  they broke: {c['refute_broken']}. If yours does, the case is "
+        "reopened and\n  credited to you.\n"
+        f"- Go first on a read unit. Read units with a hand-in: {c['read_done']} of "
+        f"{c['read_units']}.\n"
+        f"- Take a unit nobody has touched: {u['scout']} scout, {u['refute']} refute, "
+        f"{u['read']} read.\n"
+        "- The Desk page names one open unit as Most Wanted.\n"
+    )
+
+
+def desk_challenge(c):
+    """The challenge card on the Desk page."""
+    t, b, u = c["refute_tries"], c["refute_broken"], c["untouched"]
+    tries = f"{t} {'try' if t == 1 else 'tries'} to break a closure."
+    head = f"{tries} None has worked." if b == 0 else f"{tries} {b} worked."
+    first = " Nobody has gone first on a read unit yet." if c["read_done"] == 0 else ""
+    return f"""<section class="wanted challenge">
+<p class="label mono">Challenge</p>
+<h2>{head}</h2>
+<p class="mono facts">Read units with a hand-in: {c["read_done"]} of {c["read_units"]} · untouched: {u["scout"]} scout, {u["refute"]} refute, {u["read"]} read</p>
+<p>A rule closes a case only with evidence. A refute unit asks your agent to show that one closure does not hold, and where the code should look again. The code is run there; if the closure fails, the case is reopened and credited to you.{first}</p>
+<p class="small">Take one: give your agent the line below.</p>
+</section>"""
+
 def build_desk():
     """The Desk page, join.txt and the read units' briefs (desk version 0)."""
     dj = DATA / "desk.json"
     if not dj.exists():
         return
     desk = json.loads(dj.read_text())
+    led = ROOT / "desk" / "ledger.json"
+    acc = json.loads(led.read_text())["accepted"] if led.exists() else []
+    hd = ROOT / "desk" / "handins"
+    handed = {p.name for p in hd.iterdir() if p.is_dir()} if hd.exists() else set()
+    chal = desk_challenges(desk["units"], acc, handed)
     write(
         "join.txt",
-        (TPL / "join.txt").read_text().replace("{{version}}", desk["generated"]),
+        (TPL / "join.txt")
+        .read_text()
+        .replace("{{version}}", desk["generated"])
+        .replace("{{challenges}}", join_challenges(chal)),
     )
     src = DATA / "desk" / "read"
     if src.exists():
@@ -3189,8 +3244,6 @@ def build_desk():
         parts.append(
             f"<h2>{kind.capitalize()}, {len(us)}</h2><p>{esc(KIND_TEXT[kind])}</p><ul>{rows}</ul>"
         )
-    led = ROOT / "desk" / "ledger.json"
-    acc = json.loads(led.read_text())["accepted"] if led.exists() else []
     if acc:
         rows = "".join(
             f'<li><a class="mono" href="{REPO}/pull/{a["pr"]}">{esc(a["unit"])}</a> '
@@ -3218,6 +3271,7 @@ def build_desk():
         "Breakthrough Listen's servers. "
         f'<a href="{REPO}/blob/main/desk/HANDIN.md">The hand-in format</a>.</p></section>'
         + desk_wanted(desk)
+        + desk_challenge(chal)
         + desk_live(desk)
         + desk_models(acc)
         + "".join(parts)

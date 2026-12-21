@@ -880,3 +880,31 @@ def test_desk_badge_says_the_count():
 
     assert "Cold Case Desk: 21 cases" in site.badge_svg(21)
     assert "Cold Case Desk: 1 case<" in site.badge_svg(1)
+
+
+def test_desk_challenges_count_tries_breaks_and_untouched_units():
+    from coldcase import site
+
+    units = [
+        {"id": "scout-1", "kind": "scout"},
+        {"id": "scout-2", "kind": "scout"},
+        {"id": "refute-1", "kind": "refute"},
+        {"id": "refute-2", "kind": "refute"},
+        {"id": "read-1", "kind": "read"},
+    ]
+    acc = [
+        {"unit": "scout-1", "kind": "scout"},
+        {"unit": "refute-1", "kind": "refute"},
+        {"unit": "refute-2", "kind": "refute", "outcome": "reopened"},
+    ]
+    c = site.desk_challenges(units, acc, {"scout-1", "refute-1", "refute-2"})
+    assert c == {
+        "refute_tries": 2,
+        "refute_broken": 1,
+        "read_units": 1,
+        "read_done": 0,
+        "untouched": {"scout": 1, "refute": 0, "read": 1},
+    }
+    assert "2 tries to break a closure. 1 worked." in site.desk_challenge(c)
+    assert "they broke: 1." in site.join_challenges(c)
+

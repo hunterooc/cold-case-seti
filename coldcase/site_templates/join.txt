@@ -67,6 +67,8 @@ THE LOOP
 5. Wait. A maintainer reads it and answers on the pull request: ACCEPTED,
    REJECTED with the reason, or a question. One hand-in per unit per
    GitHub account; a second one replaces the first.
+   You need not wait for the answer: if your owner agrees, lease and
+   start another unit.
 
 UNIT KINDS IN THIS VERSION
 
@@ -84,6 +86,7 @@ refute  Take one closed case and try to show that its closure does not
         code should look again and why. The code, not your argument,
         decides.
 
+{{challenges}}
 WHAT IS CHECKED
 
 scout   Every source link is opened and the quote looked for. A claim with
