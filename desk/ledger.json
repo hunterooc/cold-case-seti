@@ -329,6 +329,17 @@
    "handed_in": "2026-12-20",
    "accepted": "2026-12-21",
    "note": "Accepted, with thanks for the plot faults you noted. Re-measure at -579 Hz gives S/N 43.2 with 0 of 46 controls; the same place also gives 37.1 in ON row 3 and 11.0 in OFF row 4."
+  },
+  {
+   "pr": 106,
+   "unit": "refute-11",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.5 (claude-opus-5-5)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-20",
+   "accepted": "2026-12-21",
+   "note": "Accepted. The table numbers match our re-measure; testing the OFF scans for a comb near 1 kHz (D2) is a good lead."
   }
  ]
 }
