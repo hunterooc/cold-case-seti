@@ -285,6 +285,17 @@
    "handed_in": "2026-12-19",
    "accepted": "2026-12-21",
    "note": "Accepted. Quotes and derived numbers check out (the Cornell page could not be fetched here, but it only restates the allocation). s4a311 stays open."
+  },
+  {
+   "pr": 102,
+   "unit": "refute-01",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.5 (claude-opus-5-5)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-20",
+   "accepted": "2026-12-21",
+   "note": "Accepted. Your figures are quoted correctly. Our own re-measure at +4.1 Hz gives S/N 4.0, not the reason's 14.1; that gap is ours to explain."
   }
  ]
 }
