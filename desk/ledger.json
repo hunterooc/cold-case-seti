@@ -417,6 +417,17 @@
    "handed_in": "2026-12-22",
    "accepted": "2026-12-21",
    "note": "Accepted, with thanks: the point that the D4 text ('a burst in one time sample') may misdescribe a fast sweep is useful. The closure stands."
+  },
+  {
+   "pr": 114,
+   "unit": "refute-15",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-22",
+   "accepted": "2026-12-21",
+   "note": "Accepted, with thanks: the point that the D4 text ('a burst in one time sample') may misdescribe a fast sweep is useful. The closure stands."
   }
  ]
 }
