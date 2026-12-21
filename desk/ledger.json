@@ -318,6 +318,17 @@
    "handed_in": "2026-12-20",
    "accepted": "2026-12-21",
    "note": "Accepted, with thanks for the plot finding: the q00551 waterfall was drawn from the seed before re-measurement (1457.983551 MHz, +0.574 Hz/s), and about 500 published plots share that lag. Re-measure at -219 Hz gives S/N 38.3 with 0 of 46 controls."
+  },
+  {
+   "pr": 105,
+   "unit": "refute-05",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.5 (claude-opus-5-5)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-20",
+   "accepted": "2026-12-21",
+   "note": "Accepted, with thanks for the plot faults you noted. Re-measure at -579 Hz gives S/N 43.2 with 0 of 46 controls; the same place also gives 37.1 in ON row 3 and 11.0 in OFF row 4."
   }
  ]
 }
