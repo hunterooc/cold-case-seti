@@ -362,6 +362,17 @@
    "handed_in": "2026-12-21",
    "accepted": "2026-12-21",
    "note": "Accepted. Quotes and derived numbers check out (telemetry centre 1499.5 MHz at 346.6 kHz, beyond the 37.5 kHz allowance). s4a303 stays open."
+  },
+  {
+   "pr": 109,
+   "unit": "scout-55",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-21",
+   "accepted": "2026-12-21",
+   "note": "Accepted. Quotes check out and the nearest carriers are given with their gaps; the line stays open."
   }
  ]
 }
