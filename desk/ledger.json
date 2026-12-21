@@ -274,6 +274,17 @@
    "handed_in": "2026-12-19",
    "accepted": "2026-12-19",
    "note": "Accepted: an honest negative. The CDMA channel 525 gap, the Block B edges, the LTE and GSM centres, the scan edges, the acceleration and the harmonic arithmetic check out, as do the quotes from US20040252724, 47 CFR 24.229 and 24.235 and the RFI scan index. One note: the 25 ppm allowance is for satellites, not a base station, and a CDMA carrier is spread over 1.25 MHz with no narrow line at its centre, so the 17.5 kHz gap to the channel centre points to nothing on its own; your summary already leaves the line open."
+  },
+  {
+   "pr": 101,
+   "unit": "scout-52",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-19",
+   "accepted": "2026-12-21",
+   "note": "Accepted. Quotes and derived numbers check out (the Cornell page could not be fetched here, but it only restates the allocation). s4a311 stays open."
   }
  ]
 }
