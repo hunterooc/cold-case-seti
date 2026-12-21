@@ -1,39 +1,39 @@
 {
- "generated": "2026-12-16",
+ "generated": "2026-12-19",
  "totals": {
   "planned": {
    "cadences": 702,
    "blocks": 6015,
    "galaxies": 87
   },
-  "blocks": 220,
+  "blocks": 576,
   "blocks_before_fix": 0,
   "blocks_again": 203,
-  "cadences": 41,
-  "galaxies": 41,
-  "lines": 679,
-  "closed": 622,
-  "open": 57,
-  "groups": 21,
+  "cadences": 63,
+  "galaxies": 63,
+  "lines": 1569,
+  "closed": 1486,
+  "open": 83,
+  "groups": 42,
   "many": 2,
-  "in_satellite_bands": 10
+  "in_satellite_bands": 20
  },
  "tests": {
   "sky": {
-   "planted": 440,
-   "not_searched": 62,
-   "found": 273,
-   "open": 273
+   "planted": 1154,
+   "not_searched": 141,
+   "found": 726,
+   "open": 726
   },
   "leak": {
-   "planted": 221,
-   "not_searched": 30,
-   "found": 187,
-   "open": 49
+   "planted": 578,
+   "not_searched": 65,
+   "found": 505,
+   "open": 143
   },
   "sky_in_satellite_bands": {
-   "planted": 93,
-   "found": 27
+   "planted": 234,
+   "found": 86
   }
  },
  "groups": [
@@ -244,6 +244,46 @@
    ]
   },
   {
+   "star": "NGC4486B",
+   "lines": 2,
+   "freq": [
+    1149.99588,
+    1149.995905
+   ],
+   "drift": [
+    -0.7558,
+    -0.5549
+   ],
+   "strongest": 23.7,
+   "rfi_signs": [],
+   "satellite_band": null,
+   "cases": [
+    "bxaa8b77_1151367_h05",
+    "bxaa8b77_1151367_h07"
+   ]
+  },
+  {
+   "star": "NGC4473",
+   "lines": 2,
+   "freq": [
+    1192.005317,
+    1192.006549
+   ],
+   "drift": [
+    -0.3635,
+    -0.0861
+   ],
+   "strongest": 23.3,
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "satellite_band": "Radionavigation satellite, 1164 to 1215 MHz",
+   "cases": [
+    "bx2d2421_1192383_h08",
+    "bx2d2421_1192383_h14"
+   ]
+  },
+  {
    "star": "IC0342",
    "lines": 2,
    "freq": [
@@ -260,6 +300,65 @@
    "cases": [
     "bxf38093_1889648_h09",
     "bxf38093_1889648_h10"
+   ]
+  },
+  {
+   "star": "NGC4473",
+   "lines": 2,
+   "freq": [
+    1146.635449,
+    1146.688418
+   ],
+   "drift": [
+    -1.6359,
+    -0.9949
+   ],
+   "strongest": 18.2,
+   "rfi_signs": [],
+   "satellite_band": null,
+   "cases": [
+    "bx2d2421_1145508_h05",
+    "bx2d2421_1145508_h07"
+   ]
+  },
+  {
+   "star": "WLM",
+   "lines": 2,
+   "freq": [
+    1855.991928,
+    1856.008491
+   ],
+   "drift": [
+    -0.0096,
+    -0.0096
+   ],
+   "strongest": 17.5,
+   "rfi_signs": [],
+   "satellite_band": null,
+   "cases": [
+    "bx492253_1855078_h09",
+    "bx492253_1855078_h10"
+   ]
+  },
+  {
+   "star": "NGC4473",
+   "lines": 2,
+   "freq": [
+    1191.306316,
+    1191.306568
+   ],
+   "drift": [
+    -0.3635,
+    -0.3253
+   ],
+   "strongest": 17.0,
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "satellite_band": "Radionavigation satellite, 1164 to 1215 MHz",
+   "cases": [
+    "bx2d2421_1192383_h13",
+    "bx2d2421_1192383_h18"
    ]
   },
   {
@@ -281,6 +380,44 @@
    ]
   },
   {
+   "star": "NGC636",
+   "lines": 1,
+   "freq": [
+    1187.493824,
+    1187.493824
+   ],
+   "drift": [
+    3.884,
+    3.884
+   ],
+   "strongest": 74.1,
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "satellite_band": "Radionavigation satellite, 1164 to 1215 MHz",
+   "cases": [
+    "bx27f9bc_1186523_h07"
+   ]
+  },
+  {
+   "star": "NGC4489",
+   "lines": 1,
+   "freq": [
+    1151.975806,
+    1151.975806
+   ],
+   "drift": [
+    -0.4688,
+    -0.4688
+   ],
+   "strongest": 61.0,
+   "rfi_signs": [],
+   "satellite_band": null,
+   "cases": [
+    "bx6a9b16_1151367_h07"
+   ]
+  },
+  {
    "star": "NGC4239",
    "lines": 1,
    "freq": [
@@ -296,6 +433,24 @@
    "satellite_band": null,
    "cases": [
     "bx01299d_1831055_h01"
+   ]
+  },
+  {
+   "star": "SEXB",
+   "lines": 1,
+   "freq": [
+    1757.965378,
+    1757.965378
+   ],
+   "drift": [
+    -0.1626,
+    -0.1626
+   ],
+   "strongest": 21.6,
+   "rfi_signs": [],
+   "satellite_band": null,
+   "cases": [
+    "bx54017e_1758398_h05"
    ]
   },
   {
@@ -319,6 +474,44 @@
    ]
   },
   {
+   "star": "NGC4473",
+   "lines": 1,
+   "freq": [
+    1192.464346,
+    1192.464346
+   ],
+   "drift": [
+    2.3725,
+    2.3725
+   ],
+   "strongest": 19.6,
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "satellite_band": "Radionavigation satellite, 1164 to 1215 MHz",
+   "cases": [
+    "bx2d2421_1192383_h10"
+   ]
+  },
+  {
+   "star": "NGC1407",
+   "lines": 1,
+   "freq": [
+    1800.00108,
+    1800.00108
+   ],
+   "drift": [
+    -3.5109,
+    -3.5109
+   ],
+   "strongest": 19.1,
+   "rfi_signs": [],
+   "satellite_band": null,
+   "cases": [
+    "bx23da9d_1798828_h07"
+   ]
+  },
+  {
    "star": "LEOA",
    "lines": 1,
    "freq": [
@@ -334,6 +527,98 @@
    "satellite_band": null,
    "cases": [
     "bx38f502_1511719_h05"
+   ]
+  },
+  {
+   "star": "MESSIER60",
+   "lines": 1,
+   "freq": [
+    1585.649961,
+    1585.649961
+   ],
+   "drift": [
+    -0.2679,
+    -0.2679
+   ],
+   "strongest": 18.0,
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "satellite_band": "Radionavigation satellite, 1559 to 1610 MHz",
+   "cases": [
+    "bxc95832_1584961_h17"
+   ]
+  },
+  {
+   "star": "NGC4473",
+   "lines": 1,
+   "freq": [
+    1145.76645,
+    1145.76645
+   ],
+   "drift": [
+    -1.6359,
+    -1.6359
+   ],
+   "strongest": 17.8,
+   "rfi_signs": [],
+   "satellite_band": null,
+   "cases": [
+    "bx2d2421_1145508_h06"
+   ]
+  },
+  {
+   "star": "WLM",
+   "lines": 1,
+   "freq": [
+    1854.004942,
+    1854.004942
+   ],
+   "drift": [
+    -0.0096,
+    -0.0096
+   ],
+   "strongest": 17.0,
+   "rfi_signs": [],
+   "satellite_band": null,
+   "cases": [
+    "bx492253_1855078_h12"
+   ]
+  },
+  {
+   "star": "NGC4473",
+   "lines": 1,
+   "freq": [
+    1146.339406,
+    1146.339406
+   ],
+   "drift": [
+    -1.0332,
+    -1.0332
+   ],
+   "strongest": 16.9,
+   "rfi_signs": [],
+   "satellite_band": null,
+   "cases": [
+    "bx2d2421_1145508_h08"
+   ]
+  },
+  {
+   "star": "MESSIER87",
+   "lines": 1,
+   "freq": [
+    1891.00706,
+    1891.00706
+   ],
+   "drift": [
+    -0.4975,
+    -0.4975
+   ],
+   "strongest": 16.6,
+   "rfi_signs": [],
+   "satellite_band": null,
+   "cases": [
+    "bx13b07a_1889648_h06"
    ]
   },
   {
@@ -375,6 +660,24 @@
    ]
   },
   {
+   "star": "NGC2787",
+   "lines": 1,
+   "freq": [
+    1861.555791,
+    1861.555791
+   ],
+   "drift": [
+    0.0096,
+    0.0096
+   ],
+   "strongest": 16.5,
+   "rfi_signs": [],
+   "satellite_band": null,
+   "cases": [
+    "bx2f8f49_1860938_h26"
+   ]
+  },
+  {
    "star": "AND_I",
    "lines": 1,
    "freq": [
@@ -392,6 +695,46 @@
    "satellite_band": "Meteorological satellite downlink, 1675 to 1695 MHz",
    "cases": [
     "bx55656c_1682227_h19"
+   ]
+  },
+  {
+   "star": "NGC4473",
+   "lines": 1,
+   "freq": [
+    1172.702258,
+    1172.702258
+   ],
+   "drift": [
+    -0.0383,
+    -0.0383
+   ],
+   "strongest": 16.0,
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "satellite_band": "Radionavigation satellite, 1164 to 1215 MHz",
+   "cases": [
+    "bx2d2421_1171875_h01"
+   ]
+  },
+  {
+   "star": "NGC7454",
+   "lines": 1,
+   "freq": [
+    1601.986189,
+    1601.986189
+   ],
+   "drift": [
+    -0.4114,
+    -0.4114
+   ],
+   "strongest": 15.5,
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "satellite_band": "Radionavigation satellite, 1559 to 1610 MHz",
+   "cases": [
+    "bx3a230c_1602539_h08"
    ]
   },
   {
@@ -433,6 +776,24 @@
    ]
   },
   {
+   "star": "NGC4473",
+   "lines": 1,
+   "freq": [
+    1145.888273,
+    1145.888273
+   ],
+   "drift": [
+    0.9758,
+    0.9758
+   ],
+   "strongest": 15.3,
+   "rfi_signs": [],
+   "satellite_band": null,
+   "cases": [
+    "bx2d2421_1145508_h10"
+   ]
+  },
+  {
    "star": "NGC4244",
    "lines": 1,
    "freq": [
@@ -448,6 +809,26 @@
    "satellite_band": null,
    "cases": [
     "bx4ea79b_1883789_h07"
+   ]
+  },
+  {
+   "star": "NGC4473",
+   "lines": 1,
+   "freq": [
+    1192.588798,
+    1192.588798
+   ],
+   "drift": [
+    -0.0861,
+    -0.0861
+   ],
+   "strongest": 15.1,
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "satellite_band": "Radionavigation satellite, 1164 to 1215 MHz",
+   "cases": [
+    "bx2d2421_1192383_h20"
    ]
   },
   {
@@ -468,6 +849,24 @@
    "satellite_band": "Radionavigation satellite, 1164 to 1215 MHz",
    "cases": [
     "bx96efee_1177734_h23"
+   ]
+  },
+  {
+   "star": "NGC4473",
+   "lines": 1,
+   "freq": [
+    1146.161338,
+    1146.161338
+   ],
+   "drift": [
+    -0.2774,
+    -0.2774
+   ],
+   "strongest": 15.0,
+   "rfi_signs": [],
+   "satellite_band": null,
+   "cases": [
+    "bx2d2421_1145508_h11"
    ]
   }
  ],
@@ -4073,6 +4472,315 @@
    "readers": []
   },
   {
+   "id": "bxaa8b77_1151367_h05",
+   "star": "NGC4486B",
+   "freq": 1149.994536,
+   "drift": 1.0236,
+   "found_again": true,
+   "mjd": 59405.83461805555,
+   "band": "L",
+   "strongest": 262.2,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC4486B",
+     "snr": 262.2,
+     "ctrl": 252.6,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP60896",
+     "snr": 1153.3,
+     "ctrl": 987.3,
+     "above": true
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC4486B",
+     "snr": 3.3,
+     "ctrl": 241.5,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP61493",
+     "snr": 77.6,
+     "ctrl": 1131.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC4486B",
+     "snr": 13.9,
+     "ctrl": 210.1,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP61397",
+     "snr": 3.1,
+     "ctrl": 1122.9,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    1234.0,
+    3242.0
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+    "the line followed from scan to scan reaches off-star scan 3 only on a line of another drift (-0.029 Hz/s)",
+    "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 3: S/N 77.6 at +107.8 Hz, where 2 of 27 control windows hold one as strong); chance of an unrelated line that close 0.258",
+    "99% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 264.12 against 260.31)"
+   ],
+   "rfi_signs": [],
+   "members": [
+    "bxaa8b77_1151367_h07"
+   ],
+   "readers": []
+  },
+  {
+   "id": "bxaa8b77_1151367_h07",
+   "star": "NGC4486B",
+   "freq": 1149.99571,
+   "drift": 0.354,
+   "found_again": true,
+   "mjd": 59405.84193287037,
+   "band": "L",
+   "strongest": 68.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC4486B",
+     "snr": 2.3,
+     "ctrl": 322.8,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP60896",
+     "snr": 82.8,
+     "ctrl": 1535.3,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC4486B",
+     "snr": 68.0,
+     "ctrl": 285.5,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP61493",
+     "snr": 3.4,
+     "ctrl": 1294.2,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC4486B",
+     "snr": 2.8,
+     "ctrl": 281.8,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP61397",
+     "snr": 2.4,
+     "ctrl": 1475.6,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    88.6,
+    2515.3
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "off-star scan(s) 3, 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+    "the line followed from scan to scan reaches off-star scan 3 only on a line of another drift (-0.823 Hz/s)",
+    "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 82.8 at +41.8 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.260",
+    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 2.3, 100%, scan 2: S/N 68.0, 9%, scan 4: S/N 2.8, 81%)"
+   ],
+   "rfi_signs": [],
+   "members": [
+    "bxaa8b77_1151367_h05"
+   ],
+   "readers": []
+  },
+  {
+   "id": "bx2d2421_1192383_h08",
+   "star": "NGC4473",
+   "freq": 1192.006549,
+   "drift": -0.0861,
+   "found_again": true,
+   "mjd": 59404.133888888886,
+   "band": "L",
+   "strongest": 16.5,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 16.5,
+     "ctrl": 18.2,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP61573",
+     "snr": 3.5,
+     "ctrl": 8.3,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 3.6,
+     "ctrl": 7.8,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP61170",
+     "snr": 3.7,
+     "ctrl": 12.3,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 5.4,
+     "ctrl": 9.3,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP61109",
+     "snr": 7.8,
+     "ctrl": 8.7,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    15.0,
+    19.7
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+    "in a satellite downlink band (Radionavigation satellite, 1164 to 1215 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [
+    "bx2d2421_1192383_h14"
+   ],
+   "readers": []
+  },
+  {
+   "id": "bx2d2421_1192383_h14",
+   "star": "NGC4473",
+   "freq": 1192.005317,
+   "drift": -0.3635,
+   "found_again": true,
+   "mjd": 59404.133888888886,
+   "band": "L",
+   "strongest": 14.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 14.0,
+     "ctrl": 18.0,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP61573",
+     "snr": 5.9,
+     "ctrl": 9.6,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 3.4,
+     "ctrl": 4.4,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP61170",
+     "snr": 3.2,
+     "ctrl": 6.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 3.3,
+     "ctrl": 6.6,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP61109",
+     "snr": 5.2,
+     "ctrl": 11.3,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    14.3,
+    17.2
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 14.0, 9%, scan 2: S/N 3.4, 60%, scan 4: S/N 3.3, 70%)",
+    "in a satellite downlink band (Radionavigation satellite, 1164 to 1215 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [
+    "bx2d2421_1192383_h08"
+   ],
+   "readers": []
+  },
+  {
    "id": "bxf38093_1889648_h09",
    "star": "IC0342",
    "freq": 1889.975809,
@@ -4225,6 +4933,456 @@
    "readers": []
   },
   {
+   "id": "bx2d2421_1145508_h05",
+   "star": "NGC4473",
+   "freq": 1146.688418,
+   "drift": -0.9949,
+   "found_again": true,
+   "mjd": 59404.133888888886,
+   "band": "L",
+   "strongest": 8.1,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 8.1,
+     "ctrl": 7.1,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP61573",
+     "snr": 3.5,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 4.0,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP61170",
+     "snr": 3.3,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 4.5,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP61109",
+     "snr": 4.5,
+     "ctrl": 5.5,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.2,
+    14.8
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [],
+   "rfi_signs": [],
+   "members": [
+    "bx2d2421_1145508_h07"
+   ],
+   "readers": []
+  },
+  {
+   "id": "bx2d2421_1145508_h07",
+   "star": "NGC4473",
+   "freq": 1146.635452,
+   "drift": -1.6646,
+   "found_again": true,
+   "mjd": 59404.133888888886,
+   "band": "L",
+   "strongest": 11.1,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 11.1,
+     "ctrl": 6.7,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP61573",
+     "snr": 3.6,
+     "ctrl": 5.6,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 3.6,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP61170",
+     "snr": 4.2,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 4.0,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP61109",
+     "snr": 3.9,
+     "ctrl": 4.8,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.7,
+    14.4
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [],
+   "rfi_signs": [],
+   "members": [
+    "bx2d2421_1145508_h05"
+   ],
+   "readers": []
+  },
+  {
+   "id": "bx492253_1855078_h09",
+   "star": "WLM",
+   "freq": 1855.992001,
+   "drift": 0.0,
+   "found_again": true,
+   "mjd": 59894.19888888889,
+   "band": "S",
+   "strongest": 36.4,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "WLM",
+     "snr": 36.4,
+     "ctrl": 53.9,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP492",
+     "snr": 32.0,
+     "ctrl": 50.1,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "WLM",
+     "snr": 9.7,
+     "ctrl": 14.8,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP39",
+     "snr": 11.7,
+     "ctrl": 19.7,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "WLM",
+     "snr": 7.8,
+     "ctrl": 18.5,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP554",
+     "snr": 2.7,
+     "ctrl": 12.1,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    46.3,
+    60.8
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 16 more such lines farther away put the chance of an unrelated line at 0.27",
+    "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 11.7 at -8.3 Hz, where 7 of 46 control windows hold one as strong); chance of an unrelated line that close 0.073",
+    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 36.4, 6%, scan 2: S/N 9.7, 6%, scan 4: S/N 7.8, 26%)"
+   ],
+   "rfi_signs": [],
+   "members": [
+    "bx492253_1855078_h10"
+   ],
+   "readers": []
+  },
+  {
+   "id": "bx492253_1855078_h10",
+   "star": "WLM",
+   "freq": 1856.008564,
+   "drift": 0.0,
+   "found_again": true,
+   "mjd": 59894.19888888889,
+   "band": "S",
+   "strongest": 37.8,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "WLM",
+     "snr": 37.8,
+     "ctrl": 79.1,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP492",
+     "snr": 36.8,
+     "ctrl": 68.4,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "WLM",
+     "snr": 10.7,
+     "ctrl": 20.2,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP39",
+     "snr": 19.3,
+     "ctrl": 28.9,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "WLM",
+     "snr": 13.6,
+     "ctrl": 22.5,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP554",
+     "snr": 6.2,
+     "ctrl": 12.7,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    62.3,
+    73.1
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 17 more such lines farther away put the chance of an unrelated line at 0.74",
+    "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 19.3 at -8.6 Hz, where 5 of 46 control windows hold one as strong); chance of an unrelated line that close 0.057",
+    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 37.8, 11%, scan 2: S/N 10.7, 17%, scan 4: S/N 13.6, 11%)"
+   ],
+   "rfi_signs": [],
+   "members": [
+    "bx492253_1855078_h09"
+   ],
+   "readers": []
+  },
+  {
+   "id": "bx2d2421_1192383_h13",
+   "star": "NGC4473",
+   "freq": 1191.306327,
+   "drift": -0.4688,
+   "found_again": true,
+   "mjd": 59404.133888888886,
+   "band": "L",
+   "strongest": 13.7,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 13.7,
+     "ctrl": 11.7,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP61573",
+     "snr": 4.4,
+     "ctrl": 6.3,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 3.3,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP61170",
+     "snr": 3.8,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 3.9,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP61109",
+     "snr": 5.2,
+     "ctrl": 5.0,
+     "above": true
+    }
+   ],
+   "off_summed": [
+    13.3,
+    15.9
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "the line followed from scan to scan reaches off-star scan 1 only on a line of another drift (-0.220 Hz/s)",
+    "in a satellite downlink band (Radionavigation satellite, 1164 to 1215 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [
+    "bx2d2421_1192383_h18"
+   ],
+   "readers": []
+  },
+  {
+   "id": "bx2d2421_1192383_h18",
+   "star": "NGC4473",
+   "freq": 1191.306571,
+   "drift": -0.4018,
+   "found_again": true,
+   "mjd": 59404.133888888886,
+   "band": "L",
+   "strongest": 11.5,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 11.5,
+     "ctrl": 13.6,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP61573",
+     "snr": 7.5,
+     "ctrl": 7.1,
+     "above": true
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 2.6,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP61170",
+     "snr": 4.7,
+     "ctrl": 6.0,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 7.4,
+     "ctrl": 4.4,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP61109",
+     "snr": 8.8,
+     "ctrl": 5.0,
+     "above": true
+    }
+   ],
+   "off_summed": [
+    21.0,
+    12.9
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "off-star scan(s) 1, 3, 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+    "in a satellite downlink band (Radionavigation satellite, 1164 to 1215 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [
+    "bx2d2421_1192383_h13"
+   ],
+   "readers": []
+  },
+  {
    "id": "bx38f502_1658203_h01",
    "star": "LEOA",
    "freq": 1658.842044,
@@ -4298,6 +5456,155 @@
    "readers": []
   },
   {
+   "id": "bx27f9bc_1186523_h07",
+   "star": "NGC636",
+   "freq": 1187.49908,
+   "drift": -4.2188,
+   "found_again": true,
+   "mjd": 59404.36677083333,
+   "band": "L",
+   "strongest": 17114.2,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC636",
+     "snr": 23.5,
+     "ctrl": 31.7,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP7464",
+     "snr": 24.8,
+     "ctrl": 28249.9,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC636",
+     "snr": 17114.2,
+     "ctrl": 295.4,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP7518",
+     "snr": 22526.7,
+     "ctrl": 298.0,
+     "above": true
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC636",
+     "snr": 20.6,
+     "ctrl": 283.6,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP7789",
+     "snr": 27.6,
+     "ctrl": 18515.5,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    22579.2,
+    28167.8
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+    "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 5: S/N 27.6 at -424.0 Hz, where 3 of 10 control windows hold one as strong); chance of an unrelated line that close 0.469",
+    "in a satellite downlink band (Radionavigation satellite, 1164 to 1215 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [],
+   "readers": []
+  },
+  {
+   "id": "bx6a9b16_1151367_h07",
+   "star": "NGC4489",
+   "freq": 1151.97563,
+   "drift": 0.287,
+   "found_again": true,
+   "mjd": 59884.48030092593,
+   "band": "L",
+   "strongest": 202.1,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC4489",
+     "snr": 3.1,
+     "ctrl": 4.3,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP60933",
+     "snr": 62.9,
+     "ctrl": 4.4,
+     "above": true
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC4489",
+     "snr": 202.1,
+     "ctrl": 4.4,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP61385",
+     "snr": 33.3,
+     "ctrl": 3.9,
+     "above": true
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC4489",
+     "snr": 2.6,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP60441",
+     "snr": 2.6,
+     "ctrl": 17.1,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    98.8,
+    22.8
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "off-star scan(s) 1, 3, 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+    "the line followed from scan to scan reaches off-star scan 5 only on a line of another drift (-0.010 Hz/s)"
+   ],
+   "rfi_signs": [],
+   "members": [],
+   "readers": []
+  },
+  {
    "id": "bx01299d_1831055_h01",
    "star": "NGC4239",
    "freq": 1830.554659,
@@ -4364,6 +5671,79 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 3, 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted"
+   ],
+   "rfi_signs": [],
+   "members": [],
+   "readers": []
+  },
+  {
+   "id": "bx54017e_1758398_h05",
+   "star": "SEXB",
+   "freq": 1757.965378,
+   "drift": -0.1626,
+   "found_again": true,
+   "mjd": 59890.691296296296,
+   "band": "L",
+   "strongest": 21.3,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "SEXB",
+     "snr": 10.5,
+     "ctrl": 23.4,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP48768",
+     "snr": 14.6,
+     "ctrl": 21.1,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "SEXB",
+     "snr": 21.3,
+     "ctrl": 21.2,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP49342",
+     "snr": 14.7,
+     "ctrl": 26.7,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "SEXB",
+     "snr": 4.3,
+     "ctrl": 20.6,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP49626",
+     "snr": 3.0,
+     "ctrl": 19.0,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    32.3,
+    39.7
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+    "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 1: S/N 14.6 at -32.5 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.078"
    ],
    "rfi_signs": [],
    "members": [],
@@ -4444,6 +5824,153 @@
    "readers": []
   },
   {
+   "id": "bx2d2421_1192383_h10",
+   "star": "NGC4473",
+   "freq": 1192.464346,
+   "drift": 2.3725,
+   "found_again": true,
+   "mjd": 59404.133888888886,
+   "band": "L",
+   "strongest": 17.2,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 17.2,
+     "ctrl": 13.2,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP61573",
+     "snr": 3.9,
+     "ctrl": 5.5,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 3.9,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP61170",
+     "snr": 4.1,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 4.2,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP61109",
+     "snr": 4.0,
+     "ctrl": 5.4,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.0,
+    14.9
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "in a satellite downlink band (Radionavigation satellite, 1164 to 1215 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [],
+   "readers": []
+  },
+  {
+   "id": "bx23da9d_1798828_h07",
+   "star": "NGC1407",
+   "freq": 1799.999594,
+   "drift": 2.4682,
+   "found_again": true,
+   "mjd": 59405.651296296295,
+   "band": "L",
+   "strongest": 1475.5,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC1407",
+     "snr": 1475.5,
+     "ctrl": 1473.6,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP17161",
+     "snr": 19.8,
+     "ctrl": 1455.8,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC1407",
+     "snr": 4.4,
+     "ctrl": 1432.3,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP17288",
+     "snr": 3.4,
+     "ctrl": 1530.9,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC1407",
+     "snr": 3.7,
+     "ctrl": 1437.0,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP17562",
+     "snr": 4.1,
+     "ctrl": 1519.3,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    27.4,
+    4490.2
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 19.8 at +91.5 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.275",
+    "99% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 1529.44 against 1525.56)"
+   ],
+   "rfi_signs": [],
+   "members": [],
+   "readers": []
+  },
+  {
    "id": "bx38f502_1511719_h05",
    "star": "LEOA",
    "freq": 1512.577672,
@@ -4509,6 +6036,369 @@
    "set": "blind",
    "status": "open",
    "flags": [],
+   "rfi_signs": [],
+   "members": [],
+   "readers": []
+  },
+  {
+   "id": "bxc95832_1584961_h17",
+   "star": "MESSIER60",
+   "freq": 1585.65012,
+   "drift": -0.2487,
+   "found_again": true,
+   "mjd": 59427.06756944444,
+   "band": "L",
+   "strongest": 38.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "MESSIER60",
+     "snr": 38.0,
+     "ctrl": 5.8,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP62394",
+     "snr": 15.7,
+     "ctrl": 5.2,
+     "above": true
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "MESSIER60",
+     "snr": 17.7,
+     "ctrl": 6.0,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP62536",
+     "snr": 15.4,
+     "ctrl": 36.0,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "MESSIER60",
+     "snr": 24.6,
+     "ctrl": 37.0,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP62673",
+     "snr": 12.9,
+     "ctrl": 50.0,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    43.9,
+    55.8
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "off-star scan(s) 1, 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+    "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 12.9 at -18.7 Hz, where 3 of 44 control windows hold one as strong); chance of an unrelated line that close 0.057",
+    "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [],
+   "readers": []
+  },
+  {
+   "id": "bx2d2421_1145508_h06",
+   "star": "NGC4473",
+   "freq": 1145.766453,
+   "drift": -1.6646,
+   "found_again": true,
+   "mjd": 59404.133888888886,
+   "band": "L",
+   "strongest": 10.8,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 10.8,
+     "ctrl": 4.8,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP61573",
+     "snr": 4.3,
+     "ctrl": 5.4,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 4.0,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP61170",
+     "snr": 3.5,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 3.5,
+     "ctrl": 4.5,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP61109",
+     "snr": 4.6,
+     "ctrl": 4.6,
+     "above": true
+    }
+   ],
+   "off_summed": [
+    12.4,
+    14.8
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [],
+   "rfi_signs": [],
+   "members": [],
+   "readers": []
+  },
+  {
+   "id": "bx492253_1855078_h12",
+   "star": "WLM",
+   "freq": 1854.004889,
+   "drift": 0.0,
+   "found_again": true,
+   "mjd": 59894.19888888889,
+   "band": "S",
+   "strongest": 21.3,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "WLM",
+     "snr": 21.3,
+     "ctrl": 99.6,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP492",
+     "snr": 15.8,
+     "ctrl": 91.8,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "WLM",
+     "snr": 3.8,
+     "ctrl": 23.4,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP39",
+     "snr": 5.4,
+     "ctrl": 22.9,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "WLM",
+     "snr": 10.7,
+     "ctrl": 15.3,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP554",
+     "snr": 9.0,
+     "ctrl": 11.8,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    30.3,
+    98.8
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 16 more such lines farther away put the chance of an unrelated line at 0.27",
+    "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 5: S/N 9.0 at +50.6 Hz, where 6 of 46 control windows hold one as strong); chance of an unrelated line that close 0.276",
+    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 21.3, 28%, scan 2: S/N 3.8, 47%, scan 4: S/N 10.7, 13%)"
+   ],
+   "rfi_signs": [],
+   "members": [],
+   "readers": []
+  },
+  {
+   "id": "bx2d2421_1145508_h08",
+   "star": "NGC4473",
+   "freq": 1146.339406,
+   "drift": -1.0332,
+   "found_again": true,
+   "mjd": 59404.133888888886,
+   "band": "L",
+   "strongest": 10.7,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 10.7,
+     "ctrl": 9.3,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP61573",
+     "snr": 3.6,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 3.8,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP61170",
+     "snr": 3.8,
+     "ctrl": 4.4,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 3.7,
+     "ctrl": 4.5,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP61109",
+     "snr": 3.5,
+     "ctrl": 4.9,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    10.9,
+    12.8
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [],
+   "rfi_signs": [],
+   "members": [],
+   "readers": []
+  },
+  {
+   "id": "bx13b07a_1889648_h06",
+   "star": "MESSIER87",
+   "freq": 1891.00706,
+   "drift": -0.4975,
+   "found_again": true,
+   "mjd": 59405.879375,
+   "band": "S",
+   "strongest": 15.1,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "MESSIER87",
+     "snr": 15.1,
+     "ctrl": 4.3,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP60896",
+     "snr": 3.7,
+     "ctrl": 4.4,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "MESSIER87",
+     "snr": 2.6,
+     "ctrl": 4.2,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP61353",
+     "snr": 1.0,
+     "ctrl": 6.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "MESSIER87",
+     "snr": 3.3,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP61397",
+     "snr": 4.2,
+     "ctrl": 4.2,
+     "above": true
+    }
+   ],
+   "off_summed": [
+    8.9,
+    12.8
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "72% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 4.88 against 4.64)",
+    "the track keeps 32% of its S/N without its strongest time sample (S/N 15.14 on the whole scan, 4.88 without it); steady test signals kept 74% or more"
+   ],
    "rfi_signs": [],
    "members": [],
    "readers": []
@@ -4663,6 +6553,78 @@
    "readers": []
   },
   {
+   "id": "bx2f8f49_1860938_h26",
+   "star": "NGC2787",
+   "freq": 1861.555791,
+   "drift": 0.0096,
+   "found_again": true,
+   "mjd": 59890.64807870371,
+   "band": "S",
+   "strongest": 17.3,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC2787",
+     "snr": 7.5,
+     "ctrl": 12.2,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP46513",
+     "snr": 5.2,
+     "ctrl": 7.7,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC2787",
+     "snr": 7.2,
+     "ctrl": 16.0,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP47461",
+     "snr": 3.6,
+     "ctrl": 22.2,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC2787",
+     "snr": 17.3,
+     "ctrl": 31.9,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP45147",
+     "snr": 15.0,
+     "ctrl": 39.5,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    23.8,
+    46.8
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 15.0 at +2.7 Hz, where 6 of 46 control windows hold one as strong); chance of an unrelated line that close 0.058"
+   ],
+   "rfi_signs": [],
+   "members": [],
+   "readers": []
+  },
+  {
    "id": "bx55656c_1682227_h19",
    "star": "AND_I",
    "freq": 1681.29532,
@@ -4730,6 +6692,157 @@
    "flags": [
     "off-star scan(s) 1, 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
     "in a satellite downlink band (Meteorological satellite downlink, 1675 to 1695 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [],
+   "readers": []
+  },
+  {
+   "id": "bx2d2421_1171875_h01",
+   "star": "NGC4473",
+   "freq": 1172.702258,
+   "drift": -0.0383,
+   "found_again": true,
+   "mjd": 59404.133888888886,
+   "band": "L",
+   "strongest": 12.7,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 12.7,
+     "ctrl": 9.8,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP61573",
+     "snr": 1.9,
+     "ctrl": 97.4,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 3.1,
+     "ctrl": 88.5,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP61170",
+     "snr": 3.8,
+     "ctrl": 93.0,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 2.6,
+     "ctrl": 62.0,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP61109",
+     "snr": 2.3,
+     "ctrl": 20.8,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    8.0,
+    115.0
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 16 more such lines farther away put the chance of an unrelated line at 0.27",
+    "in a satellite downlink band (Radionavigation satellite, 1164 to 1215 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [],
+   "readers": []
+  },
+  {
+   "id": "bx3a230c_1602539_h08",
+   "star": "NGC7454",
+   "freq": 1601.986712,
+   "drift": -0.3731,
+   "found_again": true,
+   "mjd": 59405.44482638889,
+   "band": "L",
+   "strongest": 18.3,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC7454",
+     "snr": 18.3,
+     "ctrl": 18.2,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP113495",
+     "snr": 16.3,
+     "ctrl": 16.9,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC7454",
+     "snr": 12.9,
+     "ctrl": 14.0,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP114149",
+     "snr": 10.6,
+     "ctrl": 12.7,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC7454",
+     "snr": 13.6,
+     "ctrl": 12.3,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP113341",
+     "snr": 16.1,
+     "ctrl": 16.6,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    43.0,
+    42.0
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 16 more such lines farther away put the chance of an unrelated line at 0.27",
+    "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 10.6 at -22.0 Hz, where 9 of 46 control windows hold one as strong); chance of an unrelated line that close 0.064",
+    "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "rfi_signs": [
     "satellite band"
@@ -4887,6 +7000,76 @@
    "readers": []
   },
   {
+   "id": "bx2d2421_1145508_h10",
+   "star": "NGC4473",
+   "freq": 1145.888273,
+   "drift": 0.9758,
+   "found_again": true,
+   "mjd": 59404.133888888886,
+   "band": "L",
+   "strongest": 10.8,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 10.8,
+     "ctrl": 7.3,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP61573",
+     "snr": 3.7,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 3.9,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP61170",
+     "snr": 3.5,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 4.0,
+     "ctrl": 4.5,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP61109",
+     "snr": 3.7,
+     "ctrl": 4.5,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    10.9,
+    12.3
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [],
+   "rfi_signs": [],
+   "members": [],
+   "readers": []
+  },
+  {
    "id": "bx4ea79b_1883789_h07",
    "star": "NGC4244",
    "freq": 1885.137652,
@@ -4953,6 +7136,80 @@
    "status": "open",
    "flags": [],
    "rfi_signs": [],
+   "members": [],
+   "readers": []
+  },
+  {
+   "id": "bx2d2421_1192383_h20",
+   "star": "NGC4473",
+   "freq": 1192.588798,
+   "drift": -0.0861,
+   "found_again": true,
+   "mjd": 59404.133888888886,
+   "band": "L",
+   "strongest": 11.9,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 11.9,
+     "ctrl": 9.4,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP61573",
+     "snr": 2.9,
+     "ctrl": 4.3,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 2.6,
+     "ctrl": 5.6,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP61170",
+     "snr": 2.6,
+     "ctrl": 6.0,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 3.2,
+     "ctrl": 8.1,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP61109",
+     "snr": 3.1,
+     "ctrl": 8.2,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    8.6,
+    13.6
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "in a satellite downlink band (Radionavigation satellite, 1164 to 1215 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": []
   },
@@ -5027,6 +7284,76 @@
    "rfi_signs": [
     "satellite band"
    ],
+   "members": [],
+   "readers": []
+  },
+  {
+   "id": "bx2d2421_1145508_h11",
+   "star": "NGC4473",
+   "freq": 1146.161338,
+   "drift": -0.2774,
+   "found_again": true,
+   "mjd": 59404.133888888886,
+   "band": "L",
+   "strongest": 8.9,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 8.9,
+     "ctrl": 7.8,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP61573",
+     "snr": 4.3,
+     "ctrl": 4.2,
+     "above": true
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 3.7,
+     "ctrl": 4.4,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP61170",
+     "snr": 4.1,
+     "ctrl": 4.2,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC4473",
+     "snr": 3.6,
+     "ctrl": 4.5,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP61109",
+     "snr": 3.7,
+     "ctrl": 4.7,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.1,
+    11.1
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [],
+   "rfi_signs": [],
    "members": [],
    "readers": []
   }

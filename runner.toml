@@ -3,7 +3,7 @@
 
 [budget]
 tokens_per_run = 150000       # API tokens for readers in one run
-tokens_per_month = 1000000    # API tokens the runner may use per calendar month (UTC)
+tokens_per_month = 10000000   # API tokens the runner may use per calendar month (UTC)
 network_gb_per_run = 2.5      # partial downloads from the Breakthrough Listen servers
 minutes_per_run = 45
 

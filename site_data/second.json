@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-18",
  "totals": {
   "drawn": 289,
   "pool": 8632,
@@ -110,7 +110,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r002",
@@ -187,7 +188,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r003",
@@ -265,7 +267,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r004",
@@ -343,7 +346,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r005",
@@ -421,7 +425,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r006",
@@ -499,7 +504,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r007",
@@ -578,7 +584,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r008",
@@ -658,7 +665,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r009",
@@ -736,7 +744,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r010",
@@ -814,7 +823,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r011",
@@ -955,7 +965,8 @@
    },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload EUTELSAT 115 WEST A at 1.306 deg, -39 s from the peak; a pass this close in 36% of other times that night"
+   "satellites": "closest payload EUTELSAT 115 WEST A at 1.306 deg, -39 s from the peak; a pass this close in 36% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r012",
@@ -1036,7 +1047,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r013",
@@ -1113,7 +1125,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r014",
@@ -1253,7 +1266,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload OPS 9431 (DSCS 2-1) at 2.125 deg, -3 s from the peak; a pass this close in 37% of other times that night"
+   "satellites": "closest payload OPS 9431 (DSCS 2-1) at 2.125 deg, -3 s from the peak; a pass this close in 37% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r015",
@@ -1331,7 +1345,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r016",
@@ -1410,7 +1425,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r017",
@@ -1550,7 +1566,8 @@
    },
    "repeat": "absent in 2 other observations",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload BEIDOU-3S M1S at 1.314 deg, +39 s from the peak; a pass this close in 18% of other times that night"
+   "satellites": "closest payload BEIDOU-3S M1S at 1.314 deg, +39 s from the peak; a pass this close in 18% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r018",
@@ -1629,7 +1646,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r019",
@@ -1708,7 +1726,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r020",
@@ -1846,7 +1865,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 1 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 2034 at 1.527 deg, +39 s from the peak; a pass this close in 12% of other times that night"
+   "satellites": "closest payload COSMOS 2034 at 1.527 deg, +39 s from the peak; a pass this close in 12% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r021",
@@ -1923,7 +1943,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r022",
@@ -2000,7 +2021,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r023",
@@ -2078,7 +2100,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r024",
@@ -2156,7 +2179,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r025",
@@ -2296,7 +2320,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload EKRAN 14 at 11.934 deg, +39 s from the peak; a pass this close in 100% of other times that night"
+   "satellites": "closest payload EKRAN 14 at 11.934 deg, +39 s from the peak; a pass this close in 100% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r026",
@@ -2374,7 +2399,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r027",
@@ -2452,7 +2478,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r028",
@@ -2591,7 +2618,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload NAVSTAR 46 (USA 145) at 7.671 deg, +39 s from the peak; a pass this close in 80% of other times that night"
+   "satellites": "closest payload NAVSTAR 46 (USA 145) at 7.671 deg, +39 s from the peak; a pass this close in 80% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r029",
@@ -2668,7 +2696,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r031",
@@ -2747,7 +2776,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r032",
@@ -2828,7 +2858,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r033",
@@ -2905,7 +2936,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r034",
@@ -2983,7 +3015,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r035",
@@ -3061,7 +3094,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r036",
@@ -3140,7 +3174,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r037",
@@ -3219,7 +3254,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r038",
@@ -3359,7 +3395,8 @@
    },
    "repeat": "absent in 2 other observations (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload GONETS-D1M 1 at 3.614 deg, -1 s from the peak; a pass this close in 40% of other times that night"
+   "satellites": "closest payload GONETS-D1M 1 at 3.614 deg, -1 s from the peak; a pass this close in 40% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r039",
@@ -3440,7 +3477,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r040",
@@ -3517,7 +3555,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r041",
@@ -3594,7 +3633,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r042",
@@ -3675,7 +3715,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r043",
@@ -3754,7 +3795,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r044",
@@ -3832,7 +3874,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r045",
@@ -3972,7 +4015,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload GOES 1 (SMS-C) at 2.128 deg, +39 s from the peak; a pass this close in 72% of other times that night"
+   "satellites": "closest payload GOES 1 (SMS-C) at 2.128 deg, +39 s from the peak; a pass this close in 72% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r046",
@@ -4051,7 +4095,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r047",
@@ -4130,7 +4175,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r048",
@@ -4209,7 +4255,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r049",
@@ -4290,7 +4337,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r050",
@@ -4429,7 +4477,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 2 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 1974 at 3.1 deg, +39 s from the peak; a pass this close in 58% of other times that night"
+   "satellites": "closest payload COSMOS 1974 at 3.1 deg, +39 s from the peak; a pass this close in 58% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r051",
@@ -4509,7 +4558,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r052",
@@ -4587,7 +4637,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r053",
@@ -4668,7 +4719,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r054",
@@ -4807,7 +4859,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload SIRIUS-2 at 2.0 deg, -39 s from the peak; a pass this close in 18% of other times that night"
+   "satellites": "closest payload SIRIUS-2 at 2.0 deg, -39 s from the peak; a pass this close in 18% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r055",
@@ -4884,7 +4937,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r056",
@@ -4965,7 +5019,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r057",
@@ -5045,7 +5100,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r058",
@@ -5124,7 +5180,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r059",
@@ -5202,7 +5259,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r060",
@@ -5282,7 +5340,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r061",
@@ -5360,7 +5419,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r062",
@@ -5501,7 +5561,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload OPS 9431 (DSCS 2-1) at 2.125 deg, -3 s from the peak; a pass this close in 37% of other times that night"
+   "satellites": "closest payload OPS 9431 (DSCS 2-1) at 2.125 deg, -3 s from the peak; a pass this close in 37% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r063",
@@ -5581,7 +5642,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r064",
@@ -5659,7 +5721,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r065",
@@ -5738,7 +5801,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r066",
@@ -5879,7 +5943,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload TEMPSAT 2 at 0.02 deg, +1 s from the peak; a pass this close in 0% of other times that night"
+   "satellites": "closest payload TEMPSAT 2 at 0.02 deg, +1 s from the peak; a pass this close in 0% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r067",
@@ -5957,7 +6022,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r068",
@@ -6036,7 +6102,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r069",
@@ -6114,7 +6181,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r070",
@@ -6191,7 +6259,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r071",
@@ -6271,7 +6340,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r072",
@@ -6352,7 +6422,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r073",
@@ -6429,7 +6500,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r074",
@@ -6507,7 +6579,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r075",
@@ -6585,7 +6658,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r076",
@@ -6662,7 +6736,8 @@
    "rule": "D7",
    "repeat": "no other observation in this band",
    "session": "the same line toward other stars in 3 of 5 scans within 30 minutes (D7)",
-   "satellites": "closest payload AMC-2 (GE-2) at 1.308 deg, -39 s from the peak; a pass this close in 57% of other times that night"
+   "satellites": "closest payload AMC-2 (GE-2) at 1.308 deg, -39 s from the peak; a pass this close in 57% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r077",
@@ -6742,7 +6817,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r078",
@@ -6887,7 +6963,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload RADUGA 11 at 0.447 deg, -39 s from the peak; a pass this close in 8% of other times that night"
+   "satellites": "closest payload RADUGA 11 at 0.447 deg, -39 s from the peak; a pass this close in 8% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r079",
@@ -6964,7 +7041,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r080",
@@ -7104,7 +7182,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload TURKSAT 1B at 0.687 deg, -39 s from the peak; a pass this close in 14% of other times that night"
+   "satellites": "closest payload TURKSAT 1B at 0.687 deg, -39 s from the peak; a pass this close in 14% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r081",
@@ -7183,7 +7262,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r082",
@@ -7264,7 +7344,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r083",
@@ -7343,7 +7424,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r084",
@@ -7423,7 +7505,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r085",
@@ -7500,7 +7583,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r086",
@@ -7578,7 +7662,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r087",
@@ -7657,7 +7742,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r088",
@@ -7736,7 +7822,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r089",
@@ -7813,7 +7900,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r090",
@@ -7891,7 +7979,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r091",
@@ -7971,7 +8060,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r092",
@@ -8048,7 +8138,8 @@
    "rule": "D8",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload KIKU-5 (ETS-V) at 0.589 deg, +39 s from the peak; a pass this close in 26% of other times that night"
+   "satellites": "closest payload KIKU-5 (ETS-V) at 0.589 deg, +39 s from the peak; a pass this close in 26% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r093",
@@ -8125,7 +8216,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r094",
@@ -8206,7 +8298,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r095",
@@ -8283,7 +8376,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r096",
@@ -8361,7 +8455,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r097",
@@ -8440,7 +8535,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r098",
@@ -8585,7 +8681,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "a line at the same frequency toward another star in 1 of 5 scans, not counted: chance of unrelated lines 0.1041",
-   "satellites": "closest payload MERIDIAN 7 at 4.358 deg, +39 s from the peak; a pass this close in 86% of other times that night"
+   "satellites": "closest payload MERIDIAN 7 at 4.358 deg, +39 s from the peak; a pass this close in 86% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r099",
@@ -8662,7 +8759,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r100",
@@ -8740,7 +8838,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r101",
@@ -8817,7 +8916,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r102",
@@ -8962,7 +9062,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload TELSTAR 12 (ORION 2) at 0.003 deg, -1 s from the peak; a pass this close in 0% of other times that night"
+   "satellites": "closest payload TELSTAR 12 (ORION 2) at 0.003 deg, -1 s from the peak; a pass this close in 0% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r103",
@@ -9043,7 +9144,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r104",
@@ -9120,7 +9222,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r105",
@@ -9200,7 +9303,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r106",
@@ -9281,7 +9385,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r107",
@@ -9362,7 +9467,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r108",
@@ -9442,7 +9548,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r109",
@@ -9587,7 +9694,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload ICO G1 at 2.324 deg, +39 s from the peak; a pass this close in 75% of other times that night"
+   "satellites": "closest payload ICO G1 at 2.324 deg, +39 s from the peak; a pass this close in 75% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r110",
@@ -9664,7 +9772,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r111",
@@ -9742,7 +9851,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r112",
@@ -9871,7 +9981,8 @@
    },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload SATCOM C1 at 2.955 deg, +39 s from the peak; a pass this close in 84% of other times that night"
+   "satellites": "closest payload SATCOM C1 at 2.955 deg, +39 s from the peak; a pass this close in 84% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r113",
@@ -9952,7 +10063,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r114",
@@ -10030,7 +10142,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r115",
@@ -10111,7 +10224,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r116",
@@ -10250,7 +10364,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload OPS 9316 (IDSCS 6) at 2.367 deg, +39 s from the peak; a pass this close in 86% of other times that night"
+   "satellites": "closest payload OPS 9316 (IDSCS 6) at 2.367 deg, +39 s from the peak; a pass this close in 86% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r117",
@@ -10331,7 +10446,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r118",
@@ -10408,7 +10524,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r119",
@@ -10487,7 +10604,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r120",
@@ -10567,7 +10685,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r121",
@@ -10644,7 +10763,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r122",
@@ -10724,7 +10844,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r123",
@@ -10804,7 +10925,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r124",
@@ -10881,7 +11003,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r125",
@@ -10959,7 +11082,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r126",
@@ -11040,7 +11164,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r127",
@@ -11118,7 +11243,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r128",
@@ -11255,7 +11381,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload COSMOS 1295 at 1.641 deg, +21 s from the peak; a pass this close in 52% of other times that night"
+   "satellites": "closest payload COSMOS 1295 at 1.641 deg, +21 s from the peak; a pass this close in 52% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r129",
@@ -11334,7 +11461,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r130",
@@ -11416,7 +11544,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r131",
@@ -11497,7 +11626,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r132",
@@ -11577,7 +11707,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r133",
@@ -11713,7 +11844,8 @@
    },
    "repeat": "absent in 1 other observation",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload AMC-18 at 1.456 deg, +39 s from the peak; a pass this close in 62% of other times that night"
+   "satellites": "closest payload AMC-18 at 1.456 deg, +39 s from the peak; a pass this close in 62% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r134",
@@ -11793,7 +11925,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r135",
@@ -11874,7 +12007,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r136",
@@ -11951,7 +12085,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r137",
@@ -12032,7 +12167,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r138",
@@ -12109,7 +12245,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r139",
@@ -12186,7 +12323,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r140",
@@ -12267,7 +12405,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r141",
@@ -12344,7 +12483,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r142",
@@ -12424,7 +12564,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r143",
@@ -12552,7 +12693,8 @@
    },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 382 at 3.565 deg, -39 s from the peak; a pass this close in 71% of other times that night"
+   "satellites": "closest payload COSMOS 382 at 3.565 deg, -39 s from the peak; a pass this close in 71% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r144",
@@ -12630,7 +12772,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r145",
@@ -12710,7 +12853,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r146",
@@ -12789,7 +12933,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r147",
@@ -12869,7 +13014,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r148",
@@ -12951,7 +13097,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r149",
@@ -13031,7 +13178,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r150",
@@ -13109,7 +13257,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r151",
@@ -13188,7 +13337,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r152",
@@ -13269,7 +13419,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r153",
@@ -13347,7 +13498,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r154",
@@ -13428,7 +13580,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r155",
@@ -13505,7 +13658,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r156",
@@ -13585,7 +13739,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r157",
@@ -13663,7 +13818,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r158",
@@ -13740,7 +13896,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r159",
@@ -13821,7 +13978,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r160",
@@ -13965,7 +14123,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload ARSAT 2 at 1.041 deg, +39 s from the peak; a pass this close in 80% of other times that night"
+   "satellites": "closest payload ARSAT 2 at 1.041 deg, +39 s from the peak; a pass this close in 80% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r161",
@@ -14046,7 +14205,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r162",
@@ -14127,7 +14287,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r163",
@@ -14207,7 +14368,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r164",
@@ -14288,7 +14450,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r165",
@@ -14366,7 +14529,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r166",
@@ -14504,7 +14668,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload INTEGRAL at 2.25 deg, +39 s from the peak; a pass this close in 36% of other times that night"
+   "satellites": "closest payload INTEGRAL at 2.25 deg, +39 s from the peak; a pass this close in 36% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r167",
@@ -14582,7 +14747,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r168",
@@ -14660,7 +14826,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r169",
@@ -14737,7 +14904,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r170",
@@ -14815,7 +14983,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r171",
@@ -14955,7 +15124,8 @@
    },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 2012 at 0.66 deg, +3 s from the peak; a pass this close in 4% of other times that night"
+   "satellites": "closest payload COSMOS 2012 at 0.66 deg, +3 s from the peak; a pass this close in 4% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r172",
@@ -15094,7 +15264,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload SUPERBIRD-B1 at 2.016 deg, -39 s from the peak; a pass this close in 68% of other times that night"
+   "satellites": "closest payload SUPERBIRD-B1 at 2.016 deg, -39 s from the peak; a pass this close in 68% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r173",
@@ -15173,7 +15344,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r174",
@@ -15250,7 +15422,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r175",
@@ -15328,7 +15501,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r176",
@@ -15405,7 +15579,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r178",
@@ -15486,7 +15661,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r179",
@@ -15563,7 +15739,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r180",
@@ -15641,7 +15818,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r181",
@@ -15722,7 +15900,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r182",
@@ -15803,7 +15982,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r183",
@@ -15883,7 +16063,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r184",
@@ -15964,7 +16145,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r185",
@@ -16045,7 +16227,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r186",
@@ -16126,7 +16309,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r187",
@@ -16203,7 +16387,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r188",
@@ -16285,7 +16470,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r189",
@@ -16364,7 +16550,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r190",
@@ -16441,7 +16628,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r191",
@@ -16522,7 +16710,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r192",
@@ -16600,7 +16789,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r193",
@@ -16678,7 +16868,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r194",
@@ -16758,7 +16949,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r195",
@@ -16838,7 +17030,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r196",
@@ -16917,7 +17110,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r197",
@@ -16998,7 +17192,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r198",
@@ -17078,7 +17273,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r199",
@@ -17157,7 +17353,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r200",
@@ -17238,7 +17435,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r201",
@@ -17318,7 +17516,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r202",
@@ -17397,7 +17596,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r203",
@@ -17474,7 +17674,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r204",
@@ -17552,7 +17753,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r205",
@@ -17629,7 +17831,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r206",
@@ -17706,7 +17909,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r207",
@@ -17785,7 +17989,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r208",
@@ -17864,7 +18069,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r209",
@@ -17943,7 +18149,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r210",
@@ -18023,7 +18230,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r211",
@@ -18104,7 +18312,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r212",
@@ -18183,7 +18392,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r213",
@@ -18264,7 +18474,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r214",
@@ -18343,7 +18554,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r215",
@@ -18420,7 +18632,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r216",
@@ -18499,7 +18712,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r217",
@@ -18579,7 +18793,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r218",
@@ -18719,7 +18934,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload OPS 9431 (DSCS 2-1) at 0.606 deg, -39 s from the peak; a pass this close in 13% of other times that night"
+   "satellites": "closest payload OPS 9431 (DSCS 2-1) at 0.606 deg, -39 s from the peak; a pass this close in 13% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r219",
@@ -18854,7 +19070,8 @@
    },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload DFS 1 at 2.348 deg, -39 s from the peak; a pass this close in 74% of other times that night"
+   "satellites": "closest payload DFS 1 at 2.348 deg, -39 s from the peak; a pass this close in 74% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r220",
@@ -18993,7 +19210,8 @@
    },
    "repeat": "absent in 1 other observation",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload GALAXY 16 (G-16) at 5.895 deg, -9 s from the peak; a pass this close in 94% of other times that night"
+   "satellites": "closest payload GALAXY 16 (G-16) at 5.895 deg, -9 s from the peak; a pass this close in 94% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r221",
@@ -19072,7 +19290,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r222",
@@ -19151,7 +19370,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r223",
@@ -19228,7 +19448,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r224",
@@ -19309,7 +19530,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r225",
@@ -19386,7 +19608,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r226",
@@ -19467,7 +19690,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r227",
@@ -19545,7 +19769,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r228",
@@ -19626,7 +19851,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r229",
@@ -19707,7 +19933,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r230",
@@ -19788,7 +20015,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r231",
@@ -19869,7 +20097,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r232",
@@ -19946,7 +20175,8 @@
    "rule": "D7",
    "repeat": "no other observation in this band",
    "session": "the same line toward other stars in 3 of 4 scans within 30 minutes (D7)",
-   "satellites": "closest payload TKSAT-1 (TUPAC KATARI) at 0.959 deg, -39 s from the peak; a pass this close in 58% of other times that night"
+   "satellites": "closest payload TKSAT-1 (TUPAC KATARI) at 0.959 deg, -39 s from the peak; a pass this close in 58% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r233",
@@ -20084,7 +20314,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload RADUGA 11 at 0.512 deg, -39 s from the peak; a pass this close in 10% of other times that night"
+   "satellites": "closest payload RADUGA 11 at 0.512 deg, -39 s from the peak; a pass this close in 10% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r234",
@@ -20161,7 +20392,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r235",
@@ -20238,7 +20470,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r236",
@@ -20315,7 +20548,8 @@
    "rule": "D8",
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload XM-5 at 1.193 deg, +39 s from the peak; a pass this close in 56% of other times that night"
+   "satellites": "closest payload XM-5 at 1.193 deg, +39 s from the peak; a pass this close in 56% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r237",
@@ -20395,7 +20629,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r238",
@@ -20472,7 +20707,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r239",
@@ -20551,7 +20787,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r240",
@@ -20630,7 +20867,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r241",
@@ -20710,7 +20948,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r242",
@@ -20787,7 +21026,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r243",
@@ -20864,7 +21104,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r244",
@@ -20944,7 +21185,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r245",
@@ -21023,7 +21265,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r246",
@@ -21100,7 +21343,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r247",
@@ -21181,7 +21425,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r248",
@@ -21261,7 +21506,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r249",
@@ -21341,7 +21587,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r250",
@@ -21423,7 +21670,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r251",
@@ -21566,7 +21814,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 1229 at 3.643 deg, -39 s from the peak; a pass this close in 72% of other times that night"
+   "satellites": "closest payload COSMOS 1229 at 3.643 deg, -39 s from the peak; a pass this close in 72% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r252",
@@ -21644,7 +21893,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r253",
@@ -21723,7 +21973,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r254",
@@ -21800,7 +22051,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r255",
@@ -21881,7 +22133,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r256",
@@ -21960,7 +22213,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r257",
@@ -22037,7 +22291,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r258",
@@ -22118,7 +22373,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r259",
@@ -22195,7 +22451,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r260",
@@ -22273,7 +22530,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r261",
@@ -22354,7 +22612,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r262",
@@ -22433,7 +22692,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r263",
@@ -22514,7 +22774,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r264",
@@ -22591,7 +22852,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r265",
@@ -22668,7 +22930,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r266",
@@ -22749,7 +23012,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r267",
@@ -22829,7 +23093,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r268",
@@ -22908,7 +23173,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r269",
@@ -22989,7 +23255,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r270",
@@ -23070,7 +23337,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r271",
@@ -23150,7 +23418,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r272",
@@ -23229,7 +23498,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r273",
@@ -23310,7 +23580,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r274",
@@ -23391,7 +23662,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r275",
@@ -23470,7 +23742,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r276",
@@ -23548,7 +23821,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r277",
@@ -23625,7 +23899,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r278",
@@ -23704,7 +23979,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r279",
@@ -23781,7 +24057,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r280",
@@ -23862,7 +24139,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r281",
@@ -23940,7 +24218,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r282",
@@ -24018,7 +24297,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r283",
@@ -24098,7 +24378,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r284",
@@ -24179,7 +24460,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r285",
@@ -24258,7 +24540,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r286",
@@ -24335,7 +24618,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r287",
@@ -24479,7 +24763,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload YURI-3B (BS-3B) at 2.29 deg, -39 s from the peak; a pass this close in 82% of other times that night"
+   "satellites": "closest payload YURI-3B (BS-3B) at 2.29 deg, -39 s from the peak; a pass this close in 82% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s3r288",
@@ -24560,7 +24845,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s3r289",
@@ -24639,7 +24925,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   }
  ]
 }

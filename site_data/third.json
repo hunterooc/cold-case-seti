@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-18",
  "totals": {
   "drawn": 400,
   "pool": 895,
@@ -110,7 +110,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a002",
@@ -188,7 +189,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a003",
@@ -266,7 +268,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a004",
@@ -400,7 +403,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 1161 at 3.365 deg, +13 s from the peak; a pass this close in 25% of other times that night"
+   "satellites": "closest payload COSMOS 1161 at 3.365 deg, +13 s from the peak; a pass this close in 25% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a005",
@@ -481,7 +485,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a006",
@@ -617,7 +622,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload NAVSTAR 70 (USA 251) at 1.941 deg, -39 s from the peak; a pass this close in 36% of other times that night"
+   "satellites": "closest payload NAVSTAR 70 (USA 251) at 1.941 deg, -39 s from the peak; a pass this close in 36% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a007",
@@ -698,7 +704,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a008",
@@ -775,7 +782,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a009",
@@ -911,7 +919,8 @@
    },
    "repeat": "absent in 6 other observations (6 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload MOLNIYA 1-40 at 6.676 deg, -39 s from the peak; a pass this close in 70% of other times that night"
+   "satellites": "closest payload MOLNIYA 1-40 at 6.676 deg, -39 s from the peak; a pass this close in 70% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a010",
@@ -992,7 +1001,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a011",
@@ -1070,7 +1080,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a012",
@@ -1148,7 +1159,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a013",
@@ -1230,7 +1242,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a014",
@@ -1302,7 +1315,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a015",
@@ -1439,7 +1453,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 2 scans within 30 minutes",
-   "satellites": "closest payload GALAXY 19 (G-19) at 0.539 deg, -39 s from the peak; a pass this close in 44% of other times that night"
+   "satellites": "closest payload GALAXY 19 (G-19) at 0.539 deg, -39 s from the peak; a pass this close in 44% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a016",
@@ -1521,7 +1536,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a017",
@@ -1660,7 +1676,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload OMNI-M1 at 3.634 deg, -39 s from the peak; a pass this close in 36% of other times that night"
+   "satellites": "closest payload OMNI-M1 at 3.634 deg, -39 s from the peak; a pass this close in 36% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a018",
@@ -1738,7 +1755,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a019",
@@ -1816,7 +1834,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a020",
@@ -1894,7 +1913,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a021",
@@ -1972,7 +1992,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a022",
@@ -2049,7 +2070,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a023",
@@ -2126,7 +2148,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a024",
@@ -2262,7 +2285,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload GLOBALSTAR M043 at 2.348 deg, -39 s from the peak; a pass this close in 29% of other times that night"
+   "satellites": "closest payload GLOBALSTAR M043 at 2.348 deg, -39 s from the peak; a pass this close in 29% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a025",
@@ -2340,7 +2364,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a026",
@@ -2418,7 +2443,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a027",
@@ -2492,7 +2518,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a028",
@@ -2569,7 +2596,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a029",
@@ -2641,7 +2669,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a030",
@@ -2720,7 +2749,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a031",
@@ -2794,7 +2824,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a032",
@@ -2872,7 +2903,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a033",
@@ -3009,7 +3041,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload NAVSTAR 10 (USA 5) at 16.438 deg, -39 s from the peak; a pass this close in 100% of other times that night"
+   "satellites": "closest payload NAVSTAR 10 (USA 5) at 16.438 deg, -39 s from the peak; a pass this close in 100% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a034",
@@ -3081,7 +3114,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a035",
@@ -3159,7 +3193,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a036",
@@ -3233,7 +3268,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a037",
@@ -3372,7 +3408,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload INMARSAT 2-F2 at 1.089 deg, +39 s from the peak; a pass this close in 43% of other times that night"
+   "satellites": "closest payload INMARSAT 2-F2 at 1.089 deg, +39 s from the peak; a pass this close in 43% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a038",
@@ -3506,7 +3543,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 1161 at 3.365 deg, +13 s from the peak; a pass this close in 25% of other times that night"
+   "satellites": "closest payload COSMOS 1161 at 3.365 deg, +13 s from the peak; a pass this close in 25% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a039",
@@ -3645,7 +3683,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload SOLRAD 3 & INJUN 1 at 2.834 deg, -39 s from the peak; a pass this close in 34% of other times that night"
+   "satellites": "closest payload SOLRAD 3 & INJUN 1 at 2.834 deg, -39 s from the peak; a pass this close in 34% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a040",
@@ -3723,7 +3762,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a041",
@@ -3801,7 +3841,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a042",
@@ -3880,7 +3921,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a043",
@@ -3961,7 +4003,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a044",
@@ -4039,7 +4082,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a045",
@@ -4111,7 +4155,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a046",
@@ -4193,7 +4238,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a047",
@@ -4271,7 +4317,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a048",
@@ -4411,7 +4458,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload NAVSTAR 18 (USA 50) at 4.546 deg, +39 s from the peak; a pass this close in 53% of other times that night"
+   "satellites": "closest payload NAVSTAR 18 (USA 50) at 4.546 deg, +39 s from the peak; a pass this close in 53% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a049",
@@ -4545,7 +4593,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload MOLNIYA 3-42 at 2.858 deg, -39 s from the peak; a pass this close in 39% of other times that night"
+   "satellites": "closest payload MOLNIYA 3-42 at 2.858 deg, -39 s from the peak; a pass this close in 39% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a050",
@@ -4683,7 +4732,8 @@
    },
    "repeat": "absent in 1 other observation",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload ASC 1 at 1.031 deg, -39 s from the peak; a pass this close in 55% of other times that night"
+   "satellites": "closest payload ASC 1 at 1.031 deg, -39 s from the peak; a pass this close in 55% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a051",
@@ -4757,7 +4807,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a052",
@@ -4834,7 +4885,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a053",
@@ -4911,7 +4963,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a054",
@@ -4989,7 +5042,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a055",
@@ -5067,7 +5121,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a056",
@@ -5148,7 +5203,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a057",
@@ -5226,7 +5282,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a058",
@@ -5304,7 +5361,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a059",
@@ -5382,7 +5440,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a060",
@@ -5454,7 +5513,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a061",
@@ -5532,7 +5592,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a062",
@@ -5610,7 +5671,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a063",
@@ -5687,7 +5749,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a064",
@@ -5765,7 +5828,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a065",
@@ -5843,7 +5907,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a066",
@@ -5921,7 +5986,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a067",
@@ -5995,7 +6061,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a068",
@@ -6072,7 +6139,8 @@
    "rule": "D7",
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "the same line toward other stars in 3 of 5 scans within 30 minutes (D7)",
-   "satellites": "closest payload MOLNIYA 1-49 at 1.094 deg, -39 s from the peak; a pass this close in 16% of other times that night"
+   "satellites": "closest payload MOLNIYA 1-49 at 1.094 deg, -39 s from the peak; a pass this close in 16% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a069",
@@ -6153,7 +6221,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a070",
@@ -6231,7 +6300,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a071",
@@ -6370,7 +6440,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload MKA-PN 2 (RELEC) at 6.757 deg, -35 s from the peak; a pass this close in 80% of other times that night"
+   "satellites": "closest payload MKA-PN 2 (RELEC) at 6.757 deg, -35 s from the peak; a pass this close in 80% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a072",
@@ -6448,7 +6519,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a073",
@@ -6585,7 +6657,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload INMARSAT 2-F2 at 2.307 deg, -39 s from the peak; a pass this close in 78% of other times that night"
+   "satellites": "closest payload INMARSAT 2-F2 at 2.307 deg, -39 s from the peak; a pass this close in 78% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a074",
@@ -6663,7 +6736,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a075",
@@ -6741,7 +6815,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a076",
@@ -6822,7 +6897,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a077",
@@ -6900,7 +6976,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a078",
@@ -6979,7 +7056,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a079",
@@ -7116,7 +7194,8 @@
    },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload GLOBALSTAR M081 at 1.874 deg, +5 s from the peak; a pass this close in 44% of other times that night"
+   "satellites": "closest payload GLOBALSTAR M081 at 1.874 deg, +5 s from the peak; a pass this close in 44% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a080",
@@ -7194,7 +7273,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a081",
@@ -7328,7 +7408,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload UWE-1 at 2.752 deg, +39 s from the peak; a pass this close in 35% of other times that night"
+   "satellites": "closest payload UWE-1 at 2.752 deg, +39 s from the peak; a pass this close in 35% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a082",
@@ -7402,7 +7483,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a083",
@@ -7541,7 +7623,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload JILIN-1 03 at 2.055 deg, -11 s from the peak; a pass this close in 69% of other times that night"
+   "satellites": "closest payload JILIN-1 03 at 2.055 deg, -11 s from the peak; a pass this close in 69% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a084",
@@ -7619,7 +7702,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a085",
@@ -7696,7 +7780,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a086",
@@ -7773,7 +7858,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a087",
@@ -7850,7 +7936,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a088",
@@ -7928,7 +8015,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a089",
@@ -8009,7 +8097,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a090",
@@ -8143,7 +8232,8 @@
    },
    "repeat": "absent in 1 other observation",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload SPEKTR-R at 8.076 deg, -39 s from the peak; a pass this close in 93% of other times that night"
+   "satellites": "closest payload SPEKTR-R at 8.076 deg, -39 s from the peak; a pass this close in 93% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a091",
@@ -8217,7 +8307,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a092",
@@ -8294,7 +8385,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a093",
@@ -8428,7 +8520,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload ARABSAT-2B at 0.656 deg, +39 s from the peak; a pass this close in 35% of other times that night"
+   "satellites": "closest payload ARABSAT-2B at 0.656 deg, +39 s from the peak; a pass this close in 35% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a094",
@@ -8568,7 +8661,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 337 at 3.146 deg, -9 s from the peak; a pass this close in 20% of other times that night"
+   "satellites": "closest payload COSMOS 337 at 3.146 deg, -9 s from the peak; a pass this close in 20% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a095",
@@ -8646,7 +8740,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a096",
@@ -8720,7 +8815,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a097",
@@ -8798,7 +8894,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a098",
@@ -8870,7 +8967,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a099",
@@ -8947,7 +9045,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a100",
@@ -9025,7 +9124,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a101",
@@ -9164,7 +9264,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 2 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 2502 at 1.365 deg, -9 s from the peak; a pass this close in 14% of other times that night"
+   "satellites": "closest payload COSMOS 2502 at 1.365 deg, -9 s from the peak; a pass this close in 14% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a102",
@@ -9298,7 +9399,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload MOLNIYA 1-71 at 3.295 deg, -39 s from the peak; a pass this close in 64% of other times that night"
+   "satellites": "closest payload MOLNIYA 1-71 at 3.295 deg, -39 s from the peak; a pass this close in 64% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a103",
@@ -9434,7 +9536,8 @@
    },
    "repeat": "absent in 6 other observations (1 with on-star scans only)",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload MUOS-5 at 0.432 deg, -39 s from the peak; a pass this close in 12% of other times that night"
+   "satellites": "closest payload MUOS-5 at 0.432 deg, -39 s from the peak; a pass this close in 12% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a104",
@@ -9568,7 +9671,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload SACI 1 at 2.145 deg, +29 s from the peak; a pass this close in 30% of other times that night"
+   "satellites": "closest payload SACI 1 at 2.145 deg, +29 s from the peak; a pass this close in 30% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a105",
@@ -9645,7 +9749,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a106",
@@ -9784,7 +9889,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload GLOBALSTAR M093 at 9.071 deg, -15 s from the peak; a pass this close in 80% of other times that night"
+   "satellites": "closest payload GLOBALSTAR M093 at 9.071 deg, -15 s from the peak; a pass this close in 80% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a107",
@@ -9862,7 +9968,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a108",
@@ -10000,7 +10107,8 @@
    },
    "repeat": "absent in 2 other observations",
    "session": "absent toward other stars in 1 scans within 30 minutes",
-   "satellites": "closest payload BEIDOU-3S M1S at 0.888 deg, +39 s from the peak; a pass this close in 10% of other times that night"
+   "satellites": "closest payload BEIDOU-3S M1S at 0.888 deg, +39 s from the peak; a pass this close in 10% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a109",
@@ -10078,7 +10186,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a110",
@@ -10150,7 +10259,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a111",
@@ -10228,7 +10338,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a112",
@@ -10305,7 +10416,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a113",
@@ -10383,7 +10495,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a114",
@@ -10521,7 +10634,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload EUTELSAT 113 WEST A at 0.865 deg, -25 s from the peak; a pass this close in 64% of other times that night"
+   "satellites": "closest payload EUTELSAT 113 WEST A at 0.865 deg, -25 s from the peak; a pass this close in 64% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a115",
@@ -10598,7 +10712,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a116",
@@ -10672,7 +10787,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a117",
@@ -10746,7 +10862,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a118",
@@ -10824,7 +10941,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a119",
@@ -10901,7 +11019,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a120",
@@ -10979,7 +11098,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a121",
@@ -11119,7 +11239,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 2 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 2502 at 1.365 deg, +9 s from the peak; a pass this close in 16% of other times that night"
+   "satellites": "closest payload COSMOS 2502 at 1.365 deg, +9 s from the peak; a pass this close in 16% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a122",
@@ -11253,7 +11374,8 @@
    },
    "repeat": "absent in 11 other observations (6 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload MOLNIYA 1-32 at 5.369 deg, +39 s from the peak; a pass this close in 84% of other times that night"
+   "satellites": "closest payload MOLNIYA 1-32 at 5.369 deg, +39 s from the peak; a pass this close in 84% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a123",
@@ -11325,7 +11447,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a124",
@@ -11461,7 +11584,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload NAVSTAR 10 (USA 5) at 16.438 deg, -39 s from the peak; a pass this close in 100% of other times that night"
+   "satellites": "closest payload NAVSTAR 10 (USA 5) at 16.438 deg, -39 s from the peak; a pass this close in 100% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a125",
@@ -11539,7 +11663,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a126",
@@ -11617,7 +11742,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a127",
@@ -11755,7 +11881,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload EXPLORER 38 (RAE-A) at 10.934 deg, +33 s from the peak; a pass this close in 91% of other times that night"
+   "satellites": "closest payload EXPLORER 38 (RAE-A) at 10.934 deg, +33 s from the peak; a pass this close in 91% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a128",
@@ -11833,7 +11960,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a129",
@@ -11907,7 +12035,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a130",
@@ -11984,7 +12113,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a131",
@@ -12066,7 +12196,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a132",
@@ -12144,7 +12275,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a133",
@@ -12222,7 +12354,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a134",
@@ -12302,7 +12435,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a135",
@@ -12383,7 +12517,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a136",
@@ -12460,7 +12595,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a137",
@@ -12596,7 +12732,8 @@
    },
    "repeat": "absent in 1 other observation",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload MERIDIAN 2 at 7.931 deg, -39 s from the peak; a pass this close in 98% of other times that night"
+   "satellites": "closest payload MERIDIAN 2 at 7.931 deg, -39 s from the peak; a pass this close in 98% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a138",
@@ -12674,7 +12811,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a139",
@@ -12752,7 +12890,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a140",
@@ -12827,7 +12966,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a141",
@@ -12907,7 +13047,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a142",
@@ -12985,7 +13126,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a143",
@@ -13057,7 +13199,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a144",
@@ -13139,7 +13282,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a145",
@@ -13216,7 +13360,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a146",
@@ -13295,7 +13440,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a147",
@@ -13367,7 +13513,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a148",
@@ -13445,7 +13592,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a149",
@@ -13527,7 +13675,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a150",
@@ -13605,7 +13754,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a151",
@@ -13683,7 +13833,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a152",
@@ -13763,7 +13914,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a153",
@@ -13841,7 +13993,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a154",
@@ -13978,7 +14131,8 @@
    },
    "repeat": "absent in 2 other observations (2 with on-star scans only)",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload BRASILSAT B4 at 0.961 deg, -3 s from the peak; a pass this close in 36% of other times that night"
+   "satellites": "closest payload BRASILSAT B4 at 0.961 deg, -3 s from the peak; a pass this close in 36% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a155",
@@ -14124,7 +14278,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 2 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 2317 [GLONASS] at 6.141 deg, +39 s from the peak; a pass this close in 88% of other times that night"
+   "satellites": "closest payload COSMOS 2317 [GLONASS] at 6.141 deg, +39 s from the peak; a pass this close in 88% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a156",
@@ -14260,7 +14415,8 @@
    },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "a line at the same frequency toward another star in 1 of 5 scans, not counted: chance of unrelated lines 0.049",
-   "satellites": "closest payload COSMOS 1199 at 0.274 deg, +1 s from the peak; a pass this close in 3% of other times that night"
+   "satellites": "closest payload COSMOS 1199 at 0.274 deg, +1 s from the peak; a pass this close in 3% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a157",
@@ -14341,7 +14497,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a158",
@@ -14413,7 +14570,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a159",
@@ -14492,7 +14650,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a160",
@@ -14626,7 +14785,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload NIMIQ 6 at 0.235 deg, -39 s from the peak; a pass this close in 20% of other times that night"
+   "satellites": "closest payload NIMIQ 6 at 0.235 deg, -39 s from the peak; a pass this close in 20% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a161",
@@ -14705,7 +14865,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a162",
@@ -14783,7 +14944,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a163",
@@ -14855,7 +15017,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a164",
@@ -14927,7 +15090,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a165",
@@ -15005,7 +15169,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a166",
@@ -15083,7 +15248,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a167",
@@ -15155,7 +15321,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a168",
@@ -15289,7 +15456,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 2 scans within 30 minutes",
-   "satellites": "closest payload NAVSTAR 8 (OPS 9794) at 4.191 deg, -39 s from the peak; a pass this close in 72% of other times that night"
+   "satellites": "closest payload NAVSTAR 8 (OPS 9794) at 4.191 deg, -39 s from the peak; a pass this close in 72% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a169",
@@ -15368,7 +15536,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a170",
@@ -15447,7 +15616,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a171",
@@ -15583,7 +15753,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload NAVSTAR 55 (USA 178) at 2.411 deg, +39 s from the peak; a pass this close in 78% of other times that night"
+   "satellites": "closest payload NAVSTAR 55 (USA 178) at 2.411 deg, +39 s from the peak; a pass this close in 78% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a172",
@@ -15661,7 +15832,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a173",
@@ -15736,7 +15908,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a174",
@@ -15813,7 +15986,8 @@
    "rule": "D7",
    "repeat": "no other observation in this band",
    "session": "the same line toward other stars in 3 of 4 scans within 30 minutes (D7)",
-   "satellites": "closest payload OPS 6182 (DMSP 5D-1 F3) at 0.555 deg, -27 s from the peak; a pass this close in 4% of other times that night"
+   "satellites": "closest payload OPS 6182 (DMSP 5D-1 F3) at 0.555 deg, -27 s from the peak; a pass this close in 4% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a175",
@@ -15891,7 +16065,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a176",
@@ -15965,7 +16140,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a177",
@@ -16040,7 +16216,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a178",
@@ -16118,7 +16295,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a179",
@@ -16200,7 +16378,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a180",
@@ -16278,7 +16457,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a181",
@@ -16356,7 +16536,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a182",
@@ -16434,7 +16615,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a183",
@@ -16514,7 +16696,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a184",
@@ -16596,7 +16779,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a185",
@@ -16674,7 +16858,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a186",
@@ -16748,7 +16933,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a187",
@@ -16826,7 +17012,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a188",
@@ -16904,7 +17091,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a189",
@@ -16982,7 +17170,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a190",
@@ -17060,7 +17249,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a191",
@@ -17134,7 +17324,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a192",
@@ -17214,7 +17405,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a193",
@@ -17294,7 +17486,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a194",
@@ -17371,7 +17564,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a195",
@@ -17451,7 +17645,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a196",
@@ -17529,7 +17724,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a197",
@@ -17666,7 +17862,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload CTS at 1.107 deg, -39 s from the peak; a pass this close in 40% of other times that night"
+   "satellites": "closest payload CTS at 1.107 deg, -39 s from the peak; a pass this close in 40% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a198",
@@ -17747,7 +17944,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a199",
@@ -17825,7 +18023,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a200",
@@ -17905,7 +18104,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a201",
@@ -17986,7 +18186,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a202",
@@ -18058,7 +18259,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a203",
@@ -18136,7 +18338,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a204",
@@ -18208,7 +18411,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a205",
@@ -18344,7 +18548,8 @@
    },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload DIRECTV 4S at 1.026 deg, -39 s from the peak; a pass this close in 73% of other times that night"
+   "satellites": "closest payload DIRECTV 4S at 1.026 deg, -39 s from the peak; a pass this close in 73% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a206",
@@ -18416,7 +18621,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a207",
@@ -18490,7 +18696,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a208",
@@ -18568,7 +18775,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a209",
@@ -18649,7 +18857,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a210",
@@ -18727,7 +18936,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a211",
@@ -18805,7 +19015,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a212",
@@ -18877,7 +19088,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a213",
@@ -19015,7 +19227,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 1 scans within 30 minutes",
-   "satellites": "closest payload GLOBALSTAR M093 at 1.976 deg, +39 s from the peak; a pass this close in 33% of other times that night"
+   "satellites": "closest payload GLOBALSTAR M093 at 1.976 deg, +39 s from the peak; a pass this close in 33% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a214",
@@ -19153,7 +19366,8 @@
    },
    "repeat": "same telescope frequency in 1 of 2 other observations, not counted: chance of unrelated matches 0.0591",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload BEIDOU-3S M1S at 1.144 deg, +39 s from the peak; a pass this close in 14% of other times that night"
+   "satellites": "closest payload BEIDOU-3S M1S at 1.144 deg, +39 s from the peak; a pass this close in 14% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a215",
@@ -19230,7 +19444,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a216",
@@ -19365,7 +19580,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload ICO G1 at 2.039 deg, +39 s from the peak; a pass this close in 78% of other times that night"
+   "satellites": "closest payload ICO G1 at 2.039 deg, +39 s from the peak; a pass this close in 78% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a217",
@@ -19439,7 +19655,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a218",
@@ -19577,7 +19794,8 @@
    },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload HISPASAT 1C at 0.438 deg, -39 s from the peak; a pass this close in 16% of other times that night"
+   "satellites": "closest payload HISPASAT 1C at 0.438 deg, -39 s from the peak; a pass this close in 16% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a219",
@@ -19655,7 +19873,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a220",
@@ -19733,7 +19952,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a221",
@@ -19871,7 +20091,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload COSMOS 1652 [GLONASS] at 6.265 deg, -39 s from the peak; a pass this close in 82% of other times that night"
+   "satellites": "closest payload COSMOS 1652 [GLONASS] at 6.265 deg, -39 s from the peak; a pass this close in 82% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a222",
@@ -19945,7 +20166,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a223",
@@ -20025,7 +20247,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a224",
@@ -20107,7 +20330,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a225",
@@ -20185,7 +20409,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a226",
@@ -20262,7 +20487,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a227",
@@ -20401,7 +20627,8 @@
    },
    "repeat": "absent in 2 other observations (2 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 2110 [GLONASS] at 4.337 deg, +39 s from the peak; a pass this close in 74% of other times that night"
+   "satellites": "closest payload COSMOS 2110 [GLONASS] at 4.337 deg, +39 s from the peak; a pass this close in 74% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a228",
@@ -20481,7 +20708,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a229",
@@ -20559,7 +20787,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a230",
@@ -20637,7 +20866,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a231",
@@ -20715,7 +20945,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a232",
@@ -20793,7 +21024,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a233",
@@ -20927,7 +21159,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload METEOR 1-16 at 5.567 deg, -25 s from the peak; a pass this close in 81% of other times that night"
+   "satellites": "closest payload METEOR 1-16 at 5.567 deg, -25 s from the peak; a pass this close in 81% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a234",
@@ -21007,7 +21240,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a235",
@@ -21141,7 +21375,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload TERRESTAR-1 at 2.129 deg, +39 s from the peak; a pass this close in 73% of other times that night"
+   "satellites": "closest payload TERRESTAR-1 at 2.129 deg, +39 s from the peak; a pass this close in 73% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a236",
@@ -21219,7 +21454,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a237",
@@ -21299,7 +21535,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a238",
@@ -21376,7 +21613,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a239",
@@ -21448,7 +21686,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a240",
@@ -21586,7 +21825,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload OPS 9331 (IDSCS 16) at 0.031 deg, -39 s from the peak; a pass this close in 0% of other times that night"
+   "satellites": "closest payload OPS 9331 (IDSCS 16) at 0.031 deg, -39 s from the peak; a pass this close in 0% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a241",
@@ -21664,7 +21904,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a242",
@@ -21743,7 +21984,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a243",
@@ -21880,7 +22122,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload NATO 2B at 1.789 deg, +39 s from the peak; a pass this close in 51% of other times that night"
+   "satellites": "closest payload NATO 2B at 1.789 deg, +39 s from the peak; a pass this close in 51% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a244",
@@ -21954,7 +22197,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a245",
@@ -22036,7 +22280,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a246",
@@ -22108,7 +22353,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a247",
@@ -22186,7 +22432,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a248",
@@ -22263,7 +22510,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a249",
@@ -22397,7 +22645,8 @@
    },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 2022 [GLONASS] at 3.431 deg, -39 s from the peak; a pass this close in 50% of other times that night"
+   "satellites": "closest payload COSMOS 2022 [GLONASS] at 3.431 deg, -39 s from the peak; a pass this close in 50% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a250",
@@ -22475,7 +22724,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a251",
@@ -22549,7 +22799,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a253",
@@ -22627,7 +22878,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a254",
@@ -22764,7 +23016,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload COSMOS 1716 at 0.394 deg, -7 s from the peak; a pass this close in 5% of other times that night"
+   "satellites": "closest payload COSMOS 1716 at 0.394 deg, -7 s from the peak; a pass this close in 5% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a255",
@@ -22901,7 +23154,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "a line at the same frequency toward another star in 1 of 4 scans, not counted: chance of unrelated lines 0.0394",
-   "satellites": "closest payload COSMOS 2279 at 0.45 deg, -33 s from the peak; a pass this close in 5% of other times that night"
+   "satellites": "closest payload COSMOS 2279 at 0.45 deg, -33 s from the peak; a pass this close in 5% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a256",
@@ -22978,7 +23232,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a257",
@@ -23114,7 +23369,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 2 scans within 30 minutes",
-   "satellites": "closest payload NAVSTAR 17 (USA 49) at 2.629 deg, -39 s from the peak; a pass this close in 34% of other times that night"
+   "satellites": "closest payload NAVSTAR 17 (USA 49) at 2.629 deg, -39 s from the peak; a pass this close in 34% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a258",
@@ -23194,7 +23450,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a259",
@@ -23332,7 +23589,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload GLOBALSTAR M093 at 4.08 deg, -29 s from the peak; a pass this close in 52% of other times that night"
+   "satellites": "closest payload GLOBALSTAR M093 at 4.08 deg, -29 s from the peak; a pass this close in 52% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a260",
@@ -23409,7 +23667,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a261",
@@ -23486,7 +23745,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a262",
@@ -23560,7 +23820,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a263",
@@ -23638,7 +23899,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a264",
@@ -23772,7 +24034,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload ST-1 at 1.569 deg, +39 s from the peak; a pass this close in 56% of other times that night"
+   "satellites": "closest payload ST-1 at 1.569 deg, +39 s from the peak; a pass this close in 56% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a265",
@@ -23911,7 +24174,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload ORBCOMM FM14 at 2.567 deg, -23 s from the peak; a pass this close in 26% of other times that night"
+   "satellites": "closest payload ORBCOMM FM14 at 2.567 deg, -23 s from the peak; a pass this close in 26% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a266",
@@ -23989,7 +24253,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a267",
@@ -24125,7 +24390,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload MERIDIAN 7 at 3.794 deg, -39 s from the peak; a pass this close in 75% of other times that night"
+   "satellites": "closest payload MERIDIAN 7 at 3.794 deg, -39 s from the peak; a pass this close in 75% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a268",
@@ -24206,7 +24472,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a269",
@@ -24284,7 +24551,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a270",
@@ -24362,7 +24630,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a271",
@@ -24440,7 +24709,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a272",
@@ -24518,7 +24788,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a273",
@@ -24657,7 +24928,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload NAVSTAR 56 (USA 180) at 3.601 deg, +39 s from the peak; a pass this close in 59% of other times that night"
+   "satellites": "closest payload NAVSTAR 56 (USA 180) at 3.601 deg, +39 s from the peak; a pass this close in 59% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a274",
@@ -24794,7 +25066,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 1 scans within 30 minutes",
-   "satellites": "closest payload LEASAT 2 at 6.446 deg, +39 s from the peak; a pass this close in 82% of other times that night"
+   "satellites": "closest payload LEASAT 2 at 6.446 deg, +39 s from the peak; a pass this close in 82% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a275",
@@ -24931,7 +25204,8 @@
    },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 2342 at 3.547 deg, -39 s from the peak; a pass this close in 48% of other times that night"
+   "satellites": "closest payload COSMOS 2342 at 3.547 deg, -39 s from the peak; a pass this close in 48% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a276",
@@ -25008,7 +25282,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a277",
@@ -25089,7 +25364,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a278",
@@ -25225,7 +25501,8 @@
    },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload TRANSIT 5B-2 at 6.71 deg, +33 s from the peak; a pass this close in 68% of other times that night"
+   "satellites": "closest payload TRANSIT 5B-2 at 6.71 deg, +33 s from the peak; a pass this close in 68% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a279",
@@ -25306,7 +25583,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a280",
@@ -25445,7 +25723,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 2 scans within 30 minutes",
-   "satellites": "closest payload APRIZESAT 10 at 0.524 deg, +13 s from the peak; a pass this close in 18% of other times that night"
+   "satellites": "closest payload APRIZESAT 10 at 0.524 deg, +13 s from the peak; a pass this close in 18% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a281",
@@ -25523,7 +25802,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a282",
@@ -25660,7 +25940,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload OPS 9331 (IDSCS 16) at 0.031 deg, -39 s from the peak; a pass this close in 0% of other times that night"
+   "satellites": "closest payload OPS 9331 (IDSCS 16) at 0.031 deg, -39 s from the peak; a pass this close in 0% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a283",
@@ -25797,7 +26078,8 @@
    },
    "repeat": "absent in 6 other observations (6 with on-star scans only)",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload MOLNIYA 2-10 at 4.709 deg, -39 s from the peak; a pass this close in 48% of other times that night"
+   "satellites": "closest payload MOLNIYA 2-10 at 4.709 deg, -39 s from the peak; a pass this close in 48% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a284",
@@ -25935,7 +26217,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 2 scans within 30 minutes",
-   "satellites": "closest payload AMSC 1 at 0.638 deg, -39 s from the peak; a pass this close in 16% of other times that night"
+   "satellites": "closest payload AMSC 1 at 0.638 deg, -39 s from the peak; a pass this close in 16% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a285",
@@ -26017,7 +26300,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a286",
@@ -26153,7 +26437,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload NIMIQ 6 at 0.302 deg, -39 s from the peak; a pass this close in 30% of other times that night"
+   "satellites": "closest payload NIMIQ 6 at 0.302 deg, -39 s from the peak; a pass this close in 30% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a287",
@@ -26289,7 +26574,8 @@
    },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload TOPO 1 at 2.469 deg, +9 s from the peak; a pass this close in 32% of other times that night"
+   "satellites": "closest payload TOPO 1 at 2.469 deg, +9 s from the peak; a pass this close in 32% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a288",
@@ -26367,7 +26653,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a289",
@@ -26504,7 +26791,8 @@
    },
    "repeat": "absent in 3 other observations (1 with on-star scans only)",
    "session": "absent toward other stars in 2 scans within 30 minutes",
-   "satellites": "closest payload CXO at 8.807 deg, +39 s from the peak; a pass this close in 97% of other times that night"
+   "satellites": "closest payload CXO at 8.807 deg, +39 s from the peak; a pass this close in 97% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a290",
@@ -26582,7 +26870,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a291",
@@ -26660,7 +26949,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a292",
@@ -26796,7 +27086,8 @@
    },
    "repeat": "absent in 7 other observations (2 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload MOLNIYA 3-20 at 2.472 deg, +25 s from the peak; a pass this close in 55% of other times that night"
+   "satellites": "closest payload MOLNIYA 3-20 at 2.472 deg, +25 s from the peak; a pass this close in 55% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a293",
@@ -26873,7 +27164,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a294",
@@ -26945,7 +27237,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a295",
@@ -27022,7 +27315,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a296",
@@ -27156,7 +27450,8 @@
    },
    "repeat": "absent in 1 other observation",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload OPS 6392 (FLTSATCOM 2) at 2.357 deg, +39 s from the peak; a pass this close in 43% of other times that night"
+   "satellites": "closest payload OPS 6392 (FLTSATCOM 2) at 2.357 deg, +39 s from the peak; a pass this close in 43% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a297",
@@ -27233,7 +27528,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a298",
@@ -27311,7 +27607,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a299",
@@ -27383,7 +27680,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a300",
@@ -27521,7 +27819,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload OPS 9441 (DSCS 2-11) at 4.841 deg, -39 s from the peak; a pass this close in 61% of other times that night"
+   "satellites": "closest payload OPS 9441 (DSCS 2-11) at 4.841 deg, -39 s from the peak; a pass this close in 61% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a301",
@@ -27655,7 +27954,8 @@
    },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload OPS 8579 (DMSP 5B F5) at 5.059 deg, +39 s from the peak; a pass this close in 67% of other times that night"
+   "satellites": "closest payload OPS 8579 (DMSP 5B F5) at 5.059 deg, +39 s from the peak; a pass this close in 67% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a302",
@@ -27732,7 +28032,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a303",
@@ -27870,7 +28171,8 @@
    },
    "repeat": "absent in 2 other observations (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload MOLNIYA 1-71 at 0.751 deg, +19 s from the peak; a pass this close in 7% of other times that night"
+   "satellites": "closest payload MOLNIYA 1-71 at 0.751 deg, +19 s from the peak; a pass this close in 7% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a304",
@@ -27949,7 +28251,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a305",
@@ -28027,7 +28330,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a306",
@@ -28108,7 +28412,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a307",
@@ -28186,7 +28491,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a308",
@@ -28323,7 +28629,8 @@
    },
    "repeat": "absent in 2 other observations (2 with on-star scans only)",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload BRASILSAT B4 at 0.961 deg, -3 s from the peak; a pass this close in 36% of other times that night"
+   "satellites": "closest payload BRASILSAT B4 at 0.961 deg, -3 s from the peak; a pass this close in 36% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a309",
@@ -28397,7 +28704,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a310",
@@ -28474,7 +28782,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a311",
@@ -28611,7 +28920,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 2375 [GLONASS] at 7.081 deg, +15 s from the peak; a pass this close in 92% of other times that night"
+   "satellites": "closest payload COSMOS 2375 [GLONASS] at 7.081 deg, +15 s from the peak; a pass this close in 92% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a312",
@@ -28692,7 +29002,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a313",
@@ -28770,7 +29081,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a314",
@@ -28847,7 +29159,8 @@
    "rule": "D2",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a315",
@@ -28919,7 +29232,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a316",
@@ -29053,7 +29367,8 @@
    },
    "repeat": "absent in 1 other observation",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload OPS 6392 (FLTSATCOM 2) at 2.357 deg, +39 s from the peak; a pass this close in 43% of other times that night"
+   "satellites": "closest payload OPS 6392 (FLTSATCOM 2) at 2.357 deg, +39 s from the peak; a pass this close in 43% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a317",
@@ -29181,7 +29496,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 628 at 2.221 deg, -39 s from the peak; a pass this close in 71% of other times that night"
+   "satellites": "closest payload COSMOS 628 at 2.221 deg, -39 s from the peak; a pass this close in 71% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a318",
@@ -29256,7 +29572,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a319",
@@ -29396,7 +29713,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload GSAT0202 (GALILEO 6) at 3.496 deg, +39 s from the peak; a pass this close in 38% of other times that night"
+   "satellites": "closest payload GSAT0202 (GALILEO 6) at 3.496 deg, +39 s from the peak; a pass this close in 38% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a320",
@@ -29474,7 +29792,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a321",
@@ -29552,7 +29871,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a322",
@@ -29631,7 +29951,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a323",
@@ -29711,7 +30032,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a324",
@@ -29788,7 +30110,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a325",
@@ -29870,7 +30193,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a326",
@@ -29948,7 +30272,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a327",
@@ -30088,7 +30413,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload COSMOS 530 at 1.511 deg, -9 s from the peak; a pass this close in 34% of other times that night"
+   "satellites": "closest payload COSMOS 530 at 1.511 deg, -9 s from the peak; a pass this close in 34% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a328",
@@ -30165,7 +30491,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a329",
@@ -30243,7 +30570,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a330",
@@ -30383,7 +30711,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload COSMOS 530 at 1.511 deg, -9 s from the peak; a pass this close in 34% of other times that night"
+   "satellites": "closest payload COSMOS 530 at 1.511 deg, -9 s from the peak; a pass this close in 34% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a331",
@@ -30464,7 +30793,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a332",
@@ -30542,7 +30872,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a333",
@@ -30620,7 +30951,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a334",
@@ -30757,7 +31089,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "a line at the same frequency toward another star in 1 of 3 scans, not counted: chance of unrelated lines 0.0297",
-   "satellites": "closest payload LRE at 4.444 deg, -39 s from the peak; a pass this close in 50% of other times that night"
+   "satellites": "closest payload LRE at 4.444 deg, -39 s from the peak; a pass this close in 50% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a335",
@@ -30835,7 +31168,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a336",
@@ -30914,7 +31248,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a337",
@@ -31050,7 +31385,8 @@
    },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload GLOBALSTAR M059 at 1.681 deg, -39 s from the peak; a pass this close in 14% of other times that night"
+   "satellites": "closest payload GLOBALSTAR M059 at 1.681 deg, -39 s from the peak; a pass this close in 14% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a338",
@@ -31187,7 +31523,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 2375 [GLONASS] at 7.081 deg, +15 s from the peak; a pass this close in 92% of other times that night"
+   "satellites": "closest payload COSMOS 2375 [GLONASS] at 7.081 deg, +15 s from the peak; a pass this close in 92% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a339",
@@ -31323,7 +31660,8 @@
    },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload SHIJIAN-6 02B (SJ-6 02B) at 0.302 deg, -1 s from the peak; a pass this close in 6% of other times that night"
+   "satellites": "closest payload SHIJIAN-6 02B (SJ-6 02B) at 0.302 deg, -1 s from the peak; a pass this close in 6% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a340",
@@ -31452,7 +31790,8 @@
    },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload MOLNIYA 1-62 at 2.622 deg, +39 s from the peak; a pass this close in 26% of other times that night"
+   "satellites": "closest payload MOLNIYA 1-62 at 2.622 deg, +39 s from the peak; a pass this close in 26% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a341",
@@ -31530,7 +31869,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a342",
@@ -31659,7 +31999,8 @@
    },
    "repeat": "absent in 4 other observations (2 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload AMSC 1 at 0.756 deg, +39 s from the peak; a pass this close in 33% of other times that night"
+   "satellites": "closest payload AMSC 1 at 0.756 deg, +39 s from the peak; a pass this close in 33% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a343",
@@ -31738,7 +32079,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a344",
@@ -31816,7 +32158,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a345",
@@ -31954,7 +32297,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload GORIZONT 5 at 1.179 deg, +39 s from the peak; a pass this close in 30% of other times that night"
+   "satellites": "closest payload GORIZONT 5 at 1.179 deg, +39 s from the peak; a pass this close in 30% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a346",
@@ -32032,7 +32376,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a347",
@@ -32104,7 +32449,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a348",
@@ -32182,7 +32528,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a349",
@@ -32260,7 +32607,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a350",
@@ -32332,7 +32680,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a351",
@@ -32410,7 +32759,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a352",
@@ -32488,7 +32838,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a353",
@@ -32565,7 +32916,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a354",
@@ -32642,7 +32994,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a355",
@@ -32723,7 +33076,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a356",
@@ -32797,7 +33151,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a357",
@@ -32875,7 +33230,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a358",
@@ -32953,7 +33309,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a359",
@@ -33091,7 +33448,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload ICO G1 at 0.625 deg, -39 s from the peak; a pass this close in 18% of other times that night"
+   "satellites": "closest payload ICO G1 at 0.625 deg, -39 s from the peak; a pass this close in 18% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a360",
@@ -33163,7 +33521,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a361",
@@ -33241,7 +33600,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a362",
@@ -33319,7 +33679,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a363",
@@ -33458,7 +33819,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload ZHONGXING-5 at 0.676 deg, +39 s from the peak; a pass this close in 18% of other times that night"
+   "satellites": "closest payload ZHONGXING-5 at 0.676 deg, +39 s from the peak; a pass this close in 18% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a364",
@@ -33586,7 +33948,8 @@
    },
    "repeat": "absent in 1 other observation",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload TRANSIT 4A at 1.992 deg, +39 s from the peak; a pass this close in 33% of other times that night"
+   "satellites": "closest payload TRANSIT 4A at 1.992 deg, +39 s from the peak; a pass this close in 33% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a365",
@@ -33667,7 +34030,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a366",
@@ -33807,7 +34171,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload NAVSTAR 60 (USA 196) at 0.386 deg, +7 s from the peak; a pass this close in 3% of other times that night"
+   "satellites": "closest payload NAVSTAR 60 (USA 196) at 0.386 deg, +7 s from the peak; a pass this close in 3% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a367",
@@ -33885,7 +34250,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a368",
@@ -33963,7 +34329,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a369",
@@ -34041,7 +34408,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a370",
@@ -34172,7 +34540,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload GLOBALSTAR M060 at 1.936 deg, -19 s from the peak; a pass this close in 20% of other times that night"
+   "satellites": "closest payload GLOBALSTAR M060 at 1.936 deg, -19 s from the peak; a pass this close in 20% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a371",
@@ -34250,7 +34619,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a372",
@@ -34387,7 +34757,8 @@
    },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload GLOBALSTAR M084 at 0.75 deg, -3 s from the peak; a pass this close in 9% of other times that night"
+   "satellites": "closest payload GLOBALSTAR M084 at 0.75 deg, -3 s from the peak; a pass this close in 9% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a373",
@@ -34465,7 +34836,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a374",
@@ -34544,7 +34916,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a375",
@@ -34682,7 +35055,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload NAVSTAR 56 (USA 180) at 3.601 deg, +39 s from the peak; a pass this close in 59% of other times that night"
+   "satellites": "closest payload NAVSTAR 56 (USA 180) at 3.601 deg, +39 s from the peak; a pass this close in 59% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a376",
@@ -34760,7 +35134,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a377",
@@ -34838,7 +35213,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a378",
@@ -34920,7 +35296,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a379",
@@ -35002,7 +35379,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a380",
@@ -35080,7 +35458,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a381",
@@ -35217,7 +35596,8 @@
    },
    "repeat": "absent in 2 other observations (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload MOLNIYA 1-71 at 0.751 deg, +19 s from the peak; a pass this close in 7% of other times that night"
+   "satellites": "closest payload MOLNIYA 1-71 at 0.751 deg, +19 s from the peak; a pass this close in 7% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a382",
@@ -35350,7 +35730,8 @@
    },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 1 scans within 30 minutes",
-   "satellites": "closest payload ORBCOMM FM05 at 3.962 deg, -39 s from the peak; a pass this close in 49% of other times that night"
+   "satellites": "closest payload ORBCOMM FM05 at 3.962 deg, -39 s from the peak; a pass this close in 49% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a383",
@@ -35429,7 +35810,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a384",
@@ -35568,7 +35950,8 @@
    },
    "repeat": "absent in 2 other observations (2 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 2110 [GLONASS] at 4.337 deg, +39 s from the peak; a pass this close in 74% of other times that night"
+   "satellites": "closest payload COSMOS 2110 [GLONASS] at 4.337 deg, +39 s from the peak; a pass this close in 74% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a385",
@@ -35708,7 +36091,8 @@
    },
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 1322 at 0.656 deg, -13 s from the peak; a pass this close in 4% of other times that night"
+   "satellites": "closest payload COSMOS 1322 at 0.656 deg, -13 s from the peak; a pass this close in 4% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a386",
@@ -35845,7 +36229,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload SDO at 1.989 deg, -39 s from the peak; a pass this close in 19% of other times that night"
+   "satellites": "closest payload SDO at 1.989 deg, -39 s from the peak; a pass this close in 19% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a387",
@@ -35924,7 +36309,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a388",
@@ -35996,7 +36382,8 @@
    "rule": null,
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a389",
@@ -36073,7 +36460,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a390",
@@ -36151,7 +36539,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a391",
@@ -36229,7 +36618,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a392",
@@ -36359,7 +36749,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 1884 [GLONASS] at 6.521 deg, -39 s from the peak; a pass this close in 73% of other times that night"
+   "satellites": "closest payload COSMOS 1884 [GLONASS] at 6.521 deg, -39 s from the peak; a pass this close in 73% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a393",
@@ -36436,7 +36827,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a394",
@@ -36516,7 +36908,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a395",
@@ -36653,7 +37046,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload INMARSAT 4-F3 at 1.104 deg, +39 s from the peak; a pass this close in 40% of other times that night"
+   "satellites": "closest payload INMARSAT 4-F3 at 1.104 deg, +39 s from the peak; a pass this close in 40% of other times that night",
+   "sat_doppler": null
   },
   {
    "id": "s4a396",
@@ -36731,7 +37125,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a397",
@@ -36809,7 +37204,8 @@
    "rule": "D4",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a398",
@@ -36883,7 +37279,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a399",
@@ -36964,7 +37361,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "sat_doppler": null
   },
   {
    "id": "s4a400",
@@ -37098,7 +37496,8 @@
    },
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload COSMOS 1417 at 2.877 deg, +13 s from the peak; a pass this close in 26% of other times that night"
+   "satellites": "closest payload COSMOS 1417 at 2.877 deg, +13 s from the peak; a pass this close in 26% of other times that night",
+   "sat_doppler": null
   }
  ]
 }
