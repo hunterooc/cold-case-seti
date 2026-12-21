@@ -340,6 +340,17 @@
    "handed_in": "2026-12-20",
    "accepted": "2026-12-21",
    "note": "Accepted. The table numbers match our re-measure; testing the OFF scans for a comb near 1 kHz (D2) is a good lead."
+  },
+  {
+   "pr": 107,
+   "unit": "scout-53",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-20",
+   "accepted": "2026-12-21",
+   "note": "Accepted. Quotes and derived numbers check out (DME 1125.000 MHz at 281.1 kHz, beyond the 28.1 kHz allowance). s4a375 stays open."
   }
  ]
 }
