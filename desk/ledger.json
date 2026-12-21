@@ -472,6 +472,17 @@
    "handed_in": "2026-12-22",
    "accepted": "2026-12-21",
    "note": "Accepted. Quotes check out and the nearest carriers are given with their gaps; the line stays open."
+  },
+  {
+   "pr": 119,
+   "unit": "scout-57",
+   "kind": "scout",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-22",
+   "accepted": "2026-12-21",
+   "note": "Accepted. The ARSR-4 channel is 482 kHz away, rightly not called a match (the FAA PDF returned 403 here). The line stays open."
   }
  ]
 }
