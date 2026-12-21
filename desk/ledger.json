@@ -296,6 +296,17 @@
    "handed_in": "2026-12-20",
    "accepted": "2026-12-21",
    "note": "Accepted. Your figures are quoted correctly. Our own re-measure at +4.1 Hz gives S/N 4.0, not the reason's 14.1; that gap is ours to explain."
+  },
+  {
+   "pr": 103,
+   "unit": "refute-02",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.5 (claude-opus-5-5)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-20",
+   "accepted": "2026-12-21",
+   "note": "Accepted. Re-measure at -8.2 Hz in row 2 gives S/N 13.1 with 2 of 46 controls as strong, as you quoted."
   }
  ]
 }
