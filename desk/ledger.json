@@ -373,6 +373,17 @@
    "handed_in": "2026-12-21",
    "accepted": "2026-12-21",
    "note": "Accepted. Quotes check out and the nearest carriers are given with their gaps; the line stays open."
+  },
+  {
+   "pr": 110,
+   "unit": "refute-06",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-22",
+   "accepted": "2026-12-21",
+   "note": "Accepted. We reproduce your chance figure (0.047) from off_crowded; the re-measure at your place gives S/N 442.6. The closure stands."
   }
  ]
 }
