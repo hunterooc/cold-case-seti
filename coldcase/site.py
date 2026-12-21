@@ -538,11 +538,20 @@ def export():
             c.update(status="member", parent=note, detail=detail(cid))
         else:
             r = led.execute(
-                "select verdict, evidence_refs from verdicts where case_id=? and "
-                "agent='code' order by created desc limit 1",
+                "select verdict, evidence_refs, rationale from verdicts where "
+                "case_id=? and agent='code' order by created desc limit 1",
                 (cid,),
             ).fetchone()
             why = json.loads(r[1]) if r and r[1] else []
+            # closed along with the strongest line of its event: the evidence
+            # is that line's, and the page must say so
+            ev_of = (
+                re.search(r"this line belongs to the event of (\w+)", r[2] or "")
+                if r
+                else None
+            )
+            if ev_of:
+                c["closed_with"] = ev_of.group(1)
             t = " | ".join(why)
             if note in ("rfi_probable", "rfi_identified"):
                 kind = "local"
@@ -1630,8 +1639,17 @@ def case_page(c, by, cases, has_plot):
         f'<section class="pad">{strip(**STRIPS["blind" if blind else "all"], mark=c["freq"], label=f"{c['freq']:.3f} MHz")}</section>',
     ]
     if not is_open and c.get("why") and c["kind"] != "no_data":
+        closer = by.get(c.get("closed_with"))
         h.append(
             '<section class="two"><h2>The evidence that closed it</h2><div class="rows text">'
+            + (
+                f'<div>Closed with <a href="{href(closer)}">{closer["id"]}</a>, the '
+                "strongest line of its event (lines within 100 kHz of each other in "
+                "one observation most likely have one source). The evidence below "
+                f"is {closer['id']}'s, not this line's.</div>"
+                if closer
+                else ""
+            )
             + "".join(f"<div>{esc(w)}</div>" for w in c["why"])
             + '<div class="sub small">These lines are written by the rule\'s code, '
             "not by a person.</div></div></section>"

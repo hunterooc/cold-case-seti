@@ -12131,7 +12131,8 @@
    "rule": "D1",
    "repeat": "absent in 6 other observations (1 with on-star scans only)",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload GALAXY 19 (G-19) at 1.044 deg, -39 s from the peak; a pass this close in 87% of other times that night"
+   "satellites": "closest payload GALAXY 19 (G-19) at 1.044 deg, -39 s from the peak; a pass this close in 87% of other times that night",
+   "closed_with": "q00146"
   },
   {
    "id": "q00145",
@@ -12207,7 +12208,8 @@
    "rule": "D1",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "closed_with": "q00146"
   },
   {
    "id": "q00146",
@@ -14033,7 +14035,8 @@
    "rule": "D8",
    "repeat": null,
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": null
+   "satellites": null,
+   "closed_with": "q00167"
   },
   {
    "id": "q00169",
@@ -14109,7 +14112,8 @@
    "rule": "D8",
    "repeat": null,
    "session": null,
-   "satellites": null
+   "satellites": null,
+   "closed_with": "q00167"
   },
   {
    "id": "q00170",
@@ -33848,7 +33852,8 @@
    "rule": "D1",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload OPS 9347 (IDSCS 26) at 2.042 deg, -39 s from the peak; a pass this close in 70% of other times that night"
+   "satellites": "closest payload OPS 9347 (IDSCS 26) at 2.042 deg, -39 s from the peak; a pass this close in 70% of other times that night",
+   "closed_with": "q00399"
   },
   {
    "id": "q00401",
