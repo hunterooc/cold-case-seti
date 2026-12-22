@@ -31,7 +31,7 @@ events are unexplained. None is a candidate, meaning a line 1.5 above its
 strongest control in every ON scan and no OFF scan that no rule closes; their selection largely
 ensures this. Of the 34 flagged events, 27 are closed. Five of the other
 seven meet that definition, as do two of six signals named by a later
-search and five of 387 further hits, checked less fully; we put none of the twelve forward as a
+search and six of 387 further hits, checked less fully; we put none of the thirteen forward as a
 transmitter. Beside real cases the rules wrongly close about 3\% of sky-only
 injections, or 5 to 9\% counting those hidden under stronger real lines,
 against 0.4\% at random frequencies. We give a frequency-permutation
@@ -95,17 +95,18 @@ in Section~\ref{sec:method}: rules applied by code, hidden test signals
 injected into every download, and cases with known answers. Before
 submission the manuscript was also put through three rounds of adversarial
 review against the code and the literature, five reports in all, which
-changed several conclusions; the
+changed several conclusions, and three more blind reports read one
+section each (Sections~\ref{sec:second} and \ref{sec:comb}); the
 reports and responses are in the repository. None of the 771 hits meets our
 definition of a candidate. Five of the flagged events do and stay open
 (Section~\ref{sec:followup}), and of six signals named by another search
 and run afterwards two do, which we judge local
-(Section~\ref{sec:external}). So do five of 387 further hits drawn from
+(Section~\ref{sec:external}). So do six of 387 further hits drawn from
 the class the selection left out, 100 in Section~\ref{sec:errors} and 287
 in Section~\ref{sec:second}, which went through rules D1 to D5 and D7.
 Nine of Section~\ref{sec:second} met the definition at that point; they
 went through D6, D8 and D9 as well, and D8 closed two. Rule D14, written
-last (Section~\ref{sec:comb}), closed four more, and three are left. Each of the nine has a
+last (Section~\ref{sec:comb}), closed three more, and four are left. Each of the nine has a
 line at the predicted place in at least one OFF scan that the rules do
 not count.
 Sections~\ref{sec:queue} and \ref{sec:followup} give the fate of
@@ -279,8 +280,9 @@ distinction matters for what a closure means. Rules D1, D3, D7 and D9
 show a line with the telescope pointed elsewhere, D5 shows it back at the
 same topocentric frequency on another day, where a source fixed on the sky
 would have moved with the Earth's orbit, D2 and D6 show the
-arithmetic of a human clock, and D14 shows that the line belongs to a comb
-of lines that is there with the telescope pointed elsewhere: these are evidence of a local origin. Rule D4
+arithmetic of a human clock, and D14 shows a comb of lines that is there with the telescope pointed
+elsewhere, and the line at its place in it, a coincidence the rule limits
+to about 2\%: these are evidence of a local origin. Rule D4
 shows that the catalogued hit is not a steady tone: its power lies in one
 18\,s sample and no line is left without it. A source on the sky could in principle pulse, so D4 is not
 evidence of locality; it establishes that a de-Doppler search over a
@@ -313,7 +315,7 @@ D6 & Harmonics of one clock & Lines of one scan at whole multiples of one clock 
 D7 & The same half hour & The line is within 300\,Hz in two or more scans of other stars, at least 1 degree away, within 30 minutes \\
 D8 & An explained companion & A line that rises and falls with the event in the same scans is itself closed by D1, D4, D5 or D7 \\
 D9 & The days around & The line is at the event's topocentric frequency toward other stars over days, more consistently than at other frequencies of the same spectra (Section~\ref{sec:probe}) \\
-D14 & A tooth of a fine comb & The line is one of a row of evenly spaced lines, tens to a thousand hertz apart, that fills its window; the same row is in the OFF scans, and the predicted place falls on one of its lines there (Section~\ref{sec:comb}) \\
+D14 & A tooth of a fine comb & The line stands at the phase of a row of evenly spaced lines, 140\,Hz or more apart, that fills its window; the same row is in the OFF scans, and the predicted place falls at the phase of its lines there, within a tolerance (Section~\ref{sec:comb}) \\
 \enddata
 \tablecomments{D1--D4 are applied automatically and are the rules exercised by the hidden test signals; D5--D9 and D14 run afterwards on what is still open; D5, D7 and D9 were tested separately on pretend events (Section~\ref{sec:probe}), and D14 on planted tones (Section~\ref{sec:comb}). The numbers D10 to D13 belong to a rule on the Doppler shift of satellites, which has closed no case, to a rule tried and not adopted, and to two flags; none decides anything in this paper. D3 can hardly fire on the queue, because of the selection (Section~\ref{sec:selection}), and it counts a match only where few other stars have a line of similar drift within 10\,kHz, so it cannot fire where a line is common (Section~\ref{sec:external}). Three conditions that closed cases in the first version of these rules are now flags only (Section~\ref{sec:queue}).}
 \end{deluxetable*}
@@ -499,51 +501,80 @@ four cases closed by other rules. Rule D14 (\texttt{coldcase/finecomb.py})
 was written after that, in 2026 December, and is the last rule of this
 paper.
 
-The scan the line was found in is straightened along the line's drift and
-averaged in time, with 30\,Hz on either side of the line left out. A comb is a
-peak in the autocorrelation of the 2.5\,kHz on either side that repeats at
-its multiples, and its spacing is the smallest that explains the peak and
-has a line at 60\% or more of its places. The spectrum is folded at that
-spacing, and we take the share of all phases that are at least as bright
-as the phase of the line. The share is small when the line is one of the comb, and
-uniform when it has nothing to do with it. The same is asked of the OFF
-scans at the predicted place. D14 closes a case when the autocorrelation
-is 0.4 or more and the share 2\% or less in the line's own scan, and when
-the share is 8\% or less in at least one OFF scan and in half or more of
-those that hold the comb. The shares of different scans are not multiplied: a sky
-signal that happens to drift as the comb does keeps its place on it, so one
-coincidence repeats in every scan. A comb seen only toward the star counts
-for nothing.
+The scan the line was found in is straightened along the line's drift,
+clipped at 8 noise units and averaged in time, and 30\,Hz on either side of
+the line is left out. A comb is a peak in the autocorrelation of the
+2.5\,kHz on either side that repeats at its multiples, and its spacing is
+the smallest that explains the peak and has a line at 60\% or more of its
+places. The spectrum is folded at that spacing, and we take the share of
+all phases that are at least as bright as the phase of the line: small when
+the line is one of the comb, uniform when it has nothing to do with it. The
+same is asked of the OFF scans at the predicted place, widened by a few
+channels for the error of the drift. The fold is made five times, with the start
+of the search for the exact spacing moved by up to half a channel either way,
+and the largest share counts. D14 closes a case when the autocorrelation is 0.4 or more
+and the share 2\% or less in the line's own scan, and when the share is 8\%
+or less in at least one OFF scan and in half or more of those that hold the
+comb, that is, whose autocorrelation at the same spacing is 0.4 or more.
+The shares of different scans are not multiplied: a sky signal that happens
+to drift as the comb does keeps its place on it, so one coincidence repeats
+in every scan. A comb seen only toward the star counts for nothing.
 
-The danger is a sky signal that falls on a line of a comb by chance, so
-the test plants tones, in the ON scans only, inside real windows that hold a comb on
-the star and off it (\texttt{tools/d14\_rule.py}). Two thirds of the tones have the
-comb's own drift, which is the hard case. The limits were chosen on the
-windows of cases closed as local, where they wrongly close 5 of 2520 tones
-and would close 46 of 470 of the cases themselves; with the limits chosen
-on nine tenths of the windows and scored on the last tenth, 8 of 2520 and
-45 of 470. We had planned to score them on the windows of cases closed as
-bursts or not reproduced, but none of those holds a comb on and off the
-star. We used instead 60 windows of cases then open, from every set of the
-project, on which no limit had been fixed: the rule closes 2 of 960 tones
-with the comb's drift (0.2\%, 95\% upper limit 0.8\%) and none of 480 with
-another. These windows were not wholly unseen, since a first form of the
-check had named a wrong spacing in seven of the sixteen open cases it
-flagged, and was corrected. Of the hidden test signals of Section~\ref{sec:controls} and the
-later sets, which fall anywhere, it closes none of 1110 in the half used to
-choose the limits of a first, looser form of the check, and 2 of 1105 in the other, one
-planted signal filed under two cases. The rule finds few local lines, about
-one in ten, and a dense comb defeats it, because its lines cover too many of
-the phases.
+Two limits follow. A comb with lines closer than about 140\,Hz has too few
+phases for a share of 2\%, so the rule cannot act on it. And the rule asks
+where the predicted place falls on the comb, with the place itself left
+out; it does not ask whether a line stands there. Measured apart, each of
+the nine cases it closes has a line of \sn\ 33 or more within 20\,Hz of the
+predicted place in at least one OFF scan.
 
-D14 is not part of the first pass. It was run on every case still open. It closes one event of the queue
-(Section~\ref{sec:queue}) and six cases of the second set
-(Section~\ref{sec:second}), and two in a third set, drawn later and not
-described here. It closes none of the seven open flagged events and none of the
-three open signals of Section~\ref{sec:external}. Of the 24 hits of the
-two draws of Section~\ref{sec:errors} that were still open it closes one,
-HIP\,115445 at 1605.189\,MHz, a line of a comb of 1000\,Hz spacing, which did
-not meet the definition of a candidate.
+The danger is a sky signal that falls on a line of a comb by chance, so the
+test plants tones of \sn\ 15 to 80, in the ON scans only, 100 to 2000\,Hz
+from the line, inside real windows that hold a comb on the star and off it
+(\texttt{tools/d14\_rule.py}). Two thirds of the tones have the comb's own
+drift, which is the hard case. The limits were chosen on the windows of
+cases closed as local, as those that close the most of these cases with at most
+0.3\% of the tones wrong. There the rule closes 5 of 2520 tones and would
+close 45 of 470 of the cases themselves; with the limits chosen on nine
+tenths of the windows and scored on the last tenth, 6 of 2520 and 48 of
+470. (As the rule now folds, these windows would choose a looser autocorrelation of
+0.2; we kept the 0.4 chosen first.) We had planned to score them on the windows of cases closed as bursts
+or not reproduced, but none of those holds a comb on and off the star. We
+used instead 60 windows of cases then open, of the queue, the second set, a
+third set drawn later and not described here, and a search of other data
+with the same pipeline, on which no limit had been fixed. The rule closes 1 of 960 tones with the comb's drift and none of
+480 with another. Half of these windows hold a comb too dense for the rule;
+where it can act the count is 1 of 435 (0.2\%, 95\% upper limit 1.3\%). The
+tones of one window share its comb and are not independent, so the interval is
+somewhat too narrow. These windows were not unseen: sixteen open cases
+flagged by a first, looser form of the check had been judged by eye, twelve of
+them as plainly on a comb, and the way the spacing is found was corrected
+on them, before the limits of the rule were chosen elsewhere.
+
+That test gives the rule the true place of the tone. A hit reaches it
+through the seed search, which can pick a brighter line of the comb
+instead. With the seed search run first on the same tones, the rule closes
+40 of 960 with the comb's drift (4.2\%, 1.8\% to 7.0\% when whole windows
+are drawn again) and 2 of 480 with another; for 30 of the 40 the line found lay more than
+25\,Hz from the tone. Where the rule can act on what was found it is 40 of 398, 10\%. A sky signal
+under a stronger line of a comb is lost to this rule, as it is to the
+others (Section~\ref{sec:fast}). The hidden test signals of
+Section~\ref{sec:controls} and the later sets say little here, since only
+about 50 of 2215 fall in a window where the rule can act; it closes 2 of them,
+one planted signal filed under two cases, in place of which a line of \sn\ 390 had been measured.
+
+On the other side, 26 of the cases then open lay in a comb the rule can act
+on, and it closes eight, where chance would give less than one. Of the cases other
+rules had closed as local it finds one in ten. D14 is not part of the first
+pass. It was run on every case still open, and closes one event of the queue
+(Section~\ref{sec:queue}), five cases of the second set
+(Section~\ref{sec:second}) and two of the third set. It
+closes none of the seven open flagged events and none of the three open
+signals of Section~\ref{sec:external}. Of the 24 hits of the two draws of
+Section~\ref{sec:errors} that were still open it closes one, HIP\,115445 at
+1605.189\,MHz, a line of a comb of 1000\,Hz spacing, which did not meet the
+definition of a candidate. A first version, which folded once, also closed
+HIP\,12530 at 1181.179\,MHz; a blind reviewer found that wrong
+(Section~\ref{sec:second}), and the five folds were added.
 
 \subsection{Use of language models} \label{sec:ai}
 
@@ -1478,7 +1509,7 @@ HIP\,43790 & 57927.87 & 1547.085 & $-0.010$ & 102, 79.1, 194 & 8.6, 11.7, 65.3 &
 HIP\,21402\tablenotemark{b} & 57903.68 & 1380.501 & $-0.564$ & 429, 190, 416 & 277, 143, 20.4 & 99.8, 154, 63.1 & 0.011, 0.012, \textbf{0.26} \\
 HIP\,112915 & 57540.54 & 1538.688 & $-0.010$ & 150, 72.7, 70.2 & 142, 6.6, 18.0 & 34.0, 3.1, 3.9 & \nodata\tablenotemark{a} \\
 HIP\,31167 & 57645.60 & 1548.663 & $-0.010$ & 291, 291, 213 & 69.6, 81.1, 2.1 & 205, 191, 166 & 0.0026, 0.0047, \textbf{0.074} \\
-HIP\,12530\tablenotemark{c} & 57544.66 & 1181.179 & 0.000 & 107, 114, 139 & 3.5, 27.5, 101 & 18.6, 9.2, 42.5 & \textbf{0.11}, 0.012, 0.0023 \\
+HIP\,12530 & 57544.66 & 1181.179 & 0.000 & 107, 114, 139 & 3.5, 27.5, 101 & 18.6, 9.2, 42.5 & \textbf{0.11}, 0.012, 0.0023 \\
 HIP\,33955\tablenotemark{c} & 57740.27 & 2200.923 & $-0.010$ & 2642, 608, 496 & 608, 138, 37.2 & 350, 197, 111 & 0.0075, 0.031, \textbf{0.058} \\
 HIP\,93805\tablenotemark{b} & 57504.44 & 2178.812 & $+0.020$ & 286, 213, 175 & 19.7, 14.9, 25.1 & 96.9, 202, 162 & \textbf{0.071}, 0.011, 0.017 \\
 HIP\,21556\tablenotemark{c} & 57708.28 & 2200.929 & $-0.010$ & 181, 91.5, 145 & 41.8, 2.6, 19.6 & 60.8, 75.7, 26.9 & 0.019, 0.027, \textbf{0.065} \\
@@ -1597,19 +1628,23 @@ out in 12 to 35 of 54 scans for the three at 2200.93\,MHz. That left seven of
 the nine open, and 32 of the set.
 
 D14 (Section~\ref{sec:comb}) was run on the 32 on 2026 December 21 and
-closes six, four of them among the seven. The three near 2200.93\,MHz are
-lines of combs of the same 500\,Hz spacing: in the scan each was found in, 0.6\% of the
-phases are as bright, and in two of the three OFF scans the predicted
-place falls on a line of the comb. HIP\,12530 at 1181.179\,MHz is a line of a comb of
-1000\,Hz, with 0.3\% of the phases as bright and again two of three OFF
-scans. It is the least secure of the four: it is 2.3 times as bright as the
-brightest other line of the comb, as a signal on top of the comb would
-be, though a limit on that brightness spared none of the planted tones and
-the rule sets none. The other two, HIP\,32010 at 1600.401\,MHz and
-HIP\,10416 at 1861.582\,MHz, did not meet the definition. In the four that did, we
-take the crowding that kept D1 from closing them to be, at least in part, the
-comb itself. Three of the nine stay open, HIP\,43790,
-HIP\,112915 and HIP\,31167, and 26 of the set.
+closes five, three of them among the seven: the three near 2200.93\,MHz,
+which are lines of combs of the same 500\,Hz spacing. In the scan each was
+found in, 0.6\% of the phases are as bright, and in two of the three OFF
+scans the predicted place falls at the phase of the comb's lines. The other
+two, HIP\,32010 at 1600.401\,MHz and HIP\,10416 at 1861.582\,MHz, did not
+meet the definition. In the three that did, we take the crowding that kept
+D1 from closing them to be, at least in part, the comb itself.
+
+HIP\,12530 at 1181.179\,MHz shows where the rule can go wrong. Its window
+holds two combs of 1000\,Hz, 51\,Hz apart. The line is on one, which is
+strong in the ON scans and plain in only the last OFF scan, where a line of
+\sn\ 40 stands at the predicted place. The other is the strong one in all
+three OFF scans. The first version of D14 closed the case, with two OFF
+scans agreeing; for the second of them that depended on where the search
+for the spacing started. As the rule now stands one of the three agrees, and the case is
+open. We still read it as most likely local. Four of the nine stay open,
+HIP\,43790, HIP\,112915, HIP\,31167 and HIP\,12530, and 27 of the set.
 
 The hidden test signals of this set say what its open list is worth.
 Cases of one cadence and coarse channel share their downloads and were
@@ -1700,8 +1735,8 @@ same controls that score them; a fresh set beside the cases, made after
 the rules were frozen, gives the same rate of about 3\%. The second set
 (Section~\ref{sec:second}) was drawn with limits per star and per 10\,MHz
 and at \sn\ 25 or more, so its rates are not those of its class. The
-twelve open cases that meet the definition of a candidate were not
-examined alike: the five flagged events and the three of
+thirteen open cases that meet the definition of a candidate were not
+examined alike: the five flagged events and the four of
 Section~\ref{sec:second} went through rules D1 to D9 and D14, the
 two of Section~\ref{sec:external} through all but D6 and D8, and the
 two of Section~\ref{sec:errors} through D1 to D5, D7 and D14. The
@@ -1711,7 +1746,8 @@ tests beside real cases were made from cached data. Rule D9 was tested on
 none of 144 pretend events but were tested on only 26 events, and they
 miss a local tone that is back on one day only or in one scan only. Rule
 D14 was written after combs had been seen in this survey's own cases, and
-the test planned for it proved empty (Section~\ref{sec:comb}). Of the 771 real hits 15\% were not
+the test planned for it proved empty (Section~\ref{sec:comb}); it can
+close a sky signal that lies under a stronger line of a comb. Of the 771 real hits 15\% were not
 reproduced against 2.5\% of the injections, and the seed search missed
 26\% of other catalogued hits in the same cutouts at matched strength and
 drift (Section~\ref{sec:queue}); why a catalogued hit is not found again is
@@ -1735,8 +1771,8 @@ from the Breakthrough Listen 1327-star survey and the 34 events flagged for
 follow-up in its inspection table. None of the 771 meets our definition of
 a candidate, which their selection largely fixes. Five of the 34 flagged
 events do and remain open, as do two of six signals named by another search
-and five of 387 further hits drawn from the class the selection left out;
-we put none of the twelve forward as a sign of a transmitter beyond the
+and six of 387 further hits drawn from the class the selection left out;
+we put none of the thirteen forward as a sign of a transmitter beyond the
 Earth.
 
 \begin{enumerate}
@@ -1779,11 +1815,11 @@ toward two stars twelve days apart, and a line within 1.5\,kHz of it is
 catalogued toward 17 other stars over four months of 2016. No coded rule
 closes them, and we report them open.
 \item Of 289 further hits drawn from the class the selection left out,
-287 were measured: 261 are closed, all as local, and 26 are open
+287 were measured: 260 are closed, all as local, and 27 are open
 (Section~\ref{sec:second}). Nine met our definition of a candidate under
 rules D1 to D5 and D7; D8 then closed two, by a companion line that is
-itself local, D6 and D9 closed none, and D14 closed four, as lines of
-combs that are in the OFF scans too. Three stay open. Each of
+itself local, D6 and D9 closed none, and D14 closed three, as lines of
+combs that are in the OFF scans too. Four stay open. Each of
 the nine has a line at the predicted place in at least one OFF scan, eight
 in all three; in five of those eight either of the two clearer OFF scans
 would have been enough for D1 alone, and the third, too crowded, kept the

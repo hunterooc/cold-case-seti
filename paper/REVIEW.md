@@ -512,3 +512,70 @@ distinct injection. No rule changed and nothing was re-measured.
 
 README, site (second page, case notes, errors page: a fourteenth entry
 for the double count) and `site_data/second.json` follow the paper.
+
+## Seventh review, 21 December 2026: rule D14 only
+
+One blind model referee, given the paper, the code and the data, and no
+view of ours. Commit f9e7c22e. Every count it recomputed was right, and nine
+of the ten closures looked local to it. "Checked" below means we computed it
+again ourselves.
+
+Major:
+
+1. HIP12530 (s3r109) is not shown to be on the comb of its OFF scans. The
+   window holds two 1000 Hz combs 51 Hz apart: the line's own, strong in the
+   ON scans and plain in only one OFF scan, and another, strong in all three
+   OFF scans. Checked: the brightest phase is 51 Hz from the predicted place
+   in all three OFF scans, and one of the two that counted has 17% of that
+   brightness there. The closure also hangs on where the search for the
+   comb's step starts: moved by a quarter or half a channel, it fails in four
+   of four tries. The other nine closures hold in all four.
+2. The 0.2% is diluted. A comb closer than about 140 Hz has too few phases to
+   reach 2%, so the rule cannot fire in 30 of the 60 windows. Where it can: 2
+   of 435 tones with the comb's drift (0.5%, 0.1 to 1.7%), and 4 of 763 in
+   the windows used to choose the limits. Checked. In the ten windows it
+   closed, 22 of 2000 random places (1.1%); not checked. On the other side,
+   26 open cases could be closed and nine were.
+3. The test hands the rule the tone's true place. With the pipeline's own
+   seed search first, 29 of 780 tones are closed (3.7%, 2.6 to 5.3%), 22 of
+   them because a brighter line of the comb was found instead. Checked from
+   the referee's stored results and script, not run again.
+4. The rule asks whether the predicted place falls at the phase of the comb's
+   lines, and leaves out 30 Hz around it, so it does not test that a line
+   stands there. The paper says it does. Checked. Measured directly, all ten
+   have a line within 20 Hz of the predicted place in at least one OFF scan
+   (S/N 33 or more).
+
+Minor: the 140 Hz limit is not given; "from every set of the project" should
+read the queue, the second and third sets and the blind search; 12 of the 16
+flagged open windows had been judged by eye before the strict limits were
+set; "spared none of the planted tones" is false at the tightest brightness
+limit (one of five spared), and no wrong tone was brighter than 1.38 where
+HIP12530 is 2.3; only about 50 of the 2215 hidden signals fall in a window
+where the rule can act, and the one closed was a comb line at S/N 390
+measured in place of a tone of 14; clipping, the wider place in the OFF
+scans, and how the limits were picked are missing; the open flagged,
+external and two-draw cases have no stored comb record.
+
+### Response, 21 December 2026
+
+The author chose to correct the rule, reopen the case and change the text.
+
+1. The fold is made from five starts and the largest share counts; the limits
+   did not change. Of the ten closures only s3r109 goes. The second set has
+   260 closed and 27 open, and thirteen signals meet the definition of a
+   candidate. The section tells the two combs and the first closure.
+2. The tests were run again with the same tones: 1 of 960 with the comb's
+   drift, and 1 of 435 where the rule can act (0.2%, at most 1.3%). The text
+   gives both, and that 26 open cases were eligible and eight closed.
+3. A new mode, `tools/d14_rule.py chain`, runs the seed search first: 40 of
+   960 closed (4.2%, 1.8 to 7.0% by window), 30 of them on another line; 40
+   of 398 where the rule can act. Given in the text and among the limitations.
+4. The table and the text now say that the place falls at the phase of the
+   comb and that no line is asked for, and give the measured line for the
+   nine cases.
+
+Minor points: all in the text, except the brightness limit, whose sentence
+went with HIP12530, and the stored records of the flagged, external and
+two-draw cases, which are still not kept. No referee has read the section as
+it now stands.
