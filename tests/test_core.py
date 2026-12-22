@@ -989,6 +989,21 @@ def test_finecomb_gives_the_combs_own_step():
     assert abs(finecomb.measure_cuts(scans, cuts, pos, f0, d)["step_hz"] - 200) < 2
 
 
+def test_finecomb_share_does_not_hang_on_where_the_step_search_starts():
+    """s3r109 closed for one start of the search and for none of four others."""
+    from coldcase import finecomb
+
+    scans, cuts, pos, f0, d = _comb_cuts(0.0)
+    off, x = finecomb.profile(cuts[0], f0, d)
+    k, _ = finecomb.find_step(off, x)
+    one = []
+    for start in finecomb.STARTS:
+        _, m = finecomb._fold(off, x, k, start)
+        one.append(float(np.mean(m >= m[0])))
+    assert finecomb.STARTS[0] == 0.0
+    assert finecomb.fold(off, x, k, 0)[1] == max(one)
+
+
 def test_finecomb_strict_reading_is_narrower_than_the_flag():
     from coldcase import finecomb
 

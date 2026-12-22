@@ -68,6 +68,7 @@ def items(which):
             if (
                 c.get("status") == "closed"
                 and c.get("kind") == "local"
+                and c.get("rule") != "D14"
                 and c["id"] not in seen
                 and half(c["id"]) == which
             ):

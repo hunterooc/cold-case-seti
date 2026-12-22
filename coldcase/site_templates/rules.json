@@ -77,8 +77,8 @@
   "name": "A tooth of a fine comb",
   "plain": "The line is one of a row of evenly spaced lines that fills its own few kilohertz, on the star and away from it.",
   "closed": 1,
-  "closed_note": "8 more in the second and third sets",
-  "tested": "2 of 1,440 test signals planted inside a real comb wrongly closed (0.1%); 2 of 2,215 anywhere on the sky; 46 of 470 cases other rules had shown to be local caught"
+  "closed_note": "7 more in the second and third sets",
+  "tested": "1 of 1,440 test signals planted inside a real comb wrongly closed when the rule is given their place, 42 (2.9%) when the search has to find them first and can pick a brighter tooth; 2 of 2,215 anywhere on the sky; 45 of 470 cases other rules had shown to be local caught"
  },
  {
   "id": "R1",

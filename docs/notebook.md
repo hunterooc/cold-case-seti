@@ -1918,3 +1918,32 @@ a comb of 999 Hz with 1.4% of the places as bright, on a tooth in two of
 three off-star scans. Luiz approved the closure. The two draws now stand at
 77 closed and 23 open. The site and the README do not count them, so they do
 not change. The paper has D14 and the counts after it since the same day.
+
+2026-12-21, later: a blind review of D14 (paper/REVIEW.md, seventh review),
+and s3r109 is open again. Its window holds two combs of 1000 Hz, 51 Hz apart;
+the line is on one, and the strong comb of the off-star scans is the other.
+The rule had closed it because one off-star scan came in at a share of 5.95%,
+under the limit of 8%, for one start of the search for the comb's spacing and
+for none of four others. `finecomb.fold` now folds from five starts
+(`STARTS`) and takes the largest share. The limits did not change. Of the ten
+closures only s3r109 goes; no open case closes. Luiz approved the change and
+the reopening.
+
+The tests again, with the same tones. Open windows, the tone's place given: 1
+of 960 with the comb's drift, 0 of 480 with another; where the comb has
+enough phases for the rule to act (a spacing over 140 Hz, 30 of the 60
+windows) 1 of 435. Windows of cases closed as local: 5 of 2,520 tones and 45
+of 470 cases. Sky signals anywhere: 0 of 1,110 and 2 of 1,105, as before. New
+(`d14_rule.py chain`): the seed search looks for the tone first, as it does
+for a hit. Then 40 of 960 are closed (4.2%; 1.8 to 7.0% drawing whole
+windows), 30 of them because another line, more than 25 Hz away, was found;
+2 of 480 with another drift. Where the rule can act on what was found it is 40
+of 398. A hit-table entry is the strongest line within 600 Hz, so a tone like
+these would mostly not have been a case at all, but a sky signal under a
+comb's line is lost to this rule. Run again today, the choice of limits on the closed windows would take
+an autocorrelation of 0.2 and not 0.4 (56 cases, 6 of 2,520 tones); the
+written 0.4 stays, being the stricter. D14-closed cases no longer count as
+"closed as local" in either test script. Ledger backup:
+cases/ledger.before-s3r109.sqlite. Counts now: second set 260 closed, 27
+open; all three sets 1,160 closed, 295 open; thirteen signals meet the
+written test for a candidate.

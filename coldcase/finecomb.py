@@ -50,6 +50,8 @@ SHARE_MAX = 0.08  # largest share of phases as bright as the line's
 SEED_SLACK = 0  # channels the line may lie from the tooth in its own scan
 SEEN_MIN = 0.6  # share of the comb's places that must hold a tooth
 TOOTH_MIN = 1.0  # noise units above the middle of the spectrum
+# where the search for the step starts, in channels: a share must not hang on it
+STARTS = (0.0, -0.5, -0.25, 0.25, 0.5)
 OFF_MIN = 0.5  # share of the off-star scans holding the comb that must agree
 
 # the stricter limits of strict(), fixed by tools/d14_rule.py dev; a limit on
@@ -155,14 +157,16 @@ def height_at(off, x, k):
     return float(_acf(off, x)[k - 2 : k + 3].max())
 
 
-def _fold(off, x, k):
+def _fold(off, x, k, start=0.0):
     """(step in Hz, mean brightness by phase) of the sharpest fold near k
-    channels, the line left out. Phase 0 is the line's."""
+    channels, the line left out. Phase 0 is the line's. start moves the steps
+    tried, in channels."""
     ch = abs(off[1] - off[0])
     keep = np.abs(off) > MASK_HZ
     o, y = off[keep], x[keep]
     best = None
-    for step in np.arange((k - 1.5) * ch, (k + 1.5) * ch, 0.5 * ch * k * ch / W_HZ):
+    lo, hi = (k - 1.5 + start) * ch, (k + 1.5 + start) * ch
+    for step in np.arange(lo, hi, 0.5 * ch * k * ch / W_HZ):
         nb = max(LAG_MIN, int(round(step / ch)))
         b = np.round((o % step) / step * nb).astype(int) % nb
         n = np.bincount(b, minlength=nb)
@@ -175,10 +179,15 @@ def _fold(off, x, k):
 def fold(off, x, k, slack=1):
     """(step in Hz, share) of the comb near k channels: share is the part of
     all phases at least as bright as the line's, each taken as the brightest
-    within slack channels."""
-    step, m = _fold(off, x, k)
-    near = np.max([np.roll(m, j) for j in range(-slack, slack + 1)], axis=0)
-    return step, float(np.mean(near >= near[0]))
+    within slack channels. The largest share over STARTS counts, so that a
+    place which is on a tooth for one choice of steps only is not on one."""
+    steps, shares = [], []
+    for start in STARTS:
+        step, m = _fold(off, x, k, start)
+        near = np.max([np.roll(m, j) for j in range(-slack, slack + 1)], axis=0)
+        steps.append(step)
+        shares.append(float(np.mean(near >= near[0])))
+    return steps[0], max(shares)
 
 
 def measure_cuts(scans, cuts, seed_pos, f0_mhz, drift, slack=SEED_SLACK):

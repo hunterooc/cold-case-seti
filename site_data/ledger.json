@@ -60047,7 +60047,7 @@
    "kind": "local",
    "verdict": "rfi_probable",
    "why": [
-    "D14: the line is one tooth of a comb of lines about 868 Hz apart that fills its window (0.6% of places on the comb are as bright), and the predicted place is on a tooth of the same comb in 2 of the 3 off-star scan(s) that hold it"
+    "D14: the line is one tooth of a comb of lines about 868 Hz apart that fills its window (1.0% of places on the comb are as bright), and the predicted place is on a tooth of the same comb in 2 of the 3 off-star scan(s) that hold it"
    ],
    "rule": "D14",
    "repeat": "no other observation in this band",

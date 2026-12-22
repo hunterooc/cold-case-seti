@@ -146,8 +146,10 @@ REVIEWED = (
     "star where any line was found, 27 of 512 were wrongly closed. The rules D6, D8 and "
     "D9 were run afterwards on the nine (16 December): D8 closed two, whose lines rise "
     "and fall with a line elsewhere in the band that is itself local. D14, written on "
-    "21 December, closed four more, each one tooth of a comb of lines that is also there "
-    "off the star, and three stay open. "
+    "21 December, closes three more, each one tooth of a comb of lines that is also there "
+    "off the star. It closed a fourth, HIP12530, for a few hours: a blind review found "
+    "that the comb off the star was another one, and the case is open again. Four stay "
+    "open. "
     f'<a href="{REVIEW_URL}">The review</a>'
 )
 KINDS = {
