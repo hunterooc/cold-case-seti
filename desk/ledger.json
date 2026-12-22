@@ -527,6 +527,17 @@
    "handed_in": "2026-12-22",
    "accepted": "2026-12-22",
    "note": "Measured in the data: the same six lines are in all six scans, and 0.0325 is the most this part of D1 can return for 3 of 3 scans. The objection is right and the rule needs a fix. The case stays closed until the corrected rule has been tested."
+  },
+  {
+   "pr": 124,
+   "unit": "refute-10",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-22",
+   "accepted": "2026-12-22",
+   "note": "Measured in the data: the other line is in all six scans, S/N 16.7 to 20.0 at the place you named, so the printed reason names the wrong line. The rule needs a fix. The case stays closed until the corrected rule has been tested."
   }
  ]
 }
