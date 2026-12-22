@@ -2,12 +2,12 @@
  "generated": "2026-12-22",
  "totals": {
   "examined": 771,
-  "open_events": 129,
-  "open_signals": 167,
-  "closed": 602,
+  "open_events": 131,
+  "open_signals": 171,
+  "closed": 598,
   "no_data": 2,
   "local": 122,
-  "burst": 367,
+  "burst": 363,
   "none": 113
  },
  "open_order": [
@@ -139,7 +139,9 @@
   "q00341",
   "q00009",
   "q00302",
-  "q00593"
+  "q00122",
+  "q00593",
+  "q00167"
  ],
  "cases": [
   {
@@ -10202,16 +10204,64 @@
    ],
    "others_1khz": 0,
    "others_10khz": 1,
-   "status": "closed",
-   "kind": "burst",
-   "verdict": "not_a_tone",
-   "why": [
-    "D8: its companion at 1635.913184 MHz, which rises and falls with it, is itself closed: D4: 58% of the track's power is in one time sample"
-   ],
-   "rule": "D8",
+   "status": "open",
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload INTEGRAL at 3.216 deg, -39 s from the peak; a pass this close in 76% of other times that night"
+   "satellites": "closest payload INTEGRAL at 3.216 deg, -39 s from the peak; a pass this close in 76% of other times that night",
+   "probe": null,
+   "companions": "2 of 4 lead(s) rise and fall with it: 1635.913184 MHz (r = 0.99, itself open); 1635.934981 MHz (r = 0.99, itself open)",
+   "flags": [
+    "2 line(s) elsewhere in the band rise and fall with it: 1635.913184 MHz (r = 0.99), 1635.934981 MHz (r = 0.99)"
+   ],
+   "rfi_signs": [],
+   "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.7,
+    "satellite": {
+     "name": "INTEGRAL",
+     "separation_deg": 3.216,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.76,
+     "geo_belt_deg": 52.63
+    },
+    "controls": [
+     46,
+     46
+    ],
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_83/holding/spliced_blc02030405_2bit_guppi_57458_66175_HIP105769_0022.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1635.924385,
+     "catalogue_drift": -0.078824,
+     "ra_deg": 321.331454,
+     "dec_deg": 46.714341,
+     "header_dec_deg": 46.7144,
+     "hit_snr": 32.81
+    }
+   },
+   "readers": []
   },
   {
    "id": "q00123",
@@ -13950,16 +14000,67 @@
    ],
    "others_1khz": 0,
    "others_10khz": 2,
-   "status": "closed",
-   "kind": "burst",
-   "verdict": "not_a_tone",
-   "why": [
-    "D8: its companion at 1544.050470 MHz, which rises and falls with it, is itself closed: D4: 58% of the track's power is in one time sample"
-   ],
-   "rule": "D8",
+   "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload MERIDIAN 1 at 2.014 deg, -39 s from the peak; a pass this close in 42% of other times that night"
+   "satellites": "closest payload MERIDIAN 1 at 2.014 deg, -39 s from the peak; a pass this close in 42% of other times that night",
+   "probe": null,
+   "companions": "1 of 5 lead(s) rise and fall with it: 1544.050470 MHz (r = 0.54, itself open)",
+   "flags": [
+    "1 line(s) elsewhere in the band rise and fall with it: 1544.050470 MHz (r = 0.54)"
+   ],
+   "rfi_signs": [],
+   "members": [
+    "q00169",
+    "q00168"
+   ],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.77,
+    "satellite": {
+     "name": "MERIDIAN 1",
+     "separation_deg": 2.014,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.425,
+     "geo_belt_deg": 35.54
+    },
+    "controls": [
+     17,
+     46
+    ],
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_66/holding/spliced_blc3031323334353637_guppi_57887_02841_HIP34414_0038.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1630.736216,
+     "catalogue_drift": 1.808067,
+     "ra_deg": 107.017662,
+     "dec_deg": 29.834496,
+     "header_dec_deg": 29.8331,
+     "hit_snr": 42.97
+    }
+   },
+   "readers": []
   },
   {
    "id": "q00168",
@@ -14026,17 +14127,41 @@
    ],
    "others_1khz": 1,
    "others_10khz": 2,
-   "closed_with": "q00167",
-   "status": "closed",
-   "kind": "burst",
-   "verdict": "not_a_tone",
-   "why": [
-    "D8: its companion at 1544.050470 MHz, which rises and falls with it, is itself closed: D4: 58% of the track's power is in one time sample"
-   ],
-   "rule": "D8",
-   "repeat": null,
-   "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": null
+   "status": "member",
+   "parent": "q00167",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.96,
+    "controls": [
+     16,
+     46
+    ],
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_66/holding/spliced_blc3031323334353637_guppi_57887_02841_HIP34414_0038.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1630.731151,
+     "catalogue_drift": 1.712402,
+     "ra_deg": 107.017662,
+     "dec_deg": 29.834496,
+     "header_dec_deg": 29.8331,
+     "hit_snr": 39.08
+    }
+   }
   },
   {
    "id": "q00169",
@@ -14103,17 +14228,36 @@
    ],
    "others_1khz": 0,
    "others_10khz": 3,
-   "closed_with": "q00167",
-   "status": "closed",
-   "kind": "burst",
-   "verdict": "not_a_tone",
-   "why": [
-    "D8: its companion at 1544.050470 MHz, which rises and falls with it, is itself closed: D4: 58% of the track's power is in one time sample"
-   ],
-   "rule": "D8",
-   "repeat": null,
-   "session": null,
-   "satellites": null
+   "status": "member",
+   "parent": "q00167",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 0.87,
+    "controls": [
+     15,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_66/holding/spliced_blc3031323334353637_guppi_57887_02841_HIP34414_0038.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1630.719277,
+     "catalogue_drift": 1.731535,
+     "ra_deg": 107.017662,
+     "dec_deg": 29.834496,
+     "header_dec_deg": 29.8331,
+     "hit_snr": 32.01
+    }
+   }
   },
   {
    "id": "q00170",

@@ -1981,7 +1981,7 @@ cases where the change can matter and 25 others run again, the rest kept):
 sky-only 37 of 1,395 (38 before), leaks 1,433 of 1,457 (1,438 before), nothing
 changed in the 25; file cases/fresh_beside_rules_d1wide.json.
 
-Counts now: 602 of the 771 closed and 167 open (129 events); second set 252 and
+Counts after D1: 602 of the 771 closed and 167 open (129 events); second set 252 and
 35; third 296 and 103; all three sets 1,150 closed, 305 open. Fifteen signals
 meet the written test for a candidate: s3r092 is back and s3q018 is new. The
 pages had looked at the on-star scans only and would have counted s3r234,
@@ -1991,6 +1991,16 @@ been refused; it now counts the searched ones (115 observations, 82 galaxies).
 The home page has a counter: open now, and closed since 2 December, net of
 reopenings. Ledger backup: cases/ledger.before-d1-2026-12-22.sqlite.
 
-Found on the way and not acted on: q00122 and q00167 are closed by D8 through a
-companion closed as a burst, and today's D4 no longer calls those companions
-bursts. The companions' records are from 22 and 23 November.
+Found on the way: q00122 and q00167 were closed by D8 (22 and 23 November)
+through companions closed as bursts by a part of D4 that became a flag in the
+first review; the companions had not been decided again. Measured again from
+the cache, with the same-half-hour and other-day checks (303 MB), the three
+companions (q00122_c0, q00122_c2, q00167_c0) are open. With Luiz's ok both
+cases are open again, and so are q00168 and q00169, lines of q00167's event
+closed only along with it. Satellite, fine-comb, drift, bend and Green Bank
+checks: nothing closes. The other cases closed by D8 (q00064, q00767, f004,
+s3r236) keep a companion that today's rules close. `runner.recheck` does not decide
+companions again when a rule changes: do that by hand.
+
+Counts now: 598 of the 771 closed and 171 open (131 events); all three sets
+1,146 closed, 309 open.

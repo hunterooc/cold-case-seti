@@ -26,7 +26,7 @@ time, like cold cases. Each is measured again in the raw files, and closed
 only when a written rule explains it. Every case has a public page with the
 plot and the reason.
 
-| 1,457                                     | 1,150                           | 305                                       | 5                                                                                       |
+| 1,457                                     | 1,146                           | 309                                       | 5                                                                                       |
 | :---------------------------------------- | :------------------------------ | :---------------------------------------- | :-------------------------------------------------------------------------------------- |
 | discarded signals examined, in three sets | explained, each by a named rule | still open: not explained by these checks | of these pass our written test for a candidate; we read all five as most likely local |
 
@@ -93,7 +93,7 @@ five other lines exactly where harmonics of one oscillator would sit.
 ## What it has found
 
 - Most discarded signals were discarded for good reasons, and now each reason
-  is written down: 122 of the first 771 are shown to be local, 367 are a
+  is written down: 122 of the first 771 are shown to be local, 363 are a
   short burst reported as a drifting tone, 113 are not there when measured
   again.
 - None of the 771 is a candidate: none has a line 1.5 above its strongest

@@ -54,7 +54,7 @@
   "id": "D8",
   "name": "An explained companion",
   "plain": "A line that rises and falls with the event is itself explained.",
-  "closed": 6,
+  "closed": 2,
   "tested": "inherits the companion's rule"
  },
  {
