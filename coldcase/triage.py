@@ -73,6 +73,9 @@ test signal planted there. Likewise a line at the event's frequency in Green
 Bank's own RFI scans (coldcase/drift_rfi.py, 2026-12-14) is flagged only:
 the scan is of another day.
 
+A line on a tooth of a comb of lines that fills its own few kilohertz, on the
+star and off it (D14, coldcase/finecomb.py, 2026-12-21), is flagged only.
+
 usage: python -m coldcase.triage CASE_ID ...     (prints the decision)
 """
 
@@ -80,7 +83,7 @@ import json
 import math
 import sys
 
-from . import comb, curvature, drift_rfi, driftcheck
+from . import comb, curvature, drift_rfi, driftcheck, finecomb
 from .remote import ROOT
 
 OFF_MARGIN, BURST_SHARE, SAME_HZ, BURST_UNITS = 1.5, 0.5, 300.0, 100.0
@@ -703,6 +706,7 @@ def decide(
     ground=None,
     comb_rec=None,
     sat_doppler=None,
+    finecomb_rec=None,
 ):
     seed = b["seed"]
     if not seed.get("recovered"):
@@ -888,6 +892,10 @@ def decide(
     text = curvature.rule(bend)
     if text:
         flags.append(text)
+    # D14: a flag only, and not counted among the independent signs below
+    text = finecomb.rule(finecomb_rec)
+    if text:
+        flags.append(text)
     signs = []
     for name, text in (
         ("ground-like drift (D12)", driftcheck.rule(ground)),
@@ -1004,6 +1012,7 @@ def decide_case(case_id):
     dp = folder / drift_rfi.NAME
     gp, mp = folder / "drift.json", folder / "comb.json"
     sd = folder / "sat_doppler.json"
+    fp = folder / finecomb.NAME
     cp = ROOT / "cases" / "companions" / f"{case_id}.json"
     b = json.loads((folder / "evidence.json").read_text())
     return decide(
@@ -1017,4 +1026,5 @@ def decide_case(case_id):
         ground=json.loads(gp.read_text()) if gp.exists() else None,
         comb_rec=json.loads(mp.read_text()) if mp.exists() else None,
         sat_doppler=json.loads(sd.read_text()) if sd.exists() else None,
+        finecomb_rec=json.loads(fp.read_text()) if fp.exists() else None,
     )

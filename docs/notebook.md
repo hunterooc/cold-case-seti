@@ -1468,6 +1468,7 @@ trigger.
 | `coldcase/harmonics.py`                            | The clock-harmonic rule across open events                          |
 | `coldcase/combs.py`                                | The comb test for lines of one scan in different downloads          |
 | `coldcase/spurs.py`                                | A weak line on a comb of much stronger catalogued lines             |
+| `coldcase/finecomb.py`                             | Is the line a tooth of a comb inside its own window (D14, a flag)?  |
 | `coldcase/companions.py`                           | Lines elsewhere in the band that rise and fall with an open event   |
 | `tests/`                                           | Unit tests on synthetic data                                        |
 | `coldcase/session.py`                              | The same line toward other stars within half an hour                |
@@ -1830,3 +1831,34 @@ those in two scans or more). Caught 46 of 516 satellite lines: 43 of 71 on a
 1 kHz comb and 3 of 5 on a 250 Hz comb seen in two scans or more; a line seen
 in one scan never closes. No case has been closed by D10 yet; closures still
 wait for Luiz.
+
+2026-12-21, a fine-comb check, as a flag (`coldcase/finecomb.py`,
+`tools/d14_null.py`; D14). Four refute hand-ins of @ivolunu-rgb (refute-01,
+02, 11, 12) saw combs of lines tens to a thousand hertz apart filling the
+window of closed cases, on the star and off it. No rule looked for that: D1
+asks the off-star track to beat its control windows, and the other teeth
+stand in those windows. The check finds the comb by autocorrelation with the
+line itself masked, folds the spectrum at its step, and asks what share of
+all phases is as bright as the line's, then asks the same step of the
+off-star scans at the predicted place. The shares of different scans are not
+multiplied: a sky signal that drifts as the comb does keeps its place on it,
+so one coincidence repeats in every scan. A first count that did multiply
+them, made while exploring, put 18 of 265 open cases on a tooth and is
+withdrawn. A comb seen only on the star counts for nothing.
+
+Limits fixed on half of the cases (90 settings; kept: the one that flags the
+most cases closed as local with at most 3% wrong flags inside a comb): height
+0.2, share 0.08, half or more of the off-star scans that hold the comb. On
+that half: 0 of 1,110 sky signals, 9 of 333 planted inside a real comb with
+its own drift, 2 of 333 with another drift, 39 of 231 cases closed as local.
+On the other half, read once: 2 of 1,105 sky signals (0.2%, at most 0.7%), 4
+of 354 inside a comb with its drift (1.1%, 0.4 to 2.9%), 1 of 354 with
+another drift, 36 of 239 cases closed as local (15%). The tones inside a comb
+come three to a window from 118 windows, so those intervals are somewhat too
+narrow; the four wrong flags are in four windows.
+
+Of the 409 open lines (blind search included), 75 hold a comb on and off the
+star and 16 are flagged, where the rate above gives one or two by chance. No
+case changed status, and the flag is not counted among the independent signs
+of interference. A line on a dense comb cannot be flagged: its teeth cover
+too large a share of the phases. Whether D14 may close a case waits for Luiz.

@@ -914,3 +914,62 @@ def test_desk_challenges_count_tries_breaks_and_untouched_units():
     w = site.rules_error_rate()
     assert w is None or (w[0] < w[1] and float(w[2]) < 100)
 
+
+def _comb_cuts(line_hz, off_comb=True, step_hz=500.0, comb=True):
+    """Six scans, ON and OFF in turn, with a comb of still lines and a line of
+    the star at line_hz from a tooth."""
+    rng = np.random.default_rng(3)
+    ch, nf, nt = 2.7939677, 4096, 16
+    scans, cuts = [], []
+    for pos in range(6):
+        on = pos % 2 == 0
+        data = 1 + 0.05 * rng.standard_normal((nt, nf))
+        hz = (np.arange(nf) - nf // 2) * ch
+        if comb and (on or off_comb):
+            for tooth in np.arange(-5000, 5001, step_hz):
+                data[:, np.argmin(np.abs(hz - tooth))] += 0.3
+        if on:
+            data[:, np.argmin(np.abs(hz - line_hz))] += 0.4
+        scans.append({"pos": pos, "role": "ON" if on else "OFF"})
+        cuts.append(
+            {
+                "data": data,
+                "fch1": 1400.0 - nf // 2 * ch * 1e-6,
+                "foff": ch * 1e-6,
+                "tsamp": 18.254,
+                "tstart": 57000.0 + pos * 340 / 86400,
+            }
+        )
+    return scans, cuts, 0, 1400.0 + line_hz * 1e-6, 0.0
+
+
+def test_finecomb_flags_a_tooth_on_and_off_the_star():
+    from coldcase import finecomb
+
+    rec = finecomb.measure_cuts(*_comb_cuts(0.0))
+    assert abs(rec["step_hz"] - 500) < 3
+    assert finecomb.decide(rec)
+
+
+def test_finecomb_leaves_a_line_between_teeth_and_a_comb_of_the_star_alone():
+    from coldcase import finecomb
+
+    assert not finecomb.decide(finecomb.measure_cuts(*_comb_cuts(170.0)))
+    # a comb seen only on the star could come from the star
+    assert not finecomb.decide(finecomb.measure_cuts(*_comb_cuts(0.0, off_comb=False)))
+    # one line is not a comb
+    assert not finecomb.measure_cuts(*_comb_cuts(0.0, comb=False))["step_hz"]
+
+
+def test_finecomb_only_flags():
+    from coldcase import finecomb
+
+    rec = {"flag": True, "step_hz": 500.0, "height": 0.9, "share": 0.01}
+    rec["scans"] = [{"pos": 1, "role": "OFF", "height": 0.9, "share": 0.02}]
+    survives = {"snr": 40.0, "control_max_snr": 5.0, "full_snr": 60.0,
+                "full_control_max_snr": 5.0, "share_of_full_snr": 0.67}
+    bare = triage.decide(_burst_bundle(survives))
+    dec = triage.decide(_burst_bundle(survives), finecomb_rec=rec)
+    assert dec["status"] == bare["status"] == "open"
+    assert set(dec["flags"]) == {finecomb.rule(rec), *bare["flags"]}
+    assert dec["rfi_signs"] == bare["rfi_signs"]
