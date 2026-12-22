@@ -483,6 +483,17 @@
    "handed_in": "2026-12-22",
    "accepted": "2026-12-21",
    "note": "Accepted. The ARSR-4 channel is 482 kHz away, rightly not called a match (the FAA PDF returned 403 here). The line stays open."
+  },
+  {
+   "pr": 120,
+   "unit": "scout-38",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-21",
+   "accepted": "2026-12-22",
+   "note": "All five quotes found word for word. The DME carrier at 1133 MHz is 5.6 kHz from the line and rightly not called its source. The line stays open."
   }
  ]
 }
