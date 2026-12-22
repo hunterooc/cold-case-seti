@@ -1909,3 +1909,12 @@ two and D14 closes four (s3r109, s3r160, s3r251, s3r287); s3r078, s3r098 and
 s3r102 stay open. The export read one digit of a rule's number, so D14 would
 have been shown as D1; fixed before anything was written (no case had been
 closed by D10). The paper still has the counts and rules from before D14.
+
+2026-12-21, D14 on the sets it had not been read on. The flagged events (7
+open), the signals of another search (3 open) and the two draws of 50 hits
+(24 open; `s3_pilot`, s3p and s3q) are not in the site's sets, so the first
+reading passed them by. One meets the rule: s3p032 (HIP115445, 1605.189 MHz),
+a comb of 999 Hz with 1.4% of the places as bright, on a tooth in two of
+three off-star scans. Luiz approved the closure. The two draws now stand at
+77 closed and 23 open. The site and the README do not count them, so they do
+not change. The paper has D14 and the counts after it since the same day.
