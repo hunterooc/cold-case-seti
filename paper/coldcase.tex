@@ -25,13 +25,13 @@ near-miss hits from the Breakthrough Listen Green Bank search of 1327
 stars, and the 34 events its inspection table flags for
 follow-up. Each case is measured in its six-scan cadence against about 46
 control windows and closed only by coded rules on direct evidence.
-Of the 771 hits, 122 are shown to be local, 367 are single-sample bursts,
-113 could not be reproduced, 2 have no public data, and 167 hits in 129
+Of the 771 hits, 123 are shown to be local, 367 are single-sample bursts,
+113 could not be reproduced, 2 have no public data, and 166 hits in 128
 events are unexplained. None is a candidate, meaning a line 1.5 above its
 strongest control in every ON scan and no OFF scan that no rule closes; their selection largely
 ensures this. Of the 34 flagged events, 27 are closed. Five of the other
 seven meet that definition, as do two of six signals named by a later
-search and nine of 387 further hits, checked less fully; we put none of the sixteen forward as a
+search and five of 387 further hits, checked less fully; we put none of the twelve forward as a
 transmitter. Beside real cases the rules wrongly close about 3\% of sky-only
 injections, or 5 to 9\% counting those hidden under stronger real lines,
 against 0.4\% at random frequencies. We give a frequency-permutation
@@ -100,11 +100,12 @@ reports and responses are in the repository. None of the 771 hits meets our
 definition of a candidate. Five of the flagged events do and stay open
 (Section~\ref{sec:followup}), and of six signals named by another search
 and run afterwards two do, which we judge local
-(Section~\ref{sec:external}). So do nine of 387 further hits drawn from
+(Section~\ref{sec:external}). So do five of 387 further hits drawn from
 the class the selection left out, 100 in Section~\ref{sec:errors} and 287
-in Section~\ref{sec:second}, which went through rules D1 to D5 and D7;
-the nine of Section~\ref{sec:second} that then met the definition went
-through D6, D8 and D9 as well, and D8 closed two. Each of the nine has a
+in Section~\ref{sec:second}, which went through rules D1 to D5 and D7.
+Nine of Section~\ref{sec:second} met the definition at that point; they
+went through D6, D8 and D9 as well, and D8 closed two. Rule D14, written
+last (Section~\ref{sec:comb}), closed four more, and three are left. Each of the nine has a
 line at the predicted place in at least one OFF scan that the rules do
 not count.
 Sections~\ref{sec:queue} and \ref{sec:followup} give the fate of
@@ -277,8 +278,9 @@ Table~\ref{tab:rules} is found. The rules fall into three classes, and the
 distinction matters for what a closure means. Rules D1, D3, D7 and D9
 show a line with the telescope pointed elsewhere, D5 shows it back at the
 same topocentric frequency on another day, where a source fixed on the sky
-would have moved with the Earth's orbit, and D2 and D6 show the
-arithmetic of a human clock: these are evidence of a local origin. Rule D4
+would have moved with the Earth's orbit, D2 and D6 show the
+arithmetic of a human clock, and D14 shows that the line belongs to a comb
+of lines that is there with the telescope pointed elsewhere: these are evidence of a local origin. Rule D4
 shows that the catalogued hit is not a steady tone: its power lies in one
 18\,s sample and no line is left without it. A source on the sky could in principle pulse, so D4 is not
 evidence of locality; it establishes that a de-Doppler search over a
@@ -311,8 +313,9 @@ D6 & Harmonics of one clock & Lines of one scan at whole multiples of one clock 
 D7 & The same half hour & The line is within 300\,Hz in two or more scans of other stars, at least 1 degree away, within 30 minutes \\
 D8 & An explained companion & A line that rises and falls with the event in the same scans is itself closed by D1, D4, D5 or D7 \\
 D9 & The days around & The line is at the event's topocentric frequency toward other stars over days, more consistently than at other frequencies of the same spectra (Section~\ref{sec:probe}) \\
+D14 & A tooth of a fine comb & The line is one of a row of evenly spaced lines, tens to a thousand hertz apart, that fills its window; the same row is in the OFF scans, and the predicted place falls on one of its lines there (Section~\ref{sec:comb}) \\
 \enddata
-\tablecomments{D1--D4 are applied automatically and are the rules exercised by the hidden test signals; D5--D9 run afterwards on what is still open; D5, D7 and D9 were tested separately on pretend events (Section~\ref{sec:probe}). D3 can hardly fire on the queue, because of the selection (Section~\ref{sec:selection}), and it counts a match only where few other stars have a line of similar drift within 10\,kHz, so it cannot fire where a line is common (Section~\ref{sec:external}). Three conditions that closed cases in the first version of these rules are now flags only (Section~\ref{sec:queue}).}
+\tablecomments{D1--D4 are applied automatically and are the rules exercised by the hidden test signals; D5--D9 and D14 run afterwards on what is still open; D5, D7 and D9 were tested separately on pretend events (Section~\ref{sec:probe}), and D14 on planted tones (Section~\ref{sec:comb}). The numbers D10 to D13 belong to a rule on the Doppler shift of satellites, which has closed no case, to a rule tried and not adopted, and to two flags; none decides anything in this paper. D3 can hardly fire on the queue, because of the selection (Section~\ref{sec:selection}), and it counts a match only where few other stars have a line of similar drift within 10\,kHz, so it cannot fire where a line is common (Section~\ref{sec:external}). Three conditions that closed cases in the first version of these rules are now flags only (Section~\ref{sec:queue}).}
 \end{deluxetable*}
 
 Rule D5 has a counterpart that is never decided by code: a line that
@@ -361,7 +364,7 @@ The test signals have limits that matter for every rate quoted below. They
 are injected with the pipeline's own conventions, so they cannot reveal a
 misreading of the catalogue (Section~\ref{sec:errors}). They exercise rules
 D1 to D4 only. And none drifts faster than 0.5\,\hzs, while three quarters of
-the queue and 90 of the 129 open events do; a separate test, made afterwards,
+the queue and 90 of the 128 open events do; a separate test, made afterwards,
 covers those drifts, and a second covers the slow cases at their own places (Section~\ref{sec:fast}).
 
 \subsection{Other stars in the days around} \label{sec:probe}
@@ -483,6 +486,64 @@ control windows, nine matched in one scan of two, and one in neither.
 The tones are added to cutouts in memory and nothing is written to the
 ledger; the test downloaded 15\,GB and stopped at its cap after 26 of 30
 events.
+
+\subsection{A line in a fine comb} \label{sec:comb}
+
+Some transmitters lay evenly spaced lines, tens to a thousand hertz apart,
+across the whole window of a case. D1 is weak there: it asks the OFF track
+to beat its control windows, and the other lines of the comb stand in those
+windows, so a line can be plainly present in the OFF scans and the case
+stay open. We had not looked for this. It was pointed out by a contributor
+to the project's public review desk, who saw such combs in the plots of
+four cases closed by other rules. Rule D14 (\texttt{coldcase/finecomb.py})
+was written after that, in 2026 December, and is the last rule of this
+paper.
+
+The scan the line was found in is straightened along the line's drift and
+averaged in time, with 30\,Hz on either side of the line left out. A comb is a
+peak in the autocorrelation of the 2.5\,kHz on either side that repeats at
+its multiples, and its spacing is the smallest that explains the peak and
+has a line at 60\% or more of its places. The spectrum is folded at that
+spacing, and we take the share of all phases that are at least as bright
+as the phase of the line. The share is small when the line is one of the comb, and
+uniform when it has nothing to do with it. The same is asked of the OFF
+scans at the predicted place. D14 closes a case when the autocorrelation
+is 0.4 or more and the share 2\% or less in the line's own scan, and when
+the share is 8\% or less in at least one OFF scan and in half or more of
+those that hold the comb. The shares of different scans are not multiplied: a sky
+signal that happens to drift as the comb does keeps its place on it, so one
+coincidence repeats in every scan. A comb seen only toward the star counts
+for nothing.
+
+The danger is a sky signal that falls on a line of a comb by chance, so
+the test plants tones, in the ON scans only, inside real windows that hold a comb on
+the star and off it (\texttt{tools/d14\_rule.py}). Two thirds of the tones have the
+comb's own drift, which is the hard case. The limits were chosen on the
+windows of cases closed as local, where they wrongly close 5 of 2520 tones
+and would close 46 of 470 of the cases themselves; with the limits chosen
+on nine tenths of the windows and scored on the last tenth, 8 of 2520 and
+45 of 470. We had planned to score them on the windows of cases closed as
+bursts or not reproduced, but none of those holds a comb on and off the
+star. We used instead 60 windows of cases then open, from every set of the
+project, on which no limit had been fixed: the rule closes 2 of 960 tones
+with the comb's drift (0.2\%, 95\% upper limit 0.8\%) and none of 480 with
+another. These windows were not wholly unseen, since a first form of the
+check had named a wrong spacing in seven of the sixteen open cases it
+flagged, and was corrected. Of the hidden test signals of Section~\ref{sec:controls} and the
+later sets, which fall anywhere, it closes none of 1110 in the half used to
+choose the limits of a first, looser form of the check, and 2 of 1105 in the other, one
+planted signal filed under two cases. The rule finds few local lines, about
+one in ten, and a dense comb defeats it, because its lines cover too many of
+the phases.
+
+D14 is not part of the first pass. It was run on every case still open. It closes one event of the queue
+(Section~\ref{sec:queue}) and six cases of the second set
+(Section~\ref{sec:second}), and two in a third set, drawn later and not
+described here. It closes none of the seven open flagged events and none of the
+three open signals of Section~\ref{sec:external}. One of the 24 open hits of
+the two draws of Section~\ref{sec:errors}, HIP\,115445 at 1605.189\,MHz,
+meets it as well; the counts of that section were made before the rule and
+leave it open. It does not meet the definition of a candidate.
 
 \subsection{Use of language models} \label{sec:ai}
 
@@ -738,7 +799,7 @@ every case from the file header, and for most stars south of the equator
 the header's declination is wrong (Section~\ref{sec:dec}). We had met the
 same packing in the Parkes files of a known-answer case and undone it there,
 and had not checked Green Bank. The stored pointing was wrong, by up to 1.4
-degrees, for 195 of the 771 hits (38 of the 129 open events), for 24 of
+degrees, for 195 of the 771 hits (38 of the 129 events then open), for 24 of
 the 34 flagged events and for five of the six signals of
 Section~\ref{sec:external}. No closure used it: the 147 closed hits among
 the 195 were closed by D1, D2 or D4 or were not reproduced, and none of
@@ -746,7 +807,7 @@ those uses direction. What did use it was done again with catalogue
 positions. The satellite comparison was repeated for the 44 events it had
 been made on with a wrong pointing, 38 of them still open: two flags fell, raised for passes 0.12 and 0.21 degrees from
 lines of sight that were themselves 0.23 and 0.62 degrees off, and two new
-ones appeared, so seven of the 129 open events are flagged as before. In
+ones appeared, so seven of the 129 events were flagged as before. In
 the other-day check the Earth-shifted frequency had been predicted wrong by
 more than the 300\,Hz searched, up to 1.4\,kHz, on nine days of four open
 events; those days were measured again (2.4\,GB) and the line is absent on
@@ -764,11 +825,13 @@ Table~\ref{tab:queue} gives the outcome by class. None is a candidate,
 as the selection made likely: a hit catalogued in all three ON scans could
 not enter the queue.
 
-\emph{Shown to be local: 122.} In 97 cases the line is measurable in the
+\emph{Shown to be local: 123.} In 97 cases the line is measurable in the
 OFF scans once the predicted track is measured there directly. Twenty-three
 are lines of clocks (Section~\ref{sec:emitters}). One was found toward
-other stars in two scans of the same half hour, and one moves with a
-companion that is seen off the source.
+other stars in two scans of the same half hour, one moves with a
+companion that is seen off the source, and one, toward HIP\,32851 at
+1989.830\,MHz, is a line of a comb of 868\,Hz spacing that is in the OFF
+scans as well (D14).
 
 \emph{Not a steady tone: 367.} In 244 cases the track stood above its
 controls over the whole scan and does not without its strongest 18\,s
@@ -789,11 +852,11 @@ of them (95\% interval 68\% to 80\%, resampling events), against 85\% (656
 of 769) of the queue hits. Failure to reproduce is common among ordinary
 catalogued hits, so it is not evidence that a hit was spurious.
 
-\emph{Open: 167 hits in 129 events.} By the criterion of
-Section~\ref{sec:method}, 98 events are present in one ON scan, 2 in two,
+\emph{Open: 166 hits in 128 events.} By the criterion of
+Section~\ref{sec:method}, 97 events are present in one ON scan, 2 in two,
 none in all three, and 29 in none: in those 29 the line was found by the
 seed search but does not exceed its strongest control window by 1.5 in any
-scan. Eighty of the 129 drift faster than 1\,\hzs.
+scan. Eighty of the 128 drift faster than 1\,\hzs.
 
 Ninety-three of the open hits had been closed by the first version of the
 rules and were reopened after the review of this manuscript, when three
@@ -813,7 +876,8 @@ which is evidence of modulation and not of a local origin (the Voyager~1
 signal has sidebands). None of the hidden test signals changed outcome
 under the new rules, so the rates of Section~\ref{sec:validation} stand.
 
-Three further checks were run on the open events. For 37 of the 129, the
+Three further checks were run on the 129 events open before D14, which has
+closed one of them since. For 37 of the 129, the
 star was observed again in the same band, on 62 other days in all, and the
 line was absent every time at both the topocentric and the Earth-shifted
 frequency; the other 92 have no such day. A comparison of each
@@ -838,22 +902,22 @@ one of the four: a catalogued payload (COSMOS\,2202) passed within
 0.1\,degree of the line of sight 31\,s from the peak of the line toward
 HIP\,86620 at 1640.962\,MHz, closer than at any other time that night.
 That is the most direct sign of a satellite among the open events, and by
-our rules it is still only a flag. All 129 open events have now had all
+our rules it is still only a flag. All 129 events have now had all
 three checks.
 
-The bend of the line (Section~\ref{sec:rules}) could be measured in 41 of
-the 167 open hits, in 25 events; in the others the line is too weak in
+The bend of the line (Section~\ref{sec:rules}) could be measured in 40 of
+the 166 open hits, in 24 events; in the others the line is too weak in
 single samples. Thirteen hits in nine events are flagged, with bends from
 $4.7\times10^{-4}$ to $4.5\times10^{-2}$\,Hz\,s$^{-2}$, 90 to 15{,}000 times
 what the Earth's motion gives. Lines of one event bend alike: three lines
 toward GJ\,876 near 2262.5\,MHz, and four toward HIP\,17496 near
 1144--1147\,MHz in two events of the same cadence. For comparison, 20 of the
-93 measurable closed hits are flagged: 9 of the 10 lines closed as clocks
+94 measurable closed hits are flagged: 9 of the 10 lines closed as clocks
 (D2), all nine on one comb at $2^{17}$\,Hz spacing, and 11 of the 82 lines
 seen off the source (D1). A strong bend is common in interference known to be local and
 absent in the test signals; it closes nothing.
 
-The two language-model readers have now read all 129 open events: 78 by
+The two language-model readers have now read all 129 events: 78 by
 25 November (12 before the reopening, and 66 in one run with a budget of
 two million tokens, slowest drift first), and the other 51, the fastest
 drifters and the four reopened events, in the first days of December.
@@ -888,6 +952,7 @@ opinion closes and opens nothing.
 \quad Lines of human clocks (D2, D6) & 23 \\
 \quad Toward other stars within half an hour (D7) & 1 \\
 \quad Companion seen off the source (D8) & 1 \\
+\quad A line of a fine comb, on and off the source (D14) & 1 \\
 \multicolumn{2}{l}{\emph{Not a steady narrowband tone}} \\
 \quad Stands on the whole scan, not without its strongest sample (D4) & 244 \\
 \quad Half the power in one sample, nothing without it (D4) & 118 \\
@@ -897,7 +962,7 @@ opinion closes and opens nothing.
 \quad No line at the catalogue position & 33 \\
 \multicolumn{2}{l}{\emph{Other}} \\
 \quad No public data & 2 \\
-\quad Not explained by these checks & 167 \\
+\quad Not explained by these checks & 166 \\
 \enddata
 \end{deluxetable}
 
@@ -1341,7 +1406,7 @@ would close an event with at least five such stars on at least two days
 whose count is matched by so few draws that the chance, times a fixed factor
 of 200, is below 0.05. Before running it on any open event we read it on a
 development set with everything within 10\,kHz of 1412.484\,MHz left out:
-the 122 queue hits and 22 flagged events the other rules had closed as
+the 122 queue hits and 22 flagged events the other rules had then closed as
 local, and the 1411 injected controls, whose frequencies were drawn and so
 should never be closed. The plan asked for no control closed. At widths of
 0.3, 1 and 3\,kHz it closes 0, 1 and 2 of the 22 flagged events and 1, 1
@@ -1393,7 +1458,7 @@ Section~\ref{sec:ai}, one model in two roles, the second reading the
 first. D7 closed two (HIP\,115445
 at 1380.550\,MHz and HIP\,83591 at 1694.478\,MHz, with the line toward
 other stars in three of five and three of four scans), and 34 were left
-open; D6, D8 and D9 were run later on nine of them (below).
+open; D6, D8 and D9 were run later on nine of them, and D14 on all (below).
 Nine of the 34 have another observation of the star in the band, and the
 line does not stand 1.5 above its controls there; 25 have none. Toward
 other stars within half an hour the line does not stand 1.5 above its
@@ -1404,7 +1469,7 @@ of the 34, one of the two 13, and neither 2.
 
 \begin{deluxetable*}{lrrrcccc}
 \tabletypesize{\footnotesize}
-\tablecaption{The nine cases of the second set that met the definition of a candidate before D6, D8 and D9 \label{tab:second}}
+\tablecaption{The nine cases of the second set that met the definition of a candidate before D6, D8, D9 and D14 \label{tab:second}}
 \tablehead{\colhead{Target} & \colhead{MJD} & \colhead{Frequency} & \colhead{Drift} & \colhead{ON scans} & \colhead{ON, over strongest} & \colhead{OFF scans} & \colhead{Chance of the OFF line,} \\
 \colhead{} & \colhead{} & \colhead{(MHz)} & \colhead{(\hzs)} & \colhead{\sn} & \colhead{control} & \colhead{\sn} & \colhead{per OFF scan}}
 \startdata
@@ -1412,14 +1477,15 @@ HIP\,43790 & 57927.87 & 1547.085 & $-0.010$ & 102, 79.1, 194 & 8.6, 11.7, 65.3 &
 HIP\,21402\tablenotemark{b} & 57903.68 & 1380.501 & $-0.564$ & 429, 190, 416 & 277, 143, 20.4 & 99.8, 154, 63.1 & 0.011, 0.012, \textbf{0.26} \\
 HIP\,112915 & 57540.54 & 1538.688 & $-0.010$ & 150, 72.7, 70.2 & 142, 6.6, 18.0 & 34.0, 3.1, 3.9 & \nodata\tablenotemark{a} \\
 HIP\,31167 & 57645.60 & 1548.663 & $-0.010$ & 291, 291, 213 & 69.6, 81.1, 2.1 & 205, 191, 166 & 0.0026, 0.0047, \textbf{0.074} \\
-HIP\,12530 & 57544.66 & 1181.179 & 0.000 & 107, 114, 139 & 3.5, 27.5, 101 & 18.6, 9.2, 42.5 & \textbf{0.11}, 0.012, 0.0023 \\
-HIP\,33955 & 57740.27 & 2200.923 & $-0.010$ & 2642, 608, 496 & 608, 138, 37.2 & 350, 197, 111 & 0.0075, 0.031, \textbf{0.058} \\
+HIP\,12530\tablenotemark{c} & 57544.66 & 1181.179 & 0.000 & 107, 114, 139 & 3.5, 27.5, 101 & 18.6, 9.2, 42.5 & \textbf{0.11}, 0.012, 0.0023 \\
+HIP\,33955\tablenotemark{c} & 57740.27 & 2200.923 & $-0.010$ & 2642, 608, 496 & 608, 138, 37.2 & 350, 197, 111 & 0.0075, 0.031, \textbf{0.058} \\
 HIP\,93805\tablenotemark{b} & 57504.44 & 2178.812 & $+0.020$ & 286, 213, 175 & 19.7, 14.9, 25.1 & 96.9, 202, 162 & \textbf{0.071}, 0.011, 0.017 \\
-HIP\,21556 & 57708.28 & 2200.929 & $-0.010$ & 181, 91.5, 145 & 41.8, 2.6, 19.6 & 60.8, 75.7, 26.9 & 0.019, 0.027, \textbf{0.065} \\
-HIP\,19855 & 57722.26 & 2200.929 & $-0.010$ & 4330, 3578, 2030 & 3761, 1086, 628 & 654, 552, 720 & 0.0051, 0.015, \textbf{0.063} \\
+HIP\,21556\tablenotemark{c} & 57708.28 & 2200.929 & $-0.010$ & 181, 91.5, 145 & 41.8, 2.6, 19.6 & 60.8, 75.7, 26.9 & 0.019, 0.027, \textbf{0.065} \\
+HIP\,19855\tablenotemark{c} & 57722.26 & 2200.929 & $-0.010$ & 4330, 3578, 2030 & 3761, 1086, 628 & 654, 552, 720 & 0.0051, 0.015, \textbf{0.063} \\
 \enddata
 \tablenotetext{a}{The first OFF scan holds a stronger line of another drift beside the predicted place and its track is not counted (Section~\ref{sec:errors}); the other two hold no line.}
 \tablenotetext{b}{Closed afterwards by D8: a line elsewhere in the band that rises and falls with it is itself closed by D1.}
+\tablenotetext{c}{Closed afterwards by D14: a line of a comb that is in the OFF scans as well.}
 \tablecomments{MJD is the start of the ON scan that holds the catalogued hit. Drift is the measured one, with the sign of Section~\ref{sec:sign}; one step of the search is about 0.01\,\hzs. The \sn\ columns give the track in the three ON scans and in the three OFF scans, in order, and the ON track's \sn\ less that of the strongest control window of its scan. The last column is, for each OFF scan, the chance from its own control windows of an unrelated line of \sn\ 8 or more that close to the predicted place. D1 takes the largest of the three (in bold), times one more than the number of OFF scans without a line, and closes when that is below 0.05.}
 \end{deluxetable*}
 
@@ -1508,9 +1574,9 @@ frequencies drawn near it; that of HIP\,93805 at 2178.812\,MHz toward 617
 on 25 days, as many as for 0.3\%, where the two signals of
 Section~\ref{sec:external} stand; the other four toward 148 to 1221, as
 many as for 16 to 36\%. We do not think the three at 2200.93\,MHz come
-from their stars. As in Section~\ref{sec:external}, no coded rule says so,
-the recurrence rule having been tried and not adopted, and they stay open.
-The frequency is in 2200 to 2290\,MHz, allocated to downlinks of space
+from their stars. As in Section~\ref{sec:external}, no rule we had then said so,
+the recurrence rule having been tried and not adopted; D14 has closed the
+three since. The frequency is in 2200 to 2290\,MHz, allocated to downlinks of space
 operation and research; a band is context and decides nothing.
 
 D6, D8 and D9 were run on the nine afterwards, on 2026 December 16, with
@@ -1526,8 +1592,23 @@ the lines at 1380.809 and 1380.839\,MHz are present in all three OFF scans
 D1; at 2180.938 and 2181.608\,MHz the summed OFF scans exceed their
 largest control. D9 closed none: with the factor of 32 the chances run
 from 0.24 (HIP\,19855) to 1, although toward other stars the line stands
-out in 12 to 35 of 54 scans for the three at 2200.93\,MHz. Seven of the
-nine stay open, and 32 of the set.
+out in 12 to 35 of 54 scans for the three at 2200.93\,MHz. That left seven of
+the nine open, and 32 of the set.
+
+D14 (Section~\ref{sec:comb}) was run on the 32 on 2026 December 21 and
+closes six, four of them among the seven. The three near 2200.93\,MHz are
+lines of combs of the same 500\,Hz spacing: in the scan each was found in, 0.6\% of the
+phases are as bright, and in two of the three OFF scans the predicted
+place falls on a line of the comb. HIP\,12530 at 1181.179\,MHz is a line of a comb of
+1000\,Hz, with 0.3\% of the phases as bright and again two of three OFF
+scans. It is the least secure of the four: it is 2.3 times as bright as the
+brightest other line of the comb, as a signal on top of the comb would
+be, though a limit on that brightness spared none of the planted tones and
+the rule sets none. The other two, HIP\,32010 at 1600.401\,MHz and
+HIP\,10416 at 1861.582\,MHz, did not meet the definition. In the four that did, we
+take the crowding that kept D1 from closing them to be, at least in part, the
+comb itself. Three of the nine stay open, HIP\,43790,
+HIP\,112915 and HIP\,31167, and 26 of the set.
 
 The hidden test signals of this set say what its open list is worth.
 Cases of one cadence and coarse channel share their downloads and were
@@ -1551,9 +1632,9 @@ them, 55\% (49\% to 62\%), where the queue's running signals had 72\%
 and stay open, not how many of the 287 real cases are local (D1 closed 251
 of those). An open case of this set may well be local, and for it meeting
 the definition says little: there is one observation, in a spectrum whose
-control windows are high, and three of the nine rules were run on only
-nine of its cases. No
-rule was changed because of what appeared.
+control windows are high, and three of the rules, D6, D8 and D9, were run on only
+nine of its cases. None of rules D1 to D9
+was changed because of what appeared.
 
 \section{Discussion} \label{sec:discussion}
 
@@ -1568,7 +1649,7 @@ test signals; and when a line's
 drift wanders between scans. Five of the seven open flagged events have a
 line of their drift toward other stars near their frequency and stay open
 because that cannot be told from chance in those bands. Twenty-nine of the
-129 open events of the queue do not exceed their control windows in any
+128 open events of the queue do not exceed their control windows in any
 scan, and 93 open hits are there because a condition that once closed them
 was judged too weak. A
 reader interested in candidates should discount the open list accordingly;
@@ -1618,16 +1699,18 @@ same controls that score them; a fresh set beside the cases, made after
 the rules were frozen, gives the same rate of about 3\%. The second set
 (Section~\ref{sec:second}) was drawn with limits per star and per 10\,MHz
 and at \sn\ 25 or more, so its rates are not those of its class. The
-sixteen open cases that meet the definition of a candidate were not
-examined alike: the five flagged events and the seven of
-Section~\ref{sec:second} went through rules D1 to D9, the
+twelve open cases that meet the definition of a candidate were not
+examined alike: the five flagged events and the three of
+Section~\ref{sec:second} went through rules D1 to D9 and D14, the
 two of Section~\ref{sec:external} through all but D6 and D8, and the
-two of Section~\ref{sec:errors} through D1 to D5 and D7. The
+two of Section~\ref{sec:errors} through D1 to D5, D7 and D14. The
 running test signals stop at 0.5\,\hzs\ and sit at random frequencies; the
 tests beside real cases were made from cached data. Rule D9 was tested on
 760 pretend events at random frequencies and closed one; D5 and D7 closed
 none of 144 pretend events but were tested on only 26 events, and they
-miss a local tone that is back on one day only or in one scan only. Of the 771 real hits 15\% were not
+miss a local tone that is back on one day only or in one scan only. Rule
+D14 was written after combs had been seen in this survey's own cases, and
+the test planned for it proved empty (Section~\ref{sec:comb}). Of the 771 real hits 15\% were not
 reproduced against 2.5\% of the injections, and the seed search missed
 26\% of other catalogued hits in the same cutouts at matched strength and
 drift (Section~\ref{sec:queue}); why a catalogued hit is not found again is
@@ -1651,14 +1734,14 @@ from the Breakthrough Listen 1327-star survey and the 34 events flagged for
 follow-up in its inspection table. None of the 771 meets our definition of
 a candidate, which their selection largely fixes. Five of the 34 flagged
 events do and remain open, as do two of six signals named by another search
-and nine of 387 further hits drawn from the class the selection left out;
-we put none of the sixteen forward as a sign of a transmitter beyond the
+and five of 387 further hits drawn from the class the selection left out;
+we put none of the twelve forward as a sign of a transmitter beyond the
 Earth.
 
 \begin{enumerate}
-\item Of the 771 hits, 122 are shown to be local, 367 are single 18\,s
-bursts and not steady tones, 113 could not be reproduced, and 167 hits in
-129 events are not explained. Most of the unexplained events lie where the
+\item Of the 771 hits, 123 are shown to be local, 367 are single 18\,s
+bursts and not steady tones, 113 could not be reproduced, and 166 hits in
+128 events are not explained. Most of the unexplained events lie where the
 method has little power, and 93 of the hits are unexplained because the
 review of this work found the evidence that had closed them too weak.
 \item Of the 34 flagged events, 27 are closed, 19 as measurable off the
@@ -1695,14 +1778,15 @@ toward two stars twelve days apart, and a line within 1.5\,kHz of it is
 catalogued toward 17 other stars over four months of 2016. No coded rule
 closes them, and we report them open.
 \item Of 289 further hits drawn from the class the selection left out,
-287 were measured: 255 are closed, all as local, and 32 are open
+287 were measured: 261 are closed, all as local, and 26 are open
 (Section~\ref{sec:second}). Nine met our definition of a candidate under
 rules D1 to D5 and D7; D8 then closed two, by a companion line that is
-itself local, and D6 and D9 closed none. Each of
+itself local, D6 and D9 closed none, and D14 closed four, as lines of
+combs that are in the OFF scans too. Three stay open. Each of
 the nine has a line at the predicted place in at least one OFF scan, eight
 in all three; in five of those eight either of the two clearer OFF scans
-would have been enough for D1 alone, and the third, too crowded, keeps the
-case open. Three of the nine lie in one feature at 2200.93\,MHz that the
+would have been enough for D1 alone, and the third, too crowded, kept the
+case open. Three of the nine, all closed by D14, lie in one feature at 2200.93\,MHz that the
 hit tables list toward about 2000 other stars, a count made after they
 were seen; two hits in it with the same pattern were closed. On this set
 the rules closed 1.2\% of the distinct sky-only test signals whose planted
@@ -1733,7 +1817,9 @@ The drift-sign issue and the HIP36357 event were reported to A. Siemion and
 D. Werthimer on 2026 November 21, and the event to the Green Bank Observatory
 helpdesk on November 25; no reply had been received at the time of submission.
 The idea of donating idle computer time to this problem is that of
-SETI@home \citep{Anderson2002,Anderson2025}.
+SETI@home \citep{Anderson2002,Anderson2025}. The combs that led to rule D14
+were pointed out by the GitHub user ivolunu-rgb on the project's public
+review desk.
 
 The pipeline, its tests, the analysis scripts and a first draft of this
 manuscript were written with a large-language-model coding assistant
