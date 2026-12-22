@@ -47,6 +47,11 @@ a case is closed or stays open. A case is closed only on direct evidence:
       offset from the predicted curve may change by at most three channels
       from scan to scan. A match on a carrier known only roughly, or a comb
       line seen in one scan, is flagged
+  D14 the line is one tooth of a comb of lines that fills its own few
+      kilohertz, and the predicted place is on a tooth of the same comb in at
+      least half of the off-star scans that hold it (needs the fine-comb
+      check, coldcase/finecomb.py; it is not part of the first pass). Short
+      of its limits the check only flags
 
 One rule counts the other way and never closes anything:
 
@@ -72,9 +77,6 @@ transmit, not that this line is one, and closing on it would close every
 test signal planted there. Likewise a line at the event's frequency in Green
 Bank's own RFI scans (coldcase/drift_rfi.py, 2026-12-14) is flagged only:
 the scan is of another day.
-
-A line on a tooth of a comb of lines that fills its own few kilohertz, on the
-star and off it (D14, coldcase/finecomb.py, 2026-12-21), is flagged only.
 
 usage: python -m coldcase.triage CASE_ID ...     (prints the decision)
 """
@@ -892,7 +894,10 @@ def decide(
     text = curvature.rule(bend)
     if text:
         flags.append(text)
-    # D14: a flag only, and not counted among the independent signs below
+    text = finecomb.closure(finecomb_rec)
+    if text:
+        direct.append(text)
+    # short of the rule it only flags, and is not among the signs below
     text = finecomb.rule(finecomb_rec)
     if text:
         flags.append(text)

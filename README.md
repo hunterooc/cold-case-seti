@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://coldcaseseti.org"><img src="docs/img/banner.png" width="820" alt="Cold Case: a second look at the signals a search for extraterrestrial technology threw away. 1,457 discarded signals examined: 468 shown to be local, 524 bursts, 158 not found again, 305 still open."></a>
+  <a href="https://coldcaseseti.org"><img src="docs/img/banner.png" width="820" alt="Cold Case: a second look at the signals a search for extraterrestrial technology threw away. 1,457 discarded signals examined: 479 shown to be local, 524 bursts, 158 not found again, 294 still open."></a>
 </p>
 
 <p align="center">
@@ -26,11 +26,11 @@ time, like cold cases. Each is measured again in the raw files, and closed
 only when a written rule explains it. Every case has a public page with the
 plot and the reason.
 
-| 1,457                                     | 1,148                           | 307                                       | 9                                                                                     |
-| :---------------------------------------- | :------------------------------ | :---------------------------------------- | :------------------------------------------------------------------------------------ |
-| discarded signals examined, in three sets | explained, each by a named rule | still open: not explained by these checks | of these pass our written test for a candidate; we read all nine as most likely local |
+| 1,457                                     | 1,161                           | 294                                       | 3                                                                                       |
+| :---------------------------------------- | :------------------------------ | :---------------------------------------- | :-------------------------------------------------------------------------------------- |
+| discarded signals examined, in three sets | explained, each by a named rule | still open: not explained by these checks | of these pass our written test for a candidate; we read all three as most likely local |
 
-<sub>Counts as on [coldcaseseti.org](https://coldcaseseti.org) on 11 December 2026. The site always has the current ones.</sub>
+<sub>Counts as on [coldcaseseti.org](https://coldcaseseti.org) on 21 December 2026. The site always has the current ones.</sub>
 
 ## Three ways in
 
@@ -71,7 +71,7 @@ signal from the star should be there only when the telescope points at it.
 1. **Measure, don't threshold.** For each discarded signal the pipeline reads
    only a sliver of the raw file (about 60 MB of a 15 GB scan, by HTTP range
    request) and measures the line in all six scans.
-2. **Close only by a written rule.** Nine rules look for direct evidence that
+2. **Close only by a written rule.** Eleven rules look for direct evidence that
    a signal is ours: seen off the star, part of a comb of harmonics from one
    clock, only an 18-second burst, back toward another star. A case no rule
    closes stays open.
@@ -93,16 +93,16 @@ five other lines exactly where harmonics of one oscillator would sit.
 ## What it has found
 
 - Most discarded signals were discarded for good reasons, and now each reason
-  is written down: 122 of the first 771 are shown to be local, 367 are a
+  is written down: 123 of the first 771 are shown to be local, 367 are a
   short burst reported as a drifting tone, 113 are not there when measured
   again.
 - None of the 771 is a candidate: none has a line 1.5 above its strongest
   control in all three on-star scans and in no off-star scan, which the way
-  they were picked largely rules out. Eighteen other signals do meet that
-  definition: nine in the [second set](https://coldcaseseti.org/second/),
+  they were picked largely rules out. Twelve other signals do meet that
+  definition: three in the [second set](https://coldcaseseti.org/second/),
   and nine among the survey's own follow-up list, another search's signals
   and a small extra draw. They stay open and listed; none is put forward as
-  a transmitter, and the nine of the second set all show a line at the
+  a transmitter, and the three of the second set all show a line at the
   predicted place off the star, so we read them as most likely local.
 - Of the 771, the hardest one to explain is toward HIP36357 at
   2051.617 MHz; its frequency times 240/221 lands on 2228.00007 MHz, a lead

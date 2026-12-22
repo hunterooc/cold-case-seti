@@ -961,10 +961,10 @@ def test_finecomb_leaves_a_line_between_teeth_and_a_comb_of_the_star_alone():
     assert not finecomb.measure_cuts(*_comb_cuts(0.0, comb=False))["step_hz"]
 
 
-def test_finecomb_only_flags():
+def test_finecomb_flag_alone_closes_nothing():
     from coldcase import finecomb
 
-    rec = {"flag": True, "step_hz": 500.0, "height": 0.9, "share": 0.01}
+    rec = {"flag": True, "step_hz": 500.0, "height": 0.9, "share": 0.05, "excess": 1.0}
     rec["scans"] = [{"pos": 1, "role": "OFF", "height": 0.9, "share": 0.02}]
     survives = {"snr": 40.0, "control_max_snr": 5.0, "full_snr": 60.0,
                 "full_control_max_snr": 5.0, "share_of_full_snr": 0.67}
@@ -973,3 +973,43 @@ def test_finecomb_only_flags():
     assert dec["status"] == bare["status"] == "open"
     assert set(dec["flags"]) == {finecomb.rule(rec), *bare["flags"]}
     assert dec["rfi_signs"] == bare["rfi_signs"]
+
+
+def test_finecomb_gives_the_combs_own_step():
+    from coldcase import finecomb
+
+    # a dense comb whose autocorrelation is as high at every multiple
+    rec = finecomb.measure_cuts(*_comb_cuts(0.0, step_hz=100.0))
+    assert abs(rec["step_hz"] - 100) < 1
+    # every second tooth at 80% of the others: still the smaller step
+    scans, cuts, pos, f0, d = _comb_cuts(0.0, step_hz=400.0)
+    _, more, *_ = _comb_cuts(0.0, step_hz=200.0)
+    for c, m in zip(cuts, more):
+        c["data"] = 0.2 * c["data"] + 0.8 * m["data"]
+    assert abs(finecomb.measure_cuts(scans, cuts, pos, f0, d)["step_hz"] - 200) < 2
+
+
+def test_finecomb_strict_reading_is_narrower_than_the_flag():
+    from coldcase import finecomb
+
+    rec = finecomb.measure_cuts(*_comb_cuts(0.0))
+    assert finecomb.strict(rec) and finecomb.decide(rec)
+    assert not finecomb.strict({**rec, "share": 0.05})
+    assert finecomb.decide({**rec, "share": 0.05})
+    assert not finecomb.strict(finecomb.measure_cuts(*_comb_cuts(170.0)))
+    assert not finecomb.strict(finecomb.measure_cuts(*_comb_cuts(0.0, off_comb=False)))
+
+
+def test_d14_closes_on_the_strict_reading_and_flags_short_of_it():
+    from coldcase import finecomb
+
+    rec = {**finecomb.measure_cuts(*_comb_cuts(0.0)), "flag": True}
+    survives = {"snr": 40.0, "control_max_snr": 5.0, "full_snr": 60.0,
+                "full_control_max_snr": 5.0, "share_of_full_snr": 0.67}
+    dec = triage.decide(_burst_bundle(survives), finecomb_rec=rec)
+    assert dec["status"] == "closed" and dec["verdict"] == "rfi_probable"
+    assert [x[:4] for x in dec["direct_evidence"]] == ["D14:"]
+    assert finecomb.rule(rec) is None  # said once, as the reason
+    short = {**rec, "share": 0.05}
+    dec = triage.decide(_burst_bundle(survives), finecomb_rec=short)
+    assert dec["status"] == "open" and finecomb.rule(short) in dec["flags"]

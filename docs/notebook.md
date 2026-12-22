@@ -1862,3 +1862,50 @@ star and 16 are flagged, where the rate above gives one or two by chance. No
 case changed status, and the flag is not counted among the independent signs
 of interference. A line on a dense comb cannot be flagged: its teeth cover
 too large a share of the phases. Whether D14 may close a case waits for Luiz.
+
+2026-12-21, later: the 16 flagged windows read by eye, and D14 tried as a rule
+(`tools/d14_rule.py`). In 12 the line is plainly a tooth. One, s3r172, has no
+regular comb. Three blind-search lines sit in combs of 62.5 Hz, where any
+line is on a tooth 9% of the time. The step named was wrong in seven, mostly
+a multiple of the true one (500 for 100 Hz in s4a364). The check now looks
+for the comb's own step (`true_step`): the smallest at which the
+autocorrelation stands at every multiple and 60% of the places hold a tooth.
+A comb with one tooth in two at 60% of the others' brightness is at the edge
+of what it resolves. Flags after that: 13 of 409 open lines (out: s4a364 and
+the three blind ones, their combs too dense; in: s3r218). On the half used
+before: 2 of 1,105 sky signals, 3 of 327 in a comb with its drift, 1 of 327
+with another drift, 31 of 239 cases closed as local.
+
+The stricter reading (`finecomb.strict`): comb height 0.4, share 0.02, and
+half or more of the off-star scans that hold the comb with the predicted
+place on a tooth. Fixed on the windows of the events closed as local, with
+new tones: 5 of 2,520 would close wrongly, and 46 of 470 of the events
+themselves; with the limits chosen on nine tenths of the windows and scored
+on the last, 8 of 2,520 and 45 of 470. Planned as the test: windows of events
+closed as a burst or as no signal. None of them holds a comb on and off the
+star, so that said nothing. Used instead: tones planted in the 60 windows of
+open events that hold one, on which no limit was fixed: 2 of 960 with the
+comb's drift (0.2%, at most 0.8%), 0 of 480 with another. Sky signals
+anywhere: 0 of 1,110 and 2 of 1,105, those two being one planted tone filed
+under two events. How bright the line is beside the other teeth (`excess`) is
+recorded and spared no tone, so it sets no limit.
+
+Nine open lines meet the stricter reading: q00684, s3r025, s3r109, s3r160,
+s3r219, s3r251, s3r287, s4a243, s4a274. One of the two wrong tones was in the
+window of s4a274, whose comb is the densest of the nine (200 Hz). s3r109 is
+2.3 times as bright as the brightest other tooth in its own scan, the most of
+the nine. Nothing was closed: `strict` was not wired to triage yet, and whether it
+became a rule was left to Luiz.
+
+2026-12-21, D14 closes. Luiz approved the rule and the nine closures, with
+the two weaker ones (s4a274, s3r109) named to him first. `finecomb.closure`
+gives the reason and triage counts it as direct evidence; it needs the stored
+fine-comb record, so it is not part of the first pass and does not run by
+itself on new cases. The dry run changed nothing else: 0 reopened, 0 closed
+for a different reason. Open now: 128 events of the 771 (166 lines), 26 of
+the second set, 102 of the third, 106 lines of the blind search. Of the
+second set's nine that met the written test for a candidate, D8 had closed
+two and D14 closes four (s3r109, s3r160, s3r251, s3r287); s3r078, s3r098 and
+s3r102 stay open. The export read one digit of a rule's number, so D14 would
+have been shown as D1; fixed before anything was written (no case had been
+closed by D10). The paper still has the counts and rules from before D14.

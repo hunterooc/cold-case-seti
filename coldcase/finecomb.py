@@ -22,7 +22,8 @@ drifts as the comb does keeps its place on it from scan to scan, so one
 coincidence is repeated in all of them. A comb seen only on the star counts
 for nothing here.
 
-A flag, never a closure. The limits were fixed on half of the test signals
+A flag (decide), and since 2026-12-21 a closure on stricter limits (strict,
+rule D14), fixed and tested by tools/d14_rule.py. The flag's limits were fixed on half of the test signals
 planted on the sky by tools/d14_null.py (docs/notebook.md, D14).
 Writes cases/evidence/<id>/finecomb.json. Reads the cutout cache only.
 
@@ -47,16 +48,22 @@ CLIP = 8.0  # noise units, so that one bright tooth is not the comb
 HEIGHT_MIN = 0.2  # autocorrelation at one step
 SHARE_MAX = 0.08  # largest share of phases as bright as the line's
 SEED_SLACK = 0  # channels the line may lie from the tooth in its own scan
+SEEN_MIN = 0.6  # share of the comb's places that must hold a tooth
+TOOTH_MIN = 1.0  # noise units above the middle of the spectrum
 OFF_MIN = 0.5  # share of the off-star scans holding the comb that must agree
 
+# the stricter limits of strict(), fixed by tools/d14_rule.py dev; a limit on
+# the brightness (excess) spared no planted tone, so none is set
+RULE_HEIGHT, RULE_SHARE, RULE_OFF, RULE_EXCESS, RULE_N_OFF = 0.4, 0.02, 0.5, np.inf, 1
 
-def profile(cut, f0_mhz, drift):
+
+def profile(cut, f0_mhz, drift, clip=CLIP):
     """(offset Hz from f0, mean spectrum) of one cutout, straightened along
     drift from f0 at the start of the scan. Offsets run with the channels."""
     flat = dd.flatten(cut["data"])
     med = np.median(flat)
     mad = 1.4826 * np.median(np.abs(flat - med)) or 1.0
-    z = np.clip((flat - med) / mad, -2.0, CLIP)
+    z = np.clip((flat - med) / mad, -2.0, clip)
     foff = cut["foff"] * 1e6
     for i in range(z.shape[0]):
         z[i] = np.roll(z[i], -int(round(drift * (i + 0.5) * cut["tsamp"] / foff)))
@@ -97,15 +104,60 @@ def find_step(off, x):
     return best
 
 
+def _at(off, x, places, reach):
+    """Brightest value within reach Hz of each place inside the window."""
+    out = []
+    for p in places:
+        w = np.abs(off - p) <= reach
+        if w.any() and abs(p) < np.abs(off).max():
+            out.append(float(x[w].max()))
+    return np.array(out)
+
+
+def _seen(off, x, k):
+    """Share of the places of a comb of step k that hold a tooth, the line
+    left out."""
+    ch = abs(off[1] - off[0])
+    step, m = _fold(off, x, k)
+    phase = m.argmax() / len(m) * step
+    n = int(W_HZ / step) + 1
+    places = [p for p in phase + np.arange(-n, n + 1) * step if abs(p) > MASK_HZ]
+    t = _at(off, x, places, 1.5 * ch)
+    return float(np.mean(t > np.median(x) + TOOTH_MIN)) if len(t) else 0.0
+
+
+def true_step(off, x, k, h):
+    """The comb's own step in channels. The highest autocorrelation peak may
+    stand at several steps, or between two teeth of a comb with gaps, so its
+    parts and multiples are tried, the smallest first; a step counts when the
+    autocorrelation stands at all its multiples below k and SEEN_MIN of its
+    places hold a tooth. None when no step does."""
+    ac = _acf(off, x)
+    for m in range(16, 1, -1):
+        q = k / m
+        if q < LAG_MIN:
+            continue
+        lags = [int(round(q * n)) for n in range(1, m)]
+        if (
+            min(ac[j - 2 : j + 3].max() for j in lags) > 0.5 * h
+            and _seen(off, x, q) >= SEEN_MIN
+        ):
+            return q
+    for m in (1, 2, 3):
+        if k * m < len(off) // TEETH_MIN and _seen(off, x, k * m) >= SEEN_MIN:
+            return k * m
+    return None
+
+
 def height_at(off, x, k):
     """Autocorrelation of another scan at a known step, to two channels."""
+    k = int(round(k))
     return float(_acf(off, x)[k - 2 : k + 3].max())
 
 
-def fold(off, x, k, slack=1):
-    """(step in Hz, share) of the comb near k channels: share is the part of
-    all phases at least as bright as the line's, each taken as the brightest
-    within slack channels."""
+def _fold(off, x, k):
+    """(step in Hz, mean brightness by phase) of the sharpest fold near k
+    channels, the line left out. Phase 0 is the line's."""
     ch = abs(off[1] - off[0])
     keep = np.abs(off) > MASK_HZ
     o, y = off[keep], x[keep]
@@ -117,9 +169,16 @@ def fold(off, x, k, slack=1):
         m = np.bincount(b, y, minlength=nb) / np.maximum(n, 1)
         if best is None or m.max() > best[0]:
             best = (m.max(), step, m)
-    _, step, m = best
+    return float(best[1]), best[2]
+
+
+def fold(off, x, k, slack=1):
+    """(step in Hz, share) of the comb near k channels: share is the part of
+    all phases at least as bright as the line's, each taken as the brightest
+    within slack channels."""
+    step, m = _fold(off, x, k)
     near = np.max([np.roll(m, j) for j in range(-slack, slack + 1)], axis=0)
-    return float(step), float(np.mean(near >= near[0]))
+    return step, float(np.mean(near >= near[0]))
 
 
 def measure_cuts(scans, cuts, seed_pos, f0_mhz, drift, slack=SEED_SLACK):
@@ -132,9 +191,24 @@ def measure_cuts(scans, cuts, seed_pos, f0_mhz, drift, slack=SEED_SLACK):
     got = find_step(*p) if p else None
     if not got:
         return out
-    k, h = got
+    k = true_step(*p, *got)
+    if k is None:
+        return out
+    h = height_at(*p, k)
     step, share = fold(*p, k, slack)
-    out.update(step_hz=round(step, 1), height=round(h, 3), share=round(share, 4))
+    # brightness of the line beside the brightest of the other teeth, without
+    # the clip: a tooth is no brighter than its kind, a tone on top of one is
+    ch = abs(cuts[i]["foff"]) * 1e6
+    o, raw = profile(cuts[i], f0_mhz, drift, np.inf)
+    n = int(W_HZ / step) + 1
+    kin = _at(o, raw, [j * step for j in range(-n, n + 1) if j], 2.5 * ch)
+    line = _at(o, raw, [0.0], 1.5 * ch)
+    out.update(
+        step_hz=round(step, 1),
+        height=round(h, 3),
+        share=round(share, 4),
+        excess=round(float(line[0] / max(kin.max(), 1e-3)), 3),
+    )
     for s, c in zip(scans, cuts):
         if "error" in c or s["pos"] == seed_pos:
             continue
@@ -167,6 +241,40 @@ def decide(rec, height=HEIGHT_MIN, share=SHARE_MAX, off=OFF_MIN):
     return bool(on_tooth) and len(on_tooth) >= off * len(held)
 
 
+def strict(
+    rec,
+    height=RULE_HEIGHT,
+    share=RULE_SHARE,
+    off=RULE_OFF,
+    excess=RULE_EXCESS,
+    n_off=RULE_N_OFF,
+):
+    """The stricter reading that tools/d14_rule.py tests for a closure: the
+    line's own scan holds it on a tooth no brighter than the comb explains,
+    and so do enough of the off-star scans."""
+    if not rec or not rec.get("step_hz") or rec["excess"] > excess:
+        return False
+    if rec["height"] < height or rec["share"] > share:
+        return False
+    held = [s for s in rec["scans"] if s["role"] == "OFF" and s["height"] >= height]
+    n = sum(s["share"] <= SHARE_MAX for s in held)
+    return n >= n_off and n >= off * len(held)
+
+
+def closure(rec):
+    """Text of rule D14 for a stored record that meets strict(), or None."""
+    if not strict(rec):
+        return None
+    held = [s for s in rec["scans"] if s["role"] == "OFF" and s["height"] >= RULE_HEIGHT]
+    n = sum(s["share"] <= SHARE_MAX for s in held)
+    return (
+        f"D14: the line is one tooth of a comb of lines about {rec['step_hz']:.0f} Hz "
+        f"apart that fills its window ({rec['share']:.1%} of places on the comb are as "
+        f"bright), and the predicted place is on a tooth of the same comb in {n} of the "
+        f"{len(held)} off-star scan(s) that hold it"
+    )
+
+
 def measure(bundle):
     """The comb record of a stored case, or None without a recovered seed or
     with a cutout no longer in the cache."""
@@ -184,8 +292,8 @@ def measure(bundle):
 
 
 def rule(rec):
-    """Flag text for a stored record, or None."""
-    if not rec or not rec.get("flag"):
+    """Flag text for a stored record that does not close its case, or None."""
+    if not rec or not rec.get("flag") or strict(rec):
         return None
     held = [s for s in rec["scans"] if s["role"] == "OFF" and s["height"] >= HEIGHT_MIN]
     n = sum(s["share"] <= SHARE_MAX for s in held)

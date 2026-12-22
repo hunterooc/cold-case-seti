@@ -73,6 +73,14 @@
   "tested": "0 of 1,996 pretend sky signals wrongly closed (0 of 448 inside a code comb, 0 of 516 planted on a satellite's own line); 46 of 516 satellite lines caught, 46 of the 76 seen in two scans or more"
  },
  {
+  "id": "D14",
+  "name": "A tooth of a fine comb",
+  "plain": "The line is one of a row of evenly spaced lines that fills its own few kilohertz, on the star and away from it.",
+  "closed": 1,
+  "closed_note": "8 more in the second and third sets",
+  "tested": "2 of 1,440 test signals planted inside a real comb wrongly closed (0.1%); 2 of 2,215 anywhere on the sky; 46 of 470 cases other rules had shown to be local caught"
+ },
+ {
   "id": "R1",
   "name": "Back where the sky would put it",
   "plain": "On another day the line is back at the frequency the Earth's motion moved it to, on the star only. It flags a case; it never closes one.",

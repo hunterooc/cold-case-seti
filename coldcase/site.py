@@ -145,8 +145,9 @@ REVIEWED = (
     "it with the same pattern were closed. Counting every test signal placed on the "
     "star where any line was found, 27 of 512 were wrongly closed. The rules D6, D8 and "
     "D9 were run afterwards on the nine (16 December): D8 closed two, whose lines rise "
-    "and fall with a line elsewhere in the band that is itself local, and seven stay "
-    "open. "
+    "and fall with a line elsewhere in the band that is itself local. D14, written on "
+    "21 December, closed four more, each one tooth of a comb of lines that is also there "
+    "off the star, and three stay open. "
     f'<a href="{REVIEW_URL}">The review</a>'
 )
 KINDS = {
@@ -559,7 +560,7 @@ def export():
                 kind = "none"
             else:
                 kind = "burst"
-            m = re.match(r"(D\d)", why[0]) if why else None
+            m = re.match(r"(D\d+)", why[0]) if why else None
             c.update(
                 status="closed",
                 kind=kind,
