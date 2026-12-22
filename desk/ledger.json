@@ -516,6 +516,17 @@
    "handed_in": "2026-12-22",
    "accepted": "2026-12-22",
    "note": "Measured in the data: with the first two time samples left out, row 6 goes from S/N 3.4 to 17.8 at the place you named. The line is in all three off scans, and the closure holds."
+  },
+  {
+   "pr": 123,
+   "unit": "refute-09",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-22",
+   "accepted": "2026-12-22",
+   "note": "Measured in the data: the same six lines are in all six scans, and 0.0325 is the most this part of D1 can return for 3 of 3 scans. The objection is right and the rule needs a fix. The case stays closed until the corrected rule has been tested."
   }
  ]
 }
