@@ -2,11 +2,11 @@
  "generated": "2026-12-22",
  "totals": {
   "examined": 771,
-  "open_events": 128,
-  "open_signals": 166,
-  "closed": 603,
+  "open_events": 129,
+  "open_signals": 167,
+  "closed": 602,
   "no_data": 2,
-  "local": 123,
+  "local": 122,
   "burst": 367,
   "none": 113
  },
@@ -138,7 +138,8 @@
   "q00273",
   "q00341",
   "q00009",
-  "q00302"
+  "q00302",
+  "q00593"
  ],
  "cases": [
   {
@@ -213,7 +214,7 @@
     "D1: stacked OFF 23.2 above control maximum 10.7",
     "D1: OFF scan margin over controls scan 1: +5.3, scan 3: +6.0",
     "D1: two or more OFF scans above their controls",
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 3: S/N 10.4 at +10 Hz); chance of an unrelated line 0.000",
+    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 3: S/N 10.4 at +10 Hz); chance of an unrelated line 0.020",
     "D1: a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 10.4 at +10.2 Hz, where 0 of 46 control windows hold one as strong); chance of an unrelated line that close 0.011"
    ],
    "rule": "D1",
@@ -16246,7 +16247,7 @@
    "probe": null,
    "companions": "not measured",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 3 more such lines farther away put the chance of an unrelated line at 0.18",
+    "a line +73 Hz from the predicted place in OFF scan 1 (S/N 249.3) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 215.1 at +17.3 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.070",
     "50% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 209.19 against 78.55)",
     "1 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (-0.0478 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.8% of drifts match as many; not enough to close a case"
@@ -19978,7 +19979,7 @@
    "why": [
     "D1: OFF scan margin over controls scan 1: +108.2, scan 3: +45.8",
     "D1: two or more OFF scans above their controls",
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 1: S/N 113.9 at -56 Hz); chance of an unrelated line 0.000",
+    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 1: S/N 113.9 at -56 Hz); chance of an unrelated line 0.020",
     "D1: a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 1: S/N 113.9 at -56.2 Hz, where 0 of 46 control windows hold one as strong); chance of an unrelated line that close 0.041"
    ],
    "rule": "D1",
@@ -29321,7 +29322,6 @@
     "D1: stacked OFF 24.7 above control maximum 15.7",
     "D1: OFF scan margin over controls scan 3: +3.5",
     "D1: two or more OFF scans above their controls",
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 1: S/N 9.9 at +12 Hz); chance of an unrelated line 0.001",
     "D1: a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 1: S/N 9.9 at +11.9 Hz, where 0 of 40 control windows hold one as strong); chance of an unrelated line that close 0.006"
    ],
    "rule": "D1",
@@ -29401,7 +29401,6 @@
     "D1: stacked OFF 24.6 above control maximum 15.9",
     "D1: OFF scan margin over controls scan 3: +3.5",
     "D1: two or more OFF scans above their controls",
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 1: S/N 9.9 at -21 Hz); chance of an unrelated line 0.001",
     "D1: a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 1: S/N 9.9 at -21.3 Hz, where 0 of 41 control windows hold one as strong); chance of an unrelated line that close 0.011"
    ],
    "rule": "D1",
@@ -36611,7 +36610,7 @@
    "why": [
     "D1: stacked OFF 108.6 above control maximum 23.8",
     "D1: OFF scan margin over controls scan 1: +97.0",
-    "D1: a line at the candidate's drift within 1000 Hz of the predicted place in 2 of 3 OFF scans (scan 3: S/N 111.9 at +333 Hz); chance of an unrelated line 0.000",
+    "D1: a line at the candidate's drift within 1000 Hz of the predicted place in 2 of 3 OFF scans (scan 3: S/N 111.9 at +333 Hz); chance of an unrelated line 0.020",
     "D1: a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 101.8 at -49.8 Hz, where 0 of 46 control windows hold one as strong); chance of an unrelated line that close 0.048"
    ],
    "rule": "D1",
@@ -38929,7 +38928,6 @@
    "why": [
     "D1: stacked OFF 168.5 above control maximum 112.0",
     "D1: OFF scan margin over controls scan 1: +155.7",
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans (scan 1: S/N 160.2 at +63 Hz); chance of an unrelated line 0.030",
     "D1: a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 160.2 at +63.2 Hz, where 0 of 46 control windows hold one as strong); chance of an unrelated line that close 0.031"
    ],
    "rule": "D1",
@@ -42212,7 +42210,7 @@
     "D1: stacked OFF 62.1 above control maximum 38.2",
     "D1: OFF scan margin over controls scan 1: +7.1, scan 5: +35.0",
     "D1: two or more OFF scans above their controls",
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans (scan 5: S/N 35.8 at -240 Hz); chance of an unrelated line 0.030",
+    "D1: a line at the candidate's drift within 1000 Hz of the predicted place in 1 of 3 OFF scans (scan 5: S/N 39.6 at -332 Hz); chance of an unrelated line 0.030",
     "D1: a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 39.6 at -332.3 Hz, where 0 of 20 control windows hold one as strong); chance of an unrelated line that close 0.045"
    ],
    "rule": "D1",
@@ -42884,7 +42882,7 @@
     "D1: stacked OFF 271.9 above control maximum 12.0",
     "D1: OFF scan margin over controls scan 1: +28.4, scan 3: +136.0, scan 5: +94.4",
     "D1: two or more OFF scans above their controls",
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans (scan 3: S/N 140.3 at +5 Hz); chance of an unrelated line 0.000",
+    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans (scan 3: S/N 140.3 at +5 Hz); chance of an unrelated line 0.010",
     "D1: a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 98.8 at +88.1 Hz, where 0 of 22 control windows hold one as strong); chance of an unrelated line that close 0.015"
    ],
    "rule": "D1",
@@ -43035,7 +43033,6 @@
     "D1: stacked OFF 610.3 above control maximum 13.5",
     "D1: OFF scan margin over controls scan 1: +168.8, scan 3: +210.5, scan 5: +216.1",
     "D1: two or more OFF scans above their controls",
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 3: S/N 215.5 at +79 Hz); chance of an unrelated line 0.000",
     "D1: a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 173.8 at -97.2 Hz, where 0 of 46 control windows hold one as strong); chance of an unrelated line that close 0.015"
    ],
    "rule": "D1",
@@ -43192,7 +43189,7 @@
     "D1: stacked OFF 35.6 above control maximum 13.1",
     "D1: OFF scan margin over controls scan 1: +10.5, scan 3: +10.6",
     "D1: two or more OFF scans above their controls",
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 1: S/N 15.3 at +10 Hz); chance of an unrelated line 0.000",
+    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 1: S/N 15.3 at +10 Hz); chance of an unrelated line 0.020",
     "D1: a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 15.1 at +116.2 Hz, where 0 of 24 control windows hold one as strong); chance of an unrelated line that close 0.046"
    ],
    "rule": "D1",
@@ -47380,7 +47377,6 @@
    "kind": "local",
    "verdict": "rfi_probable",
    "why": [
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 3: S/N 42.3 at +16 Hz); chance of an unrelated line 0.005",
     "D1: the line followed from scan to scan reaches off-star scan 3 (S/N 42.3, drift -0.450 Hz/s, +16 Hz from where it was heading); chance of an unrelated line that close 0.048",
     "D1: a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 42.3 at +16.0 Hz, where 0 of 46 control windows hold one as strong); chance of an unrelated line that close 0.016"
    ],
@@ -49918,7 +49914,7 @@
     "D1: stacked OFF 54.8 above control maximum 13.4",
     "D1: OFF scan margin over controls scan 1: +30.4, scan 3: +10.3",
     "D1: two or more OFF scans above their controls",
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 1: S/N 35.2 at +6 Hz); chance of an unrelated line 0.002"
+    "D1: a line at the candidate's drift within 1000 Hz of the predicted place in 3 of 3 OFF scans (scan 1: S/N 35.2 at +6 Hz); chance of an unrelated line 0.010"
    ],
    "rule": "D1",
    "repeat": null,
@@ -50868,7 +50864,6 @@
     "D1: stacked OFF 250.6 above control maximum 41.7",
     "D1: OFF scan margin over controls scan 1: +16.5, scan 3: +172.6, scan 5: +16.5",
     "D1: two or more OFF scans above their controls",
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans (scan 3: S/N 206.4 at +3 Hz); chance of an unrelated line 0.001",
     "D1: a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 22.4 at -14.8 Hz, where 0 of 46 control windows hold one as strong); chance of an unrelated line that close 0.006"
    ],
    "rule": "D1",
@@ -51695,16 +51690,68 @@
    ],
    "others_1khz": 0,
    "others_10khz": 21,
-   "status": "closed",
-   "kind": "local",
-   "verdict": "rfi_probable",
-   "why": [
-    "D1: a line at the candidate's drift within 1000 Hz of the predicted place in 1 of 3 OFF scans (scan 3: S/N 9.0 at +772 Hz); chance of an unrelated line 0.030"
-   ],
-   "rule": "D1",
+   "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 1 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 2214 at 4.258 deg, -27 s from the peak; a pass this close in 40% of other times that night"
+   "satellites": "closest payload COSMOS 2214 at 4.258 deg, -27 s from the peak; a pass this close in 40% of other times that night",
+   "probe": null,
+   "companions": "not measured",
+   "flags": [
+    "a line +772 Hz from the predicted place in OFF scan 3 (S/N 9.0) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
+    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 4.1, 10%, scan 2: S/N 5.0, 12%, scan 4: S/N 11.6, 6%)",
+    "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1695.0,
+      "hi": 1710.0,
+      "kind": "sat_down",
+      "service": "Meteorological satellite downlink; mobile uplink"
+     }
+    ],
+    "share_of_full_snr": 0.98,
+    "satellite": {
+     "name": "COSMOS 2214",
+     "separation_deg": 4.258,
+     "seconds_from_peak": -27.0,
+     "in_window": true,
+     "share_this_close": 0.4,
+     "geo_belt_deg": 39.91
+    },
+    "controls": [
+     9,
+     46
+    ],
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 1,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_114/holding/spliced_blc02030405_2bit_guppi_57476_28253_HIP56997_0020.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.8355,
+     "tsamp_s": 17.986,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1699.935222,
+     "catalogue_drift": 3.89195,
+     "ra_deg": 175.262568,
+     "dec_deg": 34.201634,
+     "header_dec_deg": 34.1997,
+     "hit_snr": 38.37
+    }
+   },
+   "readers": []
   },
   {
    "id": "q00594",
@@ -55453,7 +55500,7 @@
    "probe": null,
    "companions": "not measured",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 17 more such lines farther away put the chance of an unrelated line at 0.74",
+    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 6 more such lines in one of them put the chance of an unrelated line at 1.00",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 22.2 at +12.6 Hz, where 16 of 46 control windows hold one as strong); chance of an unrelated line that close 0.112",
     "the line drifts -0.0096 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.150 Hz/s here (15 steps away): like a transmitter on the ground; not enough to close a case",
     "in a satellite downlink band (Mobile satellite downlink, 1525 to 1559 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
@@ -57847,7 +57894,6 @@
     "D1: stacked OFF 21.8 above control maximum 10.6",
     "D1: OFF scan margin over controls scan 1: +7.6, scan 3: +1.7",
     "D1: two or more OFF scans above their controls",
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans (scan 1: S/N 11.6 at +3 Hz); chance of an unrelated line 0.030",
     "D1: the line followed from scan to scan reaches off-star scan 1 (S/N 11.6, drift -0.440 Hz/s, +3 Hz from where it was heading); chance of an unrelated line that close 0.024",
     "D1: a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 11.6 at +2.6 Hz, where 0 of 46 control windows hold one as strong); chance of an unrelated line that close 0.006"
    ],
@@ -60126,7 +60172,7 @@
     "D1: stacked OFF 58.4 above control maximum 11.3",
     "D1: OFF scan margin over controls scan 1: +30.1, scan 3: +12.0, scan 5: +3.3",
     "D1: two or more OFF scans above their controls",
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 1: S/N 34.1 at -1 Hz); chance of an unrelated line 0.000",
+    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 1: S/N 34.1 at -1 Hz); chance of an unrelated line 0.020",
     "D1: the line followed from scan to scan reaches off-star scan 1 (S/N 34.1, drift +0.020 Hz/s, -1 Hz from where it was heading); chance of an unrelated line that close 0.034",
     "D1: a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 16.4 at -2.7 Hz, where 0 of 46 control windows hold one as strong); chance of an unrelated line that close 0.004"
    ],
@@ -61348,7 +61394,6 @@
     "D1: stacked OFF 31.5 above control maximum 13.3",
     "D1: OFF scan margin over controls scan 1: +14.5, scan 3: +2.9",
     "D1: two or more OFF scans above their controls",
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 1: S/N 20.2 at -0 Hz); chance of an unrelated line 0.005",
     "D1: the line followed from scan to scan reaches off-star scan 1 (S/N 20.2, drift -0.306 Hz/s, -0 Hz from where it was heading); chance of an unrelated line that close 0.043",
     "D1: a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 20.2 at -0.1 Hz, where 0 of 46 control windows hold one as strong); chance of an unrelated line that close 0.002"
    ],
@@ -61429,7 +61474,7 @@
     "D1: stacked OFF 63.6 above control maximum 10.7",
     "D1: OFF scan margin over controls scan 1: +21.9, scan 3: +22.1, scan 5: +6.8",
     "D1: two or more OFF scans above their controls",
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans (scan 3: S/N 26.3 at +2 Hz); chance of an unrelated line 0.000",
+    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans (scan 3: S/N 26.3 at +2 Hz); chance of an unrelated line 0.010",
     "D1: a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 11.2 at +13.6 Hz, where 0 of 46 control windows hold one as strong); chance of an unrelated line that close 0.007"
    ],
    "rule": "D1",
@@ -61583,7 +61628,7 @@
    "verdict": "rfi_probable",
    "why": [
     "D1: OFF scan margin over controls scan 3: +1.8",
-    "D1: a line at the candidate's drift within 1000 Hz of the predicted place in 2 of 3 OFF scans (scan 5: S/N 48.4 at -834 Hz); chance of an unrelated line 0.000"
+    "D1: a line at the candidate's drift within 1000 Hz of the predicted place in 2 of 3 OFF scans (scan 5: S/N 48.4 at -834 Hz); chance of an unrelated line 0.020"
    ],
    "rule": "D1",
    "repeat": null,
@@ -62320,7 +62365,6 @@
     "D1: stacked OFF 43.2 above control maximum 13.5",
     "D1: OFF scan margin over controls scan 3: +28.1",
     "D1: two or more OFF scans above their controls",
-    "D1: a line at the candidate's drift within 1000 Hz of the predicted place in 2 of 3 OFF scans (scan 3: S/N 32.7 at +106 Hz); chance of an unrelated line 0.039",
     "D1: a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 3: S/N 32.9 at +72.5 Hz, where 0 of 46 control windows hold one as strong); chance of an unrelated line that close 0.030"
    ],
    "rule": "D1",
@@ -62400,7 +62444,7 @@
     "D1: stacked OFF 105.0 above control maximum 11.7",
     "D1: OFF scan margin over controls scan 1: +4.9, scan 5: +88.1",
     "D1: two or more OFF scans above their controls",
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 5: S/N 92.3 at -32 Hz); chance of an unrelated line 0.000",
+    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 5: S/N 92.3 at -32 Hz); chance of an unrelated line 0.020",
     "D1: a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 5: S/N 92.3 at -32.1 Hz, where 0 of 30 control windows hold one as strong); chance of an unrelated line that close 0.017"
    ],
    "rule": "D1",
@@ -63444,7 +63488,6 @@
    "kind": "local",
    "verdict": "rfi_probable",
    "why": [
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans (scan 1: S/N 34.4 at +95 Hz); chance of an unrelated line 0.030",
     "D1: the line followed from scan to scan reaches off-star scan 1 (S/N 34.4, drift +0.258 Hz/s, +95 Hz from where it was heading); chance of an unrelated line that close 0.021"
    ],
    "rule": "D1",
@@ -63599,7 +63642,6 @@
    "verdict": "rfi_probable",
    "why": [
     "D1: OFF scan margin over controls scan 1: +1.5",
-    "D1: a line at the candidate's drift within 1000 Hz of the predicted place in 1 of 3 OFF scans (scan 3: S/N 38.4 at +198 Hz); chance of an unrelated line 0.030",
     "D1: a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 3: S/N 32.5 at +2.6 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.015"
    ],
    "rule": "D1",
@@ -63755,7 +63797,7 @@
     "D1: stacked OFF 125.8 above control maximum 20.7",
     "D1: OFF scan margin over controls scan 3: +66.0, scan 5: +38.9",
     "D1: two or more OFF scans above their controls",
-    "D1: a line at the candidate's drift within 1000 Hz of the predicted place in 3 of 3 OFF scans (scan 3: S/N 70.5 at -42 Hz); chance of an unrelated line 0.000",
+    "D1: a line at the candidate's drift within 1000 Hz of the predicted place in 3 of 3 OFF scans (scan 3: S/N 70.5 at -42 Hz); chance of an unrelated line 0.010",
     "D1: a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 5: S/N 51.4 at +85.6 Hz, where 0 of 35 control windows hold one as strong); chance of an unrelated line that close 0.027"
    ],
    "rule": "D1",
@@ -64339,7 +64381,7 @@
     "D1: stacked OFF 48.7 above control maximum 11.7",
     "D1: OFF scan margin over controls scan 3: +27.2, scan 5: +8.2",
     "D1: two or more OFF scans above their controls",
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 3: S/N 31.4 at +33 Hz); chance of an unrelated line 0.000",
+    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 3: S/N 31.4 at +33 Hz); chance of an unrelated line 0.020",
     "D1: a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 31.4 at +33.3 Hz, where 0 of 46 control windows hold one as strong); chance of an unrelated line that close 0.029"
    ],
    "rule": "D1",
@@ -64496,7 +64538,7 @@
     "D1: stacked OFF 1023.0 above control maximum 11.6",
     "D1: OFF scan margin over controls scan 1: +13.0, scan 3: +26.9, scan 5: +970.3",
     "D1: two or more OFF scans above their controls",
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans (scan 5: S/N 974.5 at -1 Hz); chance of an unrelated line 0.000",
+    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans (scan 5: S/N 974.5 at -1 Hz); chance of an unrelated line 0.010",
     "D1: a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 31.1 at +1.8 Hz, where 0 of 46 control windows hold one as strong); chance of an unrelated line that close 0.002"
    ],
    "rule": "D1",
@@ -65476,7 +65518,7 @@
     "D1: stacked OFF 52.1 above control maximum 12.9",
     "D1: OFF scan margin over controls scan 1: +2.9, scan 3: +19.8, scan 5: +14.0",
     "D1: two or more OFF scans above their controls",
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans (scan 3: S/N 24.7 at +1 Hz); chance of an unrelated line 0.000",
+    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans (scan 3: S/N 24.7 at +1 Hz); chance of an unrelated line 0.010",
     "D1: a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 18.9 at -156.2 Hz, where 0 of 20 control windows hold one as strong); chance of an unrelated line that close 0.025"
    ],
    "rule": "D1",
@@ -65556,7 +65598,7 @@
    "probe": null,
    "companions": "not measured",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 2 more such lines farther away put the chance of an unrelated line at 0.12",
+    "a line +381 Hz from the predicted place in OFF scan 1 (S/N 10.4) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 9.0 at -15.7 Hz, where 9 of 46 control windows hold one as strong); chance of an unrelated line that close 0.320",
     "a line near the event's frequency toward another star in 1 of 4 scans within half an hour; one scan is not enough to close a case"
    ],
@@ -67009,7 +67051,6 @@
    "verdict": "rfi_probable",
    "why": [
     "D1: stacked OFF 458.9 above control maximum 430.6",
-    "D1: a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans (scan 5: S/N 191.5 at -2 Hz); chance of an unrelated line 0.017",
     "D1: a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 101.6 at +3.4 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.004"
    ],
    "rule": "D1",
@@ -67166,7 +67207,7 @@
    "probe": null,
    "companions": "5 lead(s) measured; none rises and falls with it",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 13 more such lines farther away put the chance of an unrelated line at 0.62",
+    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.96",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 5: S/N 33.6 at -69.1 Hz, where 9 of 46 control windows hold one as strong); chance of an unrelated line that close 0.424",
     "11 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (+0.0887 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 1.4% of drifts match as many; not enough to close a case"
    ],

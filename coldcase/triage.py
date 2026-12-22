@@ -137,6 +137,16 @@ WIDE_SNR_MIN = 8.0
 WIDE_BASE = 0.01
 # D1, wide part, for lines that jump between scans (2026-11-22)
 JUMP_HZ = 1000.0
+# D1, wide part, two faults found by Desk hand-ins refute-09 and refute-10
+# (2026-12-22). The chances of the off-star scans were multiplied as if each
+# scan drew new unrelated lines, while a crowded band holds the same lines in
+# every scan; with six lines kept per scan, 3 of 3 scans could never quote
+# more than 0.0325 and always closed. One set of lines is now counted once.
+# And an off-star line counted although the same line stood beside the
+# candidate in its own on-star scan: a neighbour, not the candidate moved. A
+# line of the on-star scan more than SELF_HZ from the candidate is a
+# neighbour, and an off-star line within SELF_HZ of its place is that one.
+SELF_HZ = 60.0
 # D4, second part: the largest share of its S/N a track may keep without its
 # strongest time sample and still count as a flash. Set 2026-11-17 on half of
 # the sky-only controls, where no steady tone kept less than 0.82 of it (0.74
@@ -221,56 +231,77 @@ def off_wide(b, floor=WIDE_SNR_MIN, window_hz=SAME_HZ):
     scan? The forced track only looks within tens of Hz of the predicted
     place, so a line that sits a few hundred Hz away there is missed. A scan
     counts when its blind detections hold a line within window_hz of the
-    prediction at the candidate's drift. An unrelated line lands that close
-    by chance: the chance per scan is taken from the lines of that drift seen
-    farther away in the OFF cutouts, and never below WIDE_BASE; the rule
-    needs the chance of this many scans to be small. Returns (text or None,
-    numbers)."""
-    from math import comb
-
+    prediction at the candidate's drift, unless a line at that place also
+    stands beside the candidate in the on-star scan it was measured in: that
+    is a neighbour of the candidate (see SELF_HZ). An unrelated line lands
+    that close by chance: the chance per scan is taken from the lines of that
+    drift seen farther away (or set aside as neighbours) in the OFF scan that
+    holds most of them, and never below WIDE_BASE. The same unrelated line
+    may be there in every scan, so scans are not multiplied: the chance is
+    that of one scan, times one more than the number of OFF scans without the
+    line. Returns (text or None, numbers)."""
     seed = b["seed"]
     d = seed["drift"]
-    tol = 0.05 + 0.25 * abs(d)
+    tol = drift_tol(d)
     case = b.get("case") or {}
     half_khz = case.get("half_khz") or max(5.0, abs(case.get("drift", d)) * 2.5 + 3.0)
     width = 2e3 * half_khz - 2 * window_hz
-    near, far, n = [], 0, 0
+    beside = [
+        h["offset_from_prediction_hz"]
+        for s in b["scans"]
+        if s["pos"] == seed.get("seed_pos")
+        for h in s.get("strongest_in_cutout") or []
+        if abs(h["offset_from_prediction_hz"]) > SELF_HZ
+    ]
+    near, neighbours, n, far, most = [], [], 0, 0, 0
     for s in b["scans"]:
         if s["role"] != "OFF" or "error" in s:
             continue
         n += 1
-        best = None
+        best, here = None, 0
         for h in s.get("strongest_in_cutout") or []:
+            off = h["offset_from_prediction_hz"]
             if abs(h["drift"] - d) > tol:
                 continue
-            if abs(h["offset_from_prediction_hz"]) > window_hz:
-                far += 1
+            if abs(off) > window_hz:
+                here += 1
+            elif abs(off) > SELF_HZ and any(abs(off - x) <= SELF_HZ for x in beside):
+                here += 1
+                if h["snr"] >= floor:
+                    neighbours.append((s["pos"], h))
             elif h["snr"] >= floor and (best is None or h["snr"] > best["snr"]):
                 best = h
+        far += here
+        most = max(most, here)
         if best:
             near.append((s["pos"], best))
     k = len(near)
-    p = min(1.0, max(WIDE_BASE, far * 2 * window_hz / (n * width))) if n else 1.0
-    tail = (
-        sum(comb(n, i) * p**i * (1 - p) ** (n - i) for i in range(k, n + 1))
-        if k
-        else 1.0
-    )
+    p = min(1.0, max(WIDE_BASE, most * 2 * window_hz / width)) if n else 1.0
+    chance = min(1.0, p * (n - k + 1)) if k else 1.0
     stats = {
         "off_scans": n,
         "off_scans_with_line": k,
         "same_drift_lines_farther_away": far,
+        "most_in_one_scan": most,
+        "neighbours": len(neighbours),
         "chance_per_scan": round(p, 3),
-        "chance_of_this_many": round(tail, 4),
+        "chance_of_this_many": round(chance, 4),
     }
-    if not k or tail * D1_TRIALS >= CHANCE_MAX:
+    if neighbours:
+        pos, h = max(neighbours, key=lambda x: x[1]["snr"])
+        stats["neighbour_text"] = (
+            f"a line {h['offset_from_prediction_hz']:+.0f} Hz from the predicted place "
+            f"in OFF scan {pos} (S/N {h['snr']}) stands at the same place in the "
+            "on-star scan too: a neighbour of this line, not the line itself"
+        )
+    if not k or chance * D1_TRIALS >= CHANCE_MAX:
         return None, stats
     pos, h = max(near, key=lambda x: x[1]["snr"])
     return (
         f"D1: a line at the candidate's drift within {window_hz:.0f} Hz of the "
         f"predicted place in {k} of {n} OFF scans (scan {pos}: S/N {h['snr']} at "
         f"{h['offset_from_prediction_hz']:+.0f} Hz); chance of an unrelated line "
-        f"{tail:.3f}"
+        f"{chance:.3f}"
     ), stats
 
 
@@ -782,16 +813,18 @@ def decide(
         # the same drift was measured on the test signals' off-star scans at
         # 0.22% per scan (6 of 2,754; 95% upper limit 0.47%), so the 1% floor
         # of the wide part still holds
-        text, _ = off_wide(b, window_hz=JUMP_HZ)
+        text, wj = off_wide(b, window_hz=JUMP_HZ)
     if text:
         direct.append(text)
     elif ws["off_scans_with_line"]:
         flags.append(
             f"a line at the candidate's drift within {SAME_HZ:.0f} Hz of the predicted "
             f"place in {ws['off_scans_with_line']} of {ws['off_scans']} OFF scans, but "
-            f"{ws['same_drift_lines_farther_away']} more such lines farther away put "
+            f"up to {ws['most_in_one_scan']} more such lines in one of them put "
             f"the chance of an unrelated line at {ws['chance_of_this_many']:.2f}"
         )
+    elif wj.get("neighbour_text"):
+        flags.append(wj["neighbour_text"])
     fl = b.get("followed_line") or {}
     if fl.get("chance") is not None and fl["chance"] * D1_TRIALS < CHANCE_MAX:
         off = min(

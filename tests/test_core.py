@@ -1028,3 +1028,77 @@ def test_d14_closes_on_the_strict_reading_and_flags_short_of_it():
     short = {**rec, "share": 0.05}
     dec = triage.decide(_burst_bundle(survives), finecomb_rec=short)
     assert dec["status"] == "open" and finecomb.rule(short) in dec["flags"]
+
+
+def _wide_bundle(on, off):
+    """Six scans with the given blind detections: (Hz from the predicted
+    place, S/N), all at the candidate's drift, the on-star list in every ON
+    scan and the off-star list in every OFF scan."""
+    rows = lambda ls: [
+        {"offset_from_prediction_hz": o, "drift": 0.02, "snr": s} for o, s in ls
+    ]
+    return {
+        "case": {"drift": 0.02},
+        "seed": {"recovered": True, "seed_pos": 2, "freq_mhz": 1122.0, "drift": 0.02},
+        "scans": [
+            {
+                "pos": p,
+                "role": "OFF" if p % 2 else "ON",
+                "strongest_in_cutout": rows(off if p % 2 else on),
+            }
+            for p in range(6)
+        ],
+    }
+
+
+def test_d1_wide_counts_one_set_of_lines_once():
+    """Desk hand-in refute-09: the same six lines in every scan. Multiplying
+    the scans quoted 0.0325 and closed it however crowded the band."""
+    others = [(970.0, 150.0), (540.0, 130.0), (-1450.0, 120.0), (-1400.0, 80.0)]
+    band = [(0.0, 57.0), (750.0, 24.0)] + others
+    text, st = triage.off_wide(_wide_bundle(band, band))
+    assert text is None
+    assert st["off_scans_with_line"] == 3 and st["most_in_one_scan"] == 5
+    assert st["chance_of_this_many"] > 0.3
+    # alone in the band, the same line in all three OFF scans closes
+    text, st = triage.off_wide(_wide_bundle([(0.0, 57.0)], [(5.0, 57.0)]))
+    assert text.startswith("D1:") and st["chance_of_this_many"] == 0.01
+
+
+def test_d1_wide_sets_aside_a_neighbour_seen_on_the_star():
+    """Desk hand-in refute-10: the off-star line 633 Hz away stood 607 Hz from
+    the candidate in the candidate's own scan."""
+    b = _wide_bundle([(0.0, 24.6), (-607.0, 20.3)], [])
+    b["scans"][3]["strongest_in_cutout"] = [
+        {"offset_from_prediction_hz": -633.0, "drift": 0.029, "snr": 20.8}
+    ]
+    text, st = triage.off_wide(b, window_hz=triage.JUMP_HZ)
+    assert text is None and st["off_scans_with_line"] == 0 and st["neighbours"] == 1
+    assert "a neighbour of this line" in st["neighbour_text"]
+    # nothing beside the candidate on the star: the line itself has moved
+    b["scans"][2]["strongest_in_cutout"] = b["scans"][2]["strongest_in_cutout"][:1]
+    text, st = triage.off_wide(b, window_hz=triage.JUMP_HZ)
+    assert text.startswith("D1:") and st["neighbours"] == 0
+
+
+def test_candidate_needs_silence_off_the_star():
+    from coldcase import site
+
+    def c(on, off):
+        scan = lambda role, snr: {"role": role, "snr": snr, "ctrl": 10.0}  # noqa: E731
+        return {"scans": [scan("ON", x) for x in on] + [scan("OFF", x) for x in off]}
+
+    assert site.is_candidate(c([20, 20, 11.5], [3, 11.4, 9]))
+    assert not site.is_candidate(c([20, 20, 11.4], [3, 3, 3]))
+    # above its controls off the star too: s3r234
+    assert not site.is_candidate(c([20, 20, 20], [3, 3, 11.5]))
+
+
+def test_counter_is_net_of_reopenings(tmp_path, monkeypatch):
+    from coldcase import site
+
+    monkeypatch.setattr(site, "DATA", tmp_path)
+    h = site.counter(site.LAUNCH["closed"] + 544, 305)
+    assert "<b>305</b>" in h and "<b>544</b>" in h and "blind" not in h
+    (tmp_path / "blind.json").write_text('{"totals": {"open": 172, "closed": 2637}}')
+    assert "172 lines open, 2,637 closed" in site.counter(1150, 305)

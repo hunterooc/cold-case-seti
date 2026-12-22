@@ -722,7 +722,10 @@ def report(say=print):
     tables(led)
     q = lambda s: led.execute(s).fetchall()
     blocks = q(
-        "select count(*), count(distinct cadence), count(distinct target), sum(net_mb), sum(seconds), sum(error is not null) from bl_extra_blocks"
+        # a block whose download failed or was refused was not searched
+        "select count(*), count(distinct case when error is null then cadence end), "
+        "count(distinct case when error is null then target end), "
+        "sum(net_mb), sum(seconds), sum(error is not null) from bl_extra_blocks"
     )[0]
     planned = plan()
     was = q("select sum(net_mb), sum(seconds) from bl_extra_blocks_old")[0]

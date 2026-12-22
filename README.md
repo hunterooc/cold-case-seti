@@ -26,11 +26,11 @@ time, like cold cases. Each is measured again in the raw files, and closed
 only when a written rule explains it. Every case has a public page with the
 plot and the reason.
 
-| 1,457                                     | 1,160                           | 295                                       | 4                                                                                       |
+| 1,457                                     | 1,150                           | 305                                       | 5                                                                                       |
 | :---------------------------------------- | :------------------------------ | :---------------------------------------- | :-------------------------------------------------------------------------------------- |
-| discarded signals examined, in three sets | explained, each by a named rule | still open: not explained by these checks | of these pass our written test for a candidate; we read all four as most likely local |
+| discarded signals examined, in three sets | explained, each by a named rule | still open: not explained by these checks | of these pass our written test for a candidate; we read all five as most likely local |
 
-<sub>Counts as on [coldcaseseti.org](https://coldcaseseti.org) on 21 December 2026. The site always has the current ones.</sub>
+<sub>Counts as on [coldcaseseti.org](https://coldcaseseti.org) on 22 December 2026. The site always has the current ones.</sub>
 
 ## Three ways in
 
@@ -93,16 +93,16 @@ five other lines exactly where harmonics of one oscillator would sit.
 ## What it has found
 
 - Most discarded signals were discarded for good reasons, and now each reason
-  is written down: 123 of the first 771 are shown to be local, 367 are a
+  is written down: 122 of the first 771 are shown to be local, 367 are a
   short burst reported as a drifting tone, 113 are not there when measured
   again.
 - None of the 771 is a candidate: none has a line 1.5 above its strongest
   control in all three on-star scans and in no off-star scan, which the way
-  they were picked largely rules out. Thirteen other signals do meet that
-  definition: four in the [second set](https://coldcaseseti.org/second/),
-  and nine among the survey's own follow-up list, another search's signals
+  they were picked largely rules out. Fifteen other signals do meet that
+  definition: five in the [second set](https://coldcaseseti.org/second/),
+  and ten among the survey's own follow-up list, another search's signals
   and a small extra draw. They stay open and listed; none is put forward as
-  a transmitter, and the four of the second set all show a line at the
+  a transmitter, and the five of the second set all show a line at the
   predicted place off the star, so we read them as most likely local.
 - Of the 771, the hardest one to explain is toward HIP36357 at
   2051.617 MHz; its frequency times 240/221 lands on 2228.00007 MHz, a lead

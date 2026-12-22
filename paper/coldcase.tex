@@ -25,13 +25,13 @@ near-miss hits from the Breakthrough Listen Green Bank search of 1327
 stars, and the 34 events its inspection table flags for
 follow-up. Each case is measured in its six-scan cadence against about 46
 control windows and closed only by coded rules on direct evidence.
-Of the 771 hits, 123 are shown to be local, 367 are single-sample bursts,
-113 could not be reproduced, 2 have no public data, and 166 hits in 128
+Of the 771 hits, 122 are shown to be local, 367 are single-sample bursts,
+113 could not be reproduced, 2 have no public data, and 167 hits in 129
 events are unexplained. None is a candidate, meaning a line 1.5 above its
 strongest control in every ON scan and no OFF scan that no rule closes; their selection largely
 ensures this. Of the 34 flagged events, 27 are closed. Five of the other
 seven meet that definition, as do two of six signals named by a later
-search and six of 387 further hits, checked less fully; we put none of the thirteen forward as a
+search and eight of 387 further hits, checked less fully; we put none of the fifteen forward as a
 transmitter. Beside real cases the rules wrongly close about 3\% of sky-only
 injections, or 5 to 9\% counting those hidden under stronger real lines,
 against 0.4\% at random frequencies. We give a frequency-permutation
@@ -295,8 +295,9 @@ Where a rule depends on a coincidence, such as a line near the predicted
 place in an OFF scan, it closes the case only when the chance of an
 unrelated line doing the same is below 5\%, with that chance estimated from
 the same data. For the wide part of D1 and for D7 the chance is never taken
-below 1\% per scan; the crowded and
-followed-line parts of D1 have no floor. Nineteen queue closures rest on one
+below 1\% per scan, and since 2026 December 22 the OFF scans of one case are not
+taken as independent (Section~\ref{sec:errors}); the crowded and
+followed-line parts of D1 have no floor. Eighteen queue closures rest on one
 of these chance estimates alone; the sum of their chances, the number of
 them expected to be coincidences, is 0.4. The allocation or occupancy of
 the band is never used to close a case.
@@ -366,7 +367,7 @@ The test signals have limits that matter for every rate quoted below. They
 are injected with the pipeline's own conventions, so they cannot reveal a
 misreading of the catalogue (Section~\ref{sec:errors}). They exercise rules
 D1 to D4 only. And none drifts faster than 0.5\,\hzs, while three quarters of
-the queue and 90 of the 128 open events do; a separate test, made afterwards,
+the queue and 91 of the 129 open events do; a separate test, made afterwards,
 covers those drifts, and a second covers the slow cases at their own places (Section~\ref{sec:fast}).
 
 \subsection{Other stars in the days around} \label{sec:probe}
@@ -622,12 +623,12 @@ recovered and closed by a rule: 4 of 918, or 0.4\% (95\% interval 0.2\% to
 spectra where real interference sat near the predicted track in an OFF
 scan. One of the unrecovered signals was also closed, as a burst, under a
 real burst ten times its strength. In real data one cannot know that a
-signal is masked: counting the 5 masked signals that were closed, the rate
-is 9 of 928, or 1.0\% (0.5\% to 1.8\%). Counted unconditionally, 33 of 952
+signal is masked: counting the 4 masked signals that were closed, the rate
+is 8 of 928, or 0.9\% (0.4\% to 1.7\%). Counted unconditionally, 32 of 952
 sky-only signals (3.5\%) did not stay open, most of them because they were
 too weak to recover.
 
-Of the 469 unmasked leaks, 338 were caught (72\%; 68\% to 76\%). That
+Of the 469 unmasked leaks, 337 were caught (72\%; 68\% to 76\%). That
 figure describes the chosen mix of injections more than the rules. The
 catch rate rises with the nominal off-source \sn\ from 8\% below 4, through
 34\% (4 to 6) and 64\% (6 to 8), to 92\% (8 to 12) and 99\% above 12; and
@@ -662,18 +663,18 @@ being weak off the source or in crowded spectra.
 \startdata
 Pilot & 20 of 21 & 0 & 9 of 10 \\
 Holdout, random frequencies & 18 of 20 & 0 & 4 of 10 \\
-Queue, running & 914 of 952 & 4\tablenotemark{a} & 338 of 469 \\
-Flagged events & 59 of 60 & 0 & 14 of 30 \\
+Queue, running & 914 of 952 & 4\tablenotemark{a} & 337 of 469 \\
+Flagged events & 59 of 60 & 0 & 13 of 30 \\
 Slow drifts, beside real cases & 304 of 380 & 10\tablenotemark{c} & 316 of 329 \\
 Fast drifts, beside real cases & 1054 of 1158 & 33\tablenotemark{b} & 1114 of 1126 \\
-Fresh, beside real cases, rules frozen & 1357 of 1538 & 38\tablenotemark{d} & 1438 of 1457 \\
+Fresh, beside real cases, rules frozen & 1358 of 1538 & 37\tablenotemark{d} & 1433 of 1457 \\
 Second set, rules frozen & 485 of 531 & 5\tablenotemark{e} & 119 of 215 \\
 \enddata
-\tablenotetext{a}{Of 918 recovered and unmasked. A further 24 were not recovered (one of them closed as a burst) and 10 were masked (5 of them closed). Seven of the 476 leaks were masked.}
+\tablenotetext{a}{Of 918 recovered and unmasked. A further 24 were not recovered (one of them closed as a burst) and 10 were masked (4 of them closed). Seven of the 476 leaks were masked.}
 \tablenotetext{b}{Of 1087 found and unmasked (Section~\ref{sec:fast}). Of the leaks, 1126 were found and unmasked.}
 \tablenotetext{c}{Of 314 found and unmasked; 49 were masked. Of the leaks, 329 were found and unmasked.}
-\tablenotetext{d}{Of 1395 found and unmasked (6 of 309 slow, 32 of 1086 fast); 98 were masked. Of the leaks, 1457 were found and unmasked. With D1 as it was before the correction of Section~\ref{sec:errors}: 41 closed (35 of 1086 fast) and 1439 leaks caught.}
-\tablenotetext{e}{Of 409 where the planted line was the one found. Signals given to two cases of one download are counted once (861 signals, 797 distinct). Of the other 122 sky-only signals, 103 returned a real line of the band in its place and 19 were not recovered; counting every recovered one, 27 of 512 were closed (Section~\ref{sec:second}). Of the 266 distinct leaks, 215 returned the planted line, 50 another line, and 1 none.}
+\tablenotetext{d}{Of 1395 found and unmasked (6 of 309 slow, 31 of 1086 fast); 98 were masked. Of the leaks, 1457 were found and unmasked. With D1 as it was before the two corrections of Section~\ref{sec:errors}: 41 closed (35 of 1086 fast) and 1439 leaks caught.}
+\tablenotetext{e}{Of 409 where the planted line was the one found. Signals given to two cases of one download are counted once (861 signals, 797 distinct). Of the other 122 sky-only signals, 103 returned a real line of the band in its place and 19 were not recovered; counting every recovered one, 24 of 512 were closed (Section~\ref{sec:second}). Of the 266 distinct leaks, 215 returned the planted line, 50 another line, and 1 none.}
 \end{deluxetable}
 
 \begin{figure*}
@@ -730,10 +731,10 @@ draws. Of the 1395 sky-only signals found and unmasked, 41 were closed:
 2.9\% (2.2\% to 4.0\%), 6 of 309 at drifts below 0.5\,\hzs\ (1.9\%) and
 35 of 1086 above (3.2\%), 38 of them as seen off the source and 3 as
 bursts; 1439 of the
-1457 leaks were caught. Run again after the correction of D1
-(Section~\ref{sec:errors}), the same set closes 38: 2.7\% (2.0\% to
-3.7\%), 6 of 309 slow and 32 of 1086 fast, 35 as seen off the source and 3
-as bursts; 1438 of the 1457 leaks are caught. This is the out-of-sample
+1457 leaks were caught. After the two corrections of D1
+(Section~\ref{sec:errors}), the same set closes 37: 2.7\% (1.9\% to
+3.6\%), 6 of 309 slow and 31 of 1086 fast, 34 as seen off the source and 3
+as bursts; 1433 of the 1457 leaks are caught. This is the out-of-sample
 rate for rules D1 to D4.
 
 These rates leave out the masked signals, and in real data one cannot know
@@ -764,11 +765,12 @@ flagged (0.3\%), both at drifts above 2.5\,\hzs; their pulls have a scaled
 median absolute deviation of 1.2, so at those drifts the errors are about
 20\% too small.
 
-\subsection{Four errors of our own} \label{sec:errors}
+\subsection{Five errors of our own} \label{sec:errors}
 
 Two errors were found by hand, not by the controls, and every stored case
 was measured again from cached data after each. A third was found by a
-test on new cases, and a fourth when a sky map came out different twice.
+test on new cases, a fourth when a sky map came out different twice, and
+a fifth by a reader.
 
 Until the drift sign of Section~\ref{sec:sign} was noticed, the pipeline
 followed every drifting case in the wrong direction. A wrong-way track
@@ -809,8 +811,9 @@ The fresh set of Section~\ref{sec:fast}, run again with the corrected
 rule, closes 38 of its 1395 sky-only signals where it closed 41, and
 catches 1438 of 1457 leaks where it caught 1439; the two earlier sets
 beside the cases were not run again. Of the 100 hits of the two draws, 76
-were closed at the time, D14 (Section~\ref{sec:comb}) has closed one more
-since, and 23 are open. Two of the open ones exceed their strongest control window by 1.5 in
+were closed at the time, D14 (Section~\ref{sec:comb}) closed one more, the
+fifth correction below reopened three, and 26 are open. Two of those open at the
+time exceed their strongest control window by 1.5 in
 all three ON scans and in no OFF scan, and so meet the definition of a
 candidate (Section~\ref{sec:followup}): HIP\,69357 at
 1527.877\,MHz and HIP\,71395 at 1575.025\,MHz. Both are in satellite
@@ -849,6 +852,33 @@ of the one degree below which a scan is not counted. The numbers of
 Section~\ref{sec:belt} barely moved (the median from 7.3 to 7.4 degrees).
 No outcome changed.
 
+The fifth error was found on 22 December 2026, by the GitHub user
+ivolunu-rgb, in two reviews of single closures on the project's public desk.
+It is in the wide part of D1, which accepts a line of the same drift up to
+300\,Hz from the predicted place. Its chance was a binomial tail over the OFF
+scans, as if each scan drew new unrelated lines; a crowded band holds the
+same lines in every scan. With the six lines kept for each scan, a line near
+the place in all three OFF scans could never be given a chance above 0.033,
+so such a case always closed. And the rule counted an OFF line that stands
+at the same place beside the signal in the ON scan too, which is a neighbour
+and not the signal. Now one set of lines is counted once: the chance is that
+of the OFF scan with most other lines, times one more than the number of OFF
+scans without the line; and an OFF line within 60\,Hz of a neighbour in the
+ON scan is set aside. Decided again on every stored case, 16 closures of this
+paper lost their only reason: one of the queue, eleven of the second set and
+a twelfth there that rested on its companions, and three of the two draws
+above. In the fresh set of
+Section~\ref{sec:fast} the rules now close 37 of the 1395 sky-only signals, where
+they closed 38 after the third correction, and catch 1433 of the 1457 leaks, where they caught 1438;
+only the 19 cases in which the change can matter, and 25 others as a check,
+were run again, and nothing changed in the 25. On every stored test
+signal D1 closes 11 of 2203 sky-only signals, as before, and catches 709 of 1106 leaks
+where it had caught 712: the test signals, few of which sit in crowded
+bands, had not shown the fault. The counts in this paper are those after it.
+One of the three reopened hits of the draws, HIP\,114570 at 1575.922\,MHz, in a satellite
+downlink band, meets the definition of a candidate; it has a line of \sn\ 12
+to 21 at the predicted place in all three OFF scans.
+
 \section{Results} \label{sec:results}
 
 \subsection{The 771 near-miss hits} \label{sec:queue}
@@ -884,11 +914,11 @@ of them (95\% interval 68\% to 80\%, resampling events), against 85\% (656
 of 769) of the queue hits. Failure to reproduce is common among ordinary
 catalogued hits, so it is not evidence that a hit was spurious.
 
-\emph{Open: 166 hits in 128 events.} By the criterion of
+\emph{Open: 167 hits in 129 events.} By the criterion of
 Section~\ref{sec:method}, 97 events are present in one ON scan, 2 in two,
-none in all three, and 29 in none: in those 29 the line was found by the
+none in all three, and 30 in none: in those 30 the line was found by the
 seed search but does not exceed its strongest control window by 1.5 in any
-scan. Eighty of the 128 drift faster than 1\,\hzs.
+scan. Eighty-one of the 129 drift faster than 1\,\hzs.
 
 Ninety-three of the open hits had been closed by the first version of the
 rules and were reopened after the review of this manuscript, when three
@@ -909,7 +939,8 @@ signal has sidebands). None of the hidden test signals changed outcome
 under the new rules, so the rates of Section~\ref{sec:validation} stand.
 
 Three further checks were run on the 129 events open before D14, which has
-closed one of them since. For 37 of the 129, the
+closed one of them since; another, reopened on 22 December
+(Section~\ref{sec:errors}), had the same checks and nothing was found. For 37 of the 129, the
 star was observed again in the same band, on 62 other days in all, and the
 line was absent every time at both the topocentric and the Earth-shifted
 frequency; the other 92 have no such day. A comparison of each
@@ -938,7 +969,7 @@ our rules it is still only a flag. All 129 events have now had all
 three checks.
 
 The bend of the line (Section~\ref{sec:rules}) could be measured in 40 of
-the 166 open hits, in 24 events; in the others the line is too weak in
+the 167 open hits, in 24 events; in the others the line is too weak in
 single samples. Thirteen hits in nine events are flagged, with bends from
 $4.7\times10^{-4}$ to $4.5\times10^{-2}$\,Hz\,s$^{-2}$, 90 to 15{,}000 times
 what the Earth's motion gives. Lines of one event bend alike: three lines
@@ -980,7 +1011,7 @@ opinion closes and opens nothing.
 \tablehead{\colhead{Outcome} & \colhead{Hits}}
 \startdata
 \multicolumn{2}{l}{\emph{Shown to be local}} \\
-\quad Seen off the source (D1) & 97 \\
+\quad Seen off the source (D1) & 96 \\
 \quad Lines of human clocks (D2, D6) & 23 \\
 \quad Toward other stars within half an hour (D7) & 1 \\
 \quad Companion seen off the source (D8) & 1 \\
@@ -994,7 +1025,7 @@ opinion closes and opens nothing.
 \quad No line at the catalogue position & 33 \\
 \multicolumn{2}{l}{\emph{Other}} \\
 \quad No public data & 2 \\
-\quad Not explained by these checks & 166 \\
+\quad Not explained by these checks & 167 \\
 \enddata
 \end{deluxetable}
 
@@ -1516,7 +1547,7 @@ HIP\,21556\tablenotemark{c} & 57708.28 & 2200.929 & $-0.010$ & 181, 91.5, 145 & 
 HIP\,19855\tablenotemark{c} & 57722.26 & 2200.929 & $-0.010$ & 4330, 3578, 2030 & 3761, 1086, 628 & 654, 552, 720 & 0.0051, 0.015, \textbf{0.063} \\
 \enddata
 \tablenotetext{a}{The first OFF scan holds a stronger line of another drift beside the predicted place and its track is not counted (Section~\ref{sec:errors}); the other two hold no line.}
-\tablenotetext{b}{Closed afterwards by D8: a line elsewhere in the band that rises and falls with it is itself closed by D1.}
+\tablenotetext{b}{Closed afterwards by D8, for companions closed by D1, and open again since D1 was corrected.}
 \tablenotetext{c}{Closed afterwards by D14: a line of a comb that is in the OFF scans as well.}
 \tablecomments{MJD is the start of the ON scan that holds the catalogued hit. Drift is the measured one, with the sign of Section~\ref{sec:sign}; one step of the search is about 0.01\,\hzs. The \sn\ columns give the track in the three ON scans and in the three OFF scans, in order, and the ON track's \sn\ less that of the strongest control window of its scan. The last column is, for each OFF scan, the chance from its own control windows of an unrelated line of \sn\ 8 or more that close to the predicted place. D1 takes the largest of the three (in bold), times one more than the number of OFF scans without a line, and closes when that is below 0.05.}
 \end{deluxetable*}
@@ -1643,8 +1674,19 @@ strong in the ON scans and plain in only the last OFF scan, where a line of
 three OFF scans. The first version of D14 closed the case, with two OFF
 scans agreeing; for the second of them that depended on where the search
 for the spacing started. As the rule now stands one of the three agrees, and the case is
-open. We still read it as most likely local. Four of the nine stay open,
-HIP\,43790, HIP\,112915, HIP\,31167 and HIP\,12530, and 27 of the set.
+open. We still read it as most likely local. After D14 four of the nine were open and 27 of the set.
+
+The correction of D1 on 2026 December 22 (Section~\ref{sec:errors}) came
+after all of this, and the counts above are those before it. Eleven of the
+251 cases D1 had closed here rested on its wide part alone. They then had the
+checks of the others: D7 closes four of them, and seven are open. The two
+companions of HIP\,21402 had been closed by the same part, so D8 no longer
+closes it; it has a line of \sn\ 63 to 154 at the predicted place in all three OFF
+scans, and we read it as most likely local. The set now has 252 closed, 240 of them by D1 (54 on
+chance estimates alone), and 35 open. Five of the nine are open, HIP\,43790, HIP\,21402,
+HIP\,112915, HIP\,31167 and HIP\,12530. None of the seven meets the
+definition; HIP\,15411 at 1934.993\,MHz exceeds its controls by more than 1.5 in all three ON
+scans, but also in the last OFF scan. The two AI readers have not read the seven.
 
 The hidden test signals of this set say what its open list is worth.
 Cases of one cadence and coarse channel share their downloads and were
@@ -1652,11 +1694,11 @@ given the same three test signals, so the 861 signals are 797 distinct
 ones, and we count each once. Of 531 sky-only signals, 409 returned the
 planted line, and of these the rules closed 5, 1.2\% (0.5\% to 2.8\%). Of
 the other 122, 103 returned a real line of the band in its place and 19
-were not recovered; 22 of the 103 and all 19 were closed. Thirty-two of
+were not recovered; 19 of the 103 and all 19 were closed. Thirty-two of
 the 103 lie 25 to 60\,Hz from the planted place at the planted drift and
 may be the planted line just outside the 25\,Hz we allow; 30 of those are
-open. Counting every recovered sky-only signal the rules closed 27 of 512
-(5.3\%, 3.6\% to 7.6\%), and counting all 46 of 531 (8.7\%). Scored by the
+open. Counting every recovered sky-only signal the rules closed 24 of 512
+(4.7\%, 3.2\% to 6.9\%), and counting all 43 of 531 (8.1\%). Scored by the
 planted line, as here, the running test signals of the queue, which share
 none, had 3 of 855 closed (0.35\%), about a third of this set's rate;
 beside the real cases of the queue, scored otherwise, the rate was about
@@ -1665,12 +1707,13 @@ distinct leaks, 215 returned the planted line, and the rules caught 119 of
 them, 55\% (49\% to 62\%), where the queue's running signals had 72\%
 (Table~\ref{tab:controls}); these leaks are placed off the star at 12 to
 25\% of their strength on it, and they say how weak a local line can be
-and stay open, not how many of the 287 real cases are local (D1 closed 251
+and stay open, not how many of the 287 real cases are local (D1 closes 240
 of those). An open case of this set may well be local, and for it meeting
 the definition says little: there is one observation, in a spectrum whose
 control windows are high, and three of the rules, D6, D8 and D9, were run on only
-nine of its cases. None of rules D1 to D9
-was changed because of what appeared.
+nine of its cases. No rule
+was changed because of what appeared here; the correction of D1 came from two
+lines of another search.
 
 \section{Discussion} \label{sec:discussion}
 
@@ -1684,8 +1727,8 @@ cannot be predicted well and the rules wrongly close several times more
 test signals; and when a line's
 drift wanders between scans. Five of the seven open flagged events have a
 line of their drift toward other stars near their frequency and stay open
-because that cannot be told from chance in those bands. Twenty-nine of the
-128 open events of the queue do not exceed their control windows in any
+because that cannot be told from chance in those bands. Thirty of the
+129 open events of the queue do not exceed their control windows in any
 scan, and 93 open hits are there because a condition that once closed them
 was judged too weak. A
 reader interested in candidates should discount the open list accordingly;
@@ -1735,11 +1778,11 @@ same controls that score them; a fresh set beside the cases, made after
 the rules were frozen, gives the same rate of about 3\%. The second set
 (Section~\ref{sec:second}) was drawn with limits per star and per 10\,MHz
 and at \sn\ 25 or more, so its rates are not those of its class. The
-thirteen open cases that meet the definition of a candidate were not
-examined alike: the five flagged events and the four of
+fifteen open cases that meet the definition of a candidate were not
+examined alike: the five flagged events and the five of
 Section~\ref{sec:second} went through rules D1 to D9 and D14, the
 two of Section~\ref{sec:external} through all but D6 and D8, and the
-two of Section~\ref{sec:errors} through D1 to D5, D7 and D14. The
+three of Section~\ref{sec:errors} through D1 to D5, D7 and D14. The
 running test signals stop at 0.5\,\hzs\ and sit at random frequencies; the
 tests beside real cases were made from cached data. Rule D9 was tested on
 760 pretend events at random frequencies and closed one; D5 and D7 closed
@@ -1771,14 +1814,14 @@ from the Breakthrough Listen 1327-star survey and the 34 events flagged for
 follow-up in its inspection table. None of the 771 meets our definition of
 a candidate, which their selection largely fixes. Five of the 34 flagged
 events do and remain open, as do two of six signals named by another search
-and six of 387 further hits drawn from the class the selection left out;
-we put none of the thirteen forward as a sign of a transmitter beyond the
+and eight of 387 further hits drawn from the class the selection left out;
+we put none of the fifteen forward as a sign of a transmitter beyond the
 Earth.
 
 \begin{enumerate}
-\item Of the 771 hits, 123 are shown to be local, 367 are single 18\,s
-bursts and not steady tones, 113 could not be reproduced, and 166 hits in
-128 events are not explained. Most of the unexplained events lie where the
+\item Of the 771 hits, 122 are shown to be local, 367 are single 18\,s
+bursts and not steady tones, 113 could not be reproduced, and 167 hits in
+129 events are not explained. Most of the unexplained events lie where the
 method has little power, and 93 of the hits are unexplained because the
 review of this work found the evidence that had closed them too weak.
 \item Of the 34 flagged events, 27 are closed, 19 as measurable off the
@@ -1815,11 +1858,11 @@ toward two stars twelve days apart, and a line within 1.5\,kHz of it is
 catalogued toward 17 other stars over four months of 2016. No coded rule
 closes them, and we report them open.
 \item Of 289 further hits drawn from the class the selection left out,
-287 were measured: 260 are closed, all as local, and 27 are open
+287 were measured: 252 are closed, all as local, and 35 are open
 (Section~\ref{sec:second}). Nine met our definition of a candidate under
-rules D1 to D5 and D7; D8 then closed two, by a companion line that is
+rules D1 to D5 and D7; D8 then closed one, by a companion line that is
 itself local, D6 and D9 closed none, and D14 closed three, as lines of
-combs that are in the OFF scans too. Four stay open. Each of
+combs that are in the OFF scans too. Five stay open. Each of
 the nine has a line at the predicted place in at least one OFF scan, eight
 in all three; in five of those eight either of the two clearer OFF scans
 would have been enough for D1 alone, and the third, too crowded, kept the
@@ -1828,7 +1871,7 @@ hit tables list toward about 2000 other stars, a count made after they
 were seen; two hits in it with the same pattern were closed. On this set
 the rules closed 1.2\% of the distinct sky-only test signals whose planted
 line was found, three to four times the rate of the queue's running
-signals scored the same way, and 5.3\% of those that returned any line;
+signals scored the same way, and 4.7\% of those that returned any line;
 they left open 45\% of the weak leaks. These open cases weigh little.
 \end{enumerate}
 
@@ -1856,7 +1899,7 @@ helpdesk on November 25; no reply had been received at the time of submission.
 The idea of donating idle computer time to this problem is that of
 SETI@home \citep{Anderson2002,Anderson2025}. The combs that led to rule D14
 were pointed out by the GitHub user ivolunu-rgb on the project's public
-review desk.
+review desk, as were the two faults of D1 corrected on 2026 December 22.
 
 The pipeline, its tests, the analysis scripts and a first draft of this
 manuscript were written with a large-language-model coding assistant

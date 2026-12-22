@@ -543,7 +543,7 @@ near-miss,q00541,HIP40774,2272.876095,-1.7315,57837.97078,50.0,not explained,,
 near-miss,q00542,HIP80644,2250.158726,-0.8897,57841.37251,49.6,not a steady tone,D4: half or more of the power in one sample,D4: 100% of the track's power is in one time sample
 near-miss,q00543,HIP12447,2251.405454,2.6499,58016.42713,49.1,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00544,Hip14954,2737.145249,-0.0383,57635.49294,48.7,shown to be local,D1,"D1: a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 13.1 at -8.2 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.038"
-near-miss,q00545,HIP19859,2205.004952,-0.4114,57722.29558,48.7,shown to be local,D1,D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 3: S/N 42.3 at +16 Hz); chance of an unrelated line 0.005
+near-miss,q00545,HIP19859,2205.004952,-0.4114,57722.29558,48.7,shown to be local,D1,"D1: the line followed from scan to scan reaches off-star scan 3 (S/N 42.3, drift -0.450 Hz/s, +16 Hz from where it was heading); chance of an unrelated line that close 0.048"
 near-miss,q00546,HIP11048,2450.991336,-2.8508,57813.89304,48.2,not a steady tone,D4: nothing left without the strongest sample,D4: 57% of the track's power is in one time sample
 near-miss,q00547,HIP28103,2282.431931,2.2673,57906.71536,48.2,shown to be local,D1,D1: stacked OFF 26.7 above control maximum 13.0
 near-miss,q00548,HIP53767,1699.693192,-2.5125,57458.19865,47.9,not explained,,
@@ -591,7 +591,7 @@ near-miss,q00589,HIP53824,2295.004766,3.1952,57756.38252,39.6,not reproduced,no 
 near-miss,q00590,HIP86742,1708.522371,-3.1333,57513.34600,38.6,not explained,,
 near-miss,q00591,HIP44001,1344.373159,-0.2105,57749.47183,38.5,not a steady tone,D4: nothing left without the strongest sample,D4: 99% of the track's power is in one time sample
 near-miss,q00592,HIP76603,2262.213719,-1.6550,58013.99447,38.5,not a steady tone,D4: nothing left without the strongest sample,D4: 99% of the track's power is in one time sample
-near-miss,q00593,HIP56997,1699.935222,-3.8919,57476.32700,38.4,shown to be local,D1,D1: a line at the candidate's drift within 1000 Hz of the predicted place in 1 of 3 OFF scans (scan 3: S/N 9.0 at +772 Hz); chance of an unrelated line 0.030
+near-miss,q00593,HIP56997,1699.935222,-3.8919,57476.32700,38.4,not explained,,
 near-miss,q00594,HIP83591,1594.026649,-0.5518,57509.33748,38.3,shown to be local,D1,D1: stacked OFF 23.0 above control maximum 12.0
 near-miss,q00595,Gj412b,2289.653142,-0.1722,57656.68748,38.3,not a steady tone,D4: half or more of the power in one sample,D4: 100% of the track's power is in one time sample
 near-miss,q00596,HIP55705,2266.844178,-1.0523,57810.26576,38.2,not a steady tone,D4: nothing left without the strongest sample,D4: 96% of the track's power is in one time sample
@@ -682,7 +682,7 @@ near-miss,q00680,HIP13258,1648.343405,-3.1825,57476.82678,29.4,not explained,,
 near-miss,q00681,HIP55705,2263.851545,-3.3196,57810.26576,29.4,not a steady tone,D4: half or more of the power in one sample,D4: 60% of the track's power is in one time sample
 near-miss,q00682,HIP42748,1626.381126,3.2239,57749.36716,29.2,not a steady tone,D4: half or more of the power in one sample,D4: 93% of the track's power is in one time sample
 near-miss,q00683,GJ702A,2212.882968,-0.3348,57689.94390,29.1,not a steady tone,D4: nothing left without the strongest sample,D4: 95% of the track's power is in one time sample
-near-miss,q00684,HIP32851,1989.829515,0.0191,57722.38747,29.0,shown to be local,D14,"D14: the line is one tooth of a comb of lines about 868 Hz apart that fills its window (0.6% of places on the comb are as bright), and the predicted place is on a tooth of the same comb in 2 of the 3 off-star scan(s) that hold it"
+near-miss,q00684,HIP32851,1989.829515,0.0191,57722.38747,29.0,shown to be local,D14,"D14: the line is one tooth of a comb of lines about 868 Hz apart that fills its window (1.0% of places on the comb are as bright), and the predicted place is on a tooth of the same comb in 2 of the 3 off-star scan(s) that hold it"
 near-miss,q00685,HIP79672,1607.049053,0.0197,57444.52860,29.0,shown to be local,D1,D1: stacked OFF 58.4 above control maximum 11.3
 near-miss,q00686,HIP21556,1617.433854,-3.1924,57543.77774,29.0,not a steady tone,D4: nothing left without the strongest sample,D4: 98% of the track's power is in one time sample
 near-miss,q00687,HIP117712,1156.471934,3.5779,57752.85988,28.9,not a steady tone,D4: nothing left without the strongest sample,D4: 88% of the track's power is in one time sample
@@ -722,7 +722,7 @@ near-miss,q00720,HIP69414,1485.001684,0.2266,57508.19847,26.8,not explained,,
 near-miss,q00721,HIP59496,1642.016200,0.1971,57548.97927,26.8,not a steady tone,D4: nothing left without the strongest sample,"D4: nothing is left of the track without its strongest time sample (S/N 6.64 on the whole scan, 3.04 without it, against 3.31 in its control windows): a flash"
 near-miss,q00722,HIP52469,2250.438021,3.0134,57869.95782,26.7,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00723,HIP82817,2274.505620,-3.1282,58019.00978,26.7,not a steady tone,D4: nothing left without the strongest sample,D4: 57% of the track's power is in one time sample
-near-miss,q00724,HIP29432,1110.995979,0.2583,57886.90606,26.7,shown to be local,D1,D1: a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans (scan 1: S/N 34.4 at +95 Hz); chance of an unrelated line 0.030
+near-miss,q00724,HIP29432,1110.995979,0.2583,57886.90606,26.7,shown to be local,D1,"D1: the line followed from scan to scan reaches off-star scan 1 (S/N 34.4, drift +0.258 Hz/s, +95 Hz from where it was heading); chance of an unrelated line that close 0.021"
 near-miss,q00725,Hip56630,1617.279120,-3.8553,57626.83264,26.6,not a steady tone,D4: nothing left without the strongest sample,D4: 99% of the track's power is in one time sample
 near-miss,q00726,HIP13402,1112.111837,0.0690,57541.70550,26.5,shown to be local,D1,D1: OFF scan margin over controls scan 1: +1.5
 near-miss,q00727,HIP14293,2224.463074,-3.4822,57992.41979,26.5,not a steady tone,D4: half or more of the power in one sample,D4: 63% of the track's power is in one time sample

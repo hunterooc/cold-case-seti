@@ -114,7 +114,8 @@ BLIND = ROOT / "cases" / "bl_extra" / "report.json"
 # tools/make_units.py): each closed by one reason whose chance is near 0.05,
 # one line per group, cutouts in the cache, the five nearest the limit (ties
 # by S/N on the galaxy), chosen on 2026-12-17. Closed blind lines get no page
-# otherwise; these do, so the unit can point at one.
+# otherwise; these do, so the unit can point at one. Two of them, refute-09 and
+# refute-10, are open again since 2026-12-22 and have their page as open lines.
 BLIND_REFUTE = [
     "bx638545_1599609_h02",
     "bx96efee_1177734_h17",
@@ -145,10 +146,12 @@ REVIEWED = (
     "it with the same pattern were closed. Counting every test signal placed on the "
     "star where any line was found, 27 of 512 were wrongly closed. The rules D6, D8 and "
     "D9 were run afterwards on the nine (16 December): D8 closed two, whose lines rise "
-    "and fall with a line elsewhere in the band that is itself local. D14, written on "
+    "and fall with a line elsewhere in the band that is itself local. One of the two, "
+    "HIP21402, is open again since 22 December: its companions had been closed by a part "
+    "of D1 that counted chance wrongly. D14, written on "
     "21 December, closes three more, each one tooth of a comb of lines that is also there "
     "off the star. It closed a fourth, HIP12530, for a few hours: a blind review found "
-    "that the comb off the star was another one, and the case is open again. Four stay "
+    "that the comb off the star was another one, and the case is open again. Five stay "
     "open. "
     f'<a href="{REVIEW_URL}">The review</a>'
 )
@@ -700,7 +703,8 @@ def export_blind(band_of):
 def blind_refute(band_of):
     """The closed lines of BLIND_REFUTE, as closed cases with a page. Their
     status and reason come from the search's table in the ledger; they are
-    not counted in the search's totals or drawn on its strip."""
+    not counted in the search's totals or drawn on its strip. One that was
+    reopened is left out here: it is among the open lines."""
     from . import ledger
 
     led = sqlite3.connect(f"file:{ledger.PATH}?mode=ro", uri=True)
@@ -710,7 +714,9 @@ def blind_refute(band_of):
             "select target, status, verdict, why from bl_extra where case_id=?",
             (cid,),
         ).fetchone()
-        assert row and row[1] == "closed", (cid, row)
+        assert row, cid
+        if row[1] == "open":
+            continue
         target, _, verdict, why = row
         why = json.loads(why) if why and why.startswith("[") else [why or ""]
         b = json.loads((EV / cid / "evidence.json").read_text())
@@ -845,7 +851,7 @@ def export_set(led, band_of, name, hits=None):
             "none": tot["none"],
             "no_data": tot["no_data"],
             "unread": unread,
-            "open_all_three": sum(1 for c in opens if on_present(c) == 3),
+            "open_all_three": sum(1 for c in opens if is_candidate(c)),
             "open_unseen": sum(1 for c in opens if on_above(c) == 0),
             "read": sum(1 for c in opens if c["readers"]),
             "checked": {
@@ -887,7 +893,8 @@ def on_above(c):
 def on_present(c):
     """On-star scans in which the line is PRESENT_MARGIN or more above its
     strongest control window. The definition of a candidate asks for this in
-    all three; on_above takes any margin and is not that test."""
+    all three (see is_candidate); on_above takes any margin and is not that
+    test."""
     return sum(
         1
         for s in c["scans"]
@@ -895,6 +902,19 @@ def on_present(c):
         and s.get("snr") is not None
         and s.get("ctrl") is not None
         and s["snr"] - s["ctrl"] >= PRESENT_MARGIN
+    )
+
+
+def is_candidate(c):
+    """The written definition of a candidate: PRESENT_MARGIN or more above the
+    strongest control window in all three on-star scans and in no off-star
+    scan. Until 2026-12-22 the pages looked at the on-star scans only."""
+    off = [s for s in c["scans"] if s["role"] == "OFF"]
+    return on_present(c) == sum(s["role"] == "ON" for s in c["scans"]) == 3 and not any(
+        s.get("snr") is not None
+        and s.get("ctrl") is not None
+        and s["snr"] - s["ctrl"] >= PRESENT_MARGIN
+        for s in off
     )
 
 
@@ -1550,7 +1570,7 @@ def case_page(c, by, cases, has_plot):
                 "on-star scan. No rule closes it, so it stays open, but there is "
                 "little here to explain.</p>"
             )
-        if second and on_present(c) == len(on) == 3:
+        if second and is_candidate(c):
             extra = (
                 '<p class="note">The line stands 1.5 or more above its strongest '
                 "control in all three on-star scans and in no off-star scan, and no "
@@ -1810,11 +1830,12 @@ def _know(c, by):
             "transmitter moving past the telescope does. Not enough to close it."
         )
     on = [s for s in c["scans"] if s["role"] == "ON" and not s.get("error")]
-    if c.get("set") in SETS and on_present(c) == len(on) == 3:
+    if c.get("set") in SETS and is_candidate(c):
         nr = SETS[c["set"]].get("not_run") or ()
         out.append(
             f"The line stands {PRESENT_MARGIN} or more above its strongest control in all "
-            "three on-star scans: the stricter written test the home page counts. It says "
+            "three on-star scans and in no off-star scan: the stricter written test the "
+            "home page counts. It says "
             "nothing about where the line comes from"
             + (f"; the rules {_and(list(nr))} were not run on this set" if nr else "")
             + ", and the checks below list what was found off the star. "
@@ -2450,6 +2471,34 @@ SET_TEXT = {
 }
 
 
+# The day the site went up and what it said then (commit ca2212cb); the home
+# page's counter is measured from it
+LAUNCH = {"day": "2 December 2026", "closed": 606, "open": 163}
+
+
+def counter(closed, open_):
+    """The home page's counter: open now, and closed since the site went up.
+    The second is a net count, closed today less closed on the first day, so a
+    case that is reopened comes off it. The blind search is told apart."""
+    more = ""
+    f = DATA / "blind.json"
+    if f.exists():
+        b = json.loads(f.read_text())["totals"]
+        more = (
+            f' Our <a href="/blind/">blind search of galaxies</a> is counted apart: '
+            f"{b['open']:,} lines open, {b['closed']:,} closed."
+        )
+    return (
+        '<section class="counter" aria-label="Signals open and closed">'
+        f'<p class="ct ct-open"><b>{open_:,}</b><span>signals open now</span></p>'
+        f'<p class="ct"><b>{closed - LAUNCH["closed"]:,}</b>'
+        f"<span>closed since the site went up, {LAUNCH['day']}</span></p>"
+        f'<p class="ct-note">On the first day {LAUNCH["closed"]:,} were closed and '
+        f"{LAUNCH['open']:,} open. A closure that does not hold comes off the count."
+        f"{more}</p></section>"
+    )
+
+
 def home_totals(t, names):
     """The home page's big numbers: the 771 and the sets measured apart
     (names, in order), added together, and one line that splits them again.
@@ -2494,6 +2543,7 @@ def home_totals(t, names):
         else split[0],
         all_examined=f"{ex:,}",
         all_closed=f"{closed:,}",
+        counter=counter(closed, open_),
         all_open=f"{open_:,}",
         all_cand=cand,
         all_sets=1 + len(sets),
@@ -2526,15 +2576,14 @@ def cand_line(names):
         got = [
             c
             for c in json.loads(f.read_text())["cases"]
-            if c["status"] == "open"
-            and on_present(c) == len([s for s in c["scans"] if s["role"] == "ON"]) == 3
+            if c["status"] == "open" and is_candidate(c)
         ]
         if got:
             cands += got
             where.append(f'the <a href="/{n}/">{n} set</a>')
     test = (
         f"stand {PRESENT_MARGIN} or more above the strongest control in all three "
-        "scans on the star, a stricter written test"
+        "scans on the star and in none off it, a stricter written test"
     )
     k = len(cands)
     if k == 0:
@@ -2808,12 +2857,12 @@ def build_set(name, d2):
             )
     cand = (
         f"Of the open ones, {t['open_all_three']} stand 1.5 or more above their "
-        "strongest control in all three on-star scans, which is this project's "
-        "written definition of a candidate. They are listed with the rest."
+        "strongest control in all three on-star scans and in no off-star scan, which is "
+        "this project's written definition of a candidate. They are listed with the rest."
         if t["open_all_three"]
         else "None of the open ones stands 1.5 or more above its strongest control "
-        "in all three on-star scans, which is this project's written definition "
-        "of a candidate."
+        "in all three on-star scans and in no off-star scan, which is this project's "
+        "written definition of a candidate."
     )
     ck = t["checked"]
     if ck["repeat"] == ck["session"] == ck["satellites"] == t["read"] == t["open"]:

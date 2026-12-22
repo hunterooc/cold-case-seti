@@ -1947,3 +1947,50 @@ written 0.4 stays, being the stricter. D14-closed cases no longer count as
 cases/ledger.before-s3r109.sqlite. Counts now: second set 260 closed, 27
 open; all three sets 1,160 closed, 295 open; thirteen signals meet the
 written test for a candidate.
+
+2026-12-22, D1 corrected; 78 cases open again. Two refute hand-ins of
+@ivolunu-rgb (refute-09 and refute-10, blind-search lines) found two faults in
+the wide part of D1 (`triage.off_wide`), both confirmed in the data. The
+chance was a binomial tail over the off-star scans, as if each drew new
+unrelated lines; a crowded band holds the same ones in every scan, and with
+six lines kept per scan 3 of 3 scans could never quote more than 0.0325, so
+they always closed. And an off-star line counted although the same line stood
+beside the candidate in the on-star scan. Now one set of lines counts once
+(the chance of the off-star scan with most other same-drift lines, times one
+more than the number of off-star scans without the line), and an off-star line
+within 60 Hz (`SELF_HZ`) of a neighbour in the on-star scan is set aside and
+flagged. The new chance is never smaller than the old one, so nothing open can
+close by it.
+
+Every stored case was decided again. 82 closures had rested on that part
+alone: 65 lines of the blind search (among them the lines of the two units), 12
+of the second set (s3r092 through two companions, D8), s3p046, s3q014, s3q018,
+q00593 and s4a297. The same-half-hour and other-day checks were then run on the 15 of
+the star sets that had none: D7 closes s3r093, s3r139, s3r203 and s3r206. The
+other 78 are open, approved by Luiz with the list before him. The satellite,
+fine-comb, drift and Green Bank checks were run on them; none closes, and D14 only
+flags s3p046. The 65 blind lines have no same-half-hour or other-day check,
+like every line of that search. The two AI readers have not read the reopened
+star cases other than s3r092. Reasons that quoted the old chance were written
+again in 2,072 closed cases. q00593 had been the subject of refute-04, whose
+closure we said held; under the corrected rule it does not.
+
+On the stored test signals: sky-only 11 of 2,203 wrongly closed, as before;
+leaks 709 of 1,106 caught (712 before). Beside real cases (the fresh set; the 19
+cases where the change can matter and 25 others run again, the rest kept):
+sky-only 37 of 1,395 (38 before), leaks 1,433 of 1,457 (1,438 before), nothing
+changed in the 25; file cases/fresh_beside_rules_d1wide.json.
+
+Counts now: 602 of the 771 closed and 167 open (129 events); second set 252 and
+35; third 296 and 103; all three sets 1,150 closed, 305 open. Fifteen signals
+meet the written test for a candidate: s3r092 is back and s3q018 is new. The
+pages had looked at the on-star scans only and would have counted s3r234,
+which also stands out in its last off-star scan; `site.is_candidate` now asks for
+both. The blind search's page counted observations whose download had
+been refused; it now counts the searched ones (115 observations, 82 galaxies).
+The home page has a counter: open now, and closed since 2 December, net of
+reopenings. Ledger backup: cases/ledger.before-d1-2026-12-22.sqlite.
+
+Found on the way and not acted on: q00122 and q00167 are closed by D8 through a
+companion closed as a burst, and today's D4 no longer calls those companions
+bursts. The companions' records are from 22 and 23 November.

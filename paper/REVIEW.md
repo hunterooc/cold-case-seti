@@ -579,3 +579,15 @@ Minor points: all in the text, except the brightness limit, whose sentence
 went with HIP12530, and the stored records of the flagged, external and
 two-draw cases, which are still not kept. No referee has read the section as
 it now stands.
+
+### After the review: D1 corrected, 22 December 2026
+
+Two hand-ins on the review desk (refute-09 and refute-10) found that the wide
+part of D1 counted the off-star scans as independent and could count a
+neighbour of the line. The rule was corrected and every stored case decided
+again (the fifth error of the section on errors). In the paper: 602 of the 771 closed
+and 167 open in 129 events; the second set has 252 closed and 35 open;
+fifteen signals meet the definition of a candidate; the fresh set closes 37 of
+1395 sky-only signals and catches 1433 of 1457 leaks. The section on the
+second set keeps the counts its reviews were made on and gives the change
+after them. No referee has read this change.

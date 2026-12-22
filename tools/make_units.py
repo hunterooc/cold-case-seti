@@ -194,7 +194,7 @@ def unit_md(u):
         f"Hand-in format: {BLOB}/desk/HANDIN.md, file "
         f"desk/handins/{u['id']}/<your-github-name>.json\n\n"
     )
-    if u["kind"] != "scout":
+    if u["kind"] != "scout" or u.get("handed_out"):
         return head + u["body"]
     if u["id"] in OLD_TERMS:
         return head + u["body"] + SCOUT_NOTE
@@ -1071,6 +1071,123 @@ def third_refute_units(d4):
     return units
 
 
+# The closures nearest the limit of the rule that made them, two of each part
+# of the rules where there are two (2026-12-22, by the corrected D1). Every one
+# rests on one reason, and its cutouts are on disk.
+LIMIT_REFUTE = [
+    ("s3r176", "crowded"),
+    ("s4a256", "crowded"),
+    ("q00522", "stack"),
+    ("s4a354", "stack"),
+    ("s4a398", "margin"),
+    ("s3r029", "wide"),
+    ("s4a238", "wide"),
+    ("q00123", "flash"),
+    ("q00276", "share"),
+    ("s3r025", "tooth"),
+]
+LIMIT_ASK = {
+    "crowded": "This part of D1 closes a line when a line of S/N 8 or more sits at the "
+    "predicted place in an off-star scan and an unrelated line that close is unlikely: "
+    "a chance under 0.05. This one is just under. Is the line off the star the same "
+    "line as the one on it (frequency, drift, shape)? Is the chance computed on a fair "
+    "stretch of the band?",
+    "stack": "This part of D1 adds the three off-star scans along the predicted track "
+    "and closes the line when the sum stands more than 1.0 above the strongest control "
+    "window. This one passes by little. Does the excess belong to this line, or to a "
+    "neighbour or a crowded band under the track? Does one scan make the whole sum?",
+    "margin": "This part of D1 closes a line when its track in one off-star scan stands "
+    "1.5 or more above the strongest control window. This one passes by 0.1. Is there a "
+    "line in that scan, or a chance peak or a neighbour that the track crosses?",
+    "wide": "This part of D1 closes a line when an off-star scan holds a line at the "
+    "same drift within 300 Hz (or 1,000 Hz) of the predicted place. It was corrected on "
+    "2026-12-22, after two hand-ins of this Desk showed that it could count a neighbour. "
+    "Is the off-star line this line, moved, or another one? Does it also stand at that "
+    "distance in the on-star scans, perhaps too weak for the search to list it?",
+    "flash": "This part of D4 closes a line when nothing is left of its track above the "
+    "control windows once the strongest time sample is taken out. Here what is left "
+    "misses the strongest control by very little. Is it a flash, or a steady or varying "
+    "line with one bright sample? Is the strongest control window a fair yardstick, or "
+    "does it hold a line of its own?",
+    "share": "This part of D4 closes a line when half or more of its track's power sits "
+    "in one time sample and the track does not stand above its controls without it. "
+    "This one is at 51%. Is the burst real, or could a steady line look like this, for "
+    "example by drifting out of the measured track, by a glitch, or by scintillation?",
+    "tooth": "D14 closes a line that is one tooth of a comb of evenly spaced lines when "
+    "the comb is there off the star too. The share of places on the comb as bright as "
+    "the line must be 2.0% or less; this one is at that limit. Is the line on the comb "
+    "in its own scan and off the star, and is it the same comb? A window can hold two.",
+}
+
+
+def limit_refute_units(*sets):
+    """Refute units for LIMIT_REFUTE, numbered last."""
+    folder = {"q": ("c", "ledger"), "s3r": ("s", "second"), "s4a": ("t", "third")}
+    by = {c["id"]: c for d in sets for c in d["cases"]}
+    units = []
+    for i, part in LIMIT_REFUTE:
+        c = by[i]
+        assert c["status"] == "closed" and len(c["why"]) == 1, (i, c["why"])
+        page, data = folder["q" if i[0] == "q" else i[:3]]
+        units.append(
+            {
+                "kind": "refute",
+                "ref": [i],
+                "title": f"Does the closure of {i} by {c['rule']} hold? ({c['star']}, "
+                f"{c['freq']:.3f} MHz)",
+                "body": (
+                    "## Inputs\n\n"
+                    + signal_block(c, {}, f"{WEB}/{page}/{i}/").replace(
+                        ", position not in our table", ""
+                    )
+                    + f"  closed by {c['rule']} on one reason (index 0 on the page):\n"
+                    f"  {c['why'][0]}\n"
+                    f"  the set as one file: {WEB}/data/{data}.json\n"
+                    f"  the rules and their error rates: {WEB}/rules/\n\n"
+                    f"## What to do\n\n{LIMIT_ASK[part]} "
+                    "The reason counts scans from 0 across all six; the page's table "
+                    "counts from 1. If the closure holds, say so: that is a result too. "
+                    "Hand in where the code should measure again; it decides.\n"
+                ),
+            }
+        )
+    return units
+
+
+def handed_out(kind):
+    """The units of a kind already in the list, with the text they were handed
+    out with. A refute unit is not written again from today's data: its case
+    may have been reopened since, by that very unit."""
+    units = [
+        u
+        for u in json.loads((SITE / "desk.json").read_text())["units"]
+        if u["kind"] == kind
+    ]
+    for u in units:
+        u["body"] = (UNITS / f"{u['id']}.md").read_text().split("\n\n", 2)[2]
+        u["handed_out"] = True  # the closing notes are in that text already
+    return units
+
+
+def refutes(d, d2, d4):
+    """The refute units handed out so far, then those of LIMIT_REFUTE that
+    are not among them. With none handed out, all are written."""
+    if not (SITE / "desk.json").exists():
+        return number(
+            refute_units(d)
+            + blind_refute_units()
+            + second_refute_units(d2)
+            + third_refute_units(d4)
+            + limit_refute_units(d, d2, d4)
+        )
+    units = handed_out("refute")
+    seen = {r for u in units for r in u["ref"]}
+    for u in limit_refute_units(d, d2, d4):
+        if not seen & set(u["ref"]):
+            units.append({**u, "id": f"refute-{len(units) + 1:02d}"})
+    return units
+
+
 def number(units):
     n = {}
     for u in units:
@@ -1144,31 +1261,29 @@ def main():
         private, seed = {}, secrets.randbits(64)
     rng = random.Random(seed)
     d4 = json.loads((SITE / "third.json").read_text())
-    units = number(
-        set_scout_units(
-            d2,
-            d4,
-            pos,
-            blind_units(
-                comb_units(
-                    d, d2, pos, ground_units(d, pos, scout_units(d, d2, ext, pos))
-                )
-            ),
+    if dj.exists() and "--fresh" not in sys.argv:
+        # a scout unit's case may have been closed or reopened since; someone
+        # may be working on it, so its text stays
+        units = handed_out("scout")
+    else:
+        units = number(
+            set_scout_units(
+                d2,
+                d4,
+                pos,
+                blind_units(
+                    comb_units(
+                        d, d2, pos, ground_units(d, pos, scout_units(d, d2, ext, pos))
+                    )
+                ),
+            )
         )
-    )
     if not private.get("labels"):
         reads, labels = read_units(d, rng)
         private = {"seed": seed, "labels": labels}
     else:
-        reads = [u for u in json.loads(dj.read_text())["units"] if u["kind"] == "read"]
-        for u in reads:
-            u["body"] = (UNITS / f"{u['id']}.md").read_text().split("\n\n", 2)[2]
-    units += reads + number(
-        refute_units(d)
-        + blind_refute_units()
-        + second_refute_units(d2)
-        + third_refute_units(d4)
-    )
+        reads = handed_out("read")
+    units += reads + refutes(d, d2, d4)
     for u in units:
         u["issue"] = old.get(u["id"])
     if "--issues" in sys.argv:

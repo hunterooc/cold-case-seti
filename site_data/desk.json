@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-22",
  "lease_hours": 72,
  "units": [
   {
@@ -721,6 +721,96 @@
     "s4a112"
    ],
    "issue": 92
+  },
+  {
+   "id": "refute-16",
+   "kind": "refute",
+   "title": "Does the closure of s3r176 by D1 hold? (HIP10723, 2611.568 MHz)",
+   "ref": [
+    "s3r176"
+   ],
+   "issue": 125
+  },
+  {
+   "id": "refute-17",
+   "kind": "refute",
+   "title": "Does the closure of s4a256 by D1 hold? (Hip14954, 2731.989 MHz)",
+   "ref": [
+    "s4a256"
+   ],
+   "issue": 126
+  },
+  {
+   "id": "refute-18",
+   "kind": "refute",
+   "title": "Does the closure of q00522 by D1 hold? (HIP12843, 2272.466 MHz)",
+   "ref": [
+    "q00522"
+   ],
+   "issue": 127
+  },
+  {
+   "id": "refute-19",
+   "kind": "refute",
+   "title": "Does the closure of s4a354 by D1 hold? (HIP518, 1675.836 MHz)",
+   "ref": [
+    "s4a354"
+   ],
+   "issue": 128
+  },
+  {
+   "id": "refute-20",
+   "kind": "refute",
+   "title": "Does the closure of s4a398 by D1 hold? (HIP46843, 1827.564 MHz)",
+   "ref": [
+    "s4a398"
+   ],
+   "issue": 129
+  },
+  {
+   "id": "refute-21",
+   "kind": "refute",
+   "title": "Does the closure of s3r029 by D1 hold? (HIP109388, 1381.051 MHz)",
+   "ref": [
+    "s3r029"
+   ],
+   "issue": 130
+  },
+  {
+   "id": "refute-22",
+   "kind": "refute",
+   "title": "Does the closure of s4a238 by D1 hold? (HIP37766, 2489.566 MHz)",
+   "ref": [
+    "s4a238"
+   ],
+   "issue": 131
+  },
+  {
+   "id": "refute-23",
+   "kind": "refute",
+   "title": "Does the closure of q00123 by D4 hold? (HIP105769, 1635.927 MHz)",
+   "ref": [
+    "q00123"
+   ],
+   "issue": 132
+  },
+  {
+   "id": "refute-24",
+   "kind": "refute",
+   "title": "Does the closure of q00276 by D4 hold? (HIP82817, 2264.179 MHz)",
+   "ref": [
+    "q00276"
+   ],
+   "issue": 133
+  },
+  {
+   "id": "refute-25",
+   "kind": "refute",
+   "title": "Does the closure of s3r025 by D14 hold? (Hip32010, 1600.401 MHz)",
+   "ref": [
+    "s3r025"
+   ],
+   "issue": 134
   }
  ]
 }
