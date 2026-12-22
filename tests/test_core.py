@@ -1102,3 +1102,17 @@ def test_counter_is_net_of_reopenings(tmp_path, monkeypatch):
     assert "<b>305</b>" in h and "<b>544</b>" in h and "blind" not in h
     (tmp_path / "blind.json").write_text('{"totals": {"open": 172, "closed": 2637}}')
     assert "172 lines open, 2,637 closed" in site.counter(1150, 305)
+
+
+def test_a_case_that_changed_side_keeps_its_old_address():
+    from coldcase import site
+
+    for status, old, new in (
+        ("open", "c", "e"),
+        ("member", "c", "e"),
+        ("closed", "e", "c"),
+    ):
+        path, html = site.moved({"id": "q00122", "status": status})
+        assert path == f"{old}/q00122/index.html"
+        assert f'content="0; url=../../{new}/q00122/"' in html
+        assert f'href="https://coldcaseseti.org/{new}/q00122/"' in html

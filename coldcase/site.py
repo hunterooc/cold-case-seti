@@ -1011,6 +1011,22 @@ def write(path, text):
     p.write_text(text)
 
 
+def moved(c):
+    """(path, page) that sends the other address of one of the 771 to its page.
+    They live under /c/ when closed and /e/ when not, so a case that closes or
+    reopens would break every link to it. The links are relative: they work
+    in the mirror too."""
+    to = href(c)
+    old = f"{'e' if to[1] == 'c' else 'c'}/{c['id']}/index.html"
+    return old, (
+        '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
+        f'<meta http-equiv="refresh" content="0; url=../..{to}">'
+        f'<link rel="canonical" href="https://coldcaseseti.org{to}">'
+        f"<title>{c['id']} has moved · Cold Case</title></head>"
+        f'<body><p><a href="../..{to}">{c["id"]} is here now</a>.</p></body></html>\n'
+    )
+
+
 def glyph(c, big=False):
     on = [s for s in c["scans"] if s["role"] == "ON"]
     off = [s for s in c["scans"] if s["role"] == "OFF"]
@@ -3525,6 +3541,7 @@ def build():
     build_desk()
     build_sky(stars, by)
     for c in cases:
+        write(*moved(c))
         write(
             href(c).strip("/") + "/index.html", case_page(c, by, cases, c["id"] in have)
         )
