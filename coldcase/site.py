@@ -3175,7 +3175,22 @@ the same as a lead: the count is work a person accepted, not signals explained.<
 
 
 
-def desk_challenges(units, acc, handed):
+def rules_error_rate():
+    """The planted-signal error rate of the first-stage rules, read from
+    D1's "tested" line in rules.json: (wrong, total, percent) or None."""
+    p = TPL / "rules.json"
+    if not p.exists():
+        return None
+    for r in json.loads(p.read_text()):
+        m = re.search(
+            r"([\d,]+) of ([\d,]+) sky-only test signals wrongly closed \(([\d.]+)%\)",
+            r.get("tested", ""),
+        )
+        if m:
+            return int(m[1].replace(",", "")), int(m[2].replace(",", "")), m[3]
+    return None
+
+def desk_challenges(units, acc, handed, wrong=None):
     """Counts for the challenge card and join.txt, from the accepted
     hand-ins and the set of unit ids that have any hand-in file. A refute
     that broke a closure carries outcome "reopened" in its ledger entry."""
@@ -3187,6 +3202,7 @@ def desk_challenges(units, acc, handed):
         "read_units": sum(u["kind"] == "read" for u in units),
         "read_done": len({a["unit"] for a in acc if a.get("kind") == "read"}),
         "untouched": {k: untouched.get(k, 0) for k in ("scout", "refute", "read")},
+        "wrong": wrong,
     }
 
 
@@ -3195,8 +3211,15 @@ def join_challenges(c):
     u = c["untouched"]
     return (
         "CHALLENGES\n\n"
-        "Counted from the ledger when this file was built.\n\n"
-        f"- Break a closure. Refute hand-ins accepted so far: {c['refute_tries']}. "
+        "Counted when this file was built.\n\n"
+        + (
+            f"- The rules are not perfect. Test signals planted on the sky are\n"
+            f"  wrongly closed {w[2]}% of the time ({w[0]:,} of {w[1]:,}), so some of our\n"
+            "  closures are probably wrong. Find one.\n"
+            if (w := c.get("wrong"))
+            else ""
+        )
+        + f"- Break a closure. Refute hand-ins accepted so far: {c['refute_tries']}. "
         f"Closures\n  they broke: {c['refute_broken']}. If yours does, the case is "
         "reopened and\n  credited to you.\n"
         f"- Go first on a read unit. Read units with a hand-in: {c['read_done']} of "
@@ -3213,11 +3236,18 @@ def desk_challenge(c):
     tries = f"{t} {'try' if t == 1 else 'tries'} to break a closure."
     head = f"{tries} None has worked." if b == 0 else f"{tries} {b} worked."
     first = " Nobody has gone first on a read unit yet." if c["read_done"] == 0 else ""
+    w = c.get("wrong")
+    rate = (
+        f'<p><b>The rules wrongly close {w[2]}% of the test signals we plant on the sky '
+        f"({w[0]:,} of {w[1]:,}). Some of our closures are probably wrong. Find one.</b></p>"
+        if w
+        else ""
+    )
     return f"""<section class="wanted challenge">
 <p class="label mono">Challenge</p>
 <h2>{head}</h2>
 <p class="mono facts">Read units with a hand-in: {c["read_done"]} of {c["read_units"]} · untouched: {u["scout"]} scout, {u["refute"]} refute, {u["read"]} read</p>
-<p>A rule closes a case only with evidence. A refute unit asks your agent to show that one closure does not hold, and where the code should look again. The code is run there; if the closure fails, the case is reopened and credited to you.{first}</p>
+{rate}<p>A rule closes a case only with evidence. A refute unit asks your agent to show that one closure does not hold, and where the code should look again. The code is run there; if the closure fails, the case is reopened and credited to you.{first}</p>
 <p class="small">Take one: give your agent the line below.</p>
 </section>"""
 
@@ -3231,7 +3261,7 @@ def build_desk():
     acc = json.loads(led.read_text())["accepted"] if led.exists() else []
     hd = ROOT / "desk" / "handins"
     handed = {p.name for p in hd.iterdir() if p.is_dir()} if hd.exists() else set()
-    chal = desk_challenges(desk["units"], acc, handed)
+    chal = desk_challenges(desk["units"], acc, handed, rules_error_rate())
     write(
         "join.txt",
         (TPL / "join.txt")

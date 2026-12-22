@@ -904,7 +904,13 @@ def test_desk_challenges_count_tries_breaks_and_untouched_units():
         "read_units": 1,
         "read_done": 0,
         "untouched": {"scout": 1, "refute": 0, "read": 1},
+        "wrong": None,
     }
     assert "2 tries to break a closure. 1 worked." in site.desk_challenge(c)
     assert "they broke: 1." in site.join_challenges(c)
+    c["wrong"] = (38, 1395, "2.7")
+    assert "wrongly closed 2.7% of the time (38 of 1,395)" in site.join_challenges(c)
+    assert "(38 of 1,395)" in site.desk_challenge(c)
+    w = site.rules_error_rate()
+    assert w is None or (w[0] < w[1] and float(w[2]) < 100)
 
