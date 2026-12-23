@@ -111,7 +111,7 @@ SETS = {
 # is written by `python tools/bl_extra.py report`; case pages at /b/<id>/.
 BLIND = ROOT / "cases" / "bl_extra" / "report.json"
 # True while tools/bl_extra.py run is going; the page says which
-BLIND_RUNNING = False
+BLIND_RUNNING = True
 # Closed lines of the blind search that the Desk asks about (refute units,
 # tools/make_units.py): each closed by one reason whose chance is near 0.05,
 # one line per group, cutouts in the cache, the five nearest the limit (ties
