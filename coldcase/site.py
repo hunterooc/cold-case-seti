@@ -107,9 +107,11 @@ SETS = {
     },
 }
 # The blind search of galaxies (tools/bl_extra.py): not drawn from the survey's
-# catalogue, still running, counted apart from everything else. Its report
+# catalogue, counted apart from everything else. Its report
 # is written by `python tools/bl_extra.py report`; case pages at /b/<id>/.
 BLIND = ROOT / "cases" / "bl_extra" / "report.json"
+# True while tools/bl_extra.py run is going; the page says which
+BLIND_RUNNING = False
 # Closed lines of the blind search that the Desk asks about (refute units,
 # tools/make_units.py): each closed by one reason whose chance is near 0.05,
 # one line per group, cutouts in the cache, the five nearest the limit (ties
@@ -2988,7 +2990,7 @@ def build_blind(d3):
 <section class="hero">
 <h1>A blind search of nearby galaxies</h1>
 <p>Everything else on this site starts from the survey's catalogue of signals. This search does not. Breakthrough Listen also observed nearby galaxies at Green Bank, each in three scans on the galaxy and three on a star beside it, and those files come with no catalogue. So we search them ourselves for narrow lines that drift: ten channels of 2.9 MHz in each observation, drawn at random by a rule written before any was measured. Every line found goes through the same rules as the other cases, except the two tests that need the catalogue.</p>
-<p>As of {day.day} {day:%B %Y}: {t["blocks"]:,} channels of {t["cadences"]} observations of {t["galaxies"]} galaxies, out of {t["planned"]["blocks"]:,} channels of {t["planned"]["cadences"]} observations of {t["planned"]["galaxies"]} galaxies planned. The search is still running, so every number here will change. It has found {t["lines"]:,} lines; the rules closed {t["closed"]:,} and left {t["open"]} open. Open lines within 100 kHz of each other in one observation most likely have one source and are listed as one group: {t["groups"]} groups. They are counted apart from the 771 and from the other sets.</p>
+<p>As of {day.day} {day:%B %Y}: {t["blocks"]:,} channels of {t["cadences"]} observations of {t["galaxies"]} galaxies, out of {t["planned"]["blocks"]:,} channels of {t["planned"]["cadences"]} observations of {t["planned"]["galaxies"]} galaxies planned. {"The search is still running, so every number here will change." if BLIND_RUNNING else "The search is paused for lack of disk space; when it resumes, every number here will change."} It has found {t["lines"]:,} lines; the rules closed {t["closed"]:,} and left {t["open"]} open. Open lines within 100 kHz of each other in one observation most likely have one source and are listed as one group: {t["groups"]} groups. They are counted apart from the 771 and from the other sets.</p>
 <p>{t["in_satellite_bands"]} of the open lines lie in a satellite downlink band and {t["many"]} show two or more independent signs of interference. Neither closes a case; those groups come after the rest.</p>
 <p>Three test signals are planted in every channel before the search, which is not told where. Of {sky["planted"] - sky["not_searched"]} placed on the galaxy only, it found {sky["found"]}, and the rules wrongly closed {(sky["found"] - sky["open"]) or "none"} of those. Of {leak["planted"] - leak["not_searched"]} placed in every scan, as local interference would be, it found {leak["found"]} and the rules closed {leak["found"] - leak["open"]}; the other {leak["open"]} stayed open, so an open line here may well be local.{f" {crowded} other test signals lay only in scans too crowded to search and are left out of these counts." if crowded else ""}</p>
 {f'<p class="sub">{fault}</p>' if fault else ""}
@@ -3012,7 +3014,7 @@ def build_blind(d3):
             "blind",
             body,
             desc="A blind search of Breakthrough Listen's observations of nearby "
-            "galaxies for narrow drifting lines, still running: the open lines by "
+            "galaxies for narrow drifting lines: the open lines by "
             "group, with hidden test signals to measure the search and the rules.",
         ),
     )
