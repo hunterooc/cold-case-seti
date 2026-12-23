@@ -540,6 +540,17 @@
    "accepted": "2026-12-22",
    "note": "Measured in the data: the other line is in all six scans, S/N 16.7 to 20.0 at the place you named, so the printed reason names the wrong line. The rule needs a fix. The case stays closed until the corrected rule has been tested.",
    "outcome": "reopened"
+  },
+  {
+   "pr": 135,
+   "unit": "scout-43",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-22",
+   "accepted": "2026-12-23",
+   "note": "The nearest GLONASS channel is worked out correctly at 1599.75 MHz, about 215 kHz from both lines, and rightly not called their source. Both lines stay open."
   }
  ]
 }
