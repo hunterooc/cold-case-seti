@@ -684,6 +684,17 @@
    "handed_in": "2026-12-22",
    "accepted": "2026-12-23",
    "note": "Both quotes found word for word. The GOES-15 link is 182.7 kHz from the nearest line and rightly called a lead, not a source. The lines stay open."
+  },
+  {
+   "pr": 149,
+   "unit": "scout-40",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-22",
+   "accepted": "2026-12-23",
+   "note": "Accepted as an honest negative. The gaps check out: the nearest DME channel, 1117 MHz, is 323.5 and 344.3 kHz from the lines, beyond the 27.9 kHz allowance, and rightly not called a lead. Six quotes were found word for word; the Green Bank page timed out today, and the same page matched in an earlier review. Both lines stay open. Thank you."
   }
  ]
 }
