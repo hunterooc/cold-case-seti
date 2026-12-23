@@ -159,3 +159,5 @@ credits in the [notebook](docs/notebook.md#data-and-credit). Built with
 Breakthrough Listen, the SETI Institute or UC Berkeley.
 
 If you use it, [cite it](CITATION.cff): DOI [10.5281/zenodo.25244079](https://doi.org/10.5281/zenodo.25244079), every version. MIT licence.
+
+The tables and plots alone, CC BY 4.0: DOI [10.5281/zenodo.25565636](https://doi.org/10.5281/zenodo.25565636). Every column is explained in [docs/dataset.md](docs/dataset.md).
