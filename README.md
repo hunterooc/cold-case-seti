@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://coldcaseseti.org"><img src="docs/img/banner.png" width="820" alt="Cold Case: a second look at the signals a search for extraterrestrial technology threw away. 1,457 discarded signals examined: 478 shown to be local, 524 bursts, 158 not found again, 295 still open."></a>
+  <a href="https://coldcaseseti.org"><img src="docs/img/banner.png" width="820" alt="Cold Case: a second look at the signals a search for extraterrestrial technology threw away. 1,457 discarded signals examined: 465 shown to be local, 521 bursts, 158 not found again, 311 still open."></a>
 </p>
 
 <p align="center">
