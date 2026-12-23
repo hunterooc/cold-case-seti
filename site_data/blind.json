@@ -6,34 +6,34 @@
    "blocks": 6015,
    "galaxies": 87
   },
-  "blocks": 1052,
+  "blocks": 1104,
   "blocks_before_fix": 0,
   "blocks_again": 203,
-  "cadences": 115,
+  "cadences": 123,
   "galaxies": 82,
-  "lines": 2809,
-  "closed": 2635,
-  "open": 174,
-  "groups": 86,
+  "lines": 2992,
+  "closed": 2811,
+  "open": 181,
+  "groups": 91,
   "many": 5,
-  "in_satellite_bands": 40
+  "in_satellite_bands": 41
  },
  "tests": {
   "sky": {
-   "planted": 2107,
-   "not_searched": 260,
-   "found": 1335,
-   "open": 1335
+   "planted": 2211,
+   "not_searched": 288,
+   "found": 1395,
+   "open": 1395
   },
   "leak": {
-   "planted": 1056,
-   "not_searched": 120,
-   "found": 914,
-   "open": 244
+   "planted": 1108,
+   "not_searched": 133,
+   "found": 952,
+   "open": 259
   },
   "sky_in_satellite_bands": {
-   "planted": 434,
-   "found": 155
+   "planted": 476,
+   "found": 165
   }
  },
  "groups": [
@@ -571,6 +571,25 @@
    ]
   },
   {
+   "star": "AND_XI",
+   "lines": 2,
+   "freq": [
+    1121.976787,
+    1121.97974
+   ],
+   "drift": [
+    -0.0861,
+    0.0765
+   ],
+   "strongest": 30.7,
+   "rfi_signs": [],
+   "satellite_band": null,
+   "cases": [
+    "bx2baf2c_1122070_h14",
+    "bx2baf2c_1122070_h19"
+   ]
+  },
+  {
    "star": "NGC1400",
    "lines": 2,
    "freq": [
@@ -667,6 +686,25 @@
    "cases": [
     "bxf38093_1889648_h09",
     "bxf38093_1889648_h10"
+   ]
+  },
+  {
+   "star": "NGC2787",
+   "lines": 2,
+   "freq": [
+    1715.980112,
+    1715.983756
+   ],
+   "drift": [
+    -0.1531,
+    0.0191
+   ],
+   "strongest": 22.2,
+   "rfi_signs": [],
+   "satellite_band": null,
+   "cases": [
+    "bxf650d9_1717383_h06",
+    "bxf650d9_1717383_h09"
    ]
   },
   {
@@ -1502,6 +1540,24 @@
    ]
   },
   {
+   "star": "AND_XI",
+   "lines": 1,
+   "freq": [
+    1116.675636,
+    1116.675636
+   ],
+   "drift": [
+    0.0383,
+    0.0383
+   ],
+   "strongest": 16.5,
+   "rfi_signs": [],
+   "satellite_band": null,
+   "cases": [
+    "bx2baf2c_1116211_h15"
+   ]
+  },
+  {
    "star": "AND_I",
    "lines": 1,
    "freq": [
@@ -1537,6 +1593,26 @@
    "satellite_band": null,
    "cases": [
     "bx9812e0_1889648_h14"
+   ]
+  },
+  {
+   "star": "AND_X",
+   "lines": 1,
+   "freq": [
+    1166.22069,
+    1166.22069
+   ],
+   "drift": [
+    -2.7073,
+    -2.7073
+   ],
+   "strongest": 16.1,
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "satellite_band": "Radionavigation satellite, 1164 to 1215 MHz",
+   "cases": [
+    "bx4967b3_1166016_h15"
    ]
   },
   {
@@ -1577,6 +1653,24 @@
    "satellite_band": "Radionavigation satellite, 1559 to 1610 MHz",
    "cases": [
     "bx3a230c_1602539_h08"
+   ]
+  },
+  {
+   "star": "NGC1407",
+   "lines": 1,
+   "freq": [
+    1890.031739,
+    1890.031739
+   ],
+   "drift": [
+    -0.0096,
+    -0.0096
+   ],
+   "strongest": 15.5,
+   "rfi_signs": [],
+   "satellite_band": null,
+   "cases": [
+    "bxeb27c8_1889648_h15"
    ]
   },
   {
@@ -10119,6 +10213,158 @@
    "readers": []
   },
   {
+   "id": "bx2baf2c_1122070_h14",
+   "star": "AND_XI",
+   "freq": 1121.979743,
+   "drift": -0.0957,
+   "found_again": true,
+   "mjd": 59860.29038194445,
+   "band": "L",
+   "strongest": 30.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "AND_XI",
+     "snr": 30.0,
+     "ctrl": 80.0,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP3473",
+     "snr": 27.4,
+     "ctrl": 85.0,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "AND_XI",
+     "snr": 21.6,
+     "ctrl": 77.3,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP3062",
+     "snr": 2.8,
+     "ctrl": 101.0,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "AND_XI",
+     "snr": 2.8,
+     "ctrl": 93.8,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP3438",
+     "snr": 3.0,
+     "ctrl": 80.3,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    33.2,
+    107.5
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
+    "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 27.4 at +7.9 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.087",
+    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 30.0, 6%, scan 2: S/N 21.6, 9%, scan 4: S/N 2.8, 83%)"
+   ],
+   "rfi_signs": [],
+   "members": [
+    "bx2baf2c_1122070_h19"
+   ],
+   "readers": []
+  },
+  {
+   "id": "bx2baf2c_1122070_h19",
+   "star": "AND_XI",
+   "freq": 1121.976787,
+   "drift": 0.0765,
+   "found_again": true,
+   "mjd": 59860.29038194445,
+   "band": "L",
+   "strongest": 16.9,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "AND_XI",
+     "snr": 16.0,
+     "ctrl": 3.7,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP3473",
+     "snr": 14.5,
+     "ctrl": 54.4,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "AND_XI",
+     "snr": 16.9,
+     "ctrl": 47.6,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP3062",
+     "snr": 7.4,
+     "ctrl": 39.5,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "AND_XI",
+     "snr": 2.1,
+     "ctrl": 46.9,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP3438",
+     "snr": 3.4,
+     "ctrl": 48.0,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    25.3,
+    64.1
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
+    "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 14.5 at -9.8 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.063"
+   ],
+   "rfi_signs": [],
+   "members": [
+    "bx2baf2c_1122070_h14"
+   ],
+   "readers": []
+  },
+  {
    "id": "bxf8eacb_1889648_h08",
    "star": "NGC1400",
    "freq": 1890.030915,
@@ -10884,6 +11130,157 @@
    "rfi_signs": [],
    "members": [
     "bxf38093_1889648_h09"
+   ],
+   "readers": []
+  },
+  {
+   "id": "bxf650d9_1717383_h06",
+   "star": "NGC2787",
+   "freq": 1715.983783,
+   "drift": -0.0287,
+   "found_again": true,
+   "mjd": 59890.633206018516,
+   "band": "L",
+   "strongest": 22.3,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC2787",
+     "snr": 22.3,
+     "ctrl": 80.6,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP46513",
+     "snr": 12.4,
+     "ctrl": 162.5,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC2787",
+     "snr": 20.2,
+     "ctrl": 52.3,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP47461",
+     "snr": 13.8,
+     "ctrl": 196.2,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC2787",
+     "snr": 19.0,
+     "ctrl": 70.2,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP45147",
+     "snr": 2.6,
+     "ctrl": 199.2,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    28.9,
+    398.4
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "a line -330 Hz from the predicted place in OFF scan 3 (S/N 196.2) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
+    "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 1: S/N 12.4 at -12.7 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.095"
+   ],
+   "rfi_signs": [],
+   "members": [
+    "bxf650d9_1717383_h09"
+   ],
+   "readers": []
+  },
+  {
+   "id": "bxf650d9_1717383_h09",
+   "star": "NGC2787",
+   "freq": 1715.980109,
+   "drift": -0.1339,
+   "found_again": true,
+   "mjd": 59890.64059027778,
+   "band": "L",
+   "strongest": 17.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC2787",
+     "snr": 9.1,
+     "ctrl": 9.4,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP46513",
+     "snr": 10.0,
+     "ctrl": 6.6,
+     "above": true
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC2787",
+     "snr": 17.0,
+     "ctrl": 3.8,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP47461",
+     "snr": 57.0,
+     "ctrl": 16.9,
+     "above": true
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC2787",
+     "snr": 7.6,
+     "ctrl": 5.8,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP45147",
+     "snr": 3.1,
+     "ctrl": 6.5,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    70.1,
+    22.7
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "off-star scan(s) 1, 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+    "the line followed from scan to scan reaches off-star scan 3 only on a line of another drift (+0.249 Hz/s)",
+    "the track keeps 62% of its S/N without its strongest time sample (S/N 17.02 on the whole scan, 10.61 without it); steady test signals kept 74% or more"
+   ],
+   "rfi_signs": [],
+   "members": [
+    "bxf650d9_1717383_h06"
    ],
    "readers": []
   },
@@ -14452,6 +14849,80 @@
    "readers": []
   },
   {
+   "id": "bx2baf2c_1116211_h15",
+   "star": "AND_XI",
+   "freq": 1116.675636,
+   "drift": 0.0383,
+   "found_again": true,
+   "mjd": 59860.30510416667,
+   "band": "L",
+   "strongest": 15.8,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "AND_XI",
+     "snr": 2.7,
+     "ctrl": 147.8,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP3473",
+     "snr": 2.7,
+     "ctrl": 150.3,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "AND_XI",
+     "snr": 5.2,
+     "ctrl": 133.9,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP3062",
+     "snr": 6.4,
+     "ctrl": 53.9,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "AND_XI",
+     "snr": 15.8,
+     "ctrl": 142.4,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP3438",
+     "snr": 7.1,
+     "ctrl": 70.4,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    16.2,
+    154.7
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+    "a line -947 Hz from the predicted place in OFF scan 1 (S/N 40.2) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
+    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 2.7, 64%, scan 2: S/N 5.2, 9%, scan 4: S/N 15.8, 11%)"
+   ],
+   "rfi_signs": [],
+   "members": [],
+   "readers": []
+  },
+  {
    "id": "bx55656c_1682227_h19",
    "star": "AND_I",
    "freq": 1681.29532,
@@ -14597,6 +15068,84 @@
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 8.0, 13%, scan 2: S/N 15.6, 6%, scan 4: S/N 14.7, 9%)"
    ],
    "rfi_signs": [],
+   "members": [],
+   "readers": []
+  },
+  {
+   "id": "bx4967b3_1166016_h15",
+   "star": "AND_X",
+   "freq": 1166.21922,
+   "drift": 2.3916,
+   "found_again": true,
+   "mjd": 58832.15020833333,
+   "band": "L",
+   "strongest": 769.4,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "AND_X",
+     "snr": 12.9,
+     "ctrl": 207.9,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP4581",
+     "snr": 3.8,
+     "ctrl": 481.8,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "AND_X",
+     "snr": 769.4,
+     "ctrl": 771.0,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP4675",
+     "snr": 6.4,
+     "ctrl": 1190.5,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "AND_X",
+     "snr": 3.6,
+     "ctrl": 1267.8,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP5599",
+     "snr": 9.8,
+     "ctrl": 740.1,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    20.0,
+    1938.2
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+    "the line followed from scan to scan reaches off-star scan 5 only on a line of another drift (-0.478 Hz/s)",
+    "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 9.8 at +127.2 Hz, where 3 of 27 control windows hold one as strong); chance of an unrelated line that close 0.210",
+    "99% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 729.45 against 726.18)",
+    "in a satellite downlink band (Radionavigation satellite, 1164 to 1215 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
    "members": [],
    "readers": []
   },
@@ -14748,6 +15297,80 @@
    "rfi_signs": [
     "satellite band"
    ],
+   "members": [],
+   "readers": []
+  },
+  {
+   "id": "bxeb27c8_1889648_h15",
+   "star": "NGC1407",
+   "freq": 1890.031742,
+   "drift": -0.0383,
+   "found_again": true,
+   "mjd": 59405.66611111111,
+   "band": "S",
+   "strongest": 15.6,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "NGC1407",
+     "snr": 12.5,
+     "ctrl": 45.9,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP17161",
+     "snr": 13.4,
+     "ctrl": 32.4,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "NGC1407",
+     "snr": 12.9,
+     "ctrl": 25.8,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP17288",
+     "snr": 11.6,
+     "ctrl": 26.3,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "NGC1407",
+     "snr": 15.6,
+     "ctrl": 31.4,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP17562",
+     "snr": 15.1,
+     "ctrl": 31.8,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    40.1,
+    55.3
+   ],
+   "set": "blind",
+   "status": "open",
+   "flags": [
+    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.51",
+    "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 13.4 at -34.2 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.063",
+    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 12.5, 13%, scan 2: S/N 12.9, 6%, scan 4: S/N 15.6, 6%)"
+   ],
+   "rfi_signs": [],
    "members": [],
    "readers": []
   },

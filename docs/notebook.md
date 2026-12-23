@@ -2043,3 +2043,23 @@ cases/ledger.before-d1-lines-2026-12-22.sqlite.
 Counts now: 597 of the 771 closed and 172 open (132 events); second set 251 and
 36; third 296 and 103; all three sets 1,144 closed, 311 open. Blind search:
 2,809 lines, 2,635 closed, 174 open.
+
+## The blind search's run of 22 December, counted again (23 December)
+
+The run ended at 01:52 on 23 December, at 512.85 GB of the 600 planned: the disk
+had fallen under the 40 GB that the cutout cache leaves free. It had searched 52 more
+blocks since the last report, with 183 new lines: 176 closed and 7 open. It decided
+with the count of unrelated lines from before the correction above. Of the 176, 77 use
+the wide part of D1, two of them alone. Counted again from the cache with full
+lists, the first lines came out the same and no verdict changed.
+
+The seven open lines: no fine comb in any. Drift: one as a fixed point on the sky
+would (bx2baf2c_1122070_h14), four like neither the sky nor the ground, two where
+the two cannot be told apart. The Green Bank scans could not be checked: NRAO's
+service was off for maintenance. Five of the seven stand within 10 kHz of lines
+toward 5 to 15 other galaxies of this search, most of them closed; no rule uses that. The
+other two, toward NGC 2787 near 1715.98 MHz, have none. None is a candidate.
+
+Counts now: 1,104 blocks in 123 observations of 82 galaxies; 2,992 lines, 2,811
+closed, 181 open in 91 groups. The star sets are unchanged. The nightly runner's
+two readers read q00122, q00167, q00593 and q00708, which had been reopened; all four stay open.
