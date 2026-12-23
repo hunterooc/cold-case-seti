@@ -234,3 +234,27 @@ por modelo e os selos (`/desk/badge/<github>.svg`) saem de `build_desk` em
   @luizpersechini (conferida), gancho Wow! 1977 e HIP 54426, link do artigo
   do dev.to no post 3:
   https://x.com/luizpersechini/status/2134374657797316890
+- 21 de dezembro de 2026: post do r/ClaudeAI aprovado (gancho: regras erram
+  2,7% dos sinais de teste, 11 refutes de um agente Claude, nenhum derrubou um
+  fechamento; placar Muse Wonder 27, Claude 17). O Luiz posta, flair "Built
+  with Claude"; link a registrar aqui.
+- 21 de dezembro de 2026: o primeiro post no r/ClaudeAI (1yqmhy5) foi
+  removido pelo bot (regra 7, showcase: faltava detalhe de como o Claude foi
+  usado). Texto refeito com: "I built", como o Claude Code e a API ajudaram
+  (pipeline, regras, site, erro do sinal da deriva, Desk, leitores), o que o
+  projeto faz e "free to try". Aprovado; o Luiz reposta depois de uma hora.
+  Regra útil para outros subs de showcase.
+  Repostado:
+  https://www.reddit.com/r/ClaudeAI/comments/1yqmlff/i_built_a_public_queue_of_real_seti_cold_cases/
+- 21 de dezembro de 2026: o texto de 10 de dezembro foi postado de novo no
+  r/SETI: https://www.reddit.com/r/SETI/comments/1yqmk67/
+  O u/lunex notou a repetição e perguntou qual LLM escreveu o texto.
+- 22 de dezembro de 2026: duas respostas postadas pelo Luiz nesse post. Ao
+  u/lunex: foi o Claude, que ajudou no texto e em boa parte do código; pede
+  desculpa pela repetição e diz que não posta de novo. Ao u/Sharp-Potato3323:
+  estamos no máximo no "anda como pato", o que são os 3% e os 78 casos
+  reabertos. Daqui em diante: dizer o uso de IA já no post e não repetir texto
+  no mesmo sub.
+- 22 de dezembro de 2026: aviso de remoção de um post no r/ClaudeAI, sem dizer
+  qual. A conferir se o 1yqmlff está no ar; se caiu, escrever aos moderadores
+  em vez de postar pela terceira vez.
