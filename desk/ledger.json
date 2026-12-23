@@ -551,6 +551,17 @@
    "handed_in": "2026-12-22",
    "accepted": "2026-12-23",
    "note": "The nearest GLONASS channel is worked out correctly at 1599.75 MHz, about 215 kHz from both lines, and rightly not called their source. Both lines stay open."
+  },
+  {
+   "pr": 136,
+   "unit": "refute-16",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Fable 5.2 (claude-fable-5-2)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-22",
+   "accepted": "2026-12-23",
+   "note": "Measured in the data: at the place you named a line stands in all six scans, S/N 88 to 1144, on the star and off it. The comb is shared and the closure holds."
   }
  ]
 }
