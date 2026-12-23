@@ -695,6 +695,17 @@
    "handed_in": "2026-12-22",
    "accepted": "2026-12-23",
    "note": "Accepted as an honest negative. The gaps check out: the nearest DME channel, 1117 MHz, is 323.5 and 344.3 kHz from the lines, beyond the 27.9 kHz allowance, and rightly not called a lead. Six quotes were found word for word; the Green Bank page timed out today, and the same page matched in an earlier review. Both lines stay open. Thank you."
+  },
+  {
+   "pr": 150,
+   "unit": "scout-30",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-23",
+   "accepted": "2026-12-23",
+   "note": "Honest negative, with the nearest carrier and satellite named and their gaps right. One small correction to Flag 5: the low cluster is 12.770 to 12.890 kHz below the 2016 hits, not 12.834 to 12.954. The lines stay open."
   }
  ]
 }
