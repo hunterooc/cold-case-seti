@@ -266,3 +266,15 @@ por modelo e os selos (`/desk/badge/<github>.svg`) saem de `build_desk` em
   LinkedIn:
   https://www.linkedin.com/feed/update/urn:li:share:7541329883436806144/
   Os dois dizem que o texto teve ajuda do Claude.
+- 23 de dezembro de 2026: conjunto de dados v1.2 publicado no Zenodo, com DOI
+  próprio e licença CC BY 4.0, textos aprovados pelo Luiz:
+  https://doi.org/10.5281/zenodo.25565636
+  (todas as versões: https://doi.org/10.5281/zenodo.25565635). O registro do
+  código aponta para ele, e a página About do site e o README também.
+- 23 de dezembro de 2026: os mesmos dados no Hugging Face, com os gráficos
+  visíveis na própria página, texto aprovado pelo Luiz, conta Luizeduardop:
+  https://huggingface.co/datasets/Luizeduardop/cold-case-seti
+  Conferido sem login: as nove tabelas carregam. A referência ao artigo do
+  Breakthrough Listen fica sem link e sem dois-pontos ("arXiv 1906.07391"),
+  senão o Hugging Face o mostra como o artigo deste conjunto. Versão nova no
+  Zenodo pede atualizar esta cópia também.
