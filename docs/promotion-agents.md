@@ -258,3 +258,11 @@ por modelo e os selos (`/desk/badge/<github>.svg`) saem de `build_desk` em
 - 22 de dezembro de 2026: aviso de remoção de um post no r/ClaudeAI, sem dizer
   qual. A conferir se o 1yqmlff está no ar; se caiu, escrever aos moderadores
   em vez de postar pela terceira vez.
+- 22 de dezembro de 2026, à noite: a história da regra que um agente derrubou
+  (82 casos reabertos), em português, aprovada pelo Luiz e postada pelo Claude
+  no Chrome, contas conferidas. Textos em docs/social-posts.md.
+  Fio de 4 posts no X, @luizpersechini:
+  https://x.com/luizpersechini/status/2135563927308341446
+  LinkedIn:
+  https://www.linkedin.com/feed/update/urn:li:share:7541329883436806144/
+  Os dois dizem que o texto teve ajuda do Claude.

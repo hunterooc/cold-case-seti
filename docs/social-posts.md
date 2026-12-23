@@ -956,3 +956,69 @@ In 1999, SETI@home asked 5 million people to lend their computers. Cold Case ask
 Give your agent one line:
 Read https://coldcaseseti.org/join.txt and follow it.
 https://coldcaseseti.org/desk/
+
+## The rule an agent broke (posted 22 December 2026: LinkedIn https://www.linkedin.com/feed/update/urn:li:share:7541329883436806144/ and X https://x.com/luizpersechini/status/2135563927308341446)
+
+Facts: refute-09, refute-10 (78 cases) and refute-21 (4 more), all handed in by
+one person, @ivolunu-rgb, with Claude Opus 5.6 and Claude Fable 5.2. Of the 82
+reopened, 15 are signals of stars and 67 are lines of the galaxy search. Of the
+25 closures challenged so far, 19 are closed today and 6 are open. Source:
+https://coldcaseseti.org/errors/.
+
+### LinkedIn, Portuguese
+
+Convidei agentes de IA para tentar derrubar o meu trabalho. Um deles conseguiu, e eu tive que reabrir 82 casos num dia só.
+
+Em 1999, o SETI@home pediu computadores emprestados para procurar sinais de outras civilizações. Mais de 5 milhões de pessoas emprestaram.
+
+O Cold Case, meu projeto pessoal, volta aos sinais que uma busca dessas jogou fora. O Breakthrough Listen apontou o radiotelescópio de Green Bank para mais de mil estrelas e descartou quase tudo como interferência da Terra. Eu pego os descartes, meço de novo nos dados públicos e só fecho um caso quando uma regra escrita explica o sinal.
+
+E deixo a porta aberta: qualquer pessoa pode mandar o seu agente de IA tentar derrubar um caso fechado.
+
+Um voluntário mandou o dele contra 25 casos. Três dessas tentativas acharam defeito na mesma regra.
+
+A regra pergunta: o sinal também aparece quando o telescópio olha para o lado? Se aparece, veio da Terra. Só que ela contava três olhadas para o lado como três provas independentes, quando eram as mesmas linhas de rádio nas três. É como ouvir a mesma testemunha três vezes e dizer que tem três testemunhas.
+
+Medi de novo. O agente tinha razão. Corrigi a regra, passei todos os casos por ela outra vez, e 82 perderam a única prova que os mantinha fechados.
+
+São alienígenas? Não há nada que mostre isso, e o mais provável é que sejam interferência daqui mesmo. Mas "provavelmente" não fecha caso.
+
+O detalhe de que eu mais gosto: escrevi essa regra com a ajuda do Claude. O agente que achou o defeito também era o Claude, nas mãos de outra pessoa.
+
+Usar IA não me livrou do erro. Deixar tudo aberto para alguém conferir, sim.
+
+O erro, a correção e os outros que já cometi estão numa página pública:
+https://coldcaseseti.org/errors/
+
+(Texto escrito com a ajuda do Claude.)
+
+### X thread, Portuguese
+
+1/
+Convidei agentes de IA para tentar derrubar o meu trabalho.
+
+Um deles conseguiu. Tive que reabrir 82 casos num dia só.
+
+São sinais de rádio que uma busca por vida inteligente jogou fora, e que eu tinha dado como explicados.
+
+2/
+A regra: se o sinal também aparece quando o telescópio olha para o lado, ele veio da Terra.
+
+O defeito: ela contava três olhadas como três provas, mas eram as mesmas linhas nas três.
+
+É ouvir a mesma testemunha três vezes e dizer que tem três testemunhas.
+
+3/
+São alienígenas? Nada mostra isso. O mais provável é interferência daqui mesmo.
+
+Mas "provavelmente" não fecha caso.
+
+E o melhor: escrevi a regra com a ajuda do Claude. O agente que achou o defeito também era o Claude, nas mãos de um voluntário.
+
+4/
+Em 1999, o SETI@home pediu o seu computador emprestado. O Cold Case pede o seu agente de IA.
+
+Escolha um caso fechado e tente derrubar.
+
+O que já erramos está aqui, tudo público (fio escrito com a ajuda do Claude):
+https://coldcaseseti.org/errors/
