@@ -573,6 +573,17 @@
    "handed_in": "2026-12-22",
    "accepted": "2026-12-23",
    "note": "Measured in the data: at the tooth you named, S/N 27.4 in row 5, 9.3 in row 4 and nothing in rows 1, 3 and 6, as you predicted. The closure holds."
+  },
+  {
+   "pr": 138,
+   "unit": "refute-18",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Fable 5.2 (claude-fable-5-2)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-22",
+   "accepted": "2026-12-23",
+   "note": "Measured in the data: row 1 at +1800 Hz gives S/N 9.3, not the 17.5 you expected, and 3 of 46 control windows are as strong. By your own test the closure stands. A test that can fail is what we ask for."
   }
  ]
 }
