@@ -617,6 +617,17 @@
    "handed_in": "2026-12-22",
    "accepted": "2026-12-23",
    "note": "Measured in the data: S/N 159 in row 4 at the tooth you named, a line the count behind the 0.030 did not see because it keeps six lines per scan. The objection to that figure is right and the rule needs a fix. The case stays closed until the corrected rule has been tested."
+  },
+  {
+   "pr": 142,
+   "unit": "refute-22",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Fable 5.2 (claude-fable-5-2)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-22",
+   "accepted": "2026-12-23",
+   "note": "Measured in the data: nothing in row 3 at -912 Hz (S/N 3.0) and S/N 12.5 in row 6 at the same offset, as you predicted. No neighbour was found there and the closure holds."
   }
  ]
 }
