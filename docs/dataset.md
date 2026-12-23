@@ -1,4 +1,4 @@
-> The dataset's README. `tools/export_dataset.py` fills in the {names} and drops this line.
+> The dataset's README. `tools/export_dataset.py` fills in the {names} and drops this line; `tools/export_huggingface.py` then builds the Hugging Face copy, which each new version has to update too.
 
 # Cold Case: a second look at discarded radio SETI signals (dataset)
 

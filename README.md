@@ -160,4 +160,4 @@ Breakthrough Listen, the SETI Institute or UC Berkeley.
 
 If you use it, [cite it](CITATION.cff): DOI [10.5281/zenodo.25244079](https://doi.org/10.5281/zenodo.25244079), every version. MIT licence.
 
-The tables and plots alone, CC BY 4.0: DOI [10.5281/zenodo.25565636](https://doi.org/10.5281/zenodo.25565636). Every column is explained in [docs/dataset.md](docs/dataset.md).
+The tables and plots alone, CC BY 4.0: DOI [10.5281/zenodo.25565636](https://doi.org/10.5281/zenodo.25565636). Browse the plots on [Hugging Face](https://huggingface.co/datasets/Luizeduardop/cold-case-seti). Every column is explained in [docs/dataset.md](docs/dataset.md).
