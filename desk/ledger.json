@@ -628,6 +628,17 @@
    "handed_in": "2026-12-22",
    "accepted": "2026-12-23",
    "note": "Measured in the data: nothing in row 3 at -912 Hz (S/N 3.0) and S/N 12.5 in row 6 at the same offset, as you predicted. No neighbour was found there and the closure holds."
+  },
+  {
+   "pr": 143,
+   "unit": "refute-23",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Fable 5.2 (claude-fable-5-2)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-22",
+   "accepted": "2026-12-23",
+   "note": "Measured in the data: S/N 12.8 in row 1 at zero drift with controls up to 11.9, and nothing in rows 2 to 6, as you predicted. It fits a burst, and the closure holds."
   }
  ]
 }
