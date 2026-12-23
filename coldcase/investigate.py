@@ -73,6 +73,10 @@ def resolve_scans(case, con):
     return scans, cad
 
 
+# lines of S/N 8 or more kept per scan; in the stored cases one cutout holds more
+LINES_KEPT = 200
+
+
 def _max_drift(cut, half_khz):
     scan_len = cut["data"].shape[0] * cut["tsamp"]
     return min(4.0, 0.4 * half_khz * 1e3 / scan_len)
@@ -673,8 +677,19 @@ def measure(scans, cuts, seed, info, half_khz):
             cu["tsamp"],
             max_drift=_max_drift(cu, half_khz),
             snr_min=8,
-            top=6,
+            top=LINES_KEPT,
         )
+        found = [
+            {
+                "freq_mhz": round(_freq(cu, h["chan"]), 6),
+                "offset_from_prediction_hz": round(
+                    (_freq(cu, h["chan"]) - f_pred) * 1e6, 1
+                ),
+                "drift": round(h["drift"], 4),
+                "snr": round(h["snr"], 1),
+            }
+            for h in blind
+        ]
         row.update(
             {
                 "source_in_file": cu["source_name"],
@@ -711,17 +726,9 @@ def measure(scans, cuts, seed, info, half_khz):
                 "track_exceeds_all_controls": bool(
                     tr["snr"] is not None and len(ctrl) > 0 and tr["snr"] > ctrl.max()
                 ),
-                "strongest_in_cutout": [
-                    {
-                        "freq_mhz": round(_freq(cu, h["chan"]), 6),
-                        "offset_from_prediction_hz": round(
-                            (_freq(cu, h["chan"]) - f_pred) * 1e6, 1
-                        ),
-                        "drift": round(h["drift"], 4),
-                        "snr": round(h["snr"], 1),
-                    }
-                    for h in blind
-                ],
+                "strongest_in_cutout": found[:6],
+                # D1 counts unrelated lines in this one (triage.off_wide)
+                "lines_in_cutout": found,
                 "net_mb": round(cu.get("net_bytes", 0) / 1e6, 1),
             }
         )

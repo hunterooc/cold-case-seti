@@ -25,8 +25,8 @@ near-miss hits from the Breakthrough Listen Green Bank search of 1327
 stars, and the 34 events its inspection table flags for
 follow-up. Each case is measured in its six-scan cadence against about 46
 control windows and closed only by coded rules on direct evidence.
-Of the 771 hits, 122 are shown to be local, 363 are single-sample bursts,
-113 could not be reproduced, 2 have no public data, and 171 hits in 131
+Of the 771 hits, 121 are shown to be local, 363 are single-sample bursts,
+113 could not be reproduced, 2 have no public data, and 172 hits in 132
 events are unexplained. None is a candidate, meaning a line 1.5 above its
 strongest control in every ON scan and no OFF scan that no rule closes; their selection largely
 ensures this. Of the 34 flagged events, 27 are closed. Five of the other
@@ -367,7 +367,7 @@ The test signals have limits that matter for every rate quoted below. They
 are injected with the pipeline's own conventions, so they cannot reveal a
 misreading of the catalogue (Section~\ref{sec:errors}). They exercise rules
 D1 to D4 only. And none drifts faster than 0.5\,\hzs, while three quarters of
-the queue and 92 of the 131 open events do; a separate test, made afterwards,
+the queue and 93 of the 132 open events do; a separate test, made afterwards,
 covers those drifts, and a second covers the slow cases at their own places (Section~\ref{sec:fast}).
 
 \subsection{Other stars in the days around} \label{sec:probe}
@@ -886,6 +886,18 @@ again when it changed. Measured again, no rule closes the three companions,
 and the four hits, toward HIP\,105769 at 1635.924\,MHz and HIP\,34414 near
 1630.73\,MHz, are open.
 
+A third review by the same user, also of 22 December, found the wide part
+still too kind. It counted the other lines of an OFF scan among the six
+strongest kept for each scan, and in a crowded scan those six can hold none
+of the signal's drift; the chance then came out at its floor. The other lines
+are now counted over the whole list, every line of \sn\ 8 or more up to 200 in a
+scan. The line taken for the signal must still be among the six strongest,
+because the floor was measured on such lists, so the change can withdraw a
+closure and cannot add one. Two closures of this paper lost their only
+reason, HIP\,90979 at 2173.378\,MHz in the queue and HIP\,109388 at
+1381.051\,MHz in the second set, and no other rule closes them. We read both as
+most likely local. None of the rates on test signals given above changed.
+
 \section{Results} \label{sec:results}
 
 \subsection{The 771 near-miss hits} \label{sec:queue}
@@ -921,11 +933,11 @@ of them (95\% interval 68\% to 80\%, resampling events), against 85\% (656
 of 769) of the queue hits. Failure to reproduce is common among ordinary
 catalogued hits, so it is not evidence that a hit was spurious.
 
-\emph{Open: 171 hits in 131 events.} By the criterion of
-Section~\ref{sec:method}, 99 events are present in one ON scan, 2 in two,
+\emph{Open: 172 hits in 132 events.} By the criterion of
+Section~\ref{sec:method}, 99 events are present in one ON scan, 3 in two,
 none in all three, and 30 in none: in those 30 the line was found by the
 seed search but does not exceed its strongest control window by 1.5 in any
-scan. Eighty-two of the 131 drift faster than 1\,\hzs.
+scan. Eighty-three of the 132 drift faster than 1\,\hzs.
 
 Ninety-three of the open hits had been closed by the first version of the
 rules and were reopened after the review of this manuscript, when three
@@ -946,7 +958,7 @@ signal has sidebands). None of the hidden test signals changed outcome
 under the new rules, so the rates of Section~\ref{sec:validation} stand.
 
 Three further checks were run on the 129 events open before D14, which has
-closed one of them since; three others, reopened on 22 December
+closed one of them since; four others, reopened on 22 December
 (Section~\ref{sec:errors}), had the same checks and nothing was found. For 37 of the 129, the
 star was observed again in the same band, on 62 other days in all, and the
 line was absent every time at both the topocentric and the Earth-shifted
@@ -975,15 +987,15 @@ That is the most direct sign of a satellite among the open events, and by
 our rules it is still only a flag. All 129 events have now had all
 three checks.
 
-The bend of the line (Section~\ref{sec:rules}) could be measured in 40 of
-the 171 open hits, in 24 events; in the others the line is too weak in
+The bend of the line (Section~\ref{sec:rules}) could be measured in 41 of
+the 172 open hits, in 25 events; in the others the line is too weak in
 single samples. Thirteen hits in nine events are flagged, with bends from
 $4.7\times10^{-4}$ to $4.5\times10^{-2}$\,Hz\,s$^{-2}$, 90 to 15{,}000 times
 what the Earth's motion gives. Lines of one event bend alike: three lines
 toward GJ\,876 near 2262.5\,MHz, and four toward HIP\,17496 near
 1144--1147\,MHz in two events of the same cadence. For comparison, 20 of the
-94 measurable closed hits are flagged: 9 of the 10 lines closed as clocks
-(D2), all nine on one comb at $2^{17}$\,Hz spacing, and 11 of the 82 lines
+93 measurable closed hits are flagged: 9 of the 10 lines closed as clocks
+(D2), all nine on one comb at $2^{17}$\,Hz spacing, and 11 of the 81 lines
 seen off the source (D1). A strong bend is common in interference known to be local and
 absent in the test signals; it closes nothing.
 
@@ -1018,7 +1030,7 @@ opinion closes and opens nothing.
 \tablehead{\colhead{Outcome} & \colhead{Hits}}
 \startdata
 \multicolumn{2}{l}{\emph{Shown to be local}} \\
-\quad Seen off the source (D1) & 96 \\
+\quad Seen off the source (D1) & 95 \\
 \quad Lines of human clocks (D2, D6) & 23 \\
 \quad Toward other stars within half an hour (D7) & 1 \\
 \quad Companion seen off the source (D8) & 1 \\
@@ -1032,7 +1044,7 @@ opinion closes and opens nothing.
 \quad No line at the catalogue position & 33 \\
 \multicolumn{2}{l}{\emph{Other}} \\
 \quad No public data & 2 \\
-\quad Not explained by these checks & 171 \\
+\quad Not explained by these checks & 172 \\
 \enddata
 \end{deluxetable}
 
@@ -1689,11 +1701,12 @@ after all of this, and the counts above are those before it. Eleven of the
 checks of the others: D7 closes four of them, and seven are open. The two
 companions of HIP\,21402 had been closed by the same part, so D8 no longer
 closes it; it has a line of \sn\ 63 to 154 at the predicted place in all three OFF
-scans, and we read it as most likely local. The set now has 252 closed, 240 of them by D1 (54 on
-chance estimates alone), and 35 open. Five of the nine are open, HIP\,43790, HIP\,21402,
-HIP\,112915, HIP\,31167 and HIP\,12530. None of the seven meets the
+scans, and we read it as most likely local. The correction that followed the same day opened one more, HIP\,109388 at
+1381.051\,MHz. The set now has 251 closed, 239 of them by D1 (53 on
+chance estimates alone), and 36 open. Five of the nine are open, HIP\,43790, HIP\,21402,
+HIP\,112915, HIP\,31167 and HIP\,12530. None of the eight meets the
 definition; HIP\,15411 at 1934.993\,MHz exceeds its controls by more than 1.5 in all three ON
-scans, but also in the last OFF scan. The two AI readers have not read the seven.
+scans, but also in the last OFF scan. The two AI readers have not read the eight.
 
 The hidden test signals of this set say what its open list is worth.
 Cases of one cadence and coarse channel share their downloads and were
@@ -1714,7 +1727,7 @@ distinct leaks, 215 returned the planted line, and the rules caught 119 of
 them, 55\% (49\% to 62\%), where the queue's running signals had 72\%
 (Table~\ref{tab:controls}); these leaks are placed off the star at 12 to
 25\% of their strength on it, and they say how weak a local line can be
-and stay open, not how many of the 287 real cases are local (D1 closes 240
+and stay open, not how many of the 287 real cases are local (D1 closes 239
 of those). An open case of this set may well be local, and for it meeting
 the definition says little: there is one observation, in a spectrum whose
 control windows are high, and three of the rules, D6, D8 and D9, were run on only
@@ -1735,7 +1748,7 @@ test signals; and when a line's
 drift wanders between scans. Five of the seven open flagged events have a
 line of their drift toward other stars near their frequency and stay open
 because that cannot be told from chance in those bands. Thirty of the
-131 open events of the queue do not exceed their control windows in any
+132 open events of the queue do not exceed their control windows in any
 scan, and 93 open hits are there because a condition that once closed them
 was judged too weak. A
 reader interested in candidates should discount the open list accordingly;
@@ -1826,9 +1839,9 @@ we put none of the fifteen forward as a sign of a transmitter beyond the
 Earth.
 
 \begin{enumerate}
-\item Of the 771 hits, 122 are shown to be local, 363 are single 18\,s
-bursts and not steady tones, 113 could not be reproduced, and 171 hits in
-131 events are not explained. Most of the unexplained events lie where the
+\item Of the 771 hits, 121 are shown to be local, 363 are single 18\,s
+bursts and not steady tones, 113 could not be reproduced, and 172 hits in
+132 events are not explained. Most of the unexplained events lie where the
 method has little power, and 93 of the hits are unexplained because the
 review of this work found the evidence that had closed them too weak.
 \item Of the 34 flagged events, 27 are closed, 19 as measurable off the
@@ -1865,7 +1878,7 @@ toward two stars twelve days apart, and a line within 1.5\,kHz of it is
 catalogued toward 17 other stars over four months of 2016. No coded rule
 closes them, and we report them open.
 \item Of 289 further hits drawn from the class the selection left out,
-287 were measured: 252 are closed, all as local, and 35 are open
+287 were measured: 251 are closed, all as local, and 36 are open
 (Section~\ref{sec:second}). Nine met our definition of a candidate under
 rules D1 to D5 and D7; D8 then closed one, by a companion line that is
 itself local, D6 and D9 closed none, and D14 closed three, as lines of

@@ -135,6 +135,9 @@ CLOCK_AGREE_PPM = 0.3
 # of 1,290 OFF scans; 1% is the 95% upper limit of that rate.
 WIDE_SNR_MIN = 8.0
 WIDE_BASE = 0.01
+# WIDE_BASE was measured on the six strongest lines of each scan, so only those
+# can be the candidate; the rest of the list counts as unrelated lines only
+WIDE_RANK = 6
 # D1, wide part, for lines that jump between scans (2026-11-22)
 JUMP_HZ = 1000.0
 # D1, wide part, two faults found by Desk hand-ins refute-09 and refute-10
@@ -226,6 +229,13 @@ def ambiguous(s, d):
     return False
 
 
+def lines_found(s):
+    """Every line of S/N 8 or more the blind search found in this scan's cutout.
+    Bundles from before 2026-12-22 kept the six strongest only; where that
+    limit could matter to a verdict they were counted again from the cache."""
+    return s.get("lines_in_cutout") or s.get("strongest_in_cutout") or []
+
+
 def off_wide(b, floor=WIDE_SNR_MIN, window_hz=SAME_HZ):
     """D1, wide part: is the candidate among the blind detections of an OFF
     scan? The forced track only looks within tens of Hz of the predicted
@@ -239,7 +249,9 @@ def off_wide(b, floor=WIDE_SNR_MIN, window_hz=SAME_HZ):
     holds most of them, and never below WIDE_BASE. The same unrelated line
     may be there in every scan, so scans are not multiplied: the chance is
     that of one scan, times one more than the number of OFF scans without the
-    line. Returns (text or None, numbers)."""
+    line. The unrelated lines are counted over the whole list of the scan, not
+    among its six strongest: until 2026-12-22 a crowded scan could show none.
+    Returns (text or None, numbers)."""
     seed = b["seed"]
     d = seed["drift"]
     tol = drift_tol(d)
@@ -250,7 +262,7 @@ def off_wide(b, floor=WIDE_SNR_MIN, window_hz=SAME_HZ):
         h["offset_from_prediction_hz"]
         for s in b["scans"]
         if s["pos"] == seed.get("seed_pos")
-        for h in s.get("strongest_in_cutout") or []
+        for h in lines_found(s)
         if abs(h["offset_from_prediction_hz"]) > SELF_HZ
     ]
     near, neighbours, n, far, most = [], [], 0, 0, 0
@@ -259,7 +271,7 @@ def off_wide(b, floor=WIDE_SNR_MIN, window_hz=SAME_HZ):
             continue
         n += 1
         best, here = None, 0
-        for h in s.get("strongest_in_cutout") or []:
+        for rank, h in enumerate(lines_found(s)):
             off = h["offset_from_prediction_hz"]
             if abs(h["drift"] - d) > tol:
                 continue
@@ -269,7 +281,7 @@ def off_wide(b, floor=WIDE_SNR_MIN, window_hz=SAME_HZ):
                 here += 1
                 if h["snr"] >= floor:
                     neighbours.append((s["pos"], h))
-            elif h["snr"] >= floor and (best is None or h["snr"] > best["snr"]):
+            elif rank < WIDE_RANK and h["snr"] >= floor and best is None:
                 best = h
         far += here
         most = max(most, here)

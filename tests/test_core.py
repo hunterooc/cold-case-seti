@@ -1081,6 +1081,39 @@ def test_d1_wide_sets_aside_a_neighbour_seen_on_the_star():
     assert text.startswith("D1:") and st["neighbours"] == 0
 
 
+def test_d1_wide_counts_beyond_the_six_strongest():
+    """Desk hand-in refute-21: the six lines kept per scan held none of the
+    other lines of this drift, so the chance came out at its floor (0.030)."""
+    b = _wide_bundle([(0.0, 6594.0)], [])
+    off = [{"offset_from_prediction_hz": -71.0, "drift": 0.02, "snr": 262.6}]
+    others = [
+        {"offset_from_prediction_hz": 1000.0 * k, "drift": 0.02, "snr": 60.0}
+        for k in (-2, -1, 1, 2)
+    ]
+    b["scans"][3]["strongest_in_cutout"] = off
+    text, st = triage.off_wide(b)
+    assert text.startswith("D1:") and st["chance_of_this_many"] == 0.03
+    b["scans"][3]["lines_in_cutout"] = off + others
+    text, st = triage.off_wide(b)
+    assert text is None
+    assert st["most_in_one_scan"] == 4 and st["chance_of_this_many"] > 0.5
+    # a line beyond the six strongest is never the candidate: the floor of the
+    # chance was measured on lists of six
+    strong = [
+        {"offset_from_prediction_hz": 3000.0 + k, "drift": 2.0, "snr": 500.0}
+        for k in range(6)
+    ]
+    b["scans"][3]["lines_in_cutout"] = strong + [dict(off[0], snr=8.5)]
+    assert triage.off_wide(b)[1]["off_scans_with_line"] == 0
+    # the seed scan's longer list is read for neighbours too
+    b["scans"][3]["lines_in_cutout"] = off
+    b["scans"][2]["lines_in_cutout"] = [
+        {"offset_from_prediction_hz": o, "drift": 0.02, "snr": 9.0} for o in (0.0, -75.0)
+    ]
+    text, st = triage.off_wide(b)
+    assert text is None and st["neighbours"] == 1
+
+
 def test_candidate_needs_silence_off_the_star():
     from coldcase import site
 

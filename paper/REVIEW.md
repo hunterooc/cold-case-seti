@@ -586,8 +586,10 @@ Two hand-ins on the review desk (refute-09 and refute-10) found that the wide
 part of D1 counted the off-star scans as independent and could count a
 neighbour of the line. The rule was corrected and every stored case decided
 again (the fifth error of the section on errors). Four hits closed through
-companions whose burst verdict was out of date were reopened the same day. In the paper: 598 of the 771 closed
-and 171 open in 131 events; the second set has 252 closed and 35 open;
+companions whose burst verdict was out of date were reopened the same day. A third
+hand-in (refute-21) found that the same part counted unrelated lines among the
+six strongest of a scan only; two more hits are open. In the paper: 597 of the 771 closed
+and 172 open in 132 events; the second set has 251 closed and 36 open;
 fifteen signals meet the definition of a candidate; the fresh set closes 37 of
 1395 sky-only signals and catches 1433 of 1457 leaks. The section on the
 second set keeps the counts its reviews were made on and gives the change

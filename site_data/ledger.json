@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "totals": {
   "examined": 771,
-  "open_events": 131,
-  "open_signals": 171,
-  "closed": 598,
+  "open_events": 132,
+  "open_signals": 172,
+  "closed": 597,
   "no_data": 2,
-  "local": 122,
+  "local": 121,
   "burst": 363,
   "none": 113
  },
@@ -139,6 +139,7 @@
   "q00341",
   "q00009",
   "q00302",
+  "q00708",
   "q00122",
   "q00593",
   "q00167"
@@ -55644,7 +55645,7 @@
    "probe": null,
    "companions": "not measured",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 6 more such lines in one of them put the chance of an unrelated line at 1.00",
+    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 55 more such lines in one of them put the chance of an unrelated line at 1.00",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 22.2 at +12.6 Hz, where 16 of 46 control windows hold one as strong); chance of an unrelated line that close 0.112",
     "the line drifts -0.0096 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.150 Hz/s here (15 steps away): like a transmitter on the ground; not enough to close a case",
     "in a satellite downlink band (Mobile satellite downlink, 1525 to 1559 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
@@ -62208,16 +62209,66 @@
    ],
    "others_1khz": 1,
    "others_10khz": 13,
-   "status": "closed",
-   "kind": "local",
-   "verdict": "rfi_probable",
-   "why": [
-    "D1: a line at the candidate's drift within 1000 Hz of the predicted place in 1 of 3 OFF scans (scan 1: S/N 43.2 at -579 Hz); chance of an unrelated line 0.030"
-   ],
-   "rule": "D1",
+   "status": "open",
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload ATS 5 at 1.894 deg, +39 s from the peak; a pass this close in 57% of other times that night"
+   "satellites": "closest payload ATS 5 at 1.894 deg, +39 s from the peak; a pass this close in 57% of other times that night",
+   "probe": null,
+   "companions": "not measured",
+   "flags": [],
+   "rfi_signs": [],
+   "members": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2110.0,
+      "hi": 2200.0,
+      "kind": "terrestrial",
+      "service": "Mobile broadband downlink (AWS)"
+     }
+    ],
+    "curvature": {
+     "flag": false,
+     "times_sky": 2557.5
+    },
+    "share_of_full_snr": 0.9,
+    "satellite": {
+     "name": "ATS 5",
+     "separation_deg": 1.894,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.575,
+     "geo_belt_deg": 5.56
+    },
+    "controls": [
+     11,
+     46
+    ],
+    "repeat": {
+     "outcome": "no_other_day",
+     "days_counted": 0,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "no_other_star",
+     "scans_counted": 0,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_24/holding/spliced_blc0001020304050607_guppi_57825_45012_HIP90979_0003.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2173.377542,
+     "catalogue_drift": -3.376971,
+     "ra_deg": 278.370134,
+     "dec_deg": -11.636034,
+     "header_dec_deg": -11.0408,
+     "hit_snr": 27.46
+    }
+   },
+   "readers": []
   },
   {
    "id": "q00709",
@@ -67351,7 +67402,7 @@
    "probe": null,
    "companions": "5 lead(s) measured; none rises and falls with it",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.96",
+    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 13 more such lines in one of them put the chance of an unrelated line at 1.00",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 5: S/N 33.6 at -69.1 Hz, where 9 of 46 control windows hold one as strong); chance of an unrelated line that close 0.424",
     "11 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (+0.0887 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 1.4% of drifts match as many; not enough to close a case"
    ],

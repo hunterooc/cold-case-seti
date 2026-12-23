@@ -706,7 +706,7 @@ near-miss,q00704,HIP100064,1342.282239,-2.4238,57529.38579,27.8,not a steady ton
 near-miss,q00705,HIP76375,2254.303901,1.5075,57714.76009,27.8,not reproduced,no line; a strong burst in the cutout,D4: no tone at the catalogue position; the scan holds a burst of 126 noise units at t = 36.0 s
 near-miss,q00706,HIP103800,2612.090441,0.0383,57691.02581,27.6,not explained,,
 near-miss,q00707,HIP15919,2258.417228,0.0765,57661.46275,27.5,shown to be local,D2,"D2: a tooth of a comb of stronger lines: 3 lines at least 10 times stronger, of the same drift, sit at whole multiples of 2.048031 MHz (2.048 MHz (2^11 kHz)) from it in its scan (strongest S/N 55742), and are there off the star too"
-near-miss,q00708,HIP90979,2173.377542,3.3770,57825.52097,27.5,shown to be local,D1,D1: a line at the candidate's drift within 1000 Hz of the predicted place in 1 of 3 OFF scans (scan 1: S/N 43.2 at -579 Hz); chance of an unrelated line 0.030
+near-miss,q00708,HIP90979,2173.377542,3.3770,57825.52097,27.5,not explained,,
 near-miss,q00709,Hip75761,1699.856197,-3.7309,57598.05711,27.4,not explained,,
 near-miss,q00710,HIP37349,1459.501137,0.0099,57446.15803,27.3,shown to be local,D1,D1: stacked OFF 22.7 above control maximum 20.8
 near-miss,q00711,Gj280,2173.198896,3.6735,57635.61615,27.3,shown to be local,D1,D1: stacked OFF 43.2 above control maximum 13.5

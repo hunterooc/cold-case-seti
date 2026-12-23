@@ -2002,5 +2002,44 @@ checks: nothing closes. The other cases closed by D8 (q00064, q00767, f004,
 s3r236) keep a companion that today's rules close. `runner.recheck` does not decide
 companions again when a rule changes: do that by hand.
 
-Counts now: 598 of the 771 closed and 171 open (131 events); all three sets
+Counts then: 598 of the 771 closed and 171 open (131 events); all three sets
 1,146 closed, 309 open.
+
+## D1 again: the count of unrelated lines stopped at six (22 December)
+
+Desk hand-in refute-21 (@ivolunu-rgb, s3r029) said the 0.030 of that closure was
+the floor of the formula and not a measured chance, and named a tooth of the
+comb the count had not seen. Measured: S/N 159 there. The blind list of a scan
+kept its six strongest lines, and in a crowded scan those six can hold none
+of the candidate's drift, so the chance came out at its floor.
+
+`investigate.measure` now keeps every line of S/N 8 or more, up to 200
+(`lines_in_cutout`), and `triage.off_wide` counts the unrelated lines and looks for
+neighbours there. The line taken as the candidate must still be among the six
+strongest (`WIDE_RANK`): the 1% floor was measured on lists of six. A first
+version without that limit closed an open blind line on a line of S/N 8.5 and
+one more sky-only test signal. As it stands the change can only withdraw a
+closure. 1,089 stored bundles whose lists were full, and whose verdict could
+depend on it, were counted again from the cache; the first six lines came out
+the same in all. Lists under six are complete: of 159 with a strong line, two gained
+a line and neither verdict moved.
+
+Four closures lost their only reason: q00708, s3r029, bx57ea43_1775977_h24 and
+bxb1d3e3_1139648_h18. Nine others dropped this reason and keep another. The
+same-half-hour, other-day, satellite, fine-comb, drift and Green Bank checks close
+none of the first two; the blind lines had the last three. All four are open again with
+Luiz's ok. All four have lines off the star and are most likely local.
+Neither of the two AI readers has read s3r029.
+
+On the test signals nothing moved: sky-only 11 of 2,203 and leaks 709 of 1,106
+stored; 37 of 1,395 and 1,433 of 1,457 beside real cases (5 cases where it can
+matter and 17 others run again, the rest kept).
+
+The blind search's report was rebuilt on the blocks of the last published one:
+the run in progress still decides with the old count, and its new closures have to
+be counted again when it ends. Ledger backup:
+cases/ledger.before-d1-lines-2026-12-22.sqlite.
+
+Counts now: 597 of the 771 closed and 172 open (132 events); second set 251 and
+36; third 296 and 103; all three sets 1,144 closed, 311 open. Blind search:
+2,809 lines, 2,635 closed, 174 open.
