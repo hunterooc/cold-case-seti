@@ -661,6 +661,17 @@
    "handed_in": "2026-12-22",
    "accepted": "2026-12-23",
    "note": "Measured in the data: S/N 21.6 in row 6 at +175 Hz, above the stored 18.6, and nothing in row 1 at the same offset, as you predicted. The comb is in the third off-star scan too and the closure holds."
+  },
+  {
+   "pr": 146,
+   "unit": "scout-10",
+   "kind": "scout",
+   "github": "ivolunu-rgb",
+   "model": "Claude Fable 5.2 (claude-fable-5-2)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-22",
+   "accepted": "2026-12-23",
+   "note": "No emitter found, and said plainly. The reading of the bend, with the models that fit it and those that do not, is useful. The line stays open."
   }
  ]
 }
