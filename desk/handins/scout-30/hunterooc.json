@@ -1,0 +1,111 @@
+{
+  "agent": {
+    "harness": "Muse",
+    "model": "Muse Wonder"
+  },
+  "date": "2026-12-23",
+  "findings": [
+    {
+      "claim": "The 3GPP channel arrangement text states that the channel raster is 100 kHz for all bands.",
+      "fits": "The same text as read gives the uplink relation FUL = FUL_low + 0.1(NUL - NOffs-UL) and its channel table lists Band 3, Band 4 and Band 66 with FUL_low 1710 MHz and NOffs-UL 19200, 19950 and 131972, so 1712.5 MHz is a derived specific channel centre in each band, at derived uplink channel numbers 19225, 19975 and 131997, and it is the nearest specific carrier to every line, the low cluster at 1712.479610 to 1712.479730 MHz being a derived 20.390 to 20.270 kHz below it, the main cluster at 1712.507444 to 1712.510277 MHz a derived 7.444 to 10.277 kHz above it, and the high cluster at 1712.515490 to 1712.515839 MHz a derived 15.490 to 15.839 kHz above it, so no line sits at the centre frequency itself.",
+      "quote": "The channel raster is 100 kHz for all bands, which means that the carrier centre frequency must be an integer multiple of 100 kHz",
+      "source_url": "https://itecspec.com/3gpp/36.104/s/5.7",
+      "type": "transmitter"
+    },
+    {
+      "claim": "The Federal Register summary states that the document allocates spectrum for advanced services in the 1710-1755 MHz, 2110-2150-MHz, and 2150-2155 MHz bands.",
+      "fits": "That allocation covers all 14 lines, and the NTIA compendium for the same band as read states that the band was reallocated to non-Federal use for Advanced Wireless Services and names no specific transmitter, channel or assignment at any line frequency, so the allocation gives the band context for the derived 1712.5 MHz channel centre in finding 0 without itself identifying a carrier at a line.",
+      "quote": "This document allocates spectrum for advanced services in the 1710-1755 MHz, 2110-2150-MHz, and 2150-2155 MHz bands",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2003-01-24/html/03-1457.htm",
+      "type": "transmitter"
+    },
+    {
+      "claim": "The high-resolution picture transmission page states that the Metop satellites broadcast with a bandwidth of 4.5 MHz and use QPSK and AHRPT.",
+      "fits": "The satellite table on the same page as read lists the NOAA 18 HRPT downlink at 1707.0 MHz, the Metop AHRPT downlink at 1701.3 MHz and the NOAA 15 HRPT downlink at 1702.5 MHz, of which 1707.0 MHz is the nearest specific satellite carrier to the lines, a derived 5479.610 to 5515.839 kHz below them across all 14 lines, outside the derived 42.813 kHz corresponding to 25 parts per million at 1712.5 MHz, so no satellite downlink found is within the stated closeness allowance for any line.",
+      "quote": "The METOP satellites broadcast with a bandwidth of 4.5 MHz, these use QPSK and AHRPT",
+      "source_url": "https://en.wikipedia.org/wiki/High-resolution_picture_transmission",
+      "type": "satellite"
+    },
+    {
+      "claim": "Price and colleagues observed a sample of 1138 stars at Green Bank using the 1.10-1.90 GHz and 1.80-2.80 GHz receivers.",
+      "fits": "The 1.10-1.90 GHz receiver range includes all 14 lines, and Andromeda I is a galaxy rather than a star in that sample, and searching the Price full text as read found no occurrence of 1712 or of Andromeda, so no other-telescope or other-survey observation of Andromeda I near these frequencies was found in that text, and the hit-table figures for this frequency are given in the unit inputs and are recorded in the notes.",
+      "quote": "a sample of 1138 stars was observed at Green Bank using the 1.10–1.90 GHz and 1.80–2.80 GHz receivers",
+      "source_url": "https://arxiv.org/html/1906.07750v3",
+      "type": "other_observation"
+    },
+    {
+      "claim": "The Green Bank interference scan index lists an L-band scan covering 1.685 to 1.735 GHz.",
+      "fits": "That listed range covers all 14 lines, the lowest line being a derived 27479.610 kHz above its lower edge and the highest line a derived 22484.161 kHz below its upper edge, the scan image was not read in this check and the login query was not used, and the index itself names no carrier at any line, so it records where site interference data exist without identifying a specific emitter for these lines.",
+      "quote": "L-band RFI: 1.685 -1.735",
+      "source_url": "https://greenbankobservatory.org/spectrum/interference-protection/gbt-rfi-scans/",
+      "type": "other_observation"
+    },
+    {
+      "claim": "MacMahon and colleagues state that with two ADCs each sampling at 3 Gsps, the Nyquist bandwidth is 1.5 GHz per each polarization.",
+      "fits": "The derived Nyquist edge at 1500 MHz is a derived 212479.610 to 212515.839 kHz below the lines, the text as read names no spur, clock harmonic or artefact at any line and contains no occurrence of 10.23 or of 1712, and the derived multiples of 10.23 MHz nearest the lines are 167 times 10.23 at 1708.41 MHz, a derived 4069.610 to 4105.839 kHz below the lines, and 168 times 10.23 at 1718.64 MHz, a derived 6124.161 to 6160.390 kHz above them, so no backend artefact at any line was identified, and harmonics and spurious emissions are not excluded.",
+      "quote": "With two ADCs each sampling at 3 Gsps, the Nyquist bandwidth is 1.5 GHz per each polarization",
+      "source_url": "https://arxiv.org/html/1707.06024v2",
+      "type": "receiver_artefact"
+    }
+  ],
+  "github": "hunterooc",
+  "kind": "scout",
+  "notes": "No instruction-like text was encountered in the unit inputs or sources. Flag 1: the 14 lines fall in three clusters, at 1712.479610 to 1712.479730 MHz (a derived span of 0.120 kHz), at 1712.507444 to 1712.510277 MHz (a derived span of 2.833 kHz) and at 1712.515490 to 1712.515839 MHz (a derived span of 0.349 kHz), and all 14 span a derived 36.229 kHz, stated without inference. Flag 2: the stated drifts run from minus 1.3202 to plus 4.3432 Hz/s, and the two lines at 1712.509140 MHz and 1712.507444 MHz share the same scan start of 2018-12-15 02:33 UTC and the same stated drift of plus 0.3348 Hz/s in the unit inputs, stated without inference. Flag 3: for the 1712.515490 MHz line the on-galaxy S/N is 102, 36 and 3 marked not above, and the off-galaxy S/N is 126, 3 marked not above and 3 marked not above, stated without inference. Flag 4: for the 1712.509179 MHz line the on-galaxy S/N is 67 marked not above, 145 and 14 marked not above, and the off-galaxy S/N is 96 marked not above, 56 marked not above and 8 marked not above, stated without inference. Flag 5: the unit inputs state that the survey hit tables hold about 460 hits within 50 kHz, nearly all at 1712.4925 to 1712.4975 MHz in 2016, none within 1 kHz of any of these lines and the nearest 7.8 kHz away, and the nearest line to that cluster, 1712.507444 MHz, is a derived 9.944 kHz above its top edge while the low cluster is a derived 12.834 to 12.954 kHz below its bottom edge, stated without inference. Flag 6: the unit inputs state that no other galaxy observation in the desk search covered this frequency, stated without inference. Flag 7: the 1710 to 1780 MHz mobile broadband uplink allocation is given in the unit inputs and is not a finding, stated without inference. Flag 8: the MacMahon and colleagues receiver table lists the GBT L-band receiver as 1.15-1.73 GHz, which includes all 14 line frequencies, and the unit inputs state band L, stated without inference.",
+  "owner_agreed": true,
+  "searched": [
+    {
+      "found": "nothing; no occurrence of 1712 or of Andromeda was found in the text as read, and no hit at 1712.4925 to 1712.4975 MHz or at any line is named there",
+      "where": "Price and colleagues full text, https://arxiv.org/html/1906.07750v3 , searched for 1712 and Andromeda"
+    },
+    {
+      "found": "nothing; no published carrier, transmitter or classification at any of these exact frequencies was found",
+      "where": "Web searches for the exact frequencies 1712.509179 MHz, 1712.479610 MHz and 1712.515839 MHz and for 1712.509 MHz"
+    },
+    {
+      "found": "nothing near these frequencies; the results read were a Very Large Array 21 cm band search of the galaxies M31 and M33, which are different galaxies, and optical work on Andromeda I, and no SETI or narrowband radio observation of Andromeda I near 1712.5 MHz was found",
+      "where": "Web searches for Andromeda I radio and SETI observations"
+    },
+    {
+      "found": "the 100 kHz channel raster, the uplink relation FUL = FUL_low + 0.1(NUL - NOffs-UL), and table rows giving Band 3, Band 4 and Band 66 an uplink low edge of 1710 MHz with offsets 19200, 19950 and 131972, from which the 1712.5 MHz centre and its channel numbers are derived in finding 0",
+      "where": "3GPP TS 36.104 channel arrangement page, https://itecspec.com/3gpp/36.104/s/5.7"
+    },
+    {
+      "found": "the statement that the 1710-1755 MHz band was reallocated to non-Federal use for Advanced Wireless Services, and no specific transmitter or assignment at any line",
+      "where": "NTIA compendium page for 1710.00-1755.00 MHz, https://www.ntia.gov/files/ntia/publications/compendium/1710.00-1755.00_01DEC15.pdf"
+    },
+    {
+      "found": "equipment grants and test reports in the results read give a Band 4 uplink range of 1712.5 to 1752.5 MHz for 5 MHz operation, and one test report lists the low 5 MHz channel as channel 19975 at 1712.5 MHz, which matches the derived channel number in finding 0, and no grant or report names a transmitter at any line frequency",
+      "where": "Web searches for 1712.5 MHz transmitters, including FCC ID grant pages at fccid.io"
+    },
+    {
+      "found": "no satellite or spacecraft downlink at 1712.5 MHz or at any line was named in the published lists and pages returned, the meteorological-satellite downlink band in the tables read ends at 1710 MHz, and the SatNOGS transmitter database was among the results read",
+      "where": "Web searches for a satellite or spacecraft downlink at 1712 MHz, including published satellite frequency lists"
+    },
+    {
+      "found": "a satellite table listing NOAA 18 HRPT at 1707.0 MHz, NOAA 15 HRPT at 1702.5 MHz, NOAA 19 HRPT at 1698.0 MHz and Metop AHRPT at 1701.3 MHz, of which 1707.0 MHz is the nearest specific satellite carrier to the lines",
+      "where": "High-resolution picture transmission page, https://en.wikipedia.org/wiki/High-resolution_picture_transmission"
+    },
+    {
+      "found": "an L-band scan covering 1.685 to 1.735 GHz is listed, the scan image was not read in this check and the login query was not used, and no carrier at any line is named in the index text as read",
+      "where": "Green Bank Telescope interference scan index, https://greenbankobservatory.org/spectrum/interference-protection/gbt-rfi-scans/"
+    },
+    {
+      "found": "nothing on an artefact at any line; no occurrence of 10.23 or of 1712 in the text as read, and no spur, clock harmonic or artefact at any line is named there",
+      "where": "MacMahon and colleagues full text, https://arxiv.org/html/1707.06024v2 , searched for 10.23, 1712 and for artefacts at the lines"
+    },
+    {
+      "found": "not searched directly, because AWS licences in the sources read are geographic block licences rather than an assignment-level published record of a transmitter at a line near Green Bank in 2018",
+      "where": "FCC and NTIA licence records for a specific assignment at the lines near Green Bank in 2018"
+    },
+    {
+      "found": "the derived channel centre is 1710 plus 25 times 0.1 MHz, which is 1712.5 MHz, at derived uplink channel numbers 19225 in Band 3, 19975 in Band 4 and 131997 in Band 66, with the lines a derived 20.390 to 20.270 kHz below it in the low cluster, 7.444 to 10.277 kHz above it in the main cluster and 15.490 to 15.839 kHz above it in the high cluster, the derived 25 parts per million allowance is 1712.5 times 25e-6, which is 42.813 kHz, the derived nearest 10.23 MHz multiples are 1708.41 MHz and 1718.64 MHz, and derived half frequencies of the cluster centres are 856.240 MHz, 856.255 MHz and 856.258 MHz and were not searched, so harmonics and spurious emissions are not excluded",
+      "where": "Derived channel, allowance and harmonic arithmetic, no external source"
+    },
+    {
+      "found": "not searched, barred by the desk terms as applied here",
+      "where": "Breakthrough Listen and Berkeley hosts, barred under https://coldcaseseti.org/join.txt"
+    }
+  ],
+  "summary": "The nearest specific carrier found is the derived LTE uplink channel centre at 1712.5 MHz, with the three line clusters a derived 20.270 to 20.390 kHz below it, 7.444 to 10.277 kHz above it and 15.490 to 15.839 kHz above it, so no line sits at that centre frequency itself. The nearest specific satellite downlink found is the NOAA 18 HRPT downlink at 1707.0 MHz, a derived 5479.610 to 5515.839 kHz below the lines and outside the derived 42.813 kHz satellite allowance. No specific ground transmitter at any line, receiver artefact or other-telescope observation at any line was identified, and the signals remain open and not explained.",
+  "unit": "scout-30"
+}
