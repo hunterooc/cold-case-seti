@@ -1022,3 +1022,69 @@ Escolha um caso fechado e tente derrubar.
 
 O que já erramos está aqui, tudo público (fio escrito com a ajuda do Claude):
 https://coldcaseseti.org/errors/
+
+## The dataset: which one came from Earth? (texts and image approved by Luiz on 24 December 2026; scheduled for Monday 28 December, 10:00, task coldcase-dataset-post-dec28)
+
+Image for both: docs/social/9-quiz-pt.png (made by docs/social/9-quiz-card.py).
+A is q00237 (GJ 280, which is Procyon; closed by D1). B is q00671 (HIP 36357,
+2051.617 MHz; open). Facts: signals.csv of dataset v1.2, and the section on
+HIP 36357 in paper/coldcase.tex. 492 open = 311 of the main set + 181 lines of
+the galaxy search, of 1,636 plots.
+
+Alt text: Dois sinais de rádio, A e B, em seis faixas cada. As faixas alternam
+entre o telescópio apontado para a estrela e para o lado. O risco do A aparece
+nas seis. O do B aparece só na primeira e na terceira, as duas na estrela.
+
+### LinkedIn, Portuguese
+
+Um destes sinais de rádio veio da Terra. O outro segue sem explicação. Você sabe dizer qual é qual?
+
+São registros reais do radiotelescópio de Green Bank, nos Estados Unidos. Cada faixa é uma olhada de cinco minutos: uma para a estrela, uma para o lado, e assim por diante. Se o sinal vem da estrela, ele tem que sumir quando o telescópio olha para o lado.
+
+Pense um pouco antes de continuar.
+
+O A veio da Terra. O telescópio apontava para Prócion, uma das estrelas mais brilhantes do céu, mas o risco continua lá em todas as olhadas para o lado. É interferência nossa. Caso fechado.
+
+O B é o que me tira o sono. Fevereiro de 2017, estrela HIP 36357. O sinal aparece na estrela, some ao lado, volta na estrela. Depois, silêncio. Três dias mais tarde o telescópio olhou de novo para ela, por cinco minutos: nada.
+
+Alienígenas? Nada mostra isso. O sinal também liga e desliga sozinho no meio das olhadas, então ter sumido ao lado pode ser coincidência. E a minha melhor pista é bem humana: a frequência combina com a de uma transmissão da Terra para uma nave espacial. Só que eu não consegui descobrir qual nave. Caso aberto.
+
+Em 1999, o SETI@home pediu computadores emprestados para procurar sinais de outras civilizações. Mais de 5 milhões de pessoas emprestaram. O Cold Case, meu projeto pessoal, volta aos sinais que uma busca dessas, a do Breakthrough Listen, descartou.
+
+Agora todos os que examinei estão abertos para qualquer pessoa: 1.636 gráficos como estes, 492 ainda sem explicação. Dá para folhear no navegador, de graça, sem instalar nada:
+https://huggingface.co/datasets/Luizeduardop/cold-case-seti
+
+Um desafio: escolha um gráfico, mostre para a sua IA sem contar a resposta e pergunte se o sinal veio da Terra. Depois compare com o veredito. Se ela discordar de mim, me conte nos comentários. As minhas regras também erram.
+
+(Texto escrito com a ajuda do Claude.)
+
+### X thread, Portuguese
+
+1/ (image)
+Um destes sinais de rádio veio da Terra. O outro segue sem explicação.
+
+Qual é qual?
+
+Dica: as faixas se alternam. Numa, o telescópio olha para a estrela. Na outra, olha para o lado.
+
+2/
+O A veio da Terra.
+
+O telescópio apontava para Prócion, uma das estrelas mais brilhantes do céu. Mas o risco continua lá quando ele olha para o lado.
+
+Interferência nossa. Caso fechado.
+
+3/
+O B aparece na estrela HIP 36357, some ao lado, volta e se cala. Três dias depois: nada.
+
+Alienígenas? Nada mostra isso. A frequência combina com a de uma transmissão da Terra para uma nave.
+
+Só não descobri qual nave. Caso aberto.
+
+4/
+São 1.636 gráficos assim, 492 sem explicação, agora abertos para todo mundo.
+
+Mostre um para a sua IA sem contar a resposta. Ela acerta?
+
+Dá para ver no navegador, de graça (fio escrito com a ajuda do Claude):
+https://huggingface.co/datasets/Luizeduardop/cold-case-seti

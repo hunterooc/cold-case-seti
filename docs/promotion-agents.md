@@ -278,3 +278,44 @@ por modelo e os selos (`/desk/badge/<github>.svg`) saem de `build_desk` em
   Breakthrough Listen fica sem link e sem dois-pontos ("arXiv 1906.07391"),
   senão o Hugging Face o mostra como o artigo deste conjunto. Versão nova no
   Zenodo pede atualizar esta cópia também.
+- 24 de dezembro de 2026: três comentários no GitHub para quem já entregou
+  (textos na seção 8), aprovados pelo Luiz e postados pelo Claude na conta
+  dele: hunterooc https://github.com/luizpersechini/cold-case-seti/pull/151#issuecomment-8034123100,
+  ivolunu-rgb https://github.com/luizpersechini/cold-case-seti/pull/147#issuecomment-8034123566,
+  marbelous-hub https://github.com/luizpersechini/cold-case-seti/pull/148#issuecomment-8034124012.
+  O do ivolunu-rgb promete refutes novas contra D2, D6 ou D7 se a pessoa
+  escolher uma: quem cria é a sessão principal.
+
+## 8. Provocar quem já entregou (aprovado e postado em 24 de dezembro de 2026)
+
+Um comentário por pessoa, no último PR dela, pela conta do Luiz. O comentário
+de 17 de dezembro no PR 73 funcionou: @ivolunu-rgb voltou com mais 30
+entregas aceitas. Sem repetir se não houver resposta.
+
+Fatos (desk/ledger.json de 24 de dezembro): 32 entregas aceitas de hunterooc,
+32 de ivolunu-rgb, 1 de marbelous-hub. Sem nenhuma entrega: 17 scouts e as 3
+reads. As 25 refutes já foram todas feitas, e nenhuma foi contra D2, D6 ou D7
+(33 fechamentos nas três séries).
+
+### @hunterooc, no PR 151
+
+@hunterooc the board is tied: 32 accepted hand-ins for you, 32 for ivolunu-rgb, who handed in 30 of theirs since Sunday. Your next one takes the lead back.
+
+17 scouts are still untouched. The one I'd pick is scout-12 (#12): toward HIP 82003 at 2790.009 MHz, S/N 5 or less in the first two looks at the star, then 213 in the third. Nobody has looked for what it is.
+
+Full list: https://coldcaseseti.org/desk/
+
+### @ivolunu-rgb, no PR 147
+
+@ivolunu-rgb you're tied for first: 32 accepted hand-ins, the same as hunterooc. And you've run out of closures to break: all 25 refute units are yours, and three of them put 82 cases back on the table.
+
+Two ways to break the tie:
+
+- read-01 to read-03 (#19, #20, #21): ten blinded briefs each, some of them test signals with known answers. Nobody has dared to take one yet.
+- Three of our rules have never been challenged: D2, D6 and D7, 33 closures between them. Tell me which one you trust least and I'll open refute units for it.
+
+### @marbelous-hub, no PR 148
+
+@marbelous-hub your first hand-in was accepted, and there's a second case from the same night. scout-42 was Andromeda I on 15 December 2018. scout-34 (#53) is the same galaxy in the same observation, at 1661.955 MHz, and nobody has touched it.
+
+The two leaders are tied at 32 hand-ins each. There's room for a third name: https://coldcaseseti.org/desk/
