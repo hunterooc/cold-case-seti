@@ -706,6 +706,17 @@
    "handed_in": "2026-12-23",
    "accepted": "2026-12-23",
    "note": "Honest negative, with the nearest carrier and satellite named and their gaps right. One small correction to Flag 5: the low cluster is 12.770 to 12.890 kHz below the 2016 hits, not 12.834 to 12.954. The lines stay open."
+  },
+  {
+   "pr": 151,
+   "unit": "scout-21",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-23",
+   "accepted": "2026-12-24",
+   "note": "Honest negative, with the nearest carrier named and the gaps right. One addition on finding 0: the FCC order granted Comtech the 1558.5-1559 MHz segment, but only until 18 January 2011, so by itself it does not cover the 2016 scan. The line stays open."
   }
  ]
 }
