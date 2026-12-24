@@ -1149,3 +1149,57 @@ def test_a_case_that_changed_side_keeps_its_old_address():
         assert path == f"{old}/q00122/index.html"
         assert f'content="0; url=../../{new}/q00122/"' in html
         assert f'href="https://coldcaseseti.org/{new}/q00122/"' in html
+
+
+def _galaxy_line(target, dhz=0.0, drift=0.1, at=(10.0, 0.0)):
+    return {
+        "id": f"{target}{dhz:.0f}",
+        "target": target,
+        "freq": 1500.0 + dhz / 1e6,
+        "drift": drift,
+        "at": at,
+    }
+
+
+def _other(x, *others):
+    from coldcase import othergalaxies as og
+
+    return og.measure(x, sorted((x, *others), key=lambda y: y["freq"]))
+
+
+def test_a_line_toward_two_other_galaxies_closes_and_toward_one_does_not():
+    from coldcase import othergalaxies as og
+
+    x = _galaxy_line("A")
+    b, c = _galaxy_line("B", 100, at=(50, 0)), _galaxy_line("C", -200, at=(90, 0))
+    two = _other(x, b, c)
+    assert two["closes"] and two["galaxies"] == ["B", "C"]
+    assert og.closure(two).startswith("D15: ") and "B, 100 Hz" in og.closure(two)
+    one = _other(x, b, _galaxy_line("B", 50, at=(50, 0)))
+    assert not one["closes"] and og.closure(one) is None
+    # the line's own galaxy, a line too far off, and one of another drift
+    assert not _other(x, b, _galaxy_line("A", 20))["closes"]
+    assert not _other(x, b, _galaxy_line("C", 400, at=(90, 0)))["closes"]
+    assert not _other(x, b, _galaxy_line("C", 0, drift=0.5, at=(90, 0)))["closes"]
+
+
+def test_galaxies_in_one_beam_count_once():
+    x = _galaxy_line("A")
+    b, c = _galaxy_line("B", 100, at=(50, 0)), _galaxy_line("C", 200, at=(50.2, 0))
+    r = _other(x, b, c)
+    assert r["galaxies"] == ["B"] and r["too_close"] == ["C"] and not r["closes"]
+    r = _other(x, _galaxy_line("B", 100, at=(10.5, 0)), _galaxy_line("C", at=(90, 0)))
+    assert r["galaxies"] == ["C"] and not r["closes"]
+
+
+def test_a_crowd_of_other_lines_keeps_the_line_open():
+    from coldcase import othergalaxies as og
+
+    x = _galaxy_line("A")
+    match = [_galaxy_line("B", 100, at=(50, 0)), _galaxy_line("C", 200, at=(90, 0))]
+    crowd = lambda n: [_galaxy_line(f"X{i}", 1000 + 200 * i, at=(120, 0)) for i in range(n)]
+    assert _other(x, *match, *crowd(5))["closes"]
+    r = _other(x, *match, *crowd(20))
+    assert len(r["galaxies"]) == 2 and r["chance"] > 0.05 and not r["closes"]
+    # the chance of two is smaller than the chance of one, and none is none
+    assert og.chance_of(2, 0.3) < og.chance_of(1, 0.3) and og.chance_of(2, 0) == 0

@@ -1469,6 +1469,7 @@ trigger.
 | `coldcase/combs.py`                                | The comb test for lines of one scan in different downloads          |
 | `coldcase/spurs.py`                                | A weak line on a comb of much stronger catalogued lines             |
 | `coldcase/finecomb.py`                             | Is the line a tooth of a comb inside its own window (D14, a flag)?  |
+| `coldcase/othergalaxies.py`                        | Did the blind search find the line toward other galaxies (D15)?     |
 | `coldcase/companions.py`                           | Lines elsewhere in the band that rise and fall with an open event   |
 | `tests/`                                           | Unit tests on synthetic data                                        |
 | `coldcase/session.py`                              | The same line toward other stars within half an hour                |
@@ -2063,3 +2064,32 @@ other two, toward NGC 2787 near 1715.98 MHz, have none. None is a candidate.
 Counts now: 1,104 blocks in 123 observations of 82 galaxies; 2,992 lines, 2,811
 closed, 181 open in 91 groups. The star sets are unchanged. The nightly runner's
 two readers read q00122, q00167, q00593 and q00708, which had been reopened; all four stay open.
+
+## D15, the same line toward other galaxies: tried, not yet in use (24 December)
+
+D3 closes a star's case when the hit tables list its frequency and drift toward
+two or more other stars. The blind search has no hit tables, so D3 never ran on it.
+D15 (`coldcase/othergalaxies.py`) puts the search's own lines in their place, with
+D3's limits: 300 Hz, drift within 0.05 Hz/s plus a quarter of the line's own, chance
+under 5%. The galaxies must lie 1 degree or more from each other and from the line's
+own, since some share a beam. Planted signals are never counted as lines.
+
+First version, with the limits written down before any line was scored with the rule.
+On the held-back half of the planted signals: 0 of 832 sky signals closed (bar 0.5%);
+real lines moved by 20 to 500 kHz closed 18 times in 37,280 (bar 1%). It passed, and
+closed 2 of the 213 open lines. In 42 others the galaxies matched and the chance was
+over 5%: D3's formula, copied as it stood, gives the chance of one unrelated match,
+and the rule asks for two.
+
+Second version: the chance of two or more unrelated matches (Poisson). This was
+decided after seeing those counts, and that it would close 36 of the 213, so the old
+halves cannot judge it. On the development half it closes 0 of 829 planted signals,
+0.1% of the lines moved by 20 to 500 kHz and 3.2% of those moved by 1 to 10 kHz (0.4%
+with the first version): it is looser in a crowd.
+
+Set now, before the data exist: the second version is scored once, by
+`tools/d15_rule.py fresh`, on the blocks searched after 13:21:54 UTC on 24 December,
+when the run now going has ended, with at least 400 planted signals. Bars: 0.5% of
+the planted signals, 1% of the lines moved by 20 to 500 kHz, 5% of those moved by 1 to
+10 kHz. If one fails, D15 closes nothing. If all pass, the list of closures goes to Luiz
+first. Until then no verdict uses it.
